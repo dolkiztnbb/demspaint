@@ -847,7 +847,7 @@ int param_2_182(CPBSrvrItem * p0, CDC * p1, CSize * p2) {
       __ext_hDest = -*(int *)(*(int64_t *)(lVar4 + 8) + 0x5c);
       (*(code_t *)__ext___guard_dispatch_icall_fptr)(p1,8);
       (*(code_t *)__ext___guard_dispatch_icall_fptr)(p1,local_res8,__ext_wDest,__ext_hDest);
-      __ext_CDC_SetWindowOrg(p1,(int)local_res8,0);
+      __ext_CDC_SetWindowOrg(p1,(int)(uintptr_t)local_res8,0);
       __ext_pCVar3 = (CPalette *)0x0;
       __ext_pCVar1 = *(CPalette **)(*(int64_t *)(lVar4 + 8) + 0x48);
       if (__ext_pCVar1 != (CPalette *)0x0) {
@@ -894,7 +894,7 @@ int param_2_183(CPBSrvrItem * p0, tagFORMATETC * p1, void ** p2) {
   if (lVar2 == 0) {
     lVar2 = *(int64_t *)(*(int64_t *)(p0 + 0x40) + 0x1b0);
   }
-  if (((p1->cfFormat != 2) && (p1->cfFormat != 9)) || (lVar2 == 0)) {
+  if (((*(uint16_t *)p1->cfFormat != 2) && (*(uint16_t *)p1->cfFormat != 9)) || (lVar2 == 0)) {
     iVar1 = __ext_COleServerItem_OnRenderGlobalData((COleServerItem *)p0,p1,p2);
   }
   return iVar1;
@@ -910,7 +910,7 @@ int param_2_184(CPBSrvrItem * p0, tagFORMATETC * p1, CFile * p2) {
   if (__ext_this_00 == (CBitmapObj *)0x0) {
     __ext_this_00 = *(CBitmapObj **)(*(int64_t *)(p0 + 0x40) + 0x1b0);
   }
-  if ((p1->cfFormat == 8) && (__ext_this_00 != (CBitmapObj *)0x0)) {
+  if ((*(uint16_t *)p1->cfFormat == 8) && (__ext_this_00 != (CBitmapObj *)0x0)) {
     __ext_AFX_EXCEPTION_LINK_AFX_EXCEPTION_LINK(local_18);
     __ext_CBitmapObj_SaveResource(__ext_this_00,0);
     iVar1 = 1;
@@ -1839,7 +1839,7 @@ void param_1_401(CTextTool * p0, CImgWnd * p1) {
       local_30 = local_58;
       local_28 = 4;
       __ext_McGenEventWrite_EventWriteTransfer
-                (__ext_hWnd,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_CommitToolStart),uVar4,2,&local_40);
+                (__ext_hWnd,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_CommitToolStart),uVar4,2,&local_40);
     }
     __ext_pCVar2 = __ext_CDC_FromHandle(*(uint8_t **)(*(int64_t *)(p1 + 0x90) + 0x18));
     GetClientRect(*(void * *)(*(int64_t *)(p0 + 0x60) + 0x40),(LPRECT)local_50);
@@ -1859,7 +1859,7 @@ void param_1_401(CTextTool * p0, CImgWnd * p1) {
     __ext_DirtyImg(__ext_pIVar3);
     if (((uint8_t)__ext_Microsoft_Windows_MSPaintEnableBits & 2) != 0) {
       __ext_McGenEventWrite_EventWriteTransfer
-                (__ext_pIVar3,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_CommitToolStop),__ext_pCVar5,1,&local_40);
+                (__ext_pIVar3,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_CommitToolStop),__ext_pCVar5,1,&local_40);
     }
   }
   __ext_CloseTextWindow(p0);
@@ -1873,7 +1873,7 @@ void self_461(...) { }
 // address 14005c430
 void param_1_402(CTextTool * p0, CImgWnd * p1) {
   if (*(CTedit **)(p0 + 0x60) != (CTedit *)0x0) {
-    __ext_CTedit_SetTextColor(*(CTedit **)(p0 + 0x60),(uint32_t)p1);
+    __ext_CTedit_SetTextColor(*(CTedit **)(p0 + 0x60),(uint32_t)(uintptr_t)p1);
     __ext_CTedit_SetBackColor(*(CTedit **)(p0 + 0x60),__ext_crRight);
   }
   return;
@@ -1936,7 +1936,7 @@ LAB_14005c59e:
         if (iVar2 < 1) goto LAB_14005c59e;
         __ext_pCVar7 = __ext_CImgWnd_c_pImgWndCur;
         __ext_PlaceTextOnBitmap(p0,__ext_CImgWnd_c_pImgWndCur);
-        __ext_PVar6 = (PAINT_RIBBON_CONTEXT)__ext_pCVar7;
+        __ext_PVar6 = (PAINT_RIBBON_CONTEXT)(uintptr_t)__ext_pCVar7;
       }
       __ext_pAVar5 = AfxGetModuleState();
       __ext_CPBApp_RemoveRibbonContext(*(CPBApp **)(__ext_pAVar5 + 8),__ext_PVar6);
@@ -1960,7 +1960,7 @@ void param_1_404(CTextTool * p0, CImgWnd * p1) {
   if (*(int64_t *)(p0 + 0x60) != 0) {
     __ext_pCVar3 = p1;
     __ext_CloseTextWindow(p0);
-    __ext_PVar2 = (PAINT_RIBBON_CONTEXT)__ext_pCVar3;
+    __ext_PVar2 = (PAINT_RIBBON_CONTEXT)(uintptr_t)__ext_pCVar3;
     __ext_pAVar1 = AfxGetModuleState();
     __ext_CPBApp_RemoveRibbonContext(*(CPBApp **)(__ext_pAVar1 + 8),__ext_PVar2);
     __ext_pAVar1 = AfxGetModuleState();
@@ -2072,7 +2072,7 @@ CObject * CAttrEdit_CreateObject(void) {
   self = __ext_operator_new(0xb8);
   __ext_pCVar1 = (CObject *)0x0;
   if (self != (CAttrEdit *)0x0) {
-    __ext_pCVar1 = (CObject *)CAttrEdit(self);
+    __ext_pCVar1 = (CObject *)CAttrEdit((uintptr_t)self);
   }
   return __ext_pCVar1;
 }
@@ -2090,7 +2090,7 @@ CObject * CTedit_CreateObject(void) {
   self = __ext_operator_new(0x1f8);
   __ext_pCVar1 = (CObject *)0x0;
   if (self != (CTedit *)0x0) {
-    __ext_pCVar1 = (CObject *)CTedit(self);
+    __ext_pCVar1 = (CObject *)CTedit((uintptr_t)self);
   }
   return __ext_pCVar1;
 }
@@ -2363,7 +2363,7 @@ CTedit * self_473(CTedit * p0) {
 // void * __thiscall `vector_deleting_destructor'(CTedit * this, uint param_1)
 // address 14005d1b0
 void * param_1_408(CTedit * p0, uint32_t p1) {
-  ~CTedit(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }
@@ -2857,7 +2857,7 @@ uint8_t * param_3_116(CTedit * p0, CDC * p1, CWnd * p2, uint32_t p3) {
   uint8_t *__ext_pHVar1;
   
   if (p2 == (CWnd *)(p0 + 0x80)) {
-    __ext_PBSelectPalette(p1,__ext_DAT_1400debe0,(int)p2);
+    __ext_PBSelectPalette(p1,__ext_DAT_1400debe0,(int)(uintptr_t)p2);
     (*(code_t *)__ext___guard_dispatch_icall_fptr)(p1,*(uint32_t *)(p0 + 0x158));
     __ext_CDC_SetBkMode(p1,1);
     __ext_pHVar1 = GetStockObject(5);
@@ -3438,7 +3438,7 @@ void param_2_204(CTedit * p0, CString * p1) {
   local_e8 = 0x5c;
   local_f8 = p1;
   SendMessageW(*(void * *)(p0 + 0xc0),0x43a,1,(int64_t)&local_e8);
-  __ext_CString_Left(p1,(int)local_108);
+  __ext_CString_Left(p1,(int)(uintptr_t)local_108);
   lVar1 = __ext_StringCchCopyW(local_ce,0x20,*(uint16_t **)p1);
   if (-1 < lVar1) {
     local_e4 = 0x20000000;
@@ -4362,7 +4362,7 @@ long param_2_208(CPaintToolGallerySite * p0, uint32_t p1, uint8_t * p2) {
   uint32_t local_38;
   uint64_t local_28;
   
-  uVar3 = (uint32_t)p2;
+  uVar3 = (uint32_t)(uintptr_t)p2;
   local_28 = __ext___security_cookie ^ (uint64_t)__ext_auStack_1f8;
   lVar2 = -0x7fffbffb;
   if (p1 == 0x5399) {
@@ -4805,7 +4805,7 @@ CRuntimeClass * self_512(CUndoBmObj * p0) {
 // void * __thiscall `scalar_deleting_destructor'(CBmObjSequence * this, uint param_1)
 // address 140062bd0
 void * param_1_429(CBmObjSequence * p0, uint32_t p1) {
-  ~CBmObjSequence(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }

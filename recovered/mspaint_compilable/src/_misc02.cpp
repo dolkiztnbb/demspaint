@@ -953,14 +953,14 @@ uint8_t * param_2_37(uint8_t * p0, char * p1, uint64_t p2) {
   else {
     __ext_pbVar2 = *(uint8_t **)__ext_pbVar3;
   }
-  if (__ext_pbVar2 <= p1) {
+  if (__ext_pbVar2 <= (uint8_t *)p1) {
     if (*(uint64_t *)(p0 + 0x20) < 0x10) {
       __ext_pbVar2 = __ext_pbVar3;
     }
     else {
       __ext_pbVar2 = *(uint8_t **)__ext_pbVar3;
     }
-    if (p1 < __ext_pbVar2 + *(int64_t *)(p0 + 0x18)) {
+    if ((uint8_t *)p1 < __ext_pbVar2 + *(int64_t *)(p0 + 0x18)) {
       if (0xf < *(uint64_t *)(p0 + 0x20)) {
         __ext_pbVar3 = *(uint8_t **)__ext_pbVar3;
       }
@@ -1513,7 +1513,7 @@ CObject * CColors_CreateObject(void) {
   self = __ext_operator_new(0x20);
   __ext_pCVar1 = (CObject *)0x0;
   if (self != (CColors *)0x0) {
-    __ext_pCVar1 = (CObject *)CColors(self);
+    __ext_pCVar1 = (CObject *)CColors((uintptr_t)self);
   }
   return __ext_pCVar1;
 }
@@ -1546,7 +1546,7 @@ void param_1_82(uint32_t p0) {
     local_18 = 8;
     local_38 = (uint64_t)p0;
     __ext_McGenEventWrite_EventWriteTransfer
-              (CONCAT44(__ext_in_register_0000000c,p0),(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_ChangeStrokeColor),__ext_in_R8,2
+              (CONCAT44(__ext_in_register_0000000c,p0),(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_ChangeStrokeColor),__ext_in_R8,2
                ,&local_30);
   }
   __ext_crLeft = p0;
@@ -1599,7 +1599,7 @@ void param_1_83(uint32_t p0) {
     local_18 = 8;
     local_38 = (uint64_t)p0;
     __ext_McGenEventWrite_EventWriteTransfer
-              (CONCAT44(__ext_in_register_0000000c,p0),(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_ChangeFillColor),__ext_in_R8,2,
+              (CONCAT44(__ext_in_register_0000000c,p0),(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_ChangeFillColor),__ext_in_R8,2,
                &local_30);
   }
   __ext_crRight = p0;
@@ -1655,10 +1655,10 @@ int param_2_39(IMG * p0, uint32_t p1) {
   }
   *__ext_puVar6 = 0x300;
   __ext_UVar2 = GetPaletteEntries(*(HPALETTE *)(*(int64_t *)(p0 + 0x48) + 8),0,0x100,
-                            (LPPALETTEENTRY)(__ext_puVar6 + 2));
+                            (LPPALETTEENTRY)(uintptr_t)(__ext_puVar6 + 2));
   __ext_puVar6[1] = (short)__ext_UVar2;
   GetPaletteEntries(*(HPALETTE *)(*(int64_t *)(p0 + 0x48) + 8),0,__ext_UVar2 & 0xffff,
-                    (LPPALETTEENTRY)(__ext_puVar6 + 2));
+                    (LPPALETTEENTRY)(uintptr_t)(__ext_puVar6 + 2));
   local_res8[0].peGreen = (uint8_t)(p1 >> 8);
   local_res8[0].peBlue = (uint8_t)(p1 >> 0x10);
   local_res8[0].peRed = (uint8_t)p1;
@@ -1896,7 +1896,7 @@ CBrush * param_1_85(uint32_t p0) {
       *(uint64_t *)(self + 8) = 0;
       *(uint8_t ***)self = __ext_CBrush_vftable;
     }
-    (__mk_addr_of(__ext_DAT_1400dece8))[p0] = self;
+    (__mk_addr_of(__ext_DAT_1400dece8))[p0] = (uint8_t)(uintptr_t)(self);
     if (self == (CGdiObject *)0x0) {
       __ext__DAT_1400deb64 = __ext__DAT_1400deb64 | 0x19;
     }
@@ -2276,7 +2276,7 @@ int self_84(CImageAttr * p0) {
       __ext_DVar2 = GetFileSize(__ext_hFile,(LPDWORD)0x0);
       bVar7 = __ext_DVar2 != 0xffffffff;
       if (bVar7) {
-        __ext_puVar5 = (uint64_t *)__ext_FormatFileSize((uint32_t)local_138,0xc371,__ext_DVar2);
+        __ext_puVar5 = (uint64_t *)__ext_FormatFileSize((uint32_t)(uintptr_t)local_138,0xc371,__ext_DVar2);
         __ext_CWnd_SetWindowTextW(__ext_this_01,(uint16_t *)*__ext_puVar5);
         __ext_CString_CString(local_138);
       }
@@ -2473,7 +2473,7 @@ void self_91(CImageAttr * p0) {
 // void * __thiscall `vector_deleting_destructor'(CStretchSkewDlg * this, uint param_1)
 // address 140017cc0
 void * param_1_95(CStretchSkewDlg * p0, uint32_t p1) {
-  ~CStretchSkewDlg(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }
@@ -3218,8 +3218,8 @@ LAB_140019173:
                                 (local_150,1,__mk_addr_of(__ext_uStack_c0),(int64_t)&local_9e + 6), iVar3 == 0)) {
             lVar4 = __ext_ReadPropertyLong((IWiaItem *)*local_148,0x1016,(long *)&local_158);
             if (lVar4 == 0) {
-              iVar3 = (uint32_t)local_158;
-              if ((int)(uint32_t)local_158 < 0x10000) goto LAB_140019309;
+              iVar3 = (uint32_t)(uintptr_t)local_158;
+              if ((int)(uint32_t)(uintptr_t)local_158 < 0x10000) goto LAB_140019309;
             }
             else {
 LAB_140019309:
@@ -3244,7 +3244,7 @@ LAB_140019309:
             }
             local_e0 = __ext_puVar7;
             lVar4 = __ext_ReadPropertyLong(local_130,5,(long *)&local_158);
-            uVar10 = (uint32_t)local_158;
+            uVar10 = (uint32_t)(uintptr_t)local_158;
             if (lVar4 != 0) {
               uVar10 = 0;
             }
@@ -3333,7 +3333,7 @@ LAB_140019309:
                 EnableWindow(p1,1);
                 if (__ext_puVar7 != (uint64_t *)0x0) {
                   iVar5 = (*(code_t *)__ext___guard_dispatch_icall_fptr)(__ext_puVar7,&local_158);
-                  if ((iVar5 == 0) && ((uint32_t)local_158 != 0)) {
+                  if ((iVar5 == 0) && ((uint32_t)(uintptr_t)local_158 != 0)) {
                     iVar3 = 1;
                   }
                   (*(code_t *)__ext___guard_dispatch_icall_fptr)(__ext_puVar7);
@@ -3927,7 +3927,7 @@ LAB_14001a567:
 // void * __thiscall `vector_deleting_destructor'(CProgressDialog * this, uint param_1)
 // address 14001a5f0
 void * param_1_108(CProgressDialog * p0, uint32_t p1) {
-  ~CProgressDialog(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }
@@ -4148,7 +4148,7 @@ CImgBrush * self_123(CImgBrush * p0) {
 // void * __thiscall `vector_deleting_destructor'(CImgBrush * this, uint param_1)
 // address 14001ad60
 void * param_1_114(CImgBrush * p0, uint32_t p1) {
-  ~CImgBrush(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }
@@ -4966,7 +4966,7 @@ int param_3_40(int p0, int p1, IMG * p2) {
 void self_134(CStgMedium * p0) {
                     /* __ext_WARNING: __ext_Could not __ext_recover __ext_jumptable __ext_at 0x00014001d658. Too __ext_many __ext_branches */
                     /* __ext_WARNING: __ext_Treating __ext_indirect __ext_jump __ext_as __ext_call */
-  ReleaseStgMedium((LPSTGMEDIUM)p0);
+  ReleaseStgMedium((LPSTGMEDIUM)(uintptr_t)p0);
   return;
 }
 // STUBBED: void * __cdecl _GetClipboardData(ushort param_1, tagTYMED param_2, tagSTGMEDIUM * param_3)

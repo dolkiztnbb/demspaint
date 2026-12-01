@@ -110,7 +110,7 @@ CShapeTool * param_1_571(CShapeTool * p0, int p1) {
 // void * __thiscall `scalar_deleting_destructor'(CShapeTool * this, uint param_1)
 // address 14007f610
 void * param_1_572(CShapeTool * p0, uint32_t p1) {
-  ~CShapeTool(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }
@@ -2108,7 +2108,7 @@ PGSBitmap * param_3_153(PGSBitmap * p0, int p1, int p2, int p3) {
 // void * __thiscall `scalar_deleting_destructor'(PGSBitmap * this, uint param_1)
 // address 140083a40
 void * param_1_597(PGSBitmap * p0, uint32_t p1) {
-  ~PGSBitmap(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }
@@ -2302,7 +2302,7 @@ PGSBitmap * param_1_602(PGSBitmap * p0, PGSColor * p1) {
     __ext_pPVar2 = (PGSBitmap *)0x0;
   }
   else {
-    __ext_pPVar2 = (PGSBitmap *)PGSBitmap(local_c8,*(int *)(p0 + 0x28),*(int *)(p0 + 0x2c),0x26200a);
+    __ext_pPVar2 = (PGSBitmap *)__ext_undef_call_any(local_c8,*(int *)(p0 + 0x28),*(int *)(p0 + 0x2c),0x26200a);
   }
   local_60 = 0;
   local_5c = 0;
@@ -2514,7 +2514,7 @@ PGSBrush * self_618(PGSTextureSkeletalStrokeBrush * p0) {
   else {
     __ext_PVar3 = __ext_PGSTextureBrush_GetWrapMode((PGSTextureBrush *)p0);
     __ext_pPVar5 = (PGSBrush *)
-             PGSTextureSkeletalStrokeBrush
+             __ext_undef_call_any
                        (__ext_this_00,*(int *)(p0 + 8),(PGSSkeletalStrokeBitmap *)(p0 + 0x78),__ext_pIVar4,
                         __ext_PVar3,(PGS_SKELETALSTROKEBRUSH_PARAM *)(p0 + 0x38));
   }
@@ -4780,7 +4780,7 @@ PGSBrush * self_624(PGSSolidBrush * p0) {
   __ext_this_00 = __ext_operator_new(0x58);
   __ext_pPVar1 = (PGSBrush *)0x0;
   if (__ext_this_00 != (PGSSolidBrush *)0x0) {
-    __ext_pPVar1 = (PGSBrush *)PGSSolidBrush(__ext_this_00,p0);
+    __ext_pPVar1 = (PGSBrush *)__ext_undef_call_any(__ext_this_00,p0);
   }
   return __ext_pPVar1;
 }
@@ -4945,7 +4945,7 @@ PGSBrush * self_625(PGSTextureBrush * p0) {
   else {
     __ext_PVar3 = __ext_GetWrapMode(p0);
     __ext_pPVar5 = (PGSBrush *)
-             PGSTextureBrush(__ext_this_00,*(int *)(p0 + 8),__ext_pIVar4,
+             __ext_undef_call_any(__ext_this_00,*(int *)(p0 + 8),__ext_pIVar4,
                              *(PGS_BRUSHCROSSSECTION *)(p0 + 0xc),__ext_PVar3);
   }
   if (__ext_pIVar4 != (Image *)0x0) {
@@ -5086,11 +5086,11 @@ void param_2_322(void * p0, uint64_t p1) {
   }
   if ((__ext_puVar6[0x44] & 0x44) != 0) {
     *(uint64_t *)(__ext_puVar6 + -8) = 0x14008cf77;
-    GetSystemInfo((LPSYSTEM_INFO)(__ext_puVar6 + 0x50));
+    GetSystemInfo((LPSYSTEM_INFO)(uintptr_t)(__ext_puVar6 + 0x50));
     uVar8 = (uint64_t)*(uint32_t *)(__ext_puVar6 + 0x54);
     __ext_puVar7 = (uint32_t *)(-uVar8 & (uint64_t)p0);
     uVar4 = *(uint32_t *)(__ext_puVar6 + 0x54) - 1;
-    uVar5 = (((uint64_t)((uVar4 & (uint32_t)p1) + (uVar4 & (uint32_t)p0)) - 1) + uVar8) / uVar8 +
+    uVar5 = (((uint64_t)((uVar4 & (uint32_t)p1) + (uVar4 & (uint32_t)(uintptr_t)p0)) - 1) + uVar8) / uVar8 +
             p1 / uVar8;
     uVar3 = uVar5 & 0xffffffff;
     if ((int)uVar5 != 0) {
@@ -5731,7 +5731,7 @@ COperation * self_633(CDrawPolygonOperation * p0) {
   __ext_this_00 = __ext_operator_new(0x128);
   __ext_pCVar1 = (COperation *)0x0;
   if (__ext_this_00 != (CDrawPolygonOperation *)0x0) {
-    __ext_pCVar1 = (COperation *)CDrawPolygonOperation(__ext_this_00,p0);
+    __ext_pCVar1 = (COperation *)__ext_undef_call_any(__ext_this_00,p0);
   }
   return __ext_pCVar1;
 }

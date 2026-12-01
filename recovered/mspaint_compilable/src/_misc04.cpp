@@ -968,7 +968,7 @@ CPaintPreviewView * self_205(CPaintPreviewView * p0) {
 // void * __thiscall `vector_deleting_destructor'(CPaintPreviewView * this, uint param_1)
 // address 1400327c0
 void * param_1_203(CPaintPreviewView * p0, uint32_t p1) {
-  ~CPaintPreviewView(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }
@@ -1085,7 +1085,7 @@ CObject * CPaintPreviewView_CreateObject(void) {
   self = __ext_operator_new(0x1a8);
   __ext_pCVar1 = (CObject *)0x0;
   if (self != (CPaintPreviewView *)0x0) {
-    __ext_pCVar1 = (CObject *)CPaintPreviewView(self);
+    __ext_pCVar1 = (CObject *)CPaintPreviewView((uintptr_t)self);
   }
   return __ext_pCVar1;
 }
@@ -1496,7 +1496,7 @@ int param_1_224(CPaintToolManager * p0, int p1) {
     local_14 = 0;
     local_18 = 4;
     local_38[0] = p1;
-    __ext_McGenEventWrite_EventWriteTransfer(p0,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_SelectToolStart),__ext_in_R8,2,&local_30);
+    __ext_McGenEventWrite_EventWriteTransfer(p0,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_SelectToolStart),__ext_in_R8,2,&local_30);
   }
   if (*(int64_t *)(p0 + 0x28) != 0) {
     (*(code_t *)__ext___guard_dispatch_icall_fptr)();
@@ -1528,7 +1528,7 @@ int param_1_224(CPaintToolManager * p0, int p1) {
     __ext_pCVar5 = p0;
   }
   if (((uint8_t)__ext_Microsoft_Windows_MSPaintEnableBits & 2) != 0) {
-    __ext_McGenEventWrite_EventWriteTransfer(__ext_pCVar5,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_SelectToolStop),__ext_in_R8,1,&local_30)
+    __ext_McGenEventWrite_EventWriteTransfer(__ext_pCVar5,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_SelectToolStop),__ext_in_R8,1,&local_30)
     ;
   }
   return iVar2;
@@ -2522,7 +2522,7 @@ void param_1_243(CPaintToolProxy * p0, int p1) {
     lVar3 = (*(code_t *)__ext___guard_dispatch_icall_fptr)(__ext_pCVar2);
   }
   if (lVar3 != 0) {
-    __ext_CToolSizeGallerySite_ResetGalleryItemInfo((CToolSizeGallerySite *)(lVar3 + 0x8f8),(uint32_t)__ext_pCVar2)
+    __ext_CToolSizeGallerySite_ResetGalleryItemInfo((CToolSizeGallerySite *)(lVar3 + 0x8f8),(uint32_t)(uintptr_t)__ext_pCVar2)
     ;
   }
   return;
@@ -2967,7 +2967,7 @@ AFX_INTERFACEMAP * self_243(CPBDoc * p0) {
 // void * __thiscall `scalar_deleting_destructor'(CPBDoc * this, uint param_1)
 // address 140036bc0
 void * param_1_249(CPBDoc * p0, uint32_t p1) {
-  ~CPBDoc(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }

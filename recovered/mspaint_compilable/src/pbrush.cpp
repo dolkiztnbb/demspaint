@@ -531,7 +531,7 @@ uint64_t param_3_176(uint64_t p0, int64_t p1, uint64_t p2) {
     *(uint32_t *)(p1 + 0x70) = 4;
     *(uint32_t *)(p1 + 0x74) = 0;
     __ext_McGenEventWrite_EventWriteTransfer
-              (p0,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_RTSEnableError),p2,2,
+              (p0,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_RTSEnableError),p2,2,
                (PEVENT_DATA_DESCRIPTOR)(p1 + 0x58));
   }
   return 0x140043626;
@@ -553,7 +553,7 @@ uint64_t param_3_177(uint64_t p0, int64_t p1, uint64_t p2) {
     *(uint32_t *)(p1 + 0x70) = 4;
     *(uint32_t *)(p1 + 0x74) = 0;
     __ext_McGenEventWrite_EventWriteTransfer
-              (p0,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_RTSEnableError),p2,2,
+              (p0,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_RTSEnableError),p2,2,
                (PEVENT_DATA_DESCRIPTOR)(p1 + 0x58));
   }
   return 0x1400437ae;

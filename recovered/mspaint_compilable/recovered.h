@@ -86,6 +86,12 @@ inline Any ext_call() { return Any(); }
 // convertible to any type, so pseudocode using it as a value still compiles.
 template <class T> inline uint8_t *__mk_addr_of(T &v) { return (uint8_t *)&v; }
 
+// Вызов функции, чьё имя декомпилятор потерял, подставив вместо него имя типа
+// (`failure(...)`, `PGSSolidBrush(...)`, `~CStatBar(...)`). Возвращает `Any`,
+// который неявно преобразуется в любой тип, поэтому вызов годится и как
+// оператор, и как инициализатор.
+template <class... A> inline Any __ext_undef_call_any(A&&...) { return {}; }
+
 struct ExtAny {
     template <class... A> Any operator()(A...) const { return Any(); }
     template <class T> operator T() const { return T(); }

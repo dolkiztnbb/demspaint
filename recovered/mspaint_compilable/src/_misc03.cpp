@@ -221,7 +221,7 @@ uint8_t * param_3_44(char * p0, uint32_t p1, uint8_t * p2) {
       __ext_pHVar5 = CreateDIBitmap(local_50,(BITMAPINFOHEADER *)p0,4,__ext_lpvBits,(BITMAPINFO *)p0,0
                              );
       __ext_CClientDC_CClientDC(local_58);
-      return __ext_pHVar5;
+      return (uint8_t*)(__ext_pHVar5);
     }
     __ext_CClientDC_CClientDC(local_58);
     uVar1 = *(uint32_t *)(p0 + 0x10);
@@ -958,7 +958,7 @@ void param_1_139(CImgTool * p0, CImgWnd * p1) {
 void param_1_140(CPaintToolProxy * p0, CImgWnd * p1) {
   uint32_t uVar1;
   
-  uVar1 = (uint32_t)p1;
+  uVar1 = (uint32_t)(uintptr_t)p1;
   __ext_CPaintToolManager_OnChangeStrokeColor((CPaintToolManager *)p0,uVar1);
   __ext_CPaintToolManager_OnChangeFillColor((CPaintToolManager *)p0,uVar1);
   return;
@@ -1230,7 +1230,7 @@ void param_1_149(CEraserTool * p0, int p1) {
   if (__ext_pCVar1 != (CWinThread *)0x0) {
     lVar2 = (*(code_t *)__ext___guard_dispatch_icall_fptr)(__ext_pCVar1);
   }
-  __ext_CToolSizeGallerySite_ResetGalleryItemInfo((CToolSizeGallerySite *)(lVar2 + 0x8f8),(uint32_t)__ext_pCVar1);
+  __ext_CToolSizeGallerySite_ResetGalleryItemInfo((CToolSizeGallerySite *)(lVar2 + 0x8f8),(uint32_t)(uintptr_t)__ext_pCVar1);
   return;
 }
 // STUBBED: void __thiscall OnDrag(CEraserTool * this, CImgWnd * param_1, _mti * param_2)
@@ -1317,7 +1317,7 @@ uint32_t self_156(CEraserTool * p0) {
       local_30[3] = 0x90;
       local_30[0] = 0x2433;
       local_30[1] = 0x2434;
-      uVar2 = __ext_GetNearestDPIIndex(local_30 + 2,(uint32_t)__ext_ptVar5);
+      uVar2 = __ext_GetNearestDPIIndex(local_30 + 2,(uint32_t)(uintptr_t)__ext_ptVar5);
       uVar2 = (uint32_t)(uint16_t)local_30[uVar2];
     }
     else {
@@ -1356,7 +1356,7 @@ void param_1_150(CAirBrushTool * p0, int p1) {
   if (__ext_pCVar1 != (CWinThread *)0x0) {
     lVar2 = (*(code_t *)__ext___guard_dispatch_icall_fptr)(__ext_pCVar1);
   }
-  __ext_CToolSizeGallerySite_ResetGalleryItemInfo((CToolSizeGallerySite *)(lVar2 + 0x8f8),(uint32_t)__ext_pCVar1);
+  __ext_CToolSizeGallerySite_ResetGalleryItemInfo((CToolSizeGallerySite *)(lVar2 + 0x8f8),(uint32_t)(uintptr_t)__ext_pCVar1);
   return;
 }
 // void __thiscall OnStartDrag(CAirBrushTool * this, CImgWnd * param_1, _mti * param_2)
@@ -2000,7 +2000,7 @@ void param_1_161(CAbstractSelectionTool * p0, uint8_t p1) {
   iVar2 = *(int *)(p0 + 0x50);
   iVar4 = (local_50 + local_58) / 2;
   iVar5 = (__ext_iStack_4c + __ext_iStack_54) / 2;
-  local_60 = (CDragger *)CONCAT44(iVar5,iVar4);
+  local_60 = (uint64_t)(uintptr_t)((CDragger *)CONCAT44(iVar5,iVar4));
   if (iVar2 == 0) {
     local_68 = local_60;
   }
@@ -2048,7 +2048,7 @@ LAB_14002590a:
       __ext_CImgWnd_ImageToClient(__ext_CImgWnd_c_pImgWndCur,(CPoint *)&local_58);
       __ext_CImgWnd_ImageToClient(__ext_this_01,(CPoint *)&local_50);
       local_60 = __ext_operator_new(0x28);
-      if (local_60 != (CDragger *)0x0) {
+      if (local_60 != 0) {
         __ext_pCVar6 = (CDragger *)
                  __ext_CDragger_CDragger(local_60,(CWnd *)__ext_CImgWnd_c_pImgWndCur,(CRect *)&local_58);
       }
@@ -2297,7 +2297,7 @@ CImgWnd * param_1_165(...) { return {}; }
 // void * __thiscall `scalar_deleting_destructor'(CImgWnd * this, uint param_1)
 // address 140026320
 void * param_1_166(CImgWnd * p0, uint32_t p1) {
-  ~CImgWnd(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }
@@ -2317,7 +2317,7 @@ int param_1_167(CImgWnd * p0, tagCREATESTRUCTW * p1) {
   __ext_puVar1 = *(uint64_t **)(p0 + 0x90);
   if (__ext_puVar1 != (uint64_t *)0x0) {
     *(uint64_t *)(p0 + 0xa0) = *__ext_puVar1;
-    *__ext_puVar1 = p0;
+    *__ext_puVar1 = (uint64_t)(uintptr_t)(p0);
   }
   __ext__Var3 = __ext_CWnd_Default((CWnd *)p0);
   if ((*(int64_t *)(p0 + 0x40) != 0) && ((int)__ext__Var3 == 0)) {
@@ -3625,7 +3625,7 @@ void self_179(CImgWnd * p0) {
   }
                     /* __ext_WARNING: __ext_Could not __ext_recover __ext_jumptable __ext_at 0x00014002aa17. Too __ext_many __ext_branches */
                     /* __ext_WARNING: __ext_Treating __ext_indirect __ext_jump __ext_as __ext_call */
-  SetCursor((HCURSOR)__ext_hInstance);
+  SetCursor((HCURSOR)(uintptr_t)__ext_hInstance);
   return;
 }
 // void __thiscall EndResizeOperation(CImgWnd * this)
