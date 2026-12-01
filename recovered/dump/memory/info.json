@@ -1,0 +1,9 @@
+{
+ "pid": 37496,
+ "image": "C:\\Windows\\System32\\mspaint.exe",
+ "base": "0x7ff7ed790000",
+ "created": 134406150928134578,
+ "modules": 70,
+ "python_bits": 64,
+ "snapshot": "2026-12-01 19:17:52"
+}

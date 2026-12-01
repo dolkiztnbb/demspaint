@@ -1,0 +1,215 @@
+2026-11-30 17:25:54 INFO  Report.java> TOTAL_FUNCTIONS=3691  
+2026-11-30 17:25:54 INFO  Report.java> NAMED_FUNCTIONS=3691  
+2026-11-30 17:25:54 INFO  Report.java> CPP_FUNCTIONS=92  
+2026-11-30 17:25:54 INFO  Report.java> DATA_TYPES=2371  
+2026-11-30 17:25:54 INFO  Report.java> SYMBOLS=36988  
+2026-11-30 17:25:54 INFO  Report.java> --- sample class-like functions ---  
+2026-11-30 17:25:54 INFO  Report.java>   ~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<void*___ptr64,void_(__cdecl*)(void*___ptr64),&void___cdecl_wil::details::ReleaseMutex(void*___ptr64),wistd::integral_constant<unsigned___int64,2>,void*___ptr64,void*___ptr64,0,std::nullptr_t>_>_>  @ 140004150  
+2026-11-30 17:25:54 INFO  Report.java>   ~unique_any_t<wil::mutex_t<wil::details::unique_storage<wil::details::resource_policy<void*___ptr64,void_(__cdecl*)(void*___ptr64),&void___cdecl_wil::details::CloseHandle(void*___ptr64),wistd::integral_constant<unsigned___int64,0>,void*___ptr64,void*___ptr64,0,std::nullptr_t>_>,wil::err_returncode_policy>_>  @ 140004f04  
+2026-11-30 17:25:54 INFO  Report.java>   ~basic_stringbuf<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>  @ 1400068f4  
+2026-11-30 17:25:54 INFO  Report.java>   basic_stringbuf<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>  @ 140006d68  
+2026-11-30 17:25:54 INFO  Report.java>   basic_streambuf<unsigned_short,std::char_traits<unsigned_short>_>  @ 1400073ec  
+2026-11-30 17:25:54 INFO  Report.java>   use_facet<std::ctype<unsigned_short>_>  @ 140007cf4  
+2026-11-30 17:25:54 INFO  Report.java>   ~basic_streambuf<unsigned_short,std::char_traits<unsigned_short>_>  @ 140008738  
+2026-11-30 17:25:54 INFO  Report.java>   ~basic_istream<unsigned_short,std::char_traits<unsigned_short>_>  @ 1400087f8  
+2026-11-30 17:25:54 INFO  Report.java>   ~basic_ostream<unsigned_short,std::char_traits<unsigned_short>_>  @ 140008888  
+2026-11-30 17:25:54 INFO  Report.java>   basic_string<char,std::char_traits<char>,std::allocator<char>,_STL70>  @ 1400089ac  
+2026-11-30 17:25:54 INFO  Report.java>   ~basic_string<char,std::char_traits<char>,std::allocator<char>,_STL70>  @ 140008e48  
+2026-11-30 17:25:54 INFO  Report.java>   ~basic_ios<unsigned_short,std::char_traits<unsigned_short>_>  @ 140008fb4  
+2026-11-30 17:25:54 INFO  Report.java>   ~basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>,_STL70>  @ 140009560  
+2026-11-30 17:25:54 INFO  Report.java>   ~vector<double,std::allocator<double>_>  @ 14000abf0  
+2026-11-30 17:25:54 INFO  Report.java>   basic_string<char,std::char_traits<char>,std::allocator<char>,_STL70>  @ 1400135cc  
+2026-11-30 17:25:54 INFO  Report.java>   use_facet<std::num_put<unsigned_short,std::ostreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>_>  @ 140013a18  
+2026-11-30 17:25:54 INFO  Report.java>   use_facet<std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>_>  @ 140013bb8  
+2026-11-30 17:25:54 INFO  Report.java>   operator==<unsigned_short,std::char_traits<unsigned_short>_>  @ 140013d58  
+2026-11-30 17:25:54 INFO  Report.java>   use_facet<std::numpunct<unsigned_short>_>  @ 140013e54  
+2026-11-30 17:25:54 INFO  Report.java>   _Getloctxt<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>  @ 140013ff4  
+2026-11-30 17:25:54 INFO  Report.java>   _Uninit_fill_n<PGS::PGSPointAttribute*___ptr64,unsigned___int64,PGS::PGSPointAttribute,std::allocator<PGS::PGSPointAttribute>_>  @ 14001432c  
+2026-11-30 17:25:54 INFO  Report.java>   _Uninit_copy<GALLERYITEMINFO*___ptr64,GALLERYITEMINFO*___ptr64,std::allocator<GALLERYITEMINFO>_>  @ 140014364  
+2026-11-30 17:25:54 INFO  Report.java>   IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IAsyncInfo>_>  @ 14001ece0  
+2026-11-30 17:25:54 INFO  Report.java>   StartOperationAndThen<enum_Windows::Security::EnterpriseData::ProtectionPolicyEvaluationResult,<lambda_5ce82d8def377ca53c28a5680b08f9c1>_>  @ 14001ed14  
+2026-11-30 17:25:54 INFO  Report.java>   ~map<TOUCH_CURSOR,_mti,std::less<TOUCH_CURSOR>,std::allocator<std::pair<TOUCH_CURSOR_const_,_mti>_>_>  @ 140026360  
+2026-11-30 17:25:54 INFO  Report.java>   ~_Tree<std::_Tmap_traits<TOUCH_CURSOR,_mti,std::less<TOUCH_CURSOR>,std::allocator<std::pair<TOUCH_CURSOR_const_,_mti>_>,0>_>  @ 14002fa18  
+2026-11-30 17:25:54 INFO  Report.java>   _Uninit_fill_n<tagTOUCHINPUT*___ptr64,unsigned___int64,tagTOUCHINPUT,std::allocator<tagTOUCHINPUT>_>  @ 140030284  
+2026-11-30 17:25:54 INFO  Report.java>   _Uninit_copy<tagTOUCHINPUT*___ptr64,tagTOUCHINPUT*___ptr64,std::allocator<tagTOUCHINPUT>_>  @ 1400302c8  
+2026-11-30 17:25:54 INFO  Report.java>   ~list<CPaintToolManager::OPERATION_RECORD,std::allocator<CPaintToolManager::OPERATION_RECORD>_>  @ 140034c00  
+2026-11-30 17:25:54 INFO  Report.java>   ~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<Gdiplus::ImageCodecInfo*___ptr64,void*___ptr64_(__cdecl*)(void*___ptr64),&void*___ptr64___cdecl_LocalFree(void*___ptr64),wistd::integral_constant<unsigned___int64,0>,Gdiplus::ImageCodecInfo*___ptr64,Gdiplus::ImageCodecInfo*___ptr64,0,std::nullptr_t>_>_>  @ 140040694  
+2026-11-30 17:25:54 INFO  Report.java>   ~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<CFileType*___ptr64,void_(__cdecl*)(CFileType*___ptr64),&void___cdecl_CFileTypeArrayDeleter(struct_CFileType*___ptr64),wistd::integral_constant<unsigned___int64,0>,CFileType*___ptr64,CFileType*___ptr64,0,std::nullptr_t>_>_>  @ 1400406c4  
+2026-11-30 17:25:54 INFO  Report.java>   ~auto_ptr<`CPBApp::LaunchPaint3DWithPartialURI'::__l3::AsyncParams>  @ 140045908  
+2026-11-30 17:25:54 INFO  Report.java>   ~vector<CString,std::allocator<CString>_>  @ 140045b48  
+2026-11-30 17:25:54 INFO  Report.java>   ~_Tree<std::_Tmap_traits<int,std::list<SKELETAL_STROKE_MEDIA_PARAM*___ptr64,std::allocator<SKELETAL_STROKE_MEDIA_PARAM*___ptr64>_>,std::less<int>,std::allocator<std::pair<int_const_,std::list<SKELETAL_STROKE_MEDIA_PARAM*___ptr64,std::allocator<SKELETAL_STROKE_MEDIA_PARAM*___ptr64>_>_>_>,0>_>  @ 140045bc0  
+2026-11-30 17:25:54 INFO  Report.java>   ~_Tree<std::_Tmap_traits<int,CPaintTool*___ptr64,std::less<int>,std::allocator<std::pair<int_const_,CPaintTool*___ptr64>_>,0>_>  @ 140045f44  
+2026-11-30 17:25:54 INFO  Report.java>   ~_Tree<std::_Tmap_traits<int,CExtendedAttribute,std::less<int>,std::allocator<std::pair<int_const_,CExtendedAttribute>_>,0>_>  @ 140045fe8  
+2026-11-30 17:25:54 INFO  Report.java>   vector<unsigned_int,std::allocator<unsigned_int>_>  @ 14004608c  
+2026-11-30 17:25:54 INFO  Report.java>   BlockForOperation<Windows::Storage::StorageFile_*>  @ 140047cfc  
+2026-11-30 17:25:54 INFO  Report.java>   operator+<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>  @ 140047e84  
+2026-11-30 17:25:54 INFO  Report.java>   ~pair<int_const_,std::list<SKELETAL_STROKE_MEDIA_PARAM*___ptr64,std::allocator<SKELETAL_STROKE_MEDIA_PARAM*___ptr64>_>_>  @ 140048088  
+2026-11-30 17:25:54 INFO  Report.java> --- PDB type namespaces sample ---  
+2026-11-30 17:25:54 INFO  Report.java>   /ehdata.h/__ehstate_t  
+2026-11-30 17:25:54 INFO  Report.java>   /__int64  
+2026-11-30 17:25:54 INFO  Report.java>   /__int64 *  
+2026-11-30 17:25:54 INFO  Report.java>   /Demangler/__POSITION  
+2026-11-30 17:25:54 INFO  Report.java>   /Demangler/__POSITION *  
+2026-11-30 17:25:54 INFO  Report.java>   /Demangler/__POSITION * *  
+2026-11-30 17:25:54 INFO  Report.java>   /__uint64  
+2026-11-30 17:25:54 INFO  Report.java>   /__uint64 *  
+2026-11-30 17:25:54 INFO  Report.java>   /winnt.h/_ACL  
+2026-11-30 17:25:54 INFO  Report.java>   /winnt.h/_ACL_INFORMATION_CLASS  
+2026-11-30 17:25:54 INFO  Report.java>   /Demangler/_AFX_OCC_DIALOG_INFO  
+2026-11-30 17:25:54 INFO  Report.java>   /Demangler/_AFX_OCC_DIALOG_INFO *  
+2026-11-30 17:25:54 INFO  Report.java>   /Demangler/_AFX_THREAD_STATE  
+2026-11-30 17:25:54 INFO  Report.java>   /Demangler/_AFX_THREAD_STATE *  
+2026-11-30 17:25:54 INFO  Report.java>   /Demangler/ATL/_ATL_INTMAP_ENTRY  
+2026-11-30 17:25:54 INFO  Report.java>   /Demangler/ATL/_ATL_INTMAP_ENTRY *  
+2026-11-30 17:25:54 INFO  Report.java>   /wingdi.h/_BLENDFUNCTION  
+2026-11-30 17:25:54 INFO  Report.java>   /Demangler/_COMDLG_FILTERSPEC  
+2026-11-30 17:25:54 INFO  Report.java>   /Demangler/_COMDLG_FILTERSPEC *  
+2026-11-30 17:25:54 INFO  Report.java>   /excpt.h/_CONTEXT  
+2026-11-30 17:25:54 INFO  Report.java>   /excpt.h/_CONTEXT *  
+2026-11-30 17:25:54 INFO  Report.java>   /xlocinfo.h/_Ctypevec  
+2026-11-30 17:25:54 INFO  Report.java>   /xlocinfo.h/_Ctypevec *  
+2026-11-30 17:25:54 INFO  Report.java>   /xlocinfo.h/_Cvtvec  
+2026-11-30 17:25:54 INFO  Report.java>   /xlocinfo.h/_Cvtvec *  
+2026-11-30 17:25:54 INFO  Report.java>   /wingdi.h/_devicemodeW  
+2026-11-30 17:25:54 INFO  Report.java>   /excpt.h/_DISPATCHER_CONTEXT  
+2026-11-30 17:25:54 INFO  Report.java>   /excpt.h/_DISPATCHER_CONTEXT *  
+2026-11-30 17:25:54 INFO  Report.java>   /xmath.h/_Dval  
+2026-11-30 17:25:54 INFO  Report.java>   /xmath.h/_Dval *  
+2026-11-30 17:26:02 INFO  Report.java> TOTAL_FUNCTIONS=3691  
+2026-11-30 17:26:02 INFO  Report.java> NAMED_FUNCTIONS=3691  
+2026-11-30 17:26:02 INFO  Report.java> CPP_FUNCTIONS=92  
+2026-11-30 17:26:02 INFO  Report.java> DATA_TYPES=2371  
+2026-11-30 17:26:02 INFO  Report.java> SYMBOLS=36988  
+2026-11-30 17:26:02 INFO  Report.java> --- sample class-like functions ---  
+2026-11-30 17:26:02 INFO  Report.java>   ~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<void*___ptr64,void_(__cdecl*)(void*___ptr64),&void___cdecl_wil::details::ReleaseMutex(void*___ptr64),wistd::integral_constant<unsigned___int64,2>,void*___ptr64,void*___ptr64,0,std::nullptr_t>_>_>  @ 140004150  
+2026-11-30 17:26:02 INFO  Report.java>   ~unique_any_t<wil::mutex_t<wil::details::unique_storage<wil::details::resource_policy<void*___ptr64,void_(__cdecl*)(void*___ptr64),&void___cdecl_wil::details::CloseHandle(void*___ptr64),wistd::integral_constant<unsigned___int64,0>,void*___ptr64,void*___ptr64,0,std::nullptr_t>_>,wil::err_returncode_policy>_>  @ 140004f04  
+2026-11-30 17:26:02 INFO  Report.java>   ~basic_stringbuf<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>  @ 1400068f4  
+2026-11-30 17:26:02 INFO  Report.java>   basic_stringbuf<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>  @ 140006d68  
+2026-11-30 17:26:02 INFO  Report.java>   basic_streambuf<unsigned_short,std::char_traits<unsigned_short>_>  @ 1400073ec  
+2026-11-30 17:26:02 INFO  Report.java>   use_facet<std::ctype<unsigned_short>_>  @ 140007cf4  
+2026-11-30 17:26:02 INFO  Report.java>   ~basic_streambuf<unsigned_short,std::char_traits<unsigned_short>_>  @ 140008738  
+2026-11-30 17:26:02 INFO  Report.java>   ~basic_istream<unsigned_short,std::char_traits<unsigned_short>_>  @ 1400087f8  
+2026-11-30 17:26:02 INFO  Report.java>   ~basic_ostream<unsigned_short,std::char_traits<unsigned_short>_>  @ 140008888  
+2026-11-30 17:26:02 INFO  Report.java>   basic_string<char,std::char_traits<char>,std::allocator<char>,_STL70>  @ 1400089ac  
+2026-11-30 17:26:02 INFO  Report.java>   ~basic_string<char,std::char_traits<char>,std::allocator<char>,_STL70>  @ 140008e48  
+2026-11-30 17:26:02 INFO  Report.java>   ~basic_ios<unsigned_short,std::char_traits<unsigned_short>_>  @ 140008fb4  
+2026-11-30 17:26:02 INFO  Report.java>   ~basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>,_STL70>  @ 140009560  
+2026-11-30 17:26:02 INFO  Report.java>   ~vector<double,std::allocator<double>_>  @ 14000abf0  
+2026-11-30 17:26:02 INFO  Report.java>   basic_string<char,std::char_traits<char>,std::allocator<char>,_STL70>  @ 1400135cc  
+2026-11-30 17:26:02 INFO  Report.java>   use_facet<std::num_put<unsigned_short,std::ostreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>_>  @ 140013a18  
+2026-11-30 17:26:02 INFO  Report.java>   use_facet<std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>_>  @ 140013bb8  
+2026-11-30 17:26:02 INFO  Report.java>   operator==<unsigned_short,std::char_traits<unsigned_short>_>  @ 140013d58  
+2026-11-30 17:26:02 INFO  Report.java>   use_facet<std::numpunct<unsigned_short>_>  @ 140013e54  
+2026-11-30 17:26:02 INFO  Report.java>   _Getloctxt<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>  @ 140013ff4  
+2026-11-30 17:26:02 INFO  Report.java>   _Uninit_fill_n<PGS::PGSPointAttribute*___ptr64,unsigned___int64,PGS::PGSPointAttribute,std::allocator<PGS::PGSPointAttribute>_>  @ 14001432c  
+2026-11-30 17:26:02 INFO  Report.java>   _Uninit_copy<GALLERYITEMINFO*___ptr64,GALLERYITEMINFO*___ptr64,std::allocator<GALLERYITEMINFO>_>  @ 140014364  
+2026-11-30 17:26:02 INFO  Report.java>   IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IAsyncInfo>_>  @ 14001ece0  
+2026-11-30 17:26:02 INFO  Report.java>   StartOperationAndThen<enum_Windows::Security::EnterpriseData::ProtectionPolicyEvaluationResult,<lambda_5ce82d8def377ca53c28a5680b08f9c1>_>  @ 14001ed14  
+2026-11-30 17:26:02 INFO  Report.java>   ~map<TOUCH_CURSOR,_mti,std::less<TOUCH_CURSOR>,std::allocator<std::pair<TOUCH_CURSOR_const_,_mti>_>_>  @ 140026360  
+2026-11-30 17:26:02 INFO  Report.java>   ~_Tree<std::_Tmap_traits<TOUCH_CURSOR,_mti,std::less<TOUCH_CURSOR>,std::allocator<std::pair<TOUCH_CURSOR_const_,_mti>_>,0>_>  @ 14002fa18  
+2026-11-30 17:26:02 INFO  Report.java>   _Uninit_fill_n<tagTOUCHINPUT*___ptr64,unsigned___int64,tagTOUCHINPUT,std::allocator<tagTOUCHINPUT>_>  @ 140030284  
+2026-11-30 17:26:02 INFO  Report.java>   _Uninit_copy<tagTOUCHINPUT*___ptr64,tagTOUCHINPUT*___ptr64,std::allocator<tagTOUCHINPUT>_>  @ 1400302c8  
+2026-11-30 17:26:02 INFO  Report.java>   ~list<CPaintToolManager::OPERATION_RECORD,std::allocator<CPaintToolManager::OPERATION_RECORD>_>  @ 140034c00  
+2026-11-30 17:26:02 INFO  Report.java>   ~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<Gdiplus::ImageCodecInfo*___ptr64,void*___ptr64_(__cdecl*)(void*___ptr64),&void*___ptr64___cdecl_LocalFree(void*___ptr64),wistd::integral_constant<unsigned___int64,0>,Gdiplus::ImageCodecInfo*___ptr64,Gdiplus::ImageCodecInfo*___ptr64,0,std::nullptr_t>_>_>  @ 140040694  
+2026-11-30 17:26:02 INFO  Report.java>   ~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<CFileType*___ptr64,void_(__cdecl*)(CFileType*___ptr64),&void___cdecl_CFileTypeArrayDeleter(struct_CFileType*___ptr64),wistd::integral_constant<unsigned___int64,0>,CFileType*___ptr64,CFileType*___ptr64,0,std::nullptr_t>_>_>  @ 1400406c4  
+2026-11-30 17:26:02 INFO  Report.java>   ~auto_ptr<`CPBApp::LaunchPaint3DWithPartialURI'::__l3::AsyncParams>  @ 140045908  
+2026-11-30 17:26:02 INFO  Report.java>   ~vector<CString,std::allocator<CString>_>  @ 140045b48  
+2026-11-30 17:26:02 INFO  Report.java>   ~_Tree<std::_Tmap_traits<int,std::list<SKELETAL_STROKE_MEDIA_PARAM*___ptr64,std::allocator<SKELETAL_STROKE_MEDIA_PARAM*___ptr64>_>,std::less<int>,std::allocator<std::pair<int_const_,std::list<SKELETAL_STROKE_MEDIA_PARAM*___ptr64,std::allocator<SKELETAL_STROKE_MEDIA_PARAM*___ptr64>_>_>_>,0>_>  @ 140045bc0  
+2026-11-30 17:26:02 INFO  Report.java>   ~_Tree<std::_Tmap_traits<int,CPaintTool*___ptr64,std::less<int>,std::allocator<std::pair<int_const_,CPaintTool*___ptr64>_>,0>_>  @ 140045f44  
+2026-11-30 17:26:02 INFO  Report.java>   ~_Tree<std::_Tmap_traits<int,CExtendedAttribute,std::less<int>,std::allocator<std::pair<int_const_,CExtendedAttribute>_>,0>_>  @ 140045fe8  
+2026-11-30 17:26:02 INFO  Report.java>   vector<unsigned_int,std::allocator<unsigned_int>_>  @ 14004608c  
+2026-11-30 17:26:02 INFO  Report.java>   BlockForOperation<Windows::Storage::StorageFile_*>  @ 140047cfc  
+2026-11-30 17:26:02 INFO  Report.java>   operator+<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>  @ 140047e84  
+2026-11-30 17:26:02 INFO  Report.java>   ~pair<int_const_,std::list<SKELETAL_STROKE_MEDIA_PARAM*___ptr64,std::allocator<SKELETAL_STROKE_MEDIA_PARAM*___ptr64>_>_>  @ 140048088  
+2026-11-30 17:26:02 INFO  Report.java> --- PDB type namespaces sample ---  
+2026-11-30 17:26:02 INFO  Report.java>   /ehdata.h/__ehstate_t  
+2026-11-30 17:26:02 INFO  Report.java>   /__int64  
+2026-11-30 17:26:02 INFO  Report.java>   /__int64 *  
+2026-11-30 17:26:02 INFO  Report.java>   /Demangler/__POSITION  
+2026-11-30 17:26:02 INFO  Report.java>   /Demangler/__POSITION *  
+2026-11-30 17:26:02 INFO  Report.java>   /Demangler/__POSITION * *  
+2026-11-30 17:26:02 INFO  Report.java>   /__uint64  
+2026-11-30 17:26:02 INFO  Report.java>   /__uint64 *  
+2026-11-30 17:26:02 INFO  Report.java>   /winnt.h/_ACL  
+2026-11-30 17:26:02 INFO  Report.java>   /winnt.h/_ACL_INFORMATION_CLASS  
+2026-11-30 17:26:02 INFO  Report.java>   /Demangler/_AFX_OCC_DIALOG_INFO  
+2026-11-30 17:26:02 INFO  Report.java>   /Demangler/_AFX_OCC_DIALOG_INFO *  
+2026-11-30 17:26:02 INFO  Report.java>   /Demangler/_AFX_THREAD_STATE  
+2026-11-30 17:26:02 INFO  Report.java>   /Demangler/_AFX_THREAD_STATE *  
+2026-11-30 17:26:02 INFO  Report.java>   /Demangler/ATL/_ATL_INTMAP_ENTRY  
+2026-11-30 17:26:02 INFO  Report.java>   /Demangler/ATL/_ATL_INTMAP_ENTRY *  
+2026-11-30 17:26:02 INFO  Report.java>   /wingdi.h/_BLENDFUNCTION  
+2026-11-30 17:26:02 INFO  Report.java>   /Demangler/_COMDLG_FILTERSPEC  
+2026-11-30 17:26:02 INFO  Report.java>   /Demangler/_COMDLG_FILTERSPEC *  
+2026-11-30 17:26:02 INFO  Report.java>   /excpt.h/_CONTEXT  
+2026-11-30 17:26:02 INFO  Report.java>   /excpt.h/_CONTEXT *  
+2026-11-30 17:26:02 INFO  Report.java>   /xlocinfo.h/_Ctypevec  
+2026-11-30 17:26:02 INFO  Report.java>   /xlocinfo.h/_Ctypevec *  
+2026-11-30 17:26:02 INFO  Report.java>   /xlocinfo.h/_Cvtvec  
+2026-11-30 17:26:02 INFO  Report.java>   /xlocinfo.h/_Cvtvec *  
+2026-11-30 17:26:02 INFO  Report.java>   /wingdi.h/_devicemodeW  
+2026-11-30 17:26:02 INFO  Report.java>   /excpt.h/_DISPATCHER_CONTEXT  
+2026-11-30 17:26:02 INFO  Report.java>   /excpt.h/_DISPATCHER_CONTEXT *  
+2026-11-30 17:26:02 INFO  Report.java>   /xmath.h/_Dval  
+2026-11-30 17:26:02 INFO  Report.java>   /xmath.h/_Dval *  
+2026-11-30 17:26:30 INFO  Probe.java> SOURCE_FILE_MANAGER=ghidra.program.database.sourcemap.SourceFileManagerDB@4a5c6b30  
+2026-11-30 17:26:30 INFO  Probe.java> DT /Demangler/__POSITION size=1 class=StructureDB  
+2026-11-30 17:26:30 INFO  Probe.java> DT /winnt.h/_ACL size=8 class=StructureDB  
+2026-11-30 17:26:30 INFO  Probe.java>     +0 BYTE AclRevision  
+2026-11-30 17:26:30 INFO  Probe.java>     +1 BYTE Sbz1  
+2026-11-30 17:26:30 INFO  Probe.java>     +2 WORD AclSize  
+2026-11-30 17:26:30 INFO  Probe.java>     +4 WORD AceCount  
+2026-11-30 17:26:30 INFO  Probe.java>     +6 WORD Sbz2  
+2026-11-30 17:26:30 INFO  Probe.java> DT /Demangler/_AFX_OCC_DIALOG_INFO size=1 class=StructureDB  
+2026-11-30 17:26:30 INFO  Probe.java> DT /Demangler/std/_List_nod<CPaintPrimitive*___ptr64,std::allocator<CPaintPrimitive*___ptr64>_>/_Node size=1 class=StructureDB  
+2026-11-30 17:26:30 INFO  Probe.java> DT /Demangler/std/_List_nod<CPaintToolManager::OPERATION_RECORD,std::allocator<CPaintToolManager::OPERATION_RECORD>_>/_Node size=1 class=StructureDB  
+2026-11-30 17:26:30 INFO  Probe.java> DT /Demangler/std/_List_nod<IPaintListener*___ptr64,std::allocator<IPaintListener*___ptr64>_>/_Node size=1 class=StructureDB  
+2026-11-30 17:26:30 INFO  Probe.java> SAMPLE_FUNC=CPBApp sig=undefined __thiscall CPBApp(CPBApp * this) ns=CPBApp  
+2026-11-30 17:26:31 INFO  Probe.java> DECOMP_OK=true  
+2026-11-30 17:26:31 INFO  Probe.java> ---- C ----  
+2026-11-30 17:28:09 INFO  Exporter.java> FUNCTIONS=3691 DECOMPILED=3417 MODULES=1  
+2026-11-30 17:28:09 INFO  Exporter.java> TYPES=577 HEADERS=196  
+2026-11-30 17:28:09 INFO  Exporter.java> EXPORT_DONE /home/user/recovered/mspaint  
+2026-11-30 17:32:53 INFO  Report.java> TOTAL_FUNCTIONS=8007  
+2026-11-30 17:32:53 INFO  Report.java> NAMED_FUNCTIONS=7987  
+2026-11-30 17:32:53 INFO  Report.java> CPP_FUNCTIONS=1  
+2026-11-30 17:32:53 INFO  Report.java> DATA_TYPES=2711  
+2026-11-30 17:32:53 INFO  Report.java> SYMBOLS=59088  
+2026-11-30 17:32:53 INFO  Report.java> --- sample class-like functions ---  
+2026-11-30 17:32:53 INFO  Report.java>   ~CAtlSafeAllocBufferManager<ATL::_ATL_SAFE_ALLOCA_IMPL::_CCRTAllocator>  @ 18001a358  
+2026-11-30 17:32:53 INFO  Report.java> --- PDB type namespaces sample ---  
+2026-11-30 17:32:53 INFO  Report.java>   /ehdata.h/__ehstate_t  
+2026-11-30 17:32:53 INFO  Report.java>   /__int64  
+2026-11-30 17:32:53 INFO  Report.java>   /__int64 *  
+2026-11-30 17:32:53 INFO  Report.java>   /__int64 * *  
+2026-11-30 17:32:53 INFO  Report.java>   /Demangler/__POSITION  
+2026-11-30 17:32:53 INFO  Report.java>   /Demangler/__POSITION *  
+2026-11-30 17:32:53 INFO  Report.java>   /Demangler/__POSITION * *  
+2026-11-30 17:32:53 INFO  Report.java>   /crtdefs.h/__time64_t  
+2026-11-30 17:32:53 INFO  Report.java>   /__uint64  
+2026-11-30 17:32:53 INFO  Report.java>   /__uint64 *  
+2026-11-30 17:32:53 INFO  Report.java>   /_AFX_BASE_MODULE_STATE  
+2026-11-30 17:32:53 INFO  Report.java>   /_AFX_BASE_MODULE_STATE *  
+2026-11-30 17:32:53 INFO  Report.java>   /_AFX_CHECKLIST_STATE  
+2026-11-30 17:32:53 INFO  Report.java>   /_AFX_COLOR_STATE  
+2026-11-30 17:32:53 INFO  Report.java>   /Demangler/_AFX_CONTROLPOS  
+2026-11-30 17:32:53 INFO  Report.java>   /_AFX_DB_STATE  
+2026-11-30 17:32:53 INFO  Report.java>   /_AFX_EDIT_STATE  
+2026-11-30 17:32:53 INFO  Report.java>   /_AFX_MAIL_STATE  
+2026-11-30 17:32:53 INFO  Report.java>   /Demangler/_AFX_OCC_DIALOG_INFO  
+2026-11-30 17:32:53 INFO  Report.java>   /Demangler/_AFX_OCC_DIALOG_INFO *  
+2026-11-30 17:32:53 INFO  Report.java>   /Demangler/_AFX_OLDPROPSHEETHEADER  
+2026-11-30 17:32:53 INFO  Report.java>   /Demangler/_AFX_OLDPROPSHEETHEADER *  
+2026-11-30 17:32:53 INFO  Report.java>   /_AFX_OLE_STATE  
+2026-11-30 17:32:53 INFO  Report.java>   /_AFX_OLE_STATE *  
+2026-11-30 17:32:53 INFO  Report.java>   /_AFX_PROPPAGEFONTINFO  
+2026-11-30 17:32:53 INFO  Report.java>   /_AFX_RICHEDIT_STATE  
+2026-11-30 17:32:53 INFO  Report.java>   /_AFX_RICHEDIT_STATE *  
+2026-11-30 17:32:53 INFO  Report.java>   /_AFX_SOCK_STATE  
+2026-11-30 17:32:53 INFO  Report.java>   /_AFX_SOCK_STATE *  
+2026-11-30 17:32:53 INFO  Report.java>   /_AFX_THREAD_STATE  
+2026-11-30 17:33:48 INFO  Exporter.java> FUNCTIONS=8007 DECOMPILED=7988 MODULES=1  
+2026-11-30 17:33:48 INFO  Exporter.java> TYPES=728 HEADERS=269  
+2026-11-30 17:33:48 INFO  Exporter.java> EXPORT_DONE /home/user/recovered/mfc42u  
+2026-11-30 17:47:10 INFO  TypeDump.java> TYPE_DUMP_DONE /tmp/types_mspaint.tsv  
+2026-11-30 17:47:16 INFO  TypeDump.java> TYPE_DUMP_DONE /tmp/types_mfc42u.tsv  

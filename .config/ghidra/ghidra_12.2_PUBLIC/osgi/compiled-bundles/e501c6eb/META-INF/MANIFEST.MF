@@ -1,0 +1,16 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Created-By: 25.0.5.1 (Eclipse Adoptium)
+Tool: Bnd-7.0.0.202310060912
+Bnd-LastModified: 1796060829605
+Import-Package: ghidra.app.decompiler,ghidra.app.script,ghidra.program.d
+ atabase.sourcemap,ghidra.program.model.address,ghidra.program.model.dat
+ a,ghidra.program.model.listing,ghidra.program.model.sourcemap,ghidra.pr
+ ogram.model.symbol,ghidra.util.task,java.io,java.lang,java.lang.invoke,
+ java.util,java.util.function,ghidra.app.plugin.core.osgi
+Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version>=25))"
+Bundle-SymbolicName: e501c6eb
+Bundle-Version: 1.0
+Bundle-Name: e501c6eb
+Bundle-Activator: GeneratedActivator
+

@@ -1,0 +1,8508 @@
+{
+ "imports": [
+  {
+   "symbol": "RegCreateKeyExW",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "RegCreateKeyExW",
+   "resolved": "RegCreateKeyExW"
+  },
+  {
+   "symbol": "RegQueryValueExW",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "RegQueryValueExW",
+   "resolved": "RegQueryValueExW"
+  },
+  {
+   "symbol": "RegCloseKey",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "RegCloseKey",
+   "resolved": "RegCloseKey"
+  },
+  {
+   "symbol": "RegSetValueExW",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "RegSetValueExW",
+   "resolved": "RegSetValueExW"
+  },
+  {
+   "symbol": "EncryptFileW",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "EncryptFileW",
+   "resolved": "EncryptFileW"
+  },
+  {
+   "symbol": "DecryptFileW",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "DecryptFileW",
+   "resolved": "DecryptFileW"
+  },
+  {
+   "symbol": "EventWriteTransfer",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "EventWriteTransfer",
+   "resolved": "EventWriteTransfer"
+  },
+  {
+   "symbol": "DuplicateEncryptionInfoFile",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "DuplicateEncryptionInfoFile",
+   "resolved": "DuplicateEncryptionInfoFile"
+  },
+  {
+   "symbol": "EventUnregister",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "EventUnregister",
+   "resolved": "EventUnregister"
+  },
+  {
+   "symbol": "EventRegister",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "EventRegister",
+   "resolved": "EventRegister"
+  },
+  {
+   "symbol": "RegOpenKeyExW",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "RegOpenKeyExW",
+   "resolved": "RegOpenKeyExW"
+  },
+  {
+   "symbol": "GetNamedSecurityInfoW",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "GetNamedSecurityInfoW",
+   "resolved": "GetNamedSecurityInfoW"
+  },
+  {
+   "symbol": "SetNamedSecurityInfoW",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "SetNamedSecurityInfoW",
+   "resolved": "SetNamedSecurityInfoW"
+  },
+  {
+   "symbol": "OpenThreadToken",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "OpenThreadToken",
+   "resolved": "OpenThreadToken"
+  },
+  {
+   "symbol": "OpenProcessToken",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "OpenProcessToken",
+   "resolved": "OpenProcessToken"
+  },
+  {
+   "symbol": "GetSecurityInfo",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "GetSecurityInfo",
+   "resolved": "GetSecurityInfo"
+  },
+  {
+   "symbol": "GetAclInformation",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "GetAclInformation",
+   "resolved": "GetAclInformation"
+  },
+  {
+   "symbol": "GetAce",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "GetAce",
+   "resolved": "GetAce"
+  },
+  {
+   "symbol": "GetSidSubAuthorityCount",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "GetSidSubAuthorityCount",
+   "resolved": "GetSidSubAuthorityCount"
+  },
+  {
+   "symbol": "GetSidSubAuthority",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "GetSidSubAuthority",
+   "resolved": "GetSidSubAuthority"
+  },
+  {
+   "symbol": "LookupPrivilegeValueW",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "LookupPrivilegeValueW",
+   "resolved": "LookupPrivilegeValueW"
+  },
+  {
+   "symbol": "AdjustTokenPrivileges",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "AdjustTokenPrivileges",
+   "resolved": "AdjustTokenPrivileges"
+  },
+  {
+   "symbol": "InitiateSystemShutdownExW",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "InitiateSystemShutdownExW",
+   "resolved": "InitiateSystemShutdownExW"
+  },
+  {
+   "symbol": "RegDeleteKeyW",
+   "dll": "ADVAPI32.dll",
+   "by": "name",
+   "value": "RegDeleteKeyW",
+   "resolved": "RegDeleteKeyW"
+  },
+  {
+   "symbol": "GetModuleFileNameW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetModuleFileNameW",
+   "resolved": "GetModuleFileNameW"
+  },
+  {
+   "symbol": "CompareStringOrdinal",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "CompareStringOrdinal",
+   "resolved": "CompareStringOrdinal"
+  },
+  {
+   "symbol": "GetCurrentProcess",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetCurrentProcess",
+   "resolved": "GetCurrentProcess"
+  },
+  {
+   "symbol": "GetCurrentThread",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetCurrentThread",
+   "resolved": "GetCurrentThread"
+  },
+  {
+   "symbol": "GetACP",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetACP",
+   "resolved": "GetACP"
+  },
+  {
+   "symbol": "CopyFileW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "CopyFileW",
+   "resolved": "CopyFileW"
+  },
+  {
+   "symbol": "MoveFileExW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "MoveFileExW",
+   "resolved": "MoveFileExW"
+  },
+  {
+   "symbol": "DeleteFileW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "DeleteFileW",
+   "resolved": "DeleteFileW"
+  },
+  {
+   "symbol": "GetModuleHandleA",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetModuleHandleA",
+   "resolved": "GetModuleHandleA"
+  },
+  {
+   "symbol": "CreateEventW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "CreateEventW",
+   "resolved": "CreateEventW"
+  },
+  {
+   "symbol": "SetEvent",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "SetEvent",
+   "resolved": "SetEvent"
+  },
+  {
+   "symbol": "QueueUserWorkItem",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "QueueUserWorkItem",
+   "resolved": "QueueUserWorkItem"
+  },
+  {
+   "symbol": "FreeLibrary",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "FreeLibrary",
+   "resolved": "FreeLibrary"
+  },
+  {
+   "symbol": "LoadLibraryW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "LoadLibraryW",
+   "resolved": "LoadLibraryW"
+  },
+  {
+   "symbol": "HeapSetInformation",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "HeapSetInformation",
+   "resolved": "HeapSetInformation"
+  },
+  {
+   "symbol": "GetCommandLineW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetCommandLineW",
+   "resolved": "GetCommandLineW"
+  },
+  {
+   "symbol": "VerifyVersionInfoW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "VerifyVersionInfoW",
+   "resolved": "VerifyVersionInfoW"
+  },
+  {
+   "symbol": "VerSetConditionMask",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "VerSetConditionMask",
+   "resolved": "VerSetConditionMask"
+  },
+  {
+   "symbol": "DeleteCriticalSection",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "DeleteCriticalSection",
+   "resolved": "DeleteCriticalSection"
+  },
+  {
+   "symbol": "GetThreadLocale",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetThreadLocale",
+   "resolved": "GetThreadLocale"
+  },
+  {
+   "symbol": "QueryFullProcessImageNameW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "QueryFullProcessImageNameW",
+   "resolved": "QueryFullProcessImageNameW"
+  },
+  {
+   "symbol": "OpenProcess",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "OpenProcess",
+   "resolved": "OpenProcess"
+  },
+  {
+   "symbol": "GetTempPathW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetTempPathW",
+   "resolved": "GetTempPathW"
+  },
+  {
+   "symbol": "lstrcmpiW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "lstrcmpiW",
+   "resolved": "lstrcmpiW"
+  },
+  {
+   "symbol": "SetEndOfFile",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "SetEndOfFile",
+   "resolved": "SetEndOfFile"
+  },
+  {
+   "symbol": "FindFirstFileW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "FindFirstFileW",
+   "resolved": "FindFirstFileW"
+  },
+  {
+   "symbol": "GetFullPathNameW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetFullPathNameW",
+   "resolved": "GetFullPathNameW"
+  },
+  {
+   "symbol": "ReleaseSRWLockExclusive",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "ReleaseSRWLockExclusive",
+   "resolved": "ReleaseSRWLockExclusive"
+  },
+  {
+   "symbol": "AcquireSRWLockExclusive",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "AcquireSRWLockExclusive",
+   "resolved": "AcquireSRWLockExclusive"
+  },
+  {
+   "symbol": "GetTickCount",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetTickCount",
+   "resolved": "GetTickCount"
+  },
+  {
+   "symbol": "GlobalDeleteAtom",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GlobalDeleteAtom",
+   "resolved": "GlobalDeleteAtom"
+  },
+  {
+   "symbol": "GlobalAddAtomW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GlobalAddAtomW",
+   "resolved": "GlobalAddAtomW"
+  },
+  {
+   "symbol": "SetErrorMode",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "SetErrorMode",
+   "resolved": "SetErrorMode"
+  },
+  {
+   "symbol": "LocalFree",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "LocalFree",
+   "resolved": "LocalFree"
+  },
+  {
+   "symbol": "LocalAlloc",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "LocalAlloc",
+   "resolved": "LocalAlloc"
+  },
+  {
+   "symbol": "RaiseException",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "RaiseException",
+   "resolved": "RaiseException"
+  },
+  {
+   "symbol": "GlobalSize",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GlobalSize",
+   "resolved": "GlobalSize"
+  },
+  {
+   "symbol": "GetExitCodeThread",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetExitCodeThread",
+   "resolved": "GetExitCodeThread"
+  },
+  {
+   "symbol": "GetTimeFormatW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetTimeFormatW",
+   "resolved": "GetTimeFormatW"
+  },
+  {
+   "symbol": "GetDateFormatW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetDateFormatW",
+   "resolved": "GetDateFormatW"
+  },
+  {
+   "symbol": "FileTimeToSystemTime",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "FileTimeToSystemTime",
+   "resolved": "FileTimeToSystemTime"
+  },
+  {
+   "symbol": "FileTimeToLocalFileTime",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "FileTimeToLocalFileTime",
+   "resolved": "FileTimeToLocalFileTime"
+  },
+  {
+   "symbol": "GetFileSize",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetFileSize",
+   "resolved": "GetFileSize"
+  },
+  {
+   "symbol": "lstrlenW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "lstrlenW",
+   "resolved": "lstrlenW"
+  },
+  {
+   "symbol": "GetLocaleInfoW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetLocaleInfoW",
+   "resolved": "GetLocaleInfoW"
+  },
+  {
+   "symbol": "MulDiv",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "MulDiv",
+   "resolved": "MulDiv"
+  },
+  {
+   "symbol": "DeviceIoControl",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "DeviceIoControl",
+   "resolved": "DeviceIoControl"
+  },
+  {
+   "symbol": "SetFileTime",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "SetFileTime",
+   "resolved": "SetFileTime"
+  },
+  {
+   "symbol": "SetFileAttributesW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "SetFileAttributesW",
+   "resolved": "SetFileAttributesW"
+  },
+  {
+   "symbol": "GetFileTime",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetFileTime",
+   "resolved": "GetFileTime"
+  },
+  {
+   "symbol": "GetFileAttributesW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetFileAttributesW",
+   "resolved": "GetFileAttributesW"
+  },
+  {
+   "symbol": "FindClose",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "FindClose",
+   "resolved": "FindClose"
+  },
+  {
+   "symbol": "WriteFile",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "WriteFile",
+   "resolved": "WriteFile"
+  },
+  {
+   "symbol": "ReadFile",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "ReadFile",
+   "resolved": "ReadFile"
+  },
+  {
+   "symbol": "FindNextStreamW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "FindNextStreamW",
+   "resolved": "FindNextStreamW"
+  },
+  {
+   "symbol": "FindFirstStreamW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "FindFirstStreamW",
+   "resolved": "FindFirstStreamW"
+  },
+  {
+   "symbol": "GlobalReAlloc",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GlobalReAlloc",
+   "resolved": "GlobalReAlloc"
+  },
+  {
+   "symbol": "GlobalUnlock",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GlobalUnlock",
+   "resolved": "GlobalUnlock"
+  },
+  {
+   "symbol": "GlobalLock",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GlobalLock",
+   "resolved": "GlobalLock"
+  },
+  {
+   "symbol": "GlobalAlloc",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GlobalAlloc",
+   "resolved": "GlobalAlloc"
+  },
+  {
+   "symbol": "GlobalFree",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GlobalFree",
+   "resolved": "GlobalFree"
+  },
+  {
+   "symbol": "GetFileSizeEx",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetFileSizeEx",
+   "resolved": "GetFileSizeEx"
+  },
+  {
+   "symbol": "CreateFileW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "CreateFileW",
+   "resolved": "CreateFileW"
+  },
+  {
+   "symbol": "IsDebuggerPresent",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "IsDebuggerPresent",
+   "resolved": "IsDebuggerPresent"
+  },
+  {
+   "symbol": "DebugBreak",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "DebugBreak",
+   "resolved": "DebugBreak"
+  },
+  {
+   "symbol": "GetModuleHandleW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetModuleHandleW",
+   "resolved": "GetModuleHandleW"
+  },
+  {
+   "symbol": "GetModuleFileNameA",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetModuleFileNameA",
+   "resolved": "GetModuleFileNameA"
+  },
+  {
+   "symbol": "CreateSemaphoreExW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "CreateSemaphoreExW",
+   "resolved": "CreateSemaphoreExW"
+  },
+  {
+   "symbol": "HeapFree",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "HeapFree",
+   "resolved": "HeapFree"
+  },
+  {
+   "symbol": "SetLastError",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "SetLastError",
+   "resolved": "SetLastError"
+  },
+  {
+   "symbol": "GetCurrentProcessId",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetCurrentProcessId",
+   "resolved": "GetCurrentProcessId"
+  },
+  {
+   "symbol": "ReleaseSemaphore",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "ReleaseSemaphore",
+   "resolved": "ReleaseSemaphore"
+  },
+  {
+   "symbol": "GetModuleHandleExW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetModuleHandleExW",
+   "resolved": "GetModuleHandleExW"
+  },
+  {
+   "symbol": "WaitForSingleObject",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "WaitForSingleObject",
+   "resolved": "WaitForSingleObject"
+  },
+  {
+   "symbol": "GetCurrentThreadId",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetCurrentThreadId",
+   "resolved": "GetCurrentThreadId"
+  },
+  {
+   "symbol": "ReleaseMutex",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "ReleaseMutex",
+   "resolved": "ReleaseMutex"
+  },
+  {
+   "symbol": "FormatMessageW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "FormatMessageW",
+   "resolved": "FormatMessageW"
+  },
+  {
+   "symbol": "GetLastError",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetLastError",
+   "resolved": "GetLastError"
+  },
+  {
+   "symbol": "OutputDebugStringW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "OutputDebugStringW",
+   "resolved": "OutputDebugStringW"
+  },
+  {
+   "symbol": "WaitForSingleObjectEx",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "WaitForSingleObjectEx",
+   "resolved": "WaitForSingleObjectEx"
+  },
+  {
+   "symbol": "OpenSemaphoreW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "OpenSemaphoreW",
+   "resolved": "OpenSemaphoreW"
+  },
+  {
+   "symbol": "CloseHandle",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "CloseHandle",
+   "resolved": "CloseHandle"
+  },
+  {
+   "symbol": "HeapAlloc",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "HeapAlloc",
+   "resolved": "HeapAlloc"
+  },
+  {
+   "symbol": "GetProcAddress",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetProcAddress",
+   "resolved": "GetProcAddress"
+  },
+  {
+   "symbol": "CreateMutexExW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "CreateMutexExW",
+   "resolved": "CreateMutexExW"
+  },
+  {
+   "symbol": "lstrcmpW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "lstrcmpW",
+   "resolved": "lstrcmpW"
+  },
+  {
+   "symbol": "ApplicationRecoveryFinished",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "ApplicationRecoveryFinished",
+   "resolved": "ApplicationRecoveryFinished"
+  },
+  {
+   "symbol": "ApplicationRecoveryInProgress",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "ApplicationRecoveryInProgress",
+   "resolved": "ApplicationRecoveryInProgress"
+  },
+  {
+   "symbol": "RegisterApplicationRecoveryCallback",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "RegisterApplicationRecoveryCallback",
+   "resolved": "RegisterApplicationRecoveryCallback"
+  },
+  {
+   "symbol": "RegisterApplicationRestart",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "RegisterApplicationRestart",
+   "resolved": "RegisterApplicationRestart"
+  },
+  {
+   "symbol": "CreateToolhelp32Snapshot",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "CreateToolhelp32Snapshot",
+   "resolved": "CreateToolhelp32Snapshot"
+  },
+  {
+   "symbol": "Process32FirstW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "Process32FirstW",
+   "resolved": "Process32FirstW"
+  },
+  {
+   "symbol": "Process32NextW",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "Process32NextW",
+   "resolved": "Process32NextW"
+  },
+  {
+   "symbol": "VirtualProtect",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "VirtualProtect",
+   "resolved": "VirtualProtect"
+  },
+  {
+   "symbol": "LoadLibraryExA",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "LoadLibraryExA",
+   "resolved": "LoadLibraryExA"
+  },
+  {
+   "symbol": "GetSystemInfo",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetSystemInfo",
+   "resolved": "GetSystemInfo"
+  },
+  {
+   "symbol": "VirtualQuery",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "VirtualQuery",
+   "resolved": "VirtualQuery"
+  },
+  {
+   "symbol": "GetProcessHeap",
+   "dll": "KERNEL32.dll",
+   "by": "name",
+   "value": "GetProcessHeap",
+   "resolved": "GetProcessHeap"
+  },
+  {
+   "symbol": "EnumFontFamiliesExW",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "EnumFontFamiliesExW",
+   "resolved": "EnumFontFamiliesExW"
+  },
+  {
+   "symbol": "GetTextFaceW",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "GetTextFaceW",
+   "resolved": "GetTextFaceW"
+  },
+  {
+   "symbol": "GdiGradientFill",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "GdiGradientFill",
+   "resolved": "GdiGradientFill"
+  },
+  {
+   "symbol": "GetTextMetricsW",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "GetTextMetricsW",
+   "resolved": "GetTextMetricsW"
+  },
+  {
+   "symbol": "Polyline",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "Polyline",
+   "resolved": "Polyline"
+  },
+  {
+   "symbol": "SetROP2",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "SetROP2",
+   "resolved": "SetROP2"
+  },
+  {
+   "symbol": "CreatePolygonRgn",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "CreatePolygonRgn",
+   "resolved": "CreatePolygonRgn"
+  },
+  {
+   "symbol": "TranslateCharsetInfo",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "TranslateCharsetInfo",
+   "resolved": "TranslateCharsetInfo"
+  },
+  {
+   "symbol": "GetTextExtentPoint32W",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "GetTextExtentPoint32W",
+   "resolved": "GetTextExtentPoint32W"
+  },
+  {
+   "symbol": "CreateFontW",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "CreateFontW",
+   "resolved": "CreateFontW"
+  },
+  {
+   "symbol": "StretchDIBits",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "StretchDIBits",
+   "resolved": "StretchDIBits"
+  },
+  {
+   "symbol": "CreateDCW",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "CreateDCW",
+   "resolved": "CreateDCW"
+  },
+  {
+   "symbol": "CreateFontIndirectW",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "CreateFontIndirectW",
+   "resolved": "CreateFontIndirectW"
+  },
+  {
+   "symbol": "SetStretchBltMode",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "SetStretchBltMode",
+   "resolved": "SetStretchBltMode"
+  },
+  {
+   "symbol": "GetBrushOrgEx",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "GetBrushOrgEx",
+   "resolved": "GetBrushOrgEx"
+  },
+  {
+   "symbol": "GetRgnBox",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "GetRgnBox",
+   "resolved": "GetRgnBox"
+  },
+  {
+   "symbol": "CombineRgn",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "CombineRgn",
+   "resolved": "CombineRgn"
+  },
+  {
+   "symbol": "CreateRectRgn",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "CreateRectRgn",
+   "resolved": "CreateRectRgn"
+  },
+  {
+   "symbol": "ExtSelectClipRgn",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "ExtSelectClipRgn",
+   "resolved": "ExtSelectClipRgn"
+  },
+  {
+   "symbol": "ExtFloodFill",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "ExtFloodFill",
+   "resolved": "ExtFloodFill"
+  },
+  {
+   "symbol": "GetPixel",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "GetPixel",
+   "resolved": "GetPixel"
+  },
+  {
+   "symbol": "UnrealizeObject",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "UnrealizeObject",
+   "resolved": "UnrealizeObject"
+  },
+  {
+   "symbol": "SetBrushOrgEx",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "SetBrushOrgEx",
+   "resolved": "SetBrushOrgEx"
+  },
+  {
+   "symbol": "StretchBlt",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "StretchBlt",
+   "resolved": "StretchBlt"
+  },
+  {
+   "symbol": "Polygon",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "Polygon",
+   "resolved": "Polygon"
+  },
+  {
+   "symbol": "OffsetRgn",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "OffsetRgn",
+   "resolved": "OffsetRgn"
+  },
+  {
+   "symbol": "SetPixel",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "SetPixel",
+   "resolved": "SetPixel"
+  },
+  {
+   "symbol": "LineTo",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "LineTo",
+   "resolved": "LineTo"
+  },
+  {
+   "symbol": "MoveToEx",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "MoveToEx",
+   "resolved": "MoveToEx"
+  },
+  {
+   "symbol": "CreatePen",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "CreatePen",
+   "resolved": "CreatePen"
+  },
+  {
+   "symbol": "SetDIBitsToDevice",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "SetDIBitsToDevice",
+   "resolved": "SetDIBitsToDevice"
+  },
+  {
+   "symbol": "GetNearestColor",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "GetNearestColor",
+   "resolved": "GetNearestColor"
+  },
+  {
+   "symbol": "CreateDIBitmap",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "CreateDIBitmap",
+   "resolved": "CreateDIBitmap"
+  },
+  {
+   "symbol": "GetDIBits",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "GetDIBits",
+   "resolved": "GetDIBits"
+  },
+  {
+   "symbol": "CreateHalftonePalette",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "CreateHalftonePalette",
+   "resolved": "CreateHalftonePalette"
+  },
+  {
+   "symbol": "CreateDIBSection",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "CreateDIBSection",
+   "resolved": "CreateDIBSection"
+  },
+  {
+   "symbol": "PlayMetaFile",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "PlayMetaFile",
+   "resolved": "PlayMetaFile"
+  },
+  {
+   "symbol": "SetViewportExtEx",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "SetViewportExtEx",
+   "resolved": "SetViewportExtEx"
+  },
+  {
+   "symbol": "RestoreDC",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "RestoreDC",
+   "resolved": "RestoreDC"
+  },
+  {
+   "symbol": "LPtoDP",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "LPtoDP",
+   "resolved": "LPtoDP"
+  },
+  {
+   "symbol": "GetStockObject",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "GetStockObject",
+   "resolved": "GetStockObject"
+  },
+  {
+   "symbol": "SaveDC",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "SaveDC",
+   "resolved": "SaveDC"
+  },
+  {
+   "symbol": "CreatePalette",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "CreatePalette",
+   "resolved": "CreatePalette"
+  },
+  {
+   "symbol": "Rectangle",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "Rectangle",
+   "resolved": "Rectangle"
+  },
+  {
+   "symbol": "GdiAlphaBlend",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "GdiAlphaBlend",
+   "resolved": "GdiAlphaBlend"
+  },
+  {
+   "symbol": "SetTextColor",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "SetTextColor",
+   "resolved": "SetTextColor"
+  },
+  {
+   "symbol": "SetBkColor",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "SetBkColor",
+   "resolved": "SetBkColor"
+  },
+  {
+   "symbol": "GetObjectW",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "GetObjectW",
+   "resolved": "GetObjectW"
+  },
+  {
+   "symbol": "GetCurrentObject",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "GetCurrentObject",
+   "resolved": "GetCurrentObject"
+  },
+  {
+   "symbol": "SetDIBColorTable",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "SetDIBColorTable",
+   "resolved": "SetDIBColorTable"
+  },
+  {
+   "symbol": "GetDIBColorTable",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "GetDIBColorTable",
+   "resolved": "GetDIBColorTable"
+  },
+  {
+   "symbol": "CreateRectRgnIndirect",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "CreateRectRgnIndirect",
+   "resolved": "CreateRectRgnIndirect"
+  },
+  {
+   "symbol": "SetMapMode",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "SetMapMode",
+   "resolved": "SetMapMode"
+  },
+  {
+   "symbol": "FillRgn",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "FillRgn",
+   "resolved": "FillRgn"
+  },
+  {
+   "symbol": "PatBlt",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "PatBlt",
+   "resolved": "PatBlt"
+  },
+  {
+   "symbol": "CreateSolidBrush",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "CreateSolidBrush",
+   "resolved": "CreateSolidBrush"
+  },
+  {
+   "symbol": "CreatePatternBrush",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "CreatePatternBrush",
+   "resolved": "CreatePatternBrush"
+  },
+  {
+   "symbol": "SetPaletteEntries",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "SetPaletteEntries",
+   "resolved": "SetPaletteEntries"
+  },
+  {
+   "symbol": "ResizePalette",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "ResizePalette",
+   "resolved": "ResizePalette"
+  },
+  {
+   "symbol": "GetNearestPaletteIndex",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "GetNearestPaletteIndex",
+   "resolved": "GetNearestPaletteIndex"
+  },
+  {
+   "symbol": "GetPaletteEntries",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "GetPaletteEntries",
+   "resolved": "GetPaletteEntries"
+  },
+  {
+   "symbol": "SetDIBits",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "SetDIBits",
+   "resolved": "SetDIBits"
+  },
+  {
+   "symbol": "CreateBitmap",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "CreateBitmap",
+   "resolved": "CreateBitmap"
+  },
+  {
+   "symbol": "DeleteObject",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "DeleteObject",
+   "resolved": "DeleteObject"
+  },
+  {
+   "symbol": "DeleteDC",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "DeleteDC",
+   "resolved": "DeleteDC"
+  },
+  {
+   "symbol": "BitBlt",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "BitBlt",
+   "resolved": "BitBlt"
+  },
+  {
+   "symbol": "CreateCompatibleBitmap",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "CreateCompatibleBitmap",
+   "resolved": "CreateCompatibleBitmap"
+  },
+  {
+   "symbol": "CreateCompatibleDC",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "CreateCompatibleDC",
+   "resolved": "CreateCompatibleDC"
+  },
+  {
+   "symbol": "RealizePalette",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "RealizePalette",
+   "resolved": "RealizePalette"
+  },
+  {
+   "symbol": "SelectPalette",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "SelectPalette",
+   "resolved": "SelectPalette"
+  },
+  {
+   "symbol": "SelectObject",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "SelectObject",
+   "resolved": "SelectObject"
+  },
+  {
+   "symbol": "GetDeviceCaps",
+   "dll": "GDI32.dll",
+   "by": "name",
+   "value": "GetDeviceCaps",
+   "resolved": "GetDeviceCaps"
+  },
+  {
+   "symbol": "ScreenToClient",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "ScreenToClient",
+   "resolved": "ScreenToClient"
+  },
+  {
+   "symbol": "UnionRect",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "UnionRect",
+   "resolved": "UnionRect"
+  },
+  {
+   "symbol": "IntersectRect",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "IntersectRect",
+   "resolved": "IntersectRect"
+  },
+  {
+   "symbol": "WindowFromPoint",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "WindowFromPoint",
+   "resolved": "WindowFromPoint"
+  },
+  {
+   "symbol": "PtInRect",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "PtInRect",
+   "resolved": "PtInRect"
+  },
+  {
+   "symbol": "GetCapture",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetCapture",
+   "resolved": "GetCapture"
+  },
+  {
+   "symbol": "SetRectEmpty",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "SetRectEmpty",
+   "resolved": "SetRectEmpty"
+  },
+  {
+   "symbol": "SetTimer",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "SetTimer",
+   "resolved": "SetTimer"
+  },
+  {
+   "symbol": "KillTimer",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "KillTimer",
+   "resolved": "KillTimer"
+  },
+  {
+   "symbol": "IsRectEmpty",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "IsRectEmpty",
+   "resolved": "IsRectEmpty"
+  },
+  {
+   "symbol": "EqualRect",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "EqualRect",
+   "resolved": "EqualRect"
+  },
+  {
+   "symbol": "SetCursor",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "SetCursor",
+   "resolved": "SetCursor"
+  },
+  {
+   "symbol": "SetCapture",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "SetCapture",
+   "resolved": "SetCapture"
+  },
+  {
+   "symbol": "GetAsyncKeyState",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetAsyncKeyState",
+   "resolved": "GetAsyncKeyState"
+  },
+  {
+   "symbol": "SetPropW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "SetPropW",
+   "resolved": "SetPropW"
+  },
+  {
+   "symbol": "CopyRect",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "CopyRect",
+   "resolved": "CopyRect"
+  },
+  {
+   "symbol": "InflateRect",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "InflateRect",
+   "resolved": "InflateRect"
+  },
+  {
+   "symbol": "GetParent",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetParent",
+   "resolved": "GetParent"
+  },
+  {
+   "symbol": "GetWindowLongW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetWindowLongW",
+   "resolved": "GetWindowLongW"
+  },
+  {
+   "symbol": "LoadCursorW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "LoadCursorW",
+   "resolved": "LoadCursorW"
+  },
+  {
+   "symbol": "GetKeyboardLayout",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetKeyboardLayout",
+   "resolved": "GetKeyboardLayout"
+  },
+  {
+   "symbol": "LoadImageW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "LoadImageW",
+   "resolved": "LoadImageW"
+  },
+  {
+   "symbol": "BringWindowToTop",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "BringWindowToTop",
+   "resolved": "BringWindowToTop"
+  },
+  {
+   "symbol": "GetFocus",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetFocus",
+   "resolved": "GetFocus"
+  },
+  {
+   "symbol": "SetActiveWindow",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "SetActiveWindow",
+   "resolved": "SetActiveWindow"
+  },
+  {
+   "symbol": "GetTouchInputInfo",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetTouchInputInfo",
+   "resolved": "GetTouchInputInfo"
+  },
+  {
+   "symbol": "GetDlgItemInt",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetDlgItemInt",
+   "resolved": "GetDlgItemInt"
+  },
+  {
+   "symbol": "ReleaseDC",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "ReleaseDC",
+   "resolved": "ReleaseDC"
+  },
+  {
+   "symbol": "GetMessageExtraInfo",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetMessageExtraInfo",
+   "resolved": "GetMessageExtraInfo"
+  },
+  {
+   "symbol": "FillRect",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "FillRect",
+   "resolved": "FillRect"
+  },
+  {
+   "symbol": "ClientToScreen",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "ClientToScreen",
+   "resolved": "ClientToScreen"
+  },
+  {
+   "symbol": "TrackMouseEvent",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "TrackMouseEvent",
+   "resolved": "TrackMouseEvent"
+  },
+  {
+   "symbol": "GetSystemMenu",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetSystemMenu",
+   "resolved": "GetSystemMenu"
+  },
+  {
+   "symbol": "RemoveMenu",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "RemoveMenu",
+   "resolved": "RemoveMenu"
+  },
+  {
+   "symbol": "DestroyWindow",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "DestroyWindow",
+   "resolved": "DestroyWindow"
+  },
+  {
+   "symbol": "DestroyCursor",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "DestroyCursor",
+   "resolved": "DestroyCursor"
+  },
+  {
+   "symbol": "SystemParametersInfoW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "SystemParametersInfoW",
+   "resolved": "SystemParametersInfoW"
+  },
+  {
+   "symbol": "GetWindowLongPtrW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetWindowLongPtrW",
+   "resolved": "GetWindowLongPtrW"
+  },
+  {
+   "symbol": "GetWindowThreadProcessId",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetWindowThreadProcessId",
+   "resolved": "GetWindowThreadProcessId"
+  },
+  {
+   "symbol": "DestroyMenu",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "DestroyMenu",
+   "resolved": "DestroyMenu"
+  },
+  {
+   "symbol": "MonitorFromRect",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "MonitorFromRect",
+   "resolved": "MonitorFromRect"
+  },
+  {
+   "symbol": "GetMonitorInfoW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetMonitorInfoW",
+   "resolved": "GetMonitorInfoW"
+  },
+  {
+   "symbol": "GetClassInfoW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetClassInfoW",
+   "resolved": "GetClassInfoW"
+  },
+  {
+   "symbol": "LoadIconW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "LoadIconW",
+   "resolved": "LoadIconW"
+  },
+  {
+   "symbol": "LoadBitmapW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "LoadBitmapW",
+   "resolved": "LoadBitmapW"
+  },
+  {
+   "symbol": "GetDC",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetDC",
+   "resolved": "GetDC"
+  },
+  {
+   "symbol": "SetDlgItemInt",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "SetDlgItemInt",
+   "resolved": "SetDlgItemInt"
+  },
+  {
+   "symbol": "SendDlgItemMessageW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "SendDlgItemMessageW",
+   "resolved": "SendDlgItemMessageW"
+  },
+  {
+   "symbol": "SetWindowLongPtrW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "SetWindowLongPtrW",
+   "resolved": "SetWindowLongPtrW"
+  },
+  {
+   "symbol": "MsgWaitForMultipleObjectsEx",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "MsgWaitForMultipleObjectsEx",
+   "resolved": "MsgWaitForMultipleObjectsEx"
+  },
+  {
+   "symbol": "SetWindowLongW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "SetWindowLongW",
+   "resolved": "SetWindowLongW"
+  },
+  {
+   "symbol": "IsMenu",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "IsMenu",
+   "resolved": "IsMenu"
+  },
+  {
+   "symbol": "GetMenu",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetMenu",
+   "resolved": "GetMenu"
+  },
+  {
+   "symbol": "UnregisterTouchWindow",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "UnregisterTouchWindow",
+   "resolved": "UnregisterTouchWindow"
+  },
+  {
+   "symbol": "RegisterTouchWindow",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "RegisterTouchWindow",
+   "resolved": "RegisterTouchWindow"
+  },
+  {
+   "symbol": "GetCursorPos",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetCursorPos",
+   "resolved": "GetCursorPos"
+  },
+  {
+   "symbol": "OffsetRect",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "OffsetRect",
+   "resolved": "OffsetRect"
+  },
+  {
+   "symbol": "RegisterClipboardFormatW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "RegisterClipboardFormatW",
+   "resolved": "RegisterClipboardFormatW"
+  },
+  {
+   "symbol": "IsClipboardFormatAvailable",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "IsClipboardFormatAvailable",
+   "resolved": "IsClipboardFormatAvailable"
+  },
+  {
+   "symbol": "PostQuitMessage",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "PostQuitMessage",
+   "resolved": "PostQuitMessage"
+  },
+  {
+   "symbol": "SetGestureConfig",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "SetGestureConfig",
+   "resolved": "SetGestureConfig"
+  },
+  {
+   "symbol": "PostMessageW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "PostMessageW",
+   "resolved": "PostMessageW"
+  },
+  {
+   "symbol": "PeekMessageW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "PeekMessageW",
+   "resolved": "PeekMessageW"
+  },
+  {
+   "symbol": "SetWindowTextW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "SetWindowTextW",
+   "resolved": "SetWindowTextW"
+  },
+  {
+   "symbol": "ReleaseCapture",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "ReleaseCapture",
+   "resolved": "ReleaseCapture"
+  },
+  {
+   "symbol": "NotifyWinEvent",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "NotifyWinEvent",
+   "resolved": "NotifyWinEvent"
+  },
+  {
+   "symbol": "GetKeyState",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetKeyState",
+   "resolved": "GetKeyState"
+  },
+  {
+   "symbol": "MessageBoxW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "MessageBoxW",
+   "resolved": "MessageBoxW"
+  },
+  {
+   "symbol": "MessageBeep",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "MessageBeep",
+   "resolved": "MessageBeep"
+  },
+  {
+   "symbol": "SetRect",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "SetRect",
+   "resolved": "SetRect"
+  },
+  {
+   "symbol": "EnableWindow",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "EnableWindow",
+   "resolved": "EnableWindow"
+  },
+  {
+   "symbol": "UpdateWindow",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "UpdateWindow",
+   "resolved": "UpdateWindow"
+  },
+  {
+   "symbol": "IsWindow",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "IsWindow",
+   "resolved": "IsWindow"
+  },
+  {
+   "symbol": "InvalidateRect",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "InvalidateRect",
+   "resolved": "InvalidateRect"
+  },
+  {
+   "symbol": "GetSystemMetrics",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetSystemMetrics",
+   "resolved": "GetSystemMetrics"
+  },
+  {
+   "symbol": "GetWindowRect",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetWindowRect",
+   "resolved": "GetWindowRect"
+  },
+  {
+   "symbol": "GetClientRect",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetClientRect",
+   "resolved": "GetClientRect"
+  },
+  {
+   "symbol": "GetSysColor",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetSysColor",
+   "resolved": "GetSysColor"
+  },
+  {
+   "symbol": "DestroyIcon",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "DestroyIcon",
+   "resolved": "DestroyIcon"
+  },
+  {
+   "symbol": "SendMessageW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "SendMessageW",
+   "resolved": "SendMessageW"
+  },
+  {
+   "symbol": "RegisterWindowMessageW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "RegisterWindowMessageW",
+   "resolved": "RegisterWindowMessageW"
+  },
+  {
+   "symbol": "GetDlgItem",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetDlgItem",
+   "resolved": "GetDlgItem"
+  },
+  {
+   "symbol": "CloseTouchInputHandle",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "CloseTouchInputHandle",
+   "resolved": "CloseTouchInputHandle"
+  },
+  {
+   "symbol": "CheckDlgButton",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "CheckDlgButton",
+   "resolved": "CheckDlgButton"
+  },
+  {
+   "symbol": "GetWindowDC",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetWindowDC",
+   "resolved": "GetWindowDC"
+  },
+  {
+   "symbol": "EnableScrollBar",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "EnableScrollBar",
+   "resolved": "EnableScrollBar"
+  },
+  {
+   "symbol": "GetUpdateRect",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetUpdateRect",
+   "resolved": "GetUpdateRect"
+  },
+  {
+   "symbol": "ValidateRect",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "ValidateRect",
+   "resolved": "ValidateRect"
+  },
+  {
+   "symbol": "CheckMenuItem",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "CheckMenuItem",
+   "resolved": "CheckMenuItem"
+  },
+  {
+   "symbol": "RedrawWindow",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "RedrawWindow",
+   "resolved": "RedrawWindow"
+  },
+  {
+   "symbol": "LoadMenuW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "LoadMenuW",
+   "resolved": "LoadMenuW"
+  },
+  {
+   "symbol": "GetSubMenu",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetSubMenu",
+   "resolved": "GetSubMenu"
+  },
+  {
+   "symbol": "GetCaretPos",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "GetCaretPos",
+   "resolved": "GetCaretPos"
+  },
+  {
+   "symbol": "SetClassLongPtrW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "SetClassLongPtrW",
+   "resolved": "SetClassLongPtrW"
+  },
+  {
+   "symbol": "LoadStringW",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "LoadStringW",
+   "resolved": "LoadStringW"
+  },
+  {
+   "symbol": "IsWindowVisible",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "IsWindowVisible",
+   "resolved": "IsWindowVisible"
+  },
+  {
+   "symbol": "SendInput",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "SendInput",
+   "resolved": "SendInput"
+  },
+  {
+   "symbol": "SetCursorPos",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "SetCursorPos",
+   "resolved": "SetCursorPos"
+  },
+  {
+   "symbol": "ShowCursor",
+   "dll": "USER32.dll",
+   "by": "name",
+   "value": "ShowCursor",
+   "resolved": "ShowCursor"
+  },
+  {
+   "symbol": "GetRuntimeClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3889,
+   "resolved": "GetRuntimeClass"
+  },
+  {
+   "symbol": "~CStatic",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1035,
+   "resolved": "~CStatic"
+  },
+  {
+   "symbol": "GetRuntimeClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3894,
+   "resolved": "GetRuntimeClass"
+  },
+  {
+   "symbol": "~CToolTipCtrl",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1055,
+   "resolved": "~CToolTipCtrl"
+  },
+  {
+   "symbol": "CToolTipCtrl",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 650,
+   "resolved": "CToolTipCtrl"
+  },
+  {
+   "symbol": "#1931",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1931,
+   "resolved": null
+  },
+  {
+   "symbol": "CStatusBar",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 613,
+   "resolved": "CStatusBar"
+  },
+  {
+   "symbol": "Create",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2133,
+   "resolved": "Create"
+  },
+  {
+   "symbol": "SetIndicators",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6379,
+   "resolved": "SetIndicators"
+  },
+  {
+   "symbol": "GetPaneStyle",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3639,
+   "resolved": "GetPaneStyle"
+  },
+  {
+   "symbol": "~CStatusBar",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1036,
+   "resolved": "~CStatusBar"
+  },
+  {
+   "symbol": "CalcInsideRect",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1726,
+   "resolved": "CalcInsideRect"
+  },
+  {
+   "symbol": "#4589",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4589,
+   "resolved": null
+  },
+  {
+   "symbol": "~CSliderCtrl",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1029,
+   "resolved": "~CSliderCtrl"
+  },
+  {
+   "symbol": "Create",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2132,
+   "resolved": "Create"
+  },
+  {
+   "symbol": "Create",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2129,
+   "resolved": "Create"
+  },
+  {
+   "symbol": "Create",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2138,
+   "resolved": "Create"
+  },
+  {
+   "symbol": "AddTool",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1387,
+   "resolved": "AddTool"
+  },
+  {
+   "symbol": "ModifyStyle",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4609,
+   "resolved": "ModifyStyle"
+  },
+  {
+   "symbol": "PreTranslateInput",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5700,
+   "resolved": "PreTranslateInput"
+  },
+  {
+   "symbol": "OnDestroy",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4860,
+   "resolved": "OnDestroy"
+  },
+  {
+   "symbol": "SetAt",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6216,
+   "resolved": "SetAt"
+  },
+  {
+   "symbol": "OnChildNotify",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4741,
+   "resolved": "OnChildNotify"
+  },
+  {
+   "symbol": "GetRuntimeClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3743,
+   "resolved": "GetRuntimeClass"
+  },
+  {
+   "symbol": "~CButton",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 822,
+   "resolved": "~CButton"
+  },
+  {
+   "symbol": "CImageList",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 408,
+   "resolved": "CImageList"
+  },
+  {
+   "symbol": "~CImageList",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 904,
+   "resolved": "~CImageList"
+  },
+  {
+   "symbol": "Create",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2105,
+   "resolved": "Create"
+  },
+  {
+   "symbol": "Create",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2087,
+   "resolved": "Create"
+  },
+  {
+   "symbol": "CCmdTarget",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 311,
+   "resolved": "CCmdTarget"
+  },
+  {
+   "symbol": "~CCmdTarget",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 827,
+   "resolved": "~CCmdTarget"
+  },
+  {
+   "symbol": "InternalRelease",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4295,
+   "resolved": "InternalRelease"
+  },
+  {
+   "symbol": "InternalQueryInterface",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4294,
+   "resolved": "InternalQueryInterface"
+  },
+  {
+   "symbol": "CCmdUI",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 312,
+   "resolved": "CCmdUI"
+  },
+  {
+   "symbol": "#1859",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1859,
+   "resolved": null
+  },
+  {
+   "symbol": "#1945",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1945,
+   "resolved": null
+  },
+  {
+   "symbol": "#4554",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4554,
+   "resolved": null
+  },
+  {
+   "symbol": "CControlBar",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 321,
+   "resolved": "CControlBar"
+  },
+  {
+   "symbol": "~CControlBar",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 837,
+   "resolved": "~CControlBar"
+  },
+  {
+   "symbol": "CalcFixedLayout",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1719,
+   "resolved": "CalcFixedLayout"
+  },
+  {
+   "symbol": "_GetBaseClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3748,
+   "resolved": "_GetBaseClass"
+  },
+  {
+   "symbol": "_GetBaseClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3753,
+   "resolved": "_GetBaseClass"
+  },
+  {
+   "symbol": "OnSend",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4705,
+   "resolved": "OnSend"
+  },
+  {
+   "symbol": "Right",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6050,
+   "resolved": "Right"
+  },
+  {
+   "symbol": "AfxWinMain",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1584,
+   "resolved": "AfxWinMain"
+  },
+  {
+   "symbol": "PreCreateWindow",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5670,
+   "resolved": "PreCreateWindow"
+  },
+  {
+   "symbol": "Serialize",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6162,
+   "resolved": "Serialize"
+  },
+  {
+   "symbol": "GetRuntimeClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3744,
+   "resolved": "GetRuntimeClass"
+  },
+  {
+   "symbol": "InsertAt",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4238,
+   "resolved": "InsertAt"
+  },
+  {
+   "symbol": "AddHead",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1353,
+   "resolved": "AddHead"
+  },
+  {
+   "symbol": "InsertAfter",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4234,
+   "resolved": "InsertAfter"
+  },
+  {
+   "symbol": "FindIndex",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2793,
+   "resolved": "FindIndex"
+  },
+  {
+   "symbol": "SetSize",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6540,
+   "resolved": "SetSize"
+  },
+  {
+   "symbol": "~CByteArray",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 823,
+   "resolved": "~CByteArray"
+  },
+  {
+   "symbol": "CByteArray",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 307,
+   "resolved": "CByteArray"
+  },
+  {
+   "symbol": "OnEraseBkgnd",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4952,
+   "resolved": "OnEraseBkgnd"
+  },
+  {
+   "symbol": "Left",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4436,
+   "resolved": "Left"
+  },
+  {
+   "symbol": "TrackPopupMenu",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6691,
+   "resolved": "TrackPopupMenu"
+  },
+  {
+   "symbol": "Attach",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1650,
+   "resolved": "Attach"
+  },
+  {
+   "symbol": "DestroyMenu",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2449,
+   "resolved": "DestroyMenu"
+  },
+  {
+   "symbol": "GetRuntimeClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3820,
+   "resolved": "GetRuntimeClass"
+  },
+  {
+   "symbol": "OnSend",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2595,
+   "resolved": "OnSend"
+  },
+  {
+   "symbol": "OnSend",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4544,
+   "resolved": "OnSend"
+  },
+  {
+   "symbol": "CreatePointFont",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2258,
+   "resolved": "CreatePointFont"
+  },
+  {
+   "symbol": "#6817",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6817,
+   "resolved": null
+  },
+  {
+   "symbol": "ModifyStyleEx",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4612,
+   "resolved": "ModifyStyleEx"
+  },
+  {
+   "symbol": "FreeData",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6887,
+   "resolved": "FreeData"
+  },
+  {
+   "symbol": "operator_new",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6886,
+   "resolved": "operator_new"
+  },
+  {
+   "symbol": "CString",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 620,
+   "resolved": "CString"
+  },
+  {
+   "symbol": "~CString",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1040,
+   "resolved": "~CString"
+  },
+  {
+   "symbol": "CODBCFieldInfo",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 626,
+   "resolved": "CODBCFieldInfo"
+  },
+  {
+   "symbol": "CPaintDC",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 525,
+   "resolved": "CPaintDC"
+  },
+  {
+   "symbol": "~CPaintDC",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 984,
+   "resolved": "~CPaintDC"
+  },
+  {
+   "symbol": "GetPaneInfo",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3638,
+   "resolved": "GetPaneInfo"
+  },
+  {
+   "symbol": "SetPaneInfo",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6455,
+   "resolved": "SetPaneInfo"
+  },
+  {
+   "symbol": "SetPaneText",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6457,
+   "resolved": "SetPaneText"
+  },
+  {
+   "symbol": "AFX_EXCEPTION_LINK",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 286,
+   "resolved": "AFX_EXCEPTION_LINK"
+  },
+  {
+   "symbol": "AfxTryCleanup",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1574,
+   "resolved": "AfxTryCleanup"
+  },
+  {
+   "symbol": "?LoadStringW@CString@@QEAAHI@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4473,
+   "resolved": "?LoadStringW@CString@@QEAAHI@Z"
+  },
+  {
+   "symbol": "Empty",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2629,
+   "resolved": "Empty"
+  },
+  {
+   "symbol": "CString",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 624,
+   "resolved": "CString"
+  },
+  {
+   "symbol": "?ScreenToClient@CWnd@@QEBAXPEAUtagRECT@@@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6102,
+   "resolved": "?ScreenToClient@CWnd@@QEBAXPEAUtagRECT@@@Z"
+  },
+  {
+   "symbol": "?MoveWindow@CWnd@@QEAAXHHHHH@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4623,
+   "resolved": "?MoveWindow@CWnd@@QEAAXHHHHH@Z"
+  },
+  {
+   "symbol": "OnSysColorChange",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5467,
+   "resolved": "OnSysColorChange"
+  },
+  {
+   "symbol": "?ShowWindow@CWnd@@QEAAHH@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6632,
+   "resolved": "?ShowWindow@CWnd@@QEAAHH@Z"
+  },
+  {
+   "symbol": "OnCmdMsg",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4770,
+   "resolved": "OnCmdMsg"
+  },
+  {
+   "symbol": "OnFinalRelease",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4988,
+   "resolved": "OnFinalRelease"
+  },
+  {
+   "symbol": "CheckAutoCenter",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4371,
+   "resolved": "CheckAutoCenter"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3164,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4077,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4083,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "GetTypeLib",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4082,
+   "resolved": "GetTypeLib"
+  },
+  {
+   "symbol": "GetCommandMap",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3046,
+   "resolved": "GetCommandMap"
+  },
+  {
+   "symbol": "GetDispatchMap",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3166,
+   "resolved": "GetDispatchMap"
+  },
+  {
+   "symbol": "_GetBaseConnectionMap",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3052,
+   "resolved": "_GetBaseConnectionMap"
+  },
+  {
+   "symbol": "_GetBaseInterfaceMap",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3366,
+   "resolved": "_GetBaseInterfaceMap"
+  },
+  {
+   "symbol": "_GetBaseEventSinkMap",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3231,
+   "resolved": "_GetBaseEventSinkMap"
+  },
+  {
+   "symbol": "CheckAutoCenter",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4815,
+   "resolved": "CheckAutoCenter"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3362,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3243,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3049,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "OnSend",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5699,
+   "resolved": "OnSend"
+  },
+  {
+   "symbol": "Create",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2140,
+   "resolved": "Create"
+  },
+  {
+   "symbol": "?DestroyWindow@CControlBar@@UEAAHXZ",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2455,
+   "resolved": "?DestroyWindow@CControlBar@@UEAAHXZ"
+  },
+  {
+   "symbol": "PreCreateWindow",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5680,
+   "resolved": "PreCreateWindow"
+  },
+  {
+   "symbol": "CalcWindowRect",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1736,
+   "resolved": "CalcWindowRect"
+  },
+  {
+   "symbol": "OnToolHitTest",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5484,
+   "resolved": "OnToolHitTest"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3933,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "WinHelpW",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6814,
+   "resolved": "WinHelpW"
+  },
+  {
+   "symbol": "ContinueModal",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2060,
+   "resolved": "ContinueModal"
+  },
+  {
+   "symbol": "EndModalLoop",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2670,
+   "resolved": "EndModalLoop"
+  },
+  {
+   "symbol": "OnCommand",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4789,
+   "resolved": "OnCommand"
+  },
+  {
+   "symbol": "OnNotify",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5229,
+   "resolved": "OnNotify"
+  },
+  {
+   "symbol": "GetSuperWndProcAddr",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4017,
+   "resolved": "GetSuperWndProcAddr"
+  },
+  {
+   "symbol": "PreTranslateMessage",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5701,
+   "resolved": "PreTranslateMessage"
+  },
+  {
+   "symbol": "OnAmbientProperty",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4694,
+   "resolved": "OnAmbientProperty"
+  },
+  {
+   "symbol": "WindowProc",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6806,
+   "resolved": "WindowProc"
+  },
+  {
+   "symbol": "OnWndMsg",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5586,
+   "resolved": "OnWndMsg"
+  },
+  {
+   "symbol": "DefWindowProcW",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2399,
+   "resolved": "DefWindowProcW"
+  },
+  {
+   "symbol": "PostNcDestroy",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5656,
+   "resolved": "PostNcDestroy"
+  },
+  {
+   "symbol": "OnChildNotify",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4749,
+   "resolved": "OnChildNotify"
+  },
+  {
+   "symbol": "CheckAutoCenter",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1778,
+   "resolved": "CheckAutoCenter"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4365,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6440,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "CalcFixedLayout",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1723,
+   "resolved": "CalcFixedLayout"
+  },
+  {
+   "symbol": "CalcDynamicLayout",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1716,
+   "resolved": "CalcDynamicLayout"
+  },
+  {
+   "symbol": "OnUpdateCmdUI",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5506,
+   "resolved": "OnUpdateCmdUI"
+  },
+  {
+   "symbol": "DelayShow",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2404,
+   "resolved": "DelayShow"
+  },
+  {
+   "symbol": "IsVisible",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4422,
+   "resolved": "IsVisible"
+  },
+  {
+   "symbol": "RecalcDelayShow",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5838,
+   "resolved": "RecalcDelayShow"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4345,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "OnBarStyleChange",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4706,
+   "resolved": "OnBarStyleChange"
+  },
+  {
+   "symbol": "DoPaint",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2535,
+   "resolved": "DoPaint"
+  },
+  {
+   "symbol": "SetStatusText",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6556,
+   "resolved": "SetStatusText"
+  },
+  {
+   "symbol": "OnSend",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2596,
+   "resolved": "OnSend"
+  },
+  {
+   "symbol": "Delete",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2408,
+   "resolved": "Delete"
+  },
+  {
+   "symbol": "DeleteObject",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2427,
+   "resolved": "DeleteObject"
+  },
+  {
+   "symbol": "_GetBaseClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3830,
+   "resolved": "_GetBaseClass"
+  },
+  {
+   "symbol": "_GetBaseClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3790,
+   "resolved": "_GetBaseClass"
+  },
+  {
+   "symbol": "GetRuntimeClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3740,
+   "resolved": "GetRuntimeClass"
+  },
+  {
+   "symbol": "#1869",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1869,
+   "resolved": null
+  },
+  {
+   "symbol": "CObList",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 445,
+   "resolved": "CObList"
+  },
+  {
+   "symbol": "~CObList",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 940,
+   "resolved": "~CObList"
+  },
+  {
+   "symbol": "Find",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2779,
+   "resolved": "Find"
+  },
+  {
+   "symbol": "AddTail",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1379,
+   "resolved": "AddTail"
+  },
+  {
+   "symbol": "AfxThrowInvalidArgException",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6880,
+   "resolved": "AfxThrowInvalidArgException"
+  },
+  {
+   "symbol": "AfxIsValidString",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1483,
+   "resolved": "AfxIsValidString"
+  },
+  {
+   "symbol": "RemoveAt",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5933,
+   "resolved": "RemoveAt"
+  },
+  {
+   "symbol": "AfxGetModuleState",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1463,
+   "resolved": "AfxGetModuleState"
+  },
+  {
+   "symbol": "CFile",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 371,
+   "resolved": "CFile"
+  },
+  {
+   "symbol": "~CFile",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 877,
+   "resolved": "~CFile"
+  },
+  {
+   "symbol": "operator=",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1126,
+   "resolved": "operator="
+  },
+  {
+   "symbol": "ReportError",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5986,
+   "resolved": "ReportError"
+  },
+  {
+   "symbol": "GetErrorMessage",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3222,
+   "resolved": "GetErrorMessage"
+  },
+  {
+   "symbol": "GetRuntimeClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3780,
+   "resolved": "GetRuntimeClass"
+  },
+  {
+   "symbol": "CException",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 367,
+   "resolved": "CException"
+  },
+  {
+   "symbol": "Open",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5602,
+   "resolved": "Open"
+  },
+  {
+   "symbol": "UpdateAllViews",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6762,
+   "resolved": "UpdateAllViews"
+  },
+  {
+   "symbol": "CDC",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 336,
+   "resolved": "CDC"
+  },
+  {
+   "symbol": "~CDC",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 851,
+   "resolved": "~CDC"
+  },
+  {
+   "symbol": "Attach",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1646,
+   "resolved": "Attach"
+  },
+  {
+   "symbol": "Attach",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1647,
+   "resolved": "Attach"
+  },
+  {
+   "symbol": "SelectGdiObject",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6127,
+   "resolved": "SelectGdiObject"
+  },
+  {
+   "symbol": "Detach",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2461,
+   "resolved": "Detach"
+  },
+  {
+   "symbol": "SelectPalette",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6135,
+   "resolved": "SelectPalette"
+  },
+  {
+   "symbol": "DeleteDC",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2420,
+   "resolved": "DeleteDC"
+  },
+  {
+   "symbol": "BeginWaitCursor",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1677,
+   "resolved": "BeginWaitCursor"
+  },
+  {
+   "symbol": "EndWaitCursor",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2676,
+   "resolved": "EndWaitCursor"
+  },
+  {
+   "symbol": "AfxGetThread",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1471,
+   "resolved": "AfxGetThread"
+  },
+  {
+   "symbol": "MessageBoxW",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4548,
+   "resolved": "MessageBoxW"
+  },
+  {
+   "symbol": "AfxThrowOleException",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1566,
+   "resolved": "AfxThrowOleException"
+  },
+  {
+   "symbol": "ReverseFind",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6021,
+   "resolved": "ReverseFind"
+  },
+  {
+   "symbol": "operator=",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1122,
+   "resolved": "operator="
+  },
+  {
+   "symbol": "Mid",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4602,
+   "resolved": "Mid"
+  },
+  {
+   "symbol": "Format",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2846,
+   "resolved": "Format"
+  },
+  {
+   "symbol": "AfxDynamicDownCast",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1428,
+   "resolved": "AfxDynamicDownCast"
+  },
+  {
+   "symbol": "#1838",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1838,
+   "resolved": null
+  },
+  {
+   "symbol": "GetActiveView",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2925,
+   "resolved": "GetActiveView"
+  },
+  {
+   "symbol": "AfxThrowLastCleanup",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1561,
+   "resolved": "AfxThrowLastCleanup"
+  },
+  {
+   "symbol": "AfxDlgProc",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1425,
+   "resolved": "AfxDlgProc"
+  },
+  {
+   "symbol": "CColorDialog",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 314,
+   "resolved": "CColorDialog"
+  },
+  {
+   "symbol": "DoModal",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2516,
+   "resolved": "DoModal"
+  },
+  {
+   "symbol": "~CDialog",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 852,
+   "resolved": "~CDialog"
+  },
+  {
+   "symbol": "GetRuntimeClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3742,
+   "resolved": "GetRuntimeClass"
+  },
+  {
+   "symbol": "RemoveHead",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5949,
+   "resolved": "RemoveHead"
+  },
+  {
+   "symbol": "CDialog",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 337,
+   "resolved": "CDialog"
+  },
+  {
+   "symbol": "DDX_Text",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2379,
+   "resolved": "DDX_Text"
+  },
+  {
+   "symbol": "DDV_MinMaxLong",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2319,
+   "resolved": "DDV_MinMaxLong"
+  },
+  {
+   "symbol": "DDX_Text",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2381,
+   "resolved": "DDX_Text"
+  },
+  {
+   "symbol": "DDV_MinMaxDouble",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2315,
+   "resolved": "DDV_MinMaxDouble"
+  },
+  {
+   "symbol": "DDX_Text",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2384,
+   "resolved": "DDX_Text"
+  },
+  {
+   "symbol": "DDV_MaxChars",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2311,
+   "resolved": "DDV_MaxChars"
+  },
+  {
+   "symbol": "Find",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2781,
+   "resolved": "Find"
+  },
+  {
+   "symbol": "GetBuffer",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2975,
+   "resolved": "GetBuffer"
+  },
+  {
+   "symbol": "GetBufferSetLength",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2979,
+   "resolved": "GetBufferSetLength"
+  },
+  {
+   "symbol": "ReleaseBuffer",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5887,
+   "resolved": "ReleaseBuffer"
+  },
+  {
+   "symbol": "#4557",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4557,
+   "resolved": null
+  },
+  {
+   "symbol": "?GetDlgItem@CWnd@@QEBAPEAV1@H@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3177,
+   "resolved": "?GetDlgItem@CWnd@@QEBAPEAV1@H@Z"
+  },
+  {
+   "symbol": "?SetWindowTextW@CWnd@@QEAAXPEBG@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6614,
+   "resolved": "?SetWindowTextW@CWnd@@QEAAXPEBG@Z"
+  },
+  {
+   "symbol": "OnInitDialog",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5077,
+   "resolved": "OnInitDialog"
+  },
+  {
+   "symbol": "CheckRadioButton",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1787,
+   "resolved": "CheckRadioButton"
+  },
+  {
+   "symbol": "OnOK",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5245,
+   "resolved": "OnOK"
+  },
+  {
+   "symbol": "GetCheckedRadioButton",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3003,
+   "resolved": "GetCheckedRadioButton"
+  },
+  {
+   "symbol": "UpdateData",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6767,
+   "resolved": "UpdateData"
+  },
+  {
+   "symbol": "DDV_MinMaxLong",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2318,
+   "resolved": "DDV_MinMaxLong"
+  },
+  {
+   "symbol": "DDX_Text",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2376,
+   "resolved": "DDX_Text"
+  },
+  {
+   "symbol": "IsDlgButtonChecked",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4344,
+   "resolved": "IsDlgButtonChecked"
+  },
+  {
+   "symbol": "GetDlgItemInt",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3180,
+   "resolved": "GetDlgItemInt"
+  },
+  {
+   "symbol": "CheckDlgButton",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1781,
+   "resolved": "CheckDlgButton"
+  },
+  {
+   "symbol": "_GetBaseClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3761,
+   "resolved": "_GetBaseClass"
+  },
+  {
+   "symbol": "OnCmdMsg",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4771,
+   "resolved": "OnCmdMsg"
+  },
+  {
+   "symbol": "?DestroyWindow@CWnd@@UEAAHXZ",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2457,
+   "resolved": "?DestroyWindow@CWnd@@UEAAHXZ"
+  },
+  {
+   "symbol": "PreCreateWindow",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5683,
+   "resolved": "PreCreateWindow"
+  },
+  {
+   "symbol": "PreTranslateMessage",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5702,
+   "resolved": "PreTranslateMessage"
+  },
+  {
+   "symbol": "WindowProc",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6812,
+   "resolved": "WindowProc"
+  },
+  {
+   "symbol": "OnSend",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5663,
+   "resolved": "OnSend"
+  },
+  {
+   "symbol": "OnChildNotify",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4752,
+   "resolved": "OnChildNotify"
+  },
+  {
+   "symbol": "CheckAutoCenter",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1777,
+   "resolved": "CheckAutoCenter"
+  },
+  {
+   "symbol": "SetOccDialogInfo",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6437,
+   "resolved": "SetOccDialogInfo"
+  },
+  {
+   "symbol": "DoModal",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2517,
+   "resolved": "DoModal"
+  },
+  {
+   "symbol": "OnSend",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5406,
+   "resolved": "OnSend"
+  },
+  {
+   "symbol": "OnCancel",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4721,
+   "resolved": "OnCancel"
+  },
+  {
+   "symbol": "OnSend",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5687,
+   "resolved": "OnSend"
+  },
+  {
+   "symbol": "RestoreWaitCursor",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6018,
+   "resolved": "RestoreWaitCursor"
+  },
+  {
+   "symbol": "PumpMessage",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5730,
+   "resolved": "PumpMessage"
+  },
+  {
+   "symbol": "FormatMessageW",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2857,
+   "resolved": "FormatMessageW"
+  },
+  {
+   "symbol": "PreTranslateMessage",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5712,
+   "resolved": "PreTranslateMessage"
+  },
+  {
+   "symbol": "_GetBaseMessageMap",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3535,
+   "resolved": "_GetBaseMessageMap"
+  },
+  {
+   "symbol": "GetRuntimeClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3867,
+   "resolved": "GetRuntimeClass"
+  },
+  {
+   "symbol": "~CWnd",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1067,
+   "resolved": "~CWnd"
+  },
+  {
+   "symbol": "CWnd",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 665,
+   "resolved": "CWnd"
+  },
+  {
+   "symbol": "~CProgressCtrl",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 996,
+   "resolved": "~CProgressCtrl"
+  },
+  {
+   "symbol": "GetItemRect",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3408,
+   "resolved": "GetItemRect"
+  },
+  {
+   "symbol": "Create",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2122,
+   "resolved": "Create"
+  },
+  {
+   "symbol": "FromHandle",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2898,
+   "resolved": "FromHandle"
+  },
+  {
+   "symbol": "GetRuntimeClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3879,
+   "resolved": "GetRuntimeClass"
+  },
+  {
+   "symbol": "FromHandle",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2900,
+   "resolved": "FromHandle"
+  },
+  {
+   "symbol": "?SetStretchBltMode@CDC@@QEAAHH@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6559,
+   "resolved": "?SetStretchBltMode@CDC@@QEAAHH@Z"
+  },
+  {
+   "symbol": "?SetBkColor@CDC@@UEAAKK@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6238,
+   "resolved": "?SetBkColor@CDC@@UEAAKK@Z"
+  },
+  {
+   "symbol": "Detach",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2463,
+   "resolved": "Detach"
+  },
+  {
+   "symbol": "GetWindowTextLengthW",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4127,
+   "resolved": "GetWindowTextLengthW"
+  },
+  {
+   "symbol": "GetRuntimeClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3861,
+   "resolved": "GetRuntimeClass"
+  },
+  {
+   "symbol": "CopyToClipboard",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2084,
+   "resolved": "CopyToClipboard"
+  },
+  {
+   "symbol": "IsKindOf",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4375,
+   "resolved": "IsKindOf"
+  },
+  {
+   "symbol": "CClientDC",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 310,
+   "resolved": "CClientDC"
+  },
+  {
+   "symbol": "~CClientDC",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 826,
+   "resolved": "~CClientDC"
+  },
+  {
+   "symbol": "NotifyAllItems",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4650,
+   "resolved": "NotifyAllItems"
+  },
+  {
+   "symbol": "CWindowDC",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 660,
+   "resolved": "CWindowDC"
+  },
+  {
+   "symbol": "~CWindowDC",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1064,
+   "resolved": "~CWindowDC"
+  },
+  {
+   "symbol": "FromHandle",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2906,
+   "resolved": "FromHandle"
+  },
+  {
+   "symbol": "?SelectObject@CDC@@UEAAPEAVCFont@@PEAV2@@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6130,
+   "resolved": "?SelectObject@CDC@@UEAAPEAVCFont@@PEAV2@@Z"
+  },
+  {
+   "symbol": "?SelectObject@CDC@@UEAAPEAVCFont@@PEAV2@@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6131,
+   "resolved": "?SelectObject@CDC@@UEAAPEAVCFont@@PEAV2@@Z"
+  },
+  {
+   "symbol": "CBrush",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 303,
+   "resolved": "CBrush"
+  },
+  {
+   "symbol": "SelectClipRgn",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6123,
+   "resolved": "SelectClipRgn"
+  },
+  {
+   "symbol": "SetWindowOrg",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6609,
+   "resolved": "SetWindowOrg"
+  },
+  {
+   "symbol": "?IntersectClipRect@CDC@@QEAAHPEBUtagRECT@@@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4297,
+   "resolved": "?IntersectClipRect@CDC@@QEAAHPEBUtagRECT@@@Z"
+  },
+  {
+   "symbol": "SelectStockObject",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6138,
+   "resolved": "SelectStockObject"
+  },
+  {
+   "symbol": "SetROP2",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6511,
+   "resolved": "SetROP2"
+  },
+  {
+   "symbol": "#1950",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1950,
+   "resolved": null
+  },
+  {
+   "symbol": "#4599",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4599,
+   "resolved": null
+  },
+  {
+   "symbol": "AfxRegisterWndClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1537,
+   "resolved": "AfxRegisterWndClass"
+  },
+  {
+   "symbol": "Default",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2393,
+   "resolved": "Default"
+  },
+  {
+   "symbol": "?SetTextColor@CDC@@UEAAKK@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6577,
+   "resolved": "?SetTextColor@CDC@@UEAAKK@Z"
+  },
+  {
+   "symbol": "InflateRect",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4187,
+   "resolved": "InflateRect"
+  },
+  {
+   "symbol": "GetStyle",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4014,
+   "resolved": "GetStyle"
+  },
+  {
+   "symbol": "?SetScrollInfo@CWnd@@QEAAHHPEAUtagSCROLLINFO@@H@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6520,
+   "resolved": "?SetScrollInfo@CWnd@@QEAAHHPEAUtagSCROLLINFO@@H@Z"
+  },
+  {
+   "symbol": "?GetScrollInfo@CWnd@@QEAAHHPEAUtagSCROLLINFO@@I@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3936,
+   "resolved": "?GetScrollInfo@CWnd@@QEAAHHPEAUtagSCROLLINFO@@I@Z"
+  },
+  {
+   "symbol": "?SetFocus@CWnd@@QEAAPEAV1@XZ",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6351,
+   "resolved": "?SetFocus@CWnd@@QEAAPEAV1@XZ"
+  },
+  {
+   "symbol": "GetCurrentMessage",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3099,
+   "resolved": "GetCurrentMessage"
+  },
+  {
+   "symbol": "GetParentFrame",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3647,
+   "resolved": "GetParentFrame"
+  },
+  {
+   "symbol": "AfxFindResourceHandle",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1441,
+   "resolved": "AfxFindResourceHandle"
+  },
+  {
+   "symbol": "DeflateRect",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2394,
+   "resolved": "DeflateRect"
+  },
+  {
+   "symbol": "GetLength",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3440,
+   "resolved": "GetLength"
+  },
+  {
+   "symbol": "Read",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5807,
+   "resolved": "Read"
+  },
+  {
+   "symbol": "Close",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1977,
+   "resolved": "Close"
+  },
+  {
+   "symbol": "#4565",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4565,
+   "resolved": null
+  },
+  {
+   "symbol": "CFrameWnd",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 387,
+   "resolved": "CFrameWnd"
+  },
+  {
+   "symbol": "~CFrameWnd",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 890,
+   "resolved": "~CFrameWnd"
+  },
+  {
+   "symbol": "Create",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2100,
+   "resolved": "Create"
+  },
+  {
+   "symbol": "FromHandle",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2903,
+   "resolved": "FromHandle"
+  },
+  {
+   "symbol": "OnCreate",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4806,
+   "resolved": "OnCreate"
+  },
+  {
+   "symbol": "OnCommand",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4784,
+   "resolved": "OnCommand"
+  },
+  {
+   "symbol": "OnSysCommand",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5468,
+   "resolved": "OnSysCommand"
+  },
+  {
+   "symbol": "OnNcActivate",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5175,
+   "resolved": "OnNcActivate"
+  },
+  {
+   "symbol": "OnCmdMsg",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4774,
+   "resolved": "OnCmdMsg"
+  },
+  {
+   "symbol": "PreCreateWindow",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5674,
+   "resolved": "PreCreateWindow"
+  },
+  {
+   "symbol": "BeginModalState",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1674,
+   "resolved": "BeginModalState"
+  },
+  {
+   "symbol": "EndModalState",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2671,
+   "resolved": "EndModalState"
+  },
+  {
+   "symbol": "PreTranslateMessage",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5704,
+   "resolved": "PreTranslateMessage"
+  },
+  {
+   "symbol": "PostNcDestroy",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5659,
+   "resolved": "PostNcDestroy"
+  },
+  {
+   "symbol": "CheckAutoCenter",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4364,
+   "resolved": "CheckAutoCenter"
+  },
+  {
+   "symbol": "LoadFrame",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4461,
+   "resolved": "LoadFrame"
+  },
+  {
+   "symbol": "GetActiveDocument",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2919,
+   "resolved": "GetActiveDocument"
+  },
+  {
+   "symbol": "GetEditCtrl",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2920,
+   "resolved": "GetEditCtrl"
+  },
+  {
+   "symbol": "GetMessageString",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3536,
+   "resolved": "GetMessageString"
+  },
+  {
+   "symbol": "RecalcLayout",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5839,
+   "resolved": "RecalcLayout"
+  },
+  {
+   "symbol": "ActivateFrame",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1316,
+   "resolved": "ActivateFrame"
+  },
+  {
+   "symbol": "OnSetPreviewMode",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5420,
+   "resolved": "OnSetPreviewMode"
+  },
+  {
+   "symbol": "GetMessageBar",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3481,
+   "resolved": "GetMessageBar"
+  },
+  {
+   "symbol": "NegotiateBorderSpace",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4633,
+   "resolved": "NegotiateBorderSpace"
+  },
+  {
+   "symbol": "OnCreateClient",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4817,
+   "resolved": "OnCreateClient"
+  },
+  {
+   "symbol": "OnUpdateFrameTitle",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5524,
+   "resolved": "OnUpdateFrameTitle"
+  },
+  {
+   "symbol": "OnUpdateFrameMenu",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5521,
+   "resolved": "OnUpdateFrameMenu"
+  },
+  {
+   "symbol": "GetDefaultAccelerator",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3141,
+   "resolved": "GetDefaultAccelerator"
+  },
+  {
+   "symbol": "DelayUpdateFrameMenu",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2405,
+   "resolved": "DelayUpdateFrameMenu"
+  },
+  {
+   "symbol": "ExitHelpMode",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2750,
+   "resolved": "ExitHelpMode"
+  },
+  {
+   "symbol": "_GetBaseClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3920,
+   "resolved": "_GetBaseClass"
+  },
+  {
+   "symbol": "#4580",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4580,
+   "resolved": null
+  },
+  {
+   "symbol": "CPreviewView",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 540,
+   "resolved": "CPreviewView"
+  },
+  {
+   "symbol": "~CPreviewView",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 992,
+   "resolved": "~CPreviewView"
+  },
+  {
+   "symbol": "OnNumPageChange",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5232,
+   "resolved": "OnNumPageChange"
+  },
+  {
+   "symbol": "#1903",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1903,
+   "resolved": null
+  },
+  {
+   "symbol": "OnActivateView",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4690,
+   "resolved": "OnActivateView"
+  },
+  {
+   "symbol": "SetPrintView",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6474,
+   "resolved": "SetPrintView"
+  },
+  {
+   "symbol": "~CPrintInfo",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 994,
+   "resolved": "~CPrintInfo"
+  },
+  {
+   "symbol": "FindPageRect",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2802,
+   "resolved": "FindPageRect"
+  },
+  {
+   "symbol": "OnCmdMsg",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4780,
+   "resolved": "OnCmdMsg"
+  },
+  {
+   "symbol": "PreCreateWindow",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5682,
+   "resolved": "PreCreateWindow"
+  },
+  {
+   "symbol": "CalcWindowRect",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1734,
+   "resolved": "CalcWindowRect"
+  },
+  {
+   "symbol": "GetScrollBarCtrl",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3932,
+   "resolved": "GetScrollBarCtrl"
+  },
+  {
+   "symbol": "PostNcDestroy",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5662,
+   "resolved": "PostNcDestroy"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4405,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "OnScroll",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5366,
+   "resolved": "OnScroll"
+  },
+  {
+   "symbol": "OnScrollBy",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5369,
+   "resolved": "OnScrollBy"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4879,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4884,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "OnSend",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4881,
+   "resolved": "OnSend"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4899,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "OnDropEx",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4901,
+   "resolved": "OnDropEx"
+  },
+  {
+   "symbol": "OnDragScroll",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4886,
+   "resolved": "OnDragScroll"
+  },
+  {
+   "symbol": "OnPrepareDC",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5282,
+   "resolved": "OnPrepareDC"
+  },
+  {
+   "symbol": "OnInitialUpdate",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5090,
+   "resolved": "OnInitialUpdate"
+  },
+  {
+   "symbol": "OnSend",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4682,
+   "resolved": "OnSend"
+  },
+  {
+   "symbol": "OnUpdate",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5496,
+   "resolved": "OnUpdate"
+  },
+  {
+   "symbol": "OnDraw",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4891,
+   "resolved": "OnDraw"
+  },
+  {
+   "symbol": "CheckAutoCenter",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5288,
+   "resolved": "CheckAutoCenter"
+  },
+  {
+   "symbol": "OnSend",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4712,
+   "resolved": "OnSend"
+  },
+  {
+   "symbol": "OnPrint",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5297,
+   "resolved": "OnPrint"
+  },
+  {
+   "symbol": "OnSend",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4945,
+   "resolved": "OnSend"
+  },
+  {
+   "symbol": "OnEndPrintPreview",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4946,
+   "resolved": "OnEndPrintPreview"
+  },
+  {
+   "symbol": "CalcScaleRatio",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1730,
+   "resolved": "CalcScaleRatio"
+  },
+  {
+   "symbol": "PositionPage",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5649,
+   "resolved": "PositionPage"
+  },
+  {
+   "symbol": "OnDisplayPageNumber",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4867,
+   "resolved": "OnDisplayPageNumber"
+  },
+  {
+   "symbol": "CPen",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 528,
+   "resolved": "CPen"
+  },
+  {
+   "symbol": "GetRuntimeClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3862,
+   "resolved": "GetRuntimeClass"
+  },
+  {
+   "symbol": "#1893",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1893,
+   "resolved": null
+  },
+  {
+   "symbol": "#4578",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4578,
+   "resolved": null
+  },
+  {
+   "symbol": "OnFileSaveCopyAs",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4979,
+   "resolved": "OnFileSaveCopyAs"
+  },
+  {
+   "symbol": "OnUpdateFileSendMail",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5519,
+   "resolved": "OnUpdateFileSendMail"
+  },
+  {
+   "symbol": "#4288",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4288,
+   "resolved": null
+  },
+  {
+   "symbol": "COleServerDoc",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 504,
+   "resolved": "COleServerDoc"
+  },
+  {
+   "symbol": "~COleServerDoc",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 977,
+   "resolved": "~COleServerDoc"
+  },
+  {
+   "symbol": "OnNewDocument",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5215,
+   "resolved": "OnNewDocument"
+  },
+  {
+   "symbol": "OnOpenDocument",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5252,
+   "resolved": "OnOpenDocument"
+  },
+  {
+   "symbol": "OnSaveDocument",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5362,
+   "resolved": "OnSaveDocument"
+  },
+  {
+   "symbol": "ReleaseFile",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5894,
+   "resolved": "ReleaseFile"
+  },
+  {
+   "symbol": "ReportSaveLoadException",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5989,
+   "resolved": "ReportSaveLoadException"
+  },
+  {
+   "symbol": "CanCloseFrame",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1753,
+   "resolved": "CanCloseFrame"
+  },
+  {
+   "symbol": "AfxFormatString1",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1442,
+   "resolved": "AfxFormatString1"
+  },
+  {
+   "symbol": "UpdateModifiedFlag",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6777,
+   "resolved": "UpdateModifiedFlag"
+  },
+  {
+   "symbol": "SaveEmbedding",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6078,
+   "resolved": "SaveEmbedding"
+  },
+  {
+   "symbol": "AfxMessageBox",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1498,
+   "resolved": "AfxMessageBox"
+  },
+  {
+   "symbol": "DoFileSave",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2513,
+   "resolved": "DoFileSave"
+  },
+  {
+   "symbol": "FindOneOf",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2801,
+   "resolved": "FindOneOf"
+  },
+  {
+   "symbol": "operator+=",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1284,
+   "resolved": "operator+="
+  },
+  {
+   "symbol": "Remove",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5905,
+   "resolved": "Remove"
+  },
+  {
+   "symbol": "SetPathName",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6465,
+   "resolved": "SetPathName"
+  },
+  {
+   "symbol": "OnGetLinkedItem",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5021,
+   "resolved": "OnGetLinkedItem"
+  },
+  {
+   "symbol": "AfxThrowFileException",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1559,
+   "resolved": "AfxThrowFileException"
+  },
+  {
+   "symbol": "AFX_MAINTAIN_STATE2",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 287,
+   "resolved": "AFX_MAINTAIN_STATE2"
+  },
+  {
+   "symbol": "ExternalQueryInterface",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2756,
+   "resolved": "ExternalQueryInterface"
+  },
+  {
+   "symbol": "ExternalAddRef",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2754,
+   "resolved": "ExternalAddRef"
+  },
+  {
+   "symbol": "ExternalRelease",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2757,
+   "resolved": "ExternalRelease"
+  },
+  {
+   "symbol": "COleStreamFile",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 506,
+   "resolved": "COleStreamFile"
+  },
+  {
+   "symbol": "~COleStreamFile",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 979,
+   "resolved": "~COleStreamFile"
+  },
+  {
+   "symbol": "CreateStream",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2272,
+   "resolved": "CreateStream"
+  },
+  {
+   "symbol": "CArchive",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 292,
+   "resolved": "CArchive"
+  },
+  {
+   "symbol": "~CArchive",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 815,
+   "resolved": "~CArchive"
+  },
+  {
+   "symbol": "Close",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1972,
+   "resolved": "Close"
+  },
+  {
+   "symbol": "Close",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1992,
+   "resolved": "Close"
+  },
+  {
+   "symbol": "Write",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6828,
+   "resolved": "Write"
+  },
+  {
+   "symbol": "Abort",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1301,
+   "resolved": "Abort"
+  },
+  {
+   "symbol": "CommitItems",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2015,
+   "resolved": "CommitItems"
+  },
+  {
+   "symbol": "Abort",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1296,
+   "resolved": "Abort"
+  },
+  {
+   "symbol": "OpenStream",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5622,
+   "resolved": "OpenStream"
+  },
+  {
+   "symbol": "DeleteContents",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2417,
+   "resolved": "DeleteContents"
+  },
+  {
+   "symbol": "GetFirstViewPosition",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3282,
+   "resolved": "GetFirstViewPosition"
+  },
+  {
+   "symbol": "GetNextView",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3601,
+   "resolved": "GetNextView"
+  },
+  {
+   "symbol": "OnShowControlBars",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5431,
+   "resolved": "OnShowControlBars"
+  },
+  {
+   "symbol": "?SetWindowPos@CWnd@@QEAAHPEBV1@HHHHI@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6612,
+   "resolved": "?SetWindowPos@CWnd@@QEAAHPEBV1@HHHHI@Z"
+  },
+  {
+   "symbol": "OnDeactivateUI",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4844,
+   "resolved": "OnDeactivateUI"
+  },
+  {
+   "symbol": "OnFileUpdate",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4982,
+   "resolved": "OnFileUpdate"
+  },
+  {
+   "symbol": "OnFileSave",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4977,
+   "resolved": "OnFileSave"
+  },
+  {
+   "symbol": "OnFileSendMail",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4981,
+   "resolved": "OnFileSendMail"
+  },
+  {
+   "symbol": "OnCmdMsg",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4777,
+   "resolved": "OnCmdMsg"
+  },
+  {
+   "symbol": "OnFinalRelease",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4984,
+   "resolved": "OnFinalRelease"
+  },
+  {
+   "symbol": "GetInterfaceHook",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3365,
+   "resolved": "GetInterfaceHook"
+  },
+  {
+   "symbol": "SetTitle",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6586,
+   "resolved": "SetTitle"
+  },
+  {
+   "symbol": "OnChangedViewList",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4732,
+   "resolved": "OnChangedViewList"
+  },
+  {
+   "symbol": "OnCloseDocument",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4769,
+   "resolved": "OnCloseDocument"
+  },
+  {
+   "symbol": "PreCloseFrame",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5666,
+   "resolved": "PreCloseFrame"
+  },
+  {
+   "symbol": "UpdateFrameCounts",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6769,
+   "resolved": "UpdateFrameCounts"
+  },
+  {
+   "symbol": "GetDefaultMenu",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3147,
+   "resolved": "GetDefaultMenu"
+  },
+  {
+   "symbol": "GetDefaultAccelerator",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3142,
+   "resolved": "GetDefaultAccelerator"
+  },
+  {
+   "symbol": "OnIdle",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5064,
+   "resolved": "OnIdle"
+  },
+  {
+   "symbol": "GetInPlaceActiveItem",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3353,
+   "resolved": "GetInPlaceActiveItem"
+  },
+  {
+   "symbol": "GetStartPosition",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3994,
+   "resolved": "GetStartPosition"
+  },
+  {
+   "symbol": "GetNextItem",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3595,
+   "resolved": "GetNextItem"
+  },
+  {
+   "symbol": "AddItem",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1361,
+   "resolved": "AddItem"
+  },
+  {
+   "symbol": "RemoveItem",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5956,
+   "resolved": "RemoveItem"
+  },
+  {
+   "symbol": "GetPrimarySelectedItem",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3672,
+   "resolved": "GetPrimarySelectedItem"
+  },
+  {
+   "symbol": "OnShowViews",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5436,
+   "resolved": "OnShowViews"
+  },
+  {
+   "symbol": "GetMoniker",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3556,
+   "resolved": "GetMoniker"
+  },
+  {
+   "symbol": "GetContainer",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3059,
+   "resolved": "GetContainer"
+  },
+  {
+   "symbol": "OnFindEmbeddedItem",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4989,
+   "resolved": "OnFindEmbeddedItem"
+  },
+  {
+   "symbol": "RegisterIfServerAttached",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5871,
+   "resolved": "RegisterIfServerAttached"
+  },
+  {
+   "symbol": "OnClose",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4762,
+   "resolved": "OnClose"
+  },
+  {
+   "symbol": "OnSetHostNames",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5408,
+   "resolved": "OnSetHostNames"
+  },
+  {
+   "symbol": "SaveObject",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4964,
+   "resolved": "SaveObject"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3191,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "OnShowDocument",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5432,
+   "resolved": "OnShowDocument"
+  },
+  {
+   "symbol": "OnDeactivate",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4841,
+   "resolved": "OnDeactivate"
+  },
+  {
+   "symbol": "OnSetItemRects",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5410,
+   "resolved": "OnSetItemRects"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5317,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "OnFrameWindowActivate",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5001,
+   "resolved": "OnFrameWindowActivate"
+  },
+  {
+   "symbol": "OnDocWindowActivate",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4870,
+   "resolved": "OnDocWindowActivate"
+  },
+  {
+   "symbol": "CreateInPlaceFrame",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2195,
+   "resolved": "CreateInPlaceFrame"
+  },
+  {
+   "symbol": "DestroyInPlaceFrame",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2448,
+   "resolved": "DestroyInPlaceFrame"
+  },
+  {
+   "symbol": "OnResizeBorder",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5354,
+   "resolved": "OnResizeBorder"
+  },
+  {
+   "symbol": "GetFileTypeString",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3270,
+   "resolved": "GetFileTypeString"
+  },
+  {
+   "symbol": "OnNewEmbedding",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5216,
+   "resolved": "OnNewEmbedding"
+  },
+  {
+   "symbol": "OnOpenEmbedding",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5253,
+   "resolved": "OnOpenEmbedding"
+  },
+  {
+   "symbol": "OnSaveEmbedding",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5363,
+   "resolved": "OnSaveEmbedding"
+  },
+  {
+   "symbol": "OnHelpIndex",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5047,
+   "resolved": "OnHelpIndex"
+  },
+  {
+   "symbol": "OnHelpUsing",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5052,
+   "resolved": "OnHelpUsing"
+  },
+  {
+   "symbol": "OnContextHelp",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4797,
+   "resolved": "OnContextHelp"
+  },
+  {
+   "symbol": "AfxRegisterClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1536,
+   "resolved": "AfxRegisterClass"
+  },
+  {
+   "symbol": "OnHelp",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5037,
+   "resolved": "OnHelp"
+  },
+  {
+   "symbol": "OnDestroy",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4849,
+   "resolved": "OnDestroy"
+  },
+  {
+   "symbol": "GetWindowPlacement",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4124,
+   "resolved": "GetWindowPlacement"
+  },
+  {
+   "symbol": "OnSize",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5441,
+   "resolved": "OnSize"
+  },
+  {
+   "symbol": "OnSetFocus",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5402,
+   "resolved": "OnSetFocus"
+  },
+  {
+   "symbol": "OnPaletteChanged",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5269,
+   "resolved": "OnPaletteChanged"
+  },
+  {
+   "symbol": "OnQueryNewPalette",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5309,
+   "resolved": "OnQueryNewPalette"
+  },
+  {
+   "symbol": "OnDevModeChange",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4862,
+   "resolved": "OnDevModeChange"
+  },
+  {
+   "symbol": "OnWinIniChange",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5582,
+   "resolved": "OnWinIniChange"
+  },
+  {
+   "symbol": "SetWindowPlacement",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6610,
+   "resolved": "SetWindowPlacement"
+  },
+  {
+   "symbol": "OnClose",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4759,
+   "resolved": "OnClose"
+  },
+  {
+   "symbol": "OnInitMenuPopup",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5093,
+   "resolved": "OnInitMenuPopup"
+  },
+  {
+   "symbol": "CPageSetupDialog",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 524,
+   "resolved": "CPageSetupDialog"
+  },
+  {
+   "symbol": "GetPrinterDeviceDefaults",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3675,
+   "resolved": "GetPrinterDeviceDefaults"
+  },
+  {
+   "symbol": "DoModal",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2530,
+   "resolved": "DoModal"
+  },
+  {
+   "symbol": "SelectPrinter",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6136,
+   "resolved": "SelectPrinter"
+  },
+  {
+   "symbol": "OnIdleUpdateCmdUI",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5068,
+   "resolved": "OnIdleUpdateCmdUI"
+  },
+  {
+   "symbol": "OnQueryEndSession",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5306,
+   "resolved": "OnQueryEndSession"
+  },
+  {
+   "symbol": "OnEndSession",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4947,
+   "resolved": "OnEndSession"
+  },
+  {
+   "symbol": "OnBarCheck",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4703,
+   "resolved": "OnBarCheck"
+  },
+  {
+   "symbol": "#4598",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4598,
+   "resolved": null
+  },
+  {
+   "symbol": "OnFilePrintSetup",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4976,
+   "resolved": "OnFilePrintSetup"
+  },
+  {
+   "symbol": "CWinApp",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 659,
+   "resolved": "CWinApp"
+  },
+  {
+   "symbol": "~CWinApp",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1063,
+   "resolved": "~CWinApp"
+  },
+  {
+   "symbol": "COleTemplateServer",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 507,
+   "resolved": "COleTemplateServer"
+  },
+  {
+   "symbol": "GetRuntimeClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3783,
+   "resolved": "GetRuntimeClass"
+  },
+  {
+   "symbol": "~COleObjectFactory",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 971,
+   "resolved": "~COleObjectFactory"
+  },
+  {
+   "symbol": "AfxFullPath",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1447,
+   "resolved": "AfxFullPath"
+  },
+  {
+   "symbol": "SetRegistryKey",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6510,
+   "resolved": "SetRegistryKey"
+  },
+  {
+   "symbol": "AfxOleInit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1505,
+   "resolved": "AfxOleInit"
+  },
+  {
+   "symbol": "CSingleDocTemplate",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 598,
+   "resolved": "CSingleDocTemplate"
+  },
+  {
+   "symbol": "SetServerInfo",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6538,
+   "resolved": "SetServerInfo"
+  },
+  {
+   "symbol": "AddDocTemplate",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1337,
+   "resolved": "AddDocTemplate"
+  },
+  {
+   "symbol": "ConnectTemplate",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2036,
+   "resolved": "ConnectTemplate"
+  },
+  {
+   "symbol": "RunEmbedded",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6056,
+   "resolved": "RunEmbedded"
+  },
+  {
+   "symbol": "RunAutomated",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6055,
+   "resolved": "RunAutomated"
+  },
+  {
+   "symbol": "RegisterAll",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5870,
+   "resolved": "RegisterAll"
+  },
+  {
+   "symbol": "operator+=",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1287,
+   "resolved": "operator+="
+  },
+  {
+   "symbol": "DragAcceptFiles",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2565,
+   "resolved": "DragAcceptFiles"
+  },
+  {
+   "symbol": "ExitInstance",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2752,
+   "resolved": "ExitInstance"
+  },
+  {
+   "symbol": "WinHelpW",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6813,
+   "resolved": "WinHelpW"
+  },
+  {
+   "symbol": "IsIdleMessage",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4368,
+   "resolved": "IsIdleMessage"
+  },
+  {
+   "symbol": "OnIdle",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5065,
+   "resolved": "OnIdle"
+  },
+  {
+   "symbol": "GetMainWnd",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3468,
+   "resolved": "GetMainWnd"
+  },
+  {
+   "symbol": "AfxMessageBox",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1499,
+   "resolved": "AfxMessageBox"
+  },
+  {
+   "symbol": "OnFileNew",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4970,
+   "resolved": "OnFileNew"
+  },
+  {
+   "symbol": "GetFirstDocTemplatePosition",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3280,
+   "resolved": "GetFirstDocTemplatePosition"
+  },
+  {
+   "symbol": "GetNextDocTemplate",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3593,
+   "resolved": "GetNextDocTemplate"
+  },
+  {
+   "symbol": "operator+",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1264,
+   "resolved": "operator+"
+  },
+  {
+   "symbol": "operator+=",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1286,
+   "resolved": "operator+="
+  },
+  {
+   "symbol": "MakeLower",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4521,
+   "resolved": "MakeLower"
+  },
+  {
+   "symbol": "AddToRecentFileList",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1388,
+   "resolved": "AddToRecentFileList"
+  },
+  {
+   "symbol": "GetSize",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6888,
+   "resolved": "GetSize"
+  },
+  {
+   "symbol": "GetAppRegistryKey",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2939,
+   "resolved": "GetAppRegistryKey"
+  },
+  {
+   "symbol": "GetRuntimeClass",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3916,
+   "resolved": "GetRuntimeClass"
+  },
+  {
+   "symbol": "OnFinalRelease",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4983,
+   "resolved": "OnFinalRelease"
+  },
+  {
+   "symbol": "Run",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6053,
+   "resolved": "Run"
+  },
+  {
+   "symbol": "PreTranslateMessage",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5711,
+   "resolved": "PreTranslateMessage"
+  },
+  {
+   "symbol": "ProcessWndProcException",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5724,
+   "resolved": "ProcessWndProcException"
+  },
+  {
+   "symbol": "ProcessMessageFilter",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5722,
+   "resolved": "ProcessMessageFilter"
+  },
+  {
+   "symbol": "Delete",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2412,
+   "resolved": "Delete"
+  },
+  {
+   "symbol": "InitApplication",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4191,
+   "resolved": "InitApplication"
+  },
+  {
+   "symbol": "SaveAllModified",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6071,
+   "resolved": "SaveAllModified"
+  },
+  {
+   "symbol": "DoMessageBox",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2515,
+   "resolved": "DoMessageBox"
+  },
+  {
+   "symbol": "DoWaitCursor",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2559,
+   "resolved": "DoWaitCursor"
+  },
+  {
+   "symbol": "OnDDECommand",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4836,
+   "resolved": "OnDDECommand"
+  },
+  {
+   "symbol": "#4273",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4273,
+   "resolved": null
+  },
+  {
+   "symbol": "CPrintDialog",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 542,
+   "resolved": "CPrintDialog"
+  },
+  {
+   "symbol": "PreModal",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5690,
+   "resolved": "PreModal"
+  },
+  {
+   "symbol": "AfxUnhookWindowCreate",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1575,
+   "resolved": "AfxUnhookWindowCreate"
+  },
+  {
+   "symbol": "AfxGetThreadState",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1472,
+   "resolved": "AfxGetThreadState"
+  },
+  {
+   "symbol": "PostModal",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5654,
+   "resolved": "PostModal"
+  },
+  {
+   "symbol": "SubclassWindow",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6661,
+   "resolved": "SubclassWindow"
+  },
+  {
+   "symbol": "#1904",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1904,
+   "resolved": null
+  },
+  {
+   "symbol": "#1946",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1946,
+   "resolved": null
+  },
+  {
+   "symbol": "#4597",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4597,
+   "resolved": null
+  },
+  {
+   "symbol": "CView",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 657,
+   "resolved": "CView"
+  },
+  {
+   "symbol": "~CView",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1061,
+   "resolved": "~CView"
+  },
+  {
+   "symbol": "#1898",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1898,
+   "resolved": null
+  },
+  {
+   "symbol": "DoPreparePrinting",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2540,
+   "resolved": "DoPreparePrinting"
+  },
+  {
+   "symbol": "DoPrintDialog",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2542,
+   "resolved": "DoPrintDialog"
+  },
+  {
+   "symbol": "CreatePrinterDC",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2261,
+   "resolved": "CreatePrinterDC"
+  },
+  {
+   "symbol": "OnPrepareDC",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5285,
+   "resolved": "OnPrepareDC"
+  },
+  {
+   "symbol": "OnCreate",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4813,
+   "resolved": "OnCreate"
+  },
+  {
+   "symbol": "OnDestroy",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4859,
+   "resolved": "OnDestroy"
+  },
+  {
+   "symbol": "operator+",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1259,
+   "resolved": "operator+"
+  },
+  {
+   "symbol": "EnableDocking",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2644,
+   "resolved": "EnableDocking"
+  },
+  {
+   "symbol": "OnFilePrint",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4974,
+   "resolved": "OnFilePrint"
+  },
+  {
+   "symbol": "CPrintPreviewState",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 544,
+   "resolved": "CPrintPreviewState"
+  },
+  {
+   "symbol": "DoPrintPreview",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2543,
+   "resolved": "DoPrintPreview"
+  },
+  {
+   "symbol": "EnableWindow",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2661,
+   "resolved": "EnableWindow"
+  },
+  {
+   "symbol": "CalcWindowRect",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1735,
+   "resolved": "CalcWindowRect"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5367,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5370,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "GetMessageMap",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3516,
+   "resolved": "GetMessageMap"
+  },
+  {
+   "symbol": "OnOK",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5244,
+   "resolved": "OnOK"
+  },
+  {
+   "symbol": "OnNcLButtonDblClk",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4720,
+   "resolved": "OnNcLButtonDblClk"
+  },
+  {
+   "symbol": "AttachOnSetup",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1665,
+   "resolved": "AttachOnSetup"
+  },
+  {
+   "symbol": "GetLayout",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3432,
+   "resolved": "GetLayout"
+  },
+  {
+   "symbol": "OffsetClipRgn",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4663,
+   "resolved": "OffsetClipRgn"
+  },
+  {
+   "symbol": "MoveTo",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4621,
+   "resolved": "MoveTo"
+  },
+  {
+   "symbol": "?LineTo@CDC@@QEAAHHH@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4442,
+   "resolved": "?LineTo@CDC@@QEAAHHH@Z"
+  },
+  {
+   "symbol": "?SaveDC@CDC@@UEAAHXZ",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6076,
+   "resolved": "?SaveDC@CDC@@UEAAHXZ"
+  },
+  {
+   "symbol": "?RestoreDC@CDC@@UEAAHH@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6015,
+   "resolved": "?RestoreDC@CDC@@UEAAHH@Z"
+  },
+  {
+   "symbol": "SetBkMode",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6243,
+   "resolved": "SetBkMode"
+  },
+  {
+   "symbol": "SetTextAlign",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6575,
+   "resolved": "SetTextAlign"
+  },
+  {
+   "symbol": "SetLength",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6398,
+   "resolved": "SetLength"
+  },
+  {
+   "symbol": "Write",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6823,
+   "resolved": "Write"
+  },
+  {
+   "symbol": "LoadStdProfileSettings",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4472,
+   "resolved": "LoadStdProfileSettings"
+  },
+  {
+   "symbol": "?GetProfileIntW@CWinApp@@QEAAIPEBG0H@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3681,
+   "resolved": "?GetProfileIntW@CWinApp@@QEAAIPEBG0H@Z"
+  },
+  {
+   "symbol": "?GetProfileStringW@CWinApp@@QEAA?AVCString@@PEBG00@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3682,
+   "resolved": "?GetProfileStringW@CWinApp@@QEAA?AVCString@@PEBG00@Z"
+  },
+  {
+   "symbol": "WriteProfileInt",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6841,
+   "resolved": "WriteProfileInt"
+  },
+  {
+   "symbol": "?WriteProfileStringW@CWinApp@@QEAAHPEBG00@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6842,
+   "resolved": "?WriteProfileStringW@CWinApp@@QEAAHPEBG00@Z"
+  },
+  {
+   "symbol": "?ClientToScreen@CWnd@@QEBAXPEAUtagRECT@@@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1966,
+   "resolved": "?ClientToScreen@CWnd@@QEBAXPEAUtagRECT@@@Z"
+  },
+  {
+   "symbol": "#1894",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1894,
+   "resolved": null
+  },
+  {
+   "symbol": "COleServerItem",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 505,
+   "resolved": "COleServerItem"
+  },
+  {
+   "symbol": "~COleServerItem",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 978,
+   "resolved": "~COleServerItem"
+  },
+  {
+   "symbol": "DelayRenderFileData",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2402,
+   "resolved": "DelayRenderFileData"
+  },
+  {
+   "symbol": "DelayRenderData",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2401,
+   "resolved": "DelayRenderData"
+  },
+  {
+   "symbol": "OnGetExtent",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5016,
+   "resolved": "OnGetExtent"
+  },
+  {
+   "symbol": "DPtoHIMETRIC",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 2561,
+   "resolved": "DPtoHIMETRIC"
+  },
+  {
+   "symbol": "OnSetExtent",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5400,
+   "resolved": "OnSetExtent"
+  },
+  {
+   "symbol": "OnOpen",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5249,
+   "resolved": "OnOpen"
+  },
+  {
+   "symbol": "OnHide",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5055,
+   "resolved": "OnHide"
+  },
+  {
+   "symbol": "COleDataSource",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 465,
+   "resolved": "COleDataSource"
+  },
+  {
+   "symbol": "?GetClipboardData@COleServerItem@@QEAAXPEAVCOleDataSource@@HPEAUtagPOINT@@PEAUtagSIZE@@@Z",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3030,
+   "resolved": "?GetClipboardData@COleServerItem@@QEAAXPEAVCOleDataSource@@HPEAUtagPOINT@@PEAUtagSIZE@@@Z"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5341,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5336,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "OnFinalRelease",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4987,
+   "resolved": "OnFinalRelease"
+  },
+  {
+   "symbol": "_GetBaseMessageMap",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3484,
+   "resolved": "_GetBaseMessageMap"
+  },
+  {
+   "symbol": "GetInterfaceMap",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3387,
+   "resolved": "GetInterfaceMap"
+  },
+  {
+   "symbol": "CheckAutoCenter",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4320,
+   "resolved": "CheckAutoCenter"
+  },
+  {
+   "symbol": "OnUpdate",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5495,
+   "resolved": "OnUpdate"
+  },
+  {
+   "symbol": "OnDrawEx",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4893,
+   "resolved": "OnDrawEx"
+  },
+  {
+   "symbol": "OnDoVerb",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 4875,
+   "resolved": "OnDoVerb"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5386,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "OnGetClipboardData",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5008,
+   "resolved": "OnGetClipboardData"
+  },
+  {
+   "symbol": "OnQueryUpdateItems",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5312,
+   "resolved": "OnQueryUpdateItems"
+  },
+  {
+   "symbol": "OnUpdateItems",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5529,
+   "resolved": "OnUpdateItems"
+  },
+  {
+   "symbol": "OnInitFromData",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5084,
+   "resolved": "OnInitFromData"
+  },
+  {
+   "symbol": "OnRenderData",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5331,
+   "resolved": "OnRenderData"
+  },
+  {
+   "symbol": "OnRequestEdit",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5397,
+   "resolved": "OnRequestEdit"
+  },
+  {
+   "symbol": "GetMetafileData",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 3540,
+   "resolved": "GetMetafileData"
+  },
+  {
+   "symbol": "OnSaveEmbedding",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 5364,
+   "resolved": "OnSaveEmbedding"
+  },
+  {
+   "symbol": "CObArray",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 443,
+   "resolved": "CObArray"
+  },
+  {
+   "symbol": "~CObArray",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 938,
+   "resolved": "~CObArray"
+  },
+  {
+   "symbol": "SetAtGrow",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6222,
+   "resolved": "SetAtGrow"
+  },
+  {
+   "symbol": "AfxThrowMemoryException",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 1562,
+   "resolved": "AfxThrowMemoryException"
+  },
+  {
+   "symbol": "SetSize",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6542,
+   "resolved": "SetSize"
+  },
+  {
+   "symbol": "#6818",
+   "dll": "MFC42u.dll",
+   "by": "ordinal",
+   "value": 6818,
+   "resolved": null
+  },
+  {
+   "symbol": "__dllonexit",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "__dllonexit",
+   "resolved": "__dllonexit"
+  },
+  {
+   "symbol": "_unlock",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_unlock",
+   "resolved": "_unlock"
+  },
+  {
+   "symbol": "_lock",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_lock",
+   "resolved": "_lock"
+  },
+  {
+   "symbol": "sqrtf",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "sqrtf",
+   "resolved": "sqrtf"
+  },
+  {
+   "symbol": "_onexit",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_onexit",
+   "resolved": "_onexit"
+  },
+  {
+   "symbol": "sinf",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "sinf",
+   "resolved": "sinf"
+  },
+  {
+   "symbol": "memcmp",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "memcmp",
+   "resolved": "memcmp"
+  },
+  {
+   "symbol": "memset",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "memset",
+   "resolved": "memset"
+  },
+  {
+   "symbol": "memmove",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "memmove",
+   "resolved": "memmove"
+  },
+  {
+   "symbol": "??1type_info@@UEAA@XZ",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "??1type_info@@UEAA@XZ",
+   "resolved": "??1type_info@@UEAA@XZ"
+  },
+  {
+   "symbol": "tanf",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "tanf",
+   "resolved": "tanf"
+  },
+  {
+   "symbol": "memcpy",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "memcpy",
+   "resolved": "memcpy"
+  },
+  {
+   "symbol": "?terminate@@YAXXZ",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "?terminate@@YAXXZ",
+   "resolved": "?terminate@@YAXXZ"
+  },
+  {
+   "symbol": "_commode",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_commode",
+   "resolved": "_commode"
+  },
+  {
+   "symbol": "_fmode",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_fmode",
+   "resolved": "_fmode"
+  },
+  {
+   "symbol": "_wcmdln",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_wcmdln",
+   "resolved": "_wcmdln"
+  },
+  {
+   "symbol": "_initterm",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_initterm",
+   "resolved": "_initterm"
+  },
+  {
+   "symbol": "__setusermatherr",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "__setusermatherr",
+   "resolved": "__setusermatherr"
+  },
+  {
+   "symbol": "_cexit",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_cexit",
+   "resolved": "_cexit"
+  },
+  {
+   "symbol": "_exit",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_exit",
+   "resolved": "_exit"
+  },
+  {
+   "symbol": "__set_app_type",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "__set_app_type",
+   "resolved": "__set_app_type"
+  },
+  {
+   "symbol": "__wgetmainargs",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "__wgetmainargs",
+   "resolved": "__wgetmainargs"
+  },
+  {
+   "symbol": "_amsg_exit",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_amsg_exit",
+   "resolved": "_amsg_exit"
+  },
+  {
+   "symbol": "_XcptFilter",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_XcptFilter",
+   "resolved": "_XcptFilter"
+  },
+  {
+   "symbol": "isdigit",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "isdigit",
+   "resolved": "isdigit"
+  },
+  {
+   "symbol": "isalnum",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "isalnum",
+   "resolved": "isalnum"
+  },
+  {
+   "symbol": "abort",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "abort",
+   "resolved": "abort"
+  },
+  {
+   "symbol": "memchr",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "memchr",
+   "resolved": "memchr"
+  },
+  {
+   "symbol": "tolower",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "tolower",
+   "resolved": "tolower"
+  },
+  {
+   "symbol": "isspace",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "isspace",
+   "resolved": "isspace"
+  },
+  {
+   "symbol": "__uncaught_exception",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "__uncaught_exception",
+   "resolved": "__uncaught_exception"
+  },
+  {
+   "symbol": "__crtGetStringTypeW",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "__crtGetStringTypeW",
+   "resolved": "__crtGetStringTypeW"
+  },
+  {
+   "symbol": "__crtLCMapStringW",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "__crtLCMapStringW",
+   "resolved": "__crtLCMapStringW"
+  },
+  {
+   "symbol": "__mb_cur_max",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "__mb_cur_max",
+   "resolved": "__mb_cur_max"
+  },
+  {
+   "symbol": "__pctype_func",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "__pctype_func",
+   "resolved": "__pctype_func"
+  },
+  {
+   "symbol": "___lc_codepage_func",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "___lc_codepage_func",
+   "resolved": "___lc_codepage_func"
+  },
+  {
+   "symbol": "___lc_handle_func",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "___lc_handle_func",
+   "resolved": "___lc_handle_func"
+  },
+  {
+   "symbol": "_errno",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_errno",
+   "resolved": "_errno"
+  },
+  {
+   "symbol": "___mb_cur_max_func",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "___mb_cur_max_func",
+   "resolved": "___mb_cur_max_func"
+  },
+  {
+   "symbol": "setlocale",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "setlocale",
+   "resolved": "setlocale"
+  },
+  {
+   "symbol": "_CxxThrowException",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_CxxThrowException",
+   "resolved": "_CxxThrowException"
+  },
+  {
+   "symbol": "_callnewh",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_callnewh",
+   "resolved": "_callnewh"
+  },
+  {
+   "symbol": "??0exception@@QEAA@AEBQEBDH@Z",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "??0exception@@QEAA@AEBQEBDH@Z",
+   "resolved": "??0exception@@QEAA@AEBQEBDH@Z"
+  },
+  {
+   "symbol": "malloc",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "malloc",
+   "resolved": "malloc"
+  },
+  {
+   "symbol": "vswprintf_s",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "vswprintf_s",
+   "resolved": "vswprintf_s"
+  },
+  {
+   "symbol": "exit",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "exit",
+   "resolved": "exit"
+  },
+  {
+   "symbol": "wcsncmp",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "wcsncmp",
+   "resolved": "wcsncmp"
+  },
+  {
+   "symbol": "_wsetlocale",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_wsetlocale",
+   "resolved": "_wsetlocale"
+  },
+  {
+   "symbol": "_wcsdup",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_wcsdup",
+   "resolved": "_wcsdup"
+  },
+  {
+   "symbol": "__wargv",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "__wargv",
+   "resolved": "__wargv"
+  },
+  {
+   "symbol": "__argc",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "__argc",
+   "resolved": "__argc"
+  },
+  {
+   "symbol": "_wcsicmp",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_wcsicmp",
+   "resolved": "_wcsicmp"
+  },
+  {
+   "symbol": "__C_specific_handler",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "__C_specific_handler",
+   "resolved": "__C_specific_handler"
+  },
+  {
+   "symbol": "rand",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "rand",
+   "resolved": "rand"
+  },
+  {
+   "symbol": "_beginthreadex",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_beginthreadex",
+   "resolved": "_beginthreadex"
+  },
+  {
+   "symbol": "_wtoi",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_wtoi",
+   "resolved": "_wtoi"
+  },
+  {
+   "symbol": "_wsplitpath_s",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_wsplitpath_s",
+   "resolved": "_wsplitpath_s"
+  },
+  {
+   "symbol": "strcspn",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "strcspn",
+   "resolved": "strcspn"
+  },
+  {
+   "symbol": "localeconv",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "localeconv",
+   "resolved": "localeconv"
+  },
+  {
+   "symbol": "sprintf_s",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "sprintf_s",
+   "resolved": "sprintf_s"
+  },
+  {
+   "symbol": "_strtoi64",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_strtoi64",
+   "resolved": "_strtoi64"
+  },
+  {
+   "symbol": "_strtoui64",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_strtoui64",
+   "resolved": "_strtoui64"
+  },
+  {
+   "symbol": "_purecall",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_purecall",
+   "resolved": "_purecall"
+  },
+  {
+   "symbol": "free",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "free",
+   "resolved": "free"
+  },
+  {
+   "symbol": "memmove_s",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "memmove_s",
+   "resolved": "memmove_s"
+  },
+  {
+   "symbol": "??0exception@@QEAA@AEBQEBD@Z",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "??0exception@@QEAA@AEBQEBD@Z",
+   "resolved": "??0exception@@QEAA@AEBQEBD@Z"
+  },
+  {
+   "symbol": "?what@exception@@UEBAPEBDXZ",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "?what@exception@@UEBAPEBDXZ",
+   "resolved": "?what@exception@@UEBAPEBDXZ"
+  },
+  {
+   "symbol": "_vsnprintf_s",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_vsnprintf_s",
+   "resolved": "_vsnprintf_s"
+  },
+  {
+   "symbol": "??0exception@@QEAA@AEBV0@@Z",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "??0exception@@QEAA@AEBV0@@Z",
+   "resolved": "??0exception@@QEAA@AEBV0@@Z"
+  },
+  {
+   "symbol": "??0exception@@QEAA@XZ",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "??0exception@@QEAA@XZ",
+   "resolved": "??0exception@@QEAA@XZ"
+  },
+  {
+   "symbol": "??1exception@@UEAA@XZ",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "??1exception@@UEAA@XZ",
+   "resolved": "??1exception@@UEAA@XZ"
+  },
+  {
+   "symbol": "memcpy_s",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "memcpy_s",
+   "resolved": "memcpy_s"
+  },
+  {
+   "symbol": "_vsnwprintf",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "_vsnwprintf",
+   "resolved": "_vsnwprintf"
+  },
+  {
+   "symbol": "__CxxFrameHandler3",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "__CxxFrameHandler3",
+   "resolved": "__CxxFrameHandler3"
+  },
+  {
+   "symbol": "swprintf_s",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "swprintf_s",
+   "resolved": "swprintf_s"
+  },
+  {
+   "symbol": "wcscpy_s",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "wcscpy_s",
+   "resolved": "wcscpy_s"
+  },
+  {
+   "symbol": "wcstoul",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "wcstoul",
+   "resolved": "wcstoul"
+  },
+  {
+   "symbol": "vsprintf_s",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "vsprintf_s",
+   "resolved": "vsprintf_s"
+  },
+  {
+   "symbol": "__RTDynamicCast",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "__RTDynamicCast",
+   "resolved": "__RTDynamicCast"
+  },
+  {
+   "symbol": "atan2",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "atan2",
+   "resolved": "atan2"
+  },
+  {
+   "symbol": "atan2f",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "atan2f",
+   "resolved": "atan2f"
+  },
+  {
+   "symbol": "cosf",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "cosf",
+   "resolved": "cosf"
+  },
+  {
+   "symbol": "wcscmp",
+   "dll": "msvcrt.dll",
+   "by": "name",
+   "value": "wcscmp",
+   "resolved": "wcscmp"
+  },
+  {
+   "symbol": "#6",
+   "dll": "OLEAUT32.dll",
+   "by": "ordinal",
+   "value": 6,
+   "resolved": null
+  },
+  {
+   "symbol": "#27",
+   "dll": "OLEAUT32.dll",
+   "by": "ordinal",
+   "value": 27,
+   "resolved": null
+  },
+  {
+   "symbol": "#16",
+   "dll": "OLEAUT32.dll",
+   "by": "ordinal",
+   "value": 16,
+   "resolved": null
+  },
+  {
+   "symbol": "#26",
+   "dll": "OLEAUT32.dll",
+   "by": "ordinal",
+   "value": 26,
+   "resolved": null
+  },
+  {
+   "symbol": "#411",
+   "dll": "OLEAUT32.dll",
+   "by": "ordinal",
+   "value": 411,
+   "resolved": null
+  },
+  {
+   "symbol": "#194",
+   "dll": "OLEAUT32.dll",
+   "by": "ordinal",
+   "value": 194,
+   "resolved": null
+  },
+  {
+   "symbol": "#220",
+   "dll": "OLEAUT32.dll",
+   "by": "ordinal",
+   "value": 220,
+   "resolved": null
+  },
+  {
+   "symbol": "#9",
+   "dll": "OLEAUT32.dll",
+   "by": "ordinal",
+   "value": 9,
+   "resolved": null
+  },
+  {
+   "symbol": "#8",
+   "dll": "OLEAUT32.dll",
+   "by": "ordinal",
+   "value": 8,
+   "resolved": null
+  },
+  {
+   "symbol": "#192",
+   "dll": "OLEAUT32.dll",
+   "by": "ordinal",
+   "value": 192,
+   "resolved": null
+  },
+  {
+   "symbol": "#2",
+   "dll": "OLEAUT32.dll",
+   "by": "ordinal",
+   "value": 2,
+   "resolved": null
+  },
+  {
+   "symbol": "PropVariantCopy",
+   "dll": "api-ms-win-core-com-l1-1-0.dll",
+   "by": "name",
+   "value": "PropVariantCopy",
+   "resolved": "PropVariantCopy"
+  },
+  {
+   "symbol": "CreateStreamOnHGlobal",
+   "dll": "api-ms-win-core-com-l1-1-0.dll",
+   "by": "name",
+   "value": "CreateStreamOnHGlobal",
+   "resolved": "CreateStreamOnHGlobal"
+  },
+  {
+   "symbol": "CLSIDFromString",
+   "dll": "api-ms-win-core-com-l1-1-0.dll",
+   "by": "name",
+   "value": "CLSIDFromString",
+   "resolved": "CLSIDFromString"
+  },
+  {
+   "symbol": "CoInitializeEx",
+   "dll": "api-ms-win-core-com-l1-1-0.dll",
+   "by": "name",
+   "value": "CoInitializeEx",
+   "resolved": "CoInitializeEx"
+  },
+  {
+   "symbol": "CoTaskMemFree",
+   "dll": "api-ms-win-core-com-l1-1-0.dll",
+   "by": "name",
+   "value": "CoTaskMemFree",
+   "resolved": "CoTaskMemFree"
+  },
+  {
+   "symbol": "CoUninitialize",
+   "dll": "api-ms-win-core-com-l1-1-0.dll",
+   "by": "name",
+   "value": "CoUninitialize",
+   "resolved": "CoUninitialize"
+  },
+  {
+   "symbol": "CoGetInterfaceAndReleaseStream",
+   "dll": "api-ms-win-core-com-l1-1-0.dll",
+   "by": "name",
+   "value": "CoGetInterfaceAndReleaseStream",
+   "resolved": "CoGetInterfaceAndReleaseStream"
+  },
+  {
+   "symbol": "CoReleaseMarshalData",
+   "dll": "api-ms-win-core-com-l1-1-0.dll",
+   "by": "name",
+   "value": "CoReleaseMarshalData",
+   "resolved": "CoReleaseMarshalData"
+  },
+  {
+   "symbol": "CoMarshalInterThreadInterfaceInStream",
+   "dll": "api-ms-win-core-com-l1-1-0.dll",
+   "by": "name",
+   "value": "CoMarshalInterThreadInterfaceInStream",
+   "resolved": "CoMarshalInterThreadInterfaceInStream"
+  },
+  {
+   "symbol": "CoCreateFreeThreadedMarshaler",
+   "dll": "api-ms-win-core-com-l1-1-0.dll",
+   "by": "name",
+   "value": "CoCreateFreeThreadedMarshaler",
+   "resolved": "CoCreateFreeThreadedMarshaler"
+  },
+  {
+   "symbol": "CoCreateInstance",
+   "dll": "api-ms-win-core-com-l1-1-0.dll",
+   "by": "name",
+   "value": "CoCreateInstance",
+   "resolved": "CoCreateInstance"
+  },
+  {
+   "symbol": "CoTaskMemAlloc",
+   "dll": "api-ms-win-core-com-l1-1-0.dll",
+   "by": "name",
+   "value": "CoTaskMemAlloc",
+   "resolved": "CoTaskMemAlloc"
+  },
+  {
+   "symbol": "CoCreateGuid",
+   "dll": "api-ms-win-core-com-l1-1-0.dll",
+   "by": "name",
+   "value": "CoCreateGuid",
+   "resolved": "CoCreateGuid"
+  },
+  {
+   "symbol": "PropVariantClear",
+   "dll": "api-ms-win-core-com-l1-1-0.dll",
+   "by": "name",
+   "value": "PropVariantClear",
+   "resolved": "PropVariantClear"
+  },
+  {
+   "symbol": "FreePropVariantArray",
+   "dll": "api-ms-win-core-com-l1-1-0.dll",
+   "by": "name",
+   "value": "FreePropVariantArray",
+   "resolved": "FreePropVariantArray"
+  },
+  {
+   "symbol": "CoWaitForMultipleHandles",
+   "dll": "api-ms-win-core-com-l1-1-0.dll",
+   "by": "name",
+   "value": "CoWaitForMultipleHandles",
+   "resolved": "CoWaitForMultipleHandles"
+  },
+  {
+   "symbol": "RoGetAgileReference",
+   "dll": "api-ms-win-core-com-l1-1-1.dll",
+   "by": "name",
+   "value": "RoGetAgileReference",
+   "resolved": "RoGetAgileReference"
+  },
+  {
+   "symbol": "WindowsGetStringRawBuffer",
+   "dll": "api-ms-win-core-winrt-string-l1-1-0.dll",
+   "by": "name",
+   "value": "WindowsGetStringRawBuffer",
+   "resolved": "WindowsGetStringRawBuffer"
+  },
+  {
+   "symbol": "WindowsDeleteString",
+   "dll": "api-ms-win-core-winrt-string-l1-1-0.dll",
+   "by": "name",
+   "value": "WindowsDeleteString",
+   "resolved": "WindowsDeleteString"
+  },
+  {
+   "symbol": "WindowsCreateStringReference",
+   "dll": "api-ms-win-core-winrt-string-l1-1-0.dll",
+   "by": "name",
+   "value": "WindowsCreateStringReference",
+   "resolved": "WindowsCreateStringReference"
+  },
+  {
+   "symbol": "WindowsCreateString",
+   "dll": "api-ms-win-core-winrt-string-l1-1-0.dll",
+   "by": "name",
+   "value": "WindowsCreateString",
+   "resolved": "WindowsCreateString"
+  },
+  {
+   "symbol": "RoGetActivationFactory",
+   "dll": "api-ms-win-core-winrt-l1-1-0.dll",
+   "by": "name",
+   "value": "RoGetActivationFactory",
+   "resolved": "RoGetActivationFactory"
+  },
+  {
+   "symbol": "SetRestrictedErrorInfo",
+   "dll": "api-ms-win-core-winrt-error-l1-1-0.dll",
+   "by": "name",
+   "value": "SetRestrictedErrorInfo",
+   "resolved": "SetRestrictedErrorInfo"
+  },
+  {
+   "symbol": "RoGetMatchingRestrictedErrorInfo",
+   "dll": "api-ms-win-core-winrt-error-l1-1-1.dll",
+   "by": "name",
+   "value": "RoGetMatchingRestrictedErrorInfo",
+   "resolved": "RoGetMatchingRestrictedErrorInfo"
+  },
+  {
+   "symbol": "UuidToStringW",
+   "dll": "RPCRT4.dll",
+   "by": "name",
+   "value": "UuidToStringW",
+   "resolved": "UuidToStringW"
+  },
+  {
+   "symbol": "RpcStringFreeW",
+   "dll": "RPCRT4.dll",
+   "by": "name",
+   "value": "RpcStringFreeW",
+   "resolved": "RpcStringFreeW"
+  },
+  {
+   "symbol": "UuidCreate",
+   "dll": "RPCRT4.dll",
+   "by": "name",
+   "value": "UuidCreate",
+   "resolved": "UuidCreate"
+  },
+  {
+   "symbol": "WideCharToMultiByte",
+   "dll": "api-ms-win-core-string-l1-1-0.dll",
+   "by": "name",
+   "value": "WideCharToMultiByte",
+   "resolved": "WideCharToMultiByte"
+  },
+  {
+   "symbol": "MultiByteToWideChar",
+   "dll": "api-ms-win-core-string-l1-1-0.dll",
+   "by": "name",
+   "value": "MultiByteToWideChar",
+   "resolved": "MultiByteToWideChar"
+  },
+  {
+   "symbol": "CreateEventExW",
+   "dll": "api-ms-win-core-synch-l1-1-0.dll",
+   "by": "name",
+   "value": "CreateEventExW",
+   "resolved": "CreateEventExW"
+  },
+  {
+   "symbol": "InitializeCriticalSection",
+   "dll": "api-ms-win-core-synch-l1-1-0.dll",
+   "by": "name",
+   "value": "InitializeCriticalSection",
+   "resolved": "InitializeCriticalSection"
+  },
+  {
+   "symbol": "EnterCriticalSection",
+   "dll": "api-ms-win-core-synch-l1-1-0.dll",
+   "by": "name",
+   "value": "EnterCriticalSection",
+   "resolved": "EnterCriticalSection"
+  },
+  {
+   "symbol": "LeaveCriticalSection",
+   "dll": "api-ms-win-core-synch-l1-1-0.dll",
+   "by": "name",
+   "value": "LeaveCriticalSection",
+   "resolved": "LeaveCriticalSection"
+  },
+  {
+   "symbol": "CreateMutexW",
+   "dll": "api-ms-win-core-synch-l1-1-0.dll",
+   "by": "name",
+   "value": "CreateMutexW",
+   "resolved": "CreateMutexW"
+  },
+  {
+   "symbol": "SleepConditionVariableSRW",
+   "dll": "api-ms-win-core-synch-l1-2-0.dll",
+   "by": "name",
+   "value": "SleepConditionVariableSRW",
+   "resolved": "SleepConditionVariableSRW"
+  },
+  {
+   "symbol": "Sleep",
+   "dll": "api-ms-win-core-synch-l1-2-0.dll",
+   "by": "name",
+   "value": "Sleep",
+   "resolved": "Sleep"
+  },
+  {
+   "symbol": "WakeAllConditionVariable",
+   "dll": "api-ms-win-core-synch-l1-2-0.dll",
+   "by": "name",
+   "value": "WakeAllConditionVariable",
+   "resolved": "WakeAllConditionVariable"
+  },
+  {
+   "symbol": "GetStartupInfoW",
+   "dll": "api-ms-win-core-processthreads-l1-1-0.dll",
+   "by": "name",
+   "value": "GetStartupInfoW",
+   "resolved": "GetStartupInfoW"
+  },
+  {
+   "symbol": "TerminateProcess",
+   "dll": "api-ms-win-core-processthreads-l1-1-0.dll",
+   "by": "name",
+   "value": "TerminateProcess",
+   "resolved": "TerminateProcess"
+  },
+  {
+   "symbol": "CreateThread",
+   "dll": "api-ms-win-core-processthreads-l1-1-0.dll",
+   "by": "name",
+   "value": "CreateThread",
+   "resolved": "CreateThread"
+  },
+  {
+   "symbol": "RtlCaptureContext",
+   "dll": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+   "by": "name",
+   "value": "RtlCaptureContext",
+   "resolved": "RtlCaptureContext"
+  },
+  {
+   "symbol": "RtlLookupFunctionEntry",
+   "dll": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+   "by": "name",
+   "value": "RtlLookupFunctionEntry",
+   "resolved": "RtlLookupFunctionEntry"
+  },
+  {
+   "symbol": "RtlVirtualUnwind",
+   "dll": "api-ms-win-core-rtlsupport-l1-1-0.dll",
+   "by": "name",
+   "value": "RtlVirtualUnwind",
+   "resolved": "RtlVirtualUnwind"
+  },
+  {
+   "symbol": "SetUnhandledExceptionFilter",
+   "dll": "api-ms-win-core-errorhandling-l1-1-0.dll",
+   "by": "name",
+   "value": "SetUnhandledExceptionFilter",
+   "resolved": "SetUnhandledExceptionFilter"
+  },
+  {
+   "symbol": "UnhandledExceptionFilter",
+   "dll": "api-ms-win-core-errorhandling-l1-1-0.dll",
+   "by": "name",
+   "value": "UnhandledExceptionFilter",
+   "resolved": "UnhandledExceptionFilter"
+  },
+  {
+   "symbol": "OutputDebugStringA",
+   "dll": "api-ms-win-core-debug-l1-1-0.dll",
+   "by": "name",
+   "value": "OutputDebugStringA",
+   "resolved": "OutputDebugStringA"
+  },
+  {
+   "symbol": "QueryPerformanceCounter",
+   "dll": "api-ms-win-core-profile-l1-1-0.dll",
+   "by": "name",
+   "value": "QueryPerformanceCounter",
+   "resolved": "QueryPerformanceCounter"
+  },
+  {
+   "symbol": "GetSystemTimeAsFileTime",
+   "dll": "api-ms-win-core-sysinfo-l1-1-0.dll",
+   "by": "name",
+   "value": "GetSystemTimeAsFileTime",
+   "resolved": "GetSystemTimeAsFileTime"
+  },
+  {
+   "symbol": "GetSystemTime",
+   "dll": "api-ms-win-core-sysinfo-l1-1-0.dll",
+   "by": "name",
+   "value": "GetSystemTime",
+   "resolved": "GetSystemTime"
+  },
+  {
+   "symbol": "GetNumberFormatEx",
+   "dll": "api-ms-win-core-localization-l2-1-0.dll",
+   "by": "name",
+   "value": "GetNumberFormatEx",
+   "resolved": "GetNumberFormatEx"
+  },
+  {
+   "symbol": "GetLocaleInfoEx",
+   "dll": "api-ms-win-core-localization-l1-2-0.dll",
+   "by": "name",
+   "value": "GetLocaleInfoEx",
+   "resolved": "GetLocaleInfoEx"
+  },
+  {
+   "symbol": "FindResourceExW",
+   "dll": "api-ms-win-core-libraryloader-l1-2-0.dll",
+   "by": "name",
+   "value": "FindResourceExW",
+   "resolved": "FindResourceExW"
+  },
+  {
+   "symbol": "SizeofResource",
+   "dll": "api-ms-win-core-libraryloader-l1-2-0.dll",
+   "by": "name",
+   "value": "SizeofResource",
+   "resolved": "SizeofResource"
+  },
+  {
+   "symbol": "LockResource",
+   "dll": "api-ms-win-core-libraryloader-l1-2-0.dll",
+   "by": "name",
+   "value": "LockResource",
+   "resolved": "LockResource"
+  },
+  {
+   "symbol": "LoadResource",
+   "dll": "api-ms-win-core-libraryloader-l1-2-0.dll",
+   "by": "name",
+   "value": "LoadResource",
+   "resolved": "LoadResource"
+  },
+  {
+   "symbol": "GetTempFileNameW",
+   "dll": "api-ms-win-core-file-l1-1-0.dll",
+   "by": "name",
+   "value": "GetTempFileNameW",
+   "resolved": "GetTempFileNameW"
+  },
+  {
+   "symbol": "CompareFileTime",
+   "dll": "api-ms-win-core-file-l1-1-0.dll",
+   "by": "name",
+   "value": "CompareFileTime",
+   "resolved": "CompareFileTime"
+  },
+  {
+   "symbol": "RegQueryInfoKeyW",
+   "dll": "api-ms-win-core-registry-l1-1-0.dll",
+   "by": "name",
+   "value": "RegQueryInfoKeyW",
+   "resolved": "RegQueryInfoKeyW"
+  },
+  {
+   "symbol": "RegGetValueW",
+   "dll": "api-ms-win-core-registry-l1-1-0.dll",
+   "by": "name",
+   "value": "RegGetValueW",
+   "resolved": "RegGetValueW"
+  },
+  {
+   "symbol": "RegEnumKeyExW",
+   "dll": "api-ms-win-core-registry-l1-1-0.dll",
+   "by": "name",
+   "value": "RegEnumKeyExW",
+   "resolved": "RegEnumKeyExW"
+  },
+  {
+   "symbol": "RegEnumValueW",
+   "dll": "api-ms-win-core-registry-l1-1-0.dll",
+   "by": "name",
+   "value": "RegEnumValueW",
+   "resolved": "RegEnumValueW"
+  },
+  {
+   "symbol": "SystemTimeToFileTime",
+   "dll": "api-ms-win-core-timezone-l1-1-0.dll",
+   "by": "name",
+   "value": "SystemTimeToFileTime",
+   "resolved": "SystemTimeToFileTime"
+  },
+  {
+   "symbol": "EventSetInformation",
+   "dll": "api-ms-win-eventing-provider-l1-1-0.dll",
+   "by": "name",
+   "value": "EventSetInformation",
+   "resolved": "EventSetInformation"
+  },
+  {
+   "symbol": "#345",
+   "dll": "COMCTL32.dll",
+   "by": "ordinal",
+   "value": 345,
+   "resolved": null
+  },
+  {
+   "symbol": "ImageList_GetImageCount",
+   "dll": "COMCTL32.dll",
+   "by": "name",
+   "value": "ImageList_GetImageCount",
+   "resolved": "ImageList_GetImageCount"
+  },
+  {
+   "symbol": "ImageList_Remove",
+   "dll": "COMCTL32.dll",
+   "by": "name",
+   "value": "ImageList_Remove",
+   "resolved": "ImageList_Remove"
+  },
+  {
+   "symbol": "ImageList_ReplaceIcon",
+   "dll": "COMCTL32.dll",
+   "by": "name",
+   "value": "ImageList_ReplaceIcon",
+   "resolved": "ImageList_ReplaceIcon"
+  },
+  {
+   "symbol": "ImageList_Draw",
+   "dll": "COMCTL32.dll",
+   "by": "name",
+   "value": "ImageList_Draw",
+   "resolved": "ImageList_Draw"
+  },
+  {
+   "symbol": "#381",
+   "dll": "COMCTL32.dll",
+   "by": "ordinal",
+   "value": 381,
+   "resolved": null
+  },
+  {
+   "symbol": "GetOpenFileNameW",
+   "dll": "COMDLG32.dll",
+   "by": "name",
+   "value": "GetOpenFileNameW",
+   "resolved": "GetOpenFileNameW"
+  },
+  {
+   "symbol": "GetFileTitleW",
+   "dll": "COMDLG32.dll",
+   "by": "name",
+   "value": "GetFileTitleW",
+   "resolved": "GetFileTitleW"
+  },
+  {
+   "symbol": "WriteClassStg",
+   "dll": "ole32.dll",
+   "by": "name",
+   "value": "WriteClassStg",
+   "resolved": "WriteClassStg"
+  },
+  {
+   "symbol": "OleGetClipboard",
+   "dll": "ole32.dll",
+   "by": "name",
+   "value": "OleGetClipboard",
+   "resolved": "OleGetClipboard"
+  },
+  {
+   "symbol": "ReleaseStgMedium",
+   "dll": "ole32.dll",
+   "by": "name",
+   "value": "ReleaseStgMedium",
+   "resolved": "ReleaseStgMedium"
+  },
+  {
+   "symbol": "CoInitialize",
+   "dll": "ole32.dll",
+   "by": "name",
+   "value": "CoInitialize",
+   "resolved": "CoInitialize"
+  },
+  {
+   "symbol": "WriteFmtUserTypeStg",
+   "dll": "ole32.dll",
+   "by": "name",
+   "value": "WriteFmtUserTypeStg",
+   "resolved": "WriteFmtUserTypeStg"
+  },
+  {
+   "symbol": "PropVariantToString",
+   "dll": "PROPSYS.dll",
+   "by": "name",
+   "value": "PropVariantToString",
+   "resolved": "PropVariantToString"
+  },
+  {
+   "symbol": "PSGetPropertyDescriptionListFromString",
+   "dll": "PROPSYS.dll",
+   "by": "name",
+   "value": "PSGetPropertyDescriptionListFromString",
+   "resolved": "PSGetPropertyDescriptionListFromString"
+  },
+  {
+   "symbol": "PropVariantToUInt32",
+   "dll": "PROPSYS.dll",
+   "by": "name",
+   "value": "PropVariantToUInt32",
+   "resolved": "PropVariantToUInt32"
+  },
+  {
+   "symbol": "PropVariantToUInt32WithDefault",
+   "dll": "PROPSYS.dll",
+   "by": "name",
+   "value": "PropVariantToUInt32WithDefault",
+   "resolved": "PropVariantToUInt32WithDefault"
+  },
+  {
+   "symbol": "PropVariantToStringVectorAlloc",
+   "dll": "PROPSYS.dll",
+   "by": "name",
+   "value": "PropVariantToStringVectorAlloc",
+   "resolved": "PropVariantToStringVectorAlloc"
+  },
+  {
+   "symbol": "SHGetKnownFolderPath",
+   "dll": "SHELL32.dll",
+   "by": "name",
+   "value": "SHGetKnownFolderPath",
+   "resolved": "SHGetKnownFolderPath"
+  },
+  {
+   "symbol": "SHCreateItemFromParsingName",
+   "dll": "SHELL32.dll",
+   "by": "name",
+   "value": "SHCreateItemFromParsingName",
+   "resolved": "SHCreateItemFromParsingName"
+  },
+  {
+   "symbol": "SHCreateShellItemArrayFromShellItem",
+   "dll": "SHELL32.dll",
+   "by": "name",
+   "value": "SHCreateShellItemArrayFromShellItem",
+   "resolved": "SHCreateShellItemArrayFromShellItem"
+  },
+  {
+   "symbol": "SHBindToParent",
+   "dll": "SHELL32.dll",
+   "by": "name",
+   "value": "SHBindToParent",
+   "resolved": "SHBindToParent"
+  },
+  {
+   "symbol": "SHCreateShellItem",
+   "dll": "SHELL32.dll",
+   "by": "name",
+   "value": "SHCreateShellItem",
+   "resolved": "SHCreateShellItem"
+  },
+  {
+   "symbol": "ShellAboutW",
+   "dll": "SHELL32.dll",
+   "by": "name",
+   "value": "ShellAboutW",
+   "resolved": "ShellAboutW"
+  },
+  {
+   "symbol": "#155",
+   "dll": "SHELL32.dll",
+   "by": "ordinal",
+   "value": 155,
+   "resolved": null
+  },
+  {
+   "symbol": "#75",
+   "dll": "SHELL32.dll",
+   "by": "ordinal",
+   "value": 75,
+   "resolved": null
+  },
+  {
+   "symbol": "CommandLineToArgvW",
+   "dll": "SHELL32.dll",
+   "by": "name",
+   "value": "CommandLineToArgvW",
+   "resolved": "CommandLineToArgvW"
+  },
+  {
+   "symbol": "ShellExecuteExW",
+   "dll": "SHELL32.dll",
+   "by": "name",
+   "value": "ShellExecuteExW",
+   "resolved": "ShellExecuteExW"
+  },
+  {
+   "symbol": "#165",
+   "dll": "SHELL32.dll",
+   "by": "ordinal",
+   "value": 165,
+   "resolved": null
+  },
+  {
+   "symbol": "SHGetSpecialFolderPathW",
+   "dll": "SHELL32.dll",
+   "by": "name",
+   "value": "SHGetSpecialFolderPathW",
+   "resolved": "SHGetSpecialFolderPathW"
+  },
+  {
+   "symbol": "SHAddToRecentDocs",
+   "dll": "SHELL32.dll",
+   "by": "name",
+   "value": "SHAddToRecentDocs",
+   "resolved": "SHAddToRecentDocs"
+  },
+  {
+   "symbol": "DragFinish",
+   "dll": "SHELL32.dll",
+   "by": "name",
+   "value": "DragFinish",
+   "resolved": "DragFinish"
+  },
+  {
+   "symbol": "DragQueryFileW",
+   "dll": "SHELL32.dll",
+   "by": "name",
+   "value": "DragQueryFileW",
+   "resolved": "DragQueryFileW"
+  },
+  {
+   "symbol": "SHParseDisplayName",
+   "dll": "SHELL32.dll",
+   "by": "name",
+   "value": "SHParseDisplayName",
+   "resolved": "SHParseDisplayName"
+  },
+  {
+   "symbol": "SHChangeNotify",
+   "dll": "SHELL32.dll",
+   "by": "name",
+   "value": "SHChangeNotify",
+   "resolved": "SHChangeNotify"
+  },
+  {
+   "symbol": "PathFindFileNameW",
+   "dll": "SHLWAPI.dll",
+   "by": "name",
+   "value": "PathFindFileNameW",
+   "resolved": "PathFindFileNameW"
+  },
+  {
+   "symbol": "PathFileExistsW",
+   "dll": "SHLWAPI.dll",
+   "by": "name",
+   "value": "PathFileExistsW",
+   "resolved": "PathFileExistsW"
+  },
+  {
+   "symbol": "PathStripPathW",
+   "dll": "SHLWAPI.dll",
+   "by": "name",
+   "value": "PathStripPathW",
+   "resolved": "PathStripPathW"
+  },
+  {
+   "symbol": "#12",
+   "dll": "SHLWAPI.dll",
+   "by": "ordinal",
+   "value": 12,
+   "resolved": null
+  },
+  {
+   "symbol": "PathCombineW",
+   "dll": "SHLWAPI.dll",
+   "by": "name",
+   "value": "PathCombineW",
+   "resolved": "PathCombineW"
+  },
+  {
+   "symbol": "timeGetTime",
+   "dll": "WINMM.dll",
+   "by": "name",
+   "value": "timeGetTime",
+   "resolved": "timeGetTime"
+  },
+  {
+   "symbol": "DismOpenSession",
+   "dll": "DismApi.DLL",
+   "by": "name",
+   "value": "DismOpenSession",
+   "resolved": "DismOpenSession"
+  },
+  {
+   "symbol": "DismRemoveCapability",
+   "dll": "DismApi.DLL",
+   "by": "name",
+   "value": "DismRemoveCapability",
+   "resolved": "DismRemoveCapability"
+  },
+  {
+   "symbol": "DismCloseSession",
+   "dll": "DismApi.DLL",
+   "by": "name",
+   "value": "DismCloseSession",
+   "resolved": "DismCloseSession"
+  },
+  {
+   "symbol": "DismShutdown",
+   "dll": "DismApi.DLL",
+   "by": "name",
+   "value": "DismShutdown",
+   "resolved": "DismShutdown"
+  },
+  {
+   "symbol": "DismInitialize",
+   "dll": "DismApi.DLL",
+   "by": "name",
+   "value": "DismInitialize",
+   "resolved": "DismInitialize"
+  },
+  {
+   "symbol": "RecordFeatureUsage",
+   "dll": "api-ms-win-core-featurestaging-l1-1-0.dll",
+   "by": "name",
+   "value": "RecordFeatureUsage",
+   "resolved": "RecordFeatureUsage"
+  },
+  {
+   "symbol": "SubscribeFeatureStateChangeNotification",
+   "dll": "api-ms-win-core-featurestaging-l1-1-0.dll",
+   "by": "name",
+   "value": "SubscribeFeatureStateChangeNotification",
+   "resolved": "SubscribeFeatureStateChangeNotification"
+  },
+  {
+   "symbol": "UnsubscribeFeatureStateChangeNotification",
+   "dll": "api-ms-win-core-featurestaging-l1-1-0.dll",
+   "by": "name",
+   "value": "UnsubscribeFeatureStateChangeNotification",
+   "resolved": "UnsubscribeFeatureStateChangeNotification"
+  },
+  {
+   "symbol": "GdipCreateBitmapFromScan0",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipCreateBitmapFromScan0",
+   "resolved": "GdipCreateBitmapFromScan0",
+   "delay": true
+  },
+  {
+   "symbol": "GdipFree",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipFree",
+   "resolved": "GdipFree",
+   "delay": true
+  },
+  {
+   "symbol": "GdipAlloc",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipAlloc",
+   "resolved": "GdipAlloc",
+   "delay": true
+  },
+  {
+   "symbol": "GdipCloneImage",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipCloneImage",
+   "resolved": "GdipCloneImage",
+   "delay": true
+  },
+  {
+   "symbol": "GdipDisposeImage",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipDisposeImage",
+   "resolved": "GdipDisposeImage",
+   "delay": true
+  },
+  {
+   "symbol": "GdipCreateTexture",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipCreateTexture",
+   "resolved": "GdipCreateTexture",
+   "delay": true
+  },
+  {
+   "symbol": "GdipDeleteBrush",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipDeleteBrush",
+   "resolved": "GdipDeleteBrush",
+   "delay": true
+  },
+  {
+   "symbol": "GdipCloneBrush",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipCloneBrush",
+   "resolved": "GdipCloneBrush",
+   "delay": true
+  },
+  {
+   "symbol": "GdipCreateBitmapFromGdiDib",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipCreateBitmapFromGdiDib",
+   "resolved": "GdipCreateBitmapFromGdiDib",
+   "delay": true
+  },
+  {
+   "symbol": "GdipCreateHBITMAPFromBitmap",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipCreateHBITMAPFromBitmap",
+   "resolved": "GdipCreateHBITMAPFromBitmap",
+   "delay": true
+  },
+  {
+   "symbol": "GdipCreateFromHDC",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipCreateFromHDC",
+   "resolved": "GdipCreateFromHDC",
+   "delay": true
+  },
+  {
+   "symbol": "GdipDeleteGraphics",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipDeleteGraphics",
+   "resolved": "GdipDeleteGraphics",
+   "delay": true
+  },
+  {
+   "symbol": "GdipCreateMatrix",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipCreateMatrix",
+   "resolved": "GdipCreateMatrix",
+   "delay": true
+  },
+  {
+   "symbol": "GdipDeleteMatrix",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipDeleteMatrix",
+   "resolved": "GdipDeleteMatrix",
+   "delay": true
+  },
+  {
+   "symbol": "GdipSetTextureTransform",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipSetTextureTransform",
+   "resolved": "GdipSetTextureTransform",
+   "delay": true
+  },
+  {
+   "symbol": "GdipTranslateTextureTransform",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipTranslateTextureTransform",
+   "resolved": "GdipTranslateTextureTransform",
+   "delay": true
+  },
+  {
+   "symbol": "GdipFillRectangleI",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipFillRectangleI",
+   "resolved": "GdipFillRectangleI",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetImagePixelFormat",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetImagePixelFormat",
+   "resolved": "GdipGetImagePixelFormat",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetImageGraphicsContext",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetImageGraphicsContext",
+   "resolved": "GdipGetImageGraphicsContext",
+   "delay": true
+  },
+  {
+   "symbol": "GdipSetCompositingMode",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipSetCompositingMode",
+   "resolved": "GdipSetCompositingMode",
+   "delay": true
+  },
+  {
+   "symbol": "GdipSetSmoothingMode",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipSetSmoothingMode",
+   "resolved": "GdipSetSmoothingMode",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetImageWidth",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetImageWidth",
+   "resolved": "GdipGetImageWidth",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetImageHeight",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetImageHeight",
+   "resolved": "GdipGetImageHeight",
+   "delay": true
+  },
+  {
+   "symbol": "GdipDrawImagePointsI",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipDrawImagePointsI",
+   "resolved": "GdipDrawImagePointsI",
+   "delay": true
+  },
+  {
+   "symbol": "GdipCreateImageAttributes",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipCreateImageAttributes",
+   "resolved": "GdipCreateImageAttributes",
+   "delay": true
+  },
+  {
+   "symbol": "GdipDisposeImageAttributes",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipDisposeImageAttributes",
+   "resolved": "GdipDisposeImageAttributes",
+   "delay": true
+  },
+  {
+   "symbol": "GdipSetImageAttributesColorMatrix",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipSetImageAttributesColorMatrix",
+   "resolved": "GdipSetImageAttributesColorMatrix",
+   "delay": true
+  },
+  {
+   "symbol": "GdipDrawImageRectRectI",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipDrawImageRectRectI",
+   "resolved": "GdipDrawImageRectRectI",
+   "delay": true
+  },
+  {
+   "symbol": "GdiplusShutdown",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdiplusShutdown",
+   "resolved": "GdiplusShutdown",
+   "delay": true
+  },
+  {
+   "symbol": "GdiplusStartup",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdiplusStartup",
+   "resolved": "GdiplusStartup",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetImageDecodersSize",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetImageDecodersSize",
+   "resolved": "GdipGetImageDecodersSize",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetImageDecoders",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetImageDecoders",
+   "resolved": "GdipGetImageDecoders",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetImageEncodersSize",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetImageEncodersSize",
+   "resolved": "GdipGetImageEncodersSize",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetImageEncoders",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetImageEncoders",
+   "resolved": "GdipGetImageEncoders",
+   "delay": true
+  },
+  {
+   "symbol": "GdipCreateBitmapFromFile",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipCreateBitmapFromFile",
+   "resolved": "GdipCreateBitmapFromFile",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetPropertySize",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetPropertySize",
+   "resolved": "GdipGetPropertySize",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetAllPropertyItems",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetAllPropertyItems",
+   "resolved": "GdipGetAllPropertyItems",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetImageRawFormat",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetImageRawFormat",
+   "resolved": "GdipGetImageRawFormat",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetPropertyItemSize",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetPropertyItemSize",
+   "resolved": "GdipGetPropertyItemSize",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetPropertyItem",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetPropertyItem",
+   "resolved": "GdipGetPropertyItem",
+   "delay": true
+  },
+  {
+   "symbol": "GdipImageRotateFlip",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipImageRotateFlip",
+   "resolved": "GdipImageRotateFlip",
+   "delay": true
+  },
+  {
+   "symbol": "GdipCreateSolidFill",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipCreateSolidFill",
+   "resolved": "GdipCreateSolidFill",
+   "delay": true
+  },
+  {
+   "symbol": "GdipSaveImageToStream",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipSaveImageToStream",
+   "resolved": "GdipSaveImageToStream",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGraphicsClear",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGraphicsClear",
+   "resolved": "GdipGraphicsClear",
+   "delay": true
+  },
+  {
+   "symbol": "GdipCreatePen1",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipCreatePen1",
+   "resolved": "GdipCreatePen1",
+   "delay": true
+  },
+  {
+   "symbol": "GdipDeletePen",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipDeletePen",
+   "resolved": "GdipDeletePen",
+   "delay": true
+  },
+  {
+   "symbol": "GdipDrawRectangleI",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipDrawRectangleI",
+   "resolved": "GdipDrawRectangleI",
+   "delay": true
+  },
+  {
+   "symbol": "GdipCreateBitmapFromHBITMAP",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipCreateBitmapFromHBITMAP",
+   "resolved": "GdipCreateBitmapFromHBITMAP",
+   "delay": true
+  },
+  {
+   "symbol": "GdipBitmapSetResolution",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipBitmapSetResolution",
+   "resolved": "GdipBitmapSetResolution",
+   "delay": true
+  },
+  {
+   "symbol": "GdipSetPropertyItem",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipSetPropertyItem",
+   "resolved": "GdipSetPropertyItem",
+   "delay": true
+  },
+  {
+   "symbol": "GdipSaveImageToFile",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipSaveImageToFile",
+   "resolved": "GdipSaveImageToFile",
+   "delay": true
+  },
+  {
+   "symbol": "GdipDeletePath",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipDeletePath",
+   "resolved": "GdipDeletePath",
+   "delay": true
+  },
+  {
+   "symbol": "GdipCreatePath",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipCreatePath",
+   "resolved": "GdipCreatePath",
+   "delay": true
+  },
+  {
+   "symbol": "GdipDeleteRegion",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipDeleteRegion",
+   "resolved": "GdipDeleteRegion",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetSmoothingMode",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetSmoothingMode",
+   "resolved": "GdipGetSmoothingMode",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetCompositingMode",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetCompositingMode",
+   "resolved": "GdipGetCompositingMode",
+   "delay": true
+  },
+  {
+   "symbol": "GdipSetClipRectI",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipSetClipRectI",
+   "resolved": "GdipSetClipRectI",
+   "delay": true
+  },
+  {
+   "symbol": "GdipCreateRegion",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipCreateRegion",
+   "resolved": "GdipCreateRegion",
+   "delay": true
+  },
+  {
+   "symbol": "GdipSetClipRegion",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipSetClipRegion",
+   "resolved": "GdipSetClipRegion",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetClipBoundsI",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetClipBoundsI",
+   "resolved": "GdipGetClipBoundsI",
+   "delay": true
+  },
+  {
+   "symbol": "GdipSetWorldTransform",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipSetWorldTransform",
+   "resolved": "GdipSetWorldTransform",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetWorldTransform",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetWorldTransform",
+   "resolved": "GdipGetWorldTransform",
+   "delay": true
+  },
+  {
+   "symbol": "GdipCreateRegionPath",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipCreateRegionPath",
+   "resolved": "GdipCreateRegionPath",
+   "delay": true
+  },
+  {
+   "symbol": "GdipCreateRegionRectI",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipCreateRegionRectI",
+   "resolved": "GdipCreateRegionRectI",
+   "delay": true
+  },
+  {
+   "symbol": "GdipBitmapLockBits",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipBitmapLockBits",
+   "resolved": "GdipBitmapLockBits",
+   "delay": true
+  },
+  {
+   "symbol": "GdipBitmapUnlockBits",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipBitmapUnlockBits",
+   "resolved": "GdipBitmapUnlockBits",
+   "delay": true
+  },
+  {
+   "symbol": "GdipDrawImagePointRectI",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipDrawImagePointRectI",
+   "resolved": "GdipDrawImagePointRectI",
+   "delay": true
+  },
+  {
+   "symbol": "GdipDrawImageI",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipDrawImageI",
+   "resolved": "GdipDrawImageI",
+   "delay": true
+  },
+  {
+   "symbol": "GdipBitmapSetPixel",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipBitmapSetPixel",
+   "resolved": "GdipBitmapSetPixel",
+   "delay": true
+  },
+  {
+   "symbol": "GdipAddPathLineI",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipAddPathLineI",
+   "resolved": "GdipAddPathLineI",
+   "delay": true
+  },
+  {
+   "symbol": "GdipAddPathLine2I",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipAddPathLine2I",
+   "resolved": "GdipAddPathLine2I",
+   "delay": true
+  },
+  {
+   "symbol": "GdipAddPathArcI",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipAddPathArcI",
+   "resolved": "GdipAddPathArcI",
+   "delay": true
+  },
+  {
+   "symbol": "GdipAddPathBezierI",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipAddPathBezierI",
+   "resolved": "GdipAddPathBezierI",
+   "delay": true
+  },
+  {
+   "symbol": "GdipAddPathEllipseI",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipAddPathEllipseI",
+   "resolved": "GdipAddPathEllipseI",
+   "delay": true
+  },
+  {
+   "symbol": "GdipClonePath",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipClonePath",
+   "resolved": "GdipClonePath",
+   "delay": true
+  },
+  {
+   "symbol": "GdipFlattenPath",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipFlattenPath",
+   "resolved": "GdipFlattenPath",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetPointCount",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetPointCount",
+   "resolved": "GdipGetPointCount",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetPathPointsI",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetPathPointsI",
+   "resolved": "GdipGetPathPointsI",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetTextureImage",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetTextureImage",
+   "resolved": "GdipGetTextureImage",
+   "delay": true
+  },
+  {
+   "symbol": "GdipIsMatrixIdentity",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipIsMatrixIdentity",
+   "resolved": "GdipIsMatrixIdentity",
+   "delay": true
+  },
+  {
+   "symbol": "GdipSetMatrixElements",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipSetMatrixElements",
+   "resolved": "GdipSetMatrixElements",
+   "delay": true
+  },
+  {
+   "symbol": "GdipTranslateMatrix",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipTranslateMatrix",
+   "resolved": "GdipTranslateMatrix",
+   "delay": true
+  },
+  {
+   "symbol": "GdipRotateMatrix",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipRotateMatrix",
+   "resolved": "GdipRotateMatrix",
+   "delay": true
+  },
+  {
+   "symbol": "GdipScaleMatrix",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipScaleMatrix",
+   "resolved": "GdipScaleMatrix",
+   "delay": true
+  },
+  {
+   "symbol": "GdipCloneMatrix",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipCloneMatrix",
+   "resolved": "GdipCloneMatrix",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetMatrixElements",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetMatrixElements",
+   "resolved": "GdipGetMatrixElements",
+   "delay": true
+  },
+  {
+   "symbol": "GdipMultiplyMatrix",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipMultiplyMatrix",
+   "resolved": "GdipMultiplyMatrix",
+   "delay": true
+  },
+  {
+   "symbol": "GdipVectorTransformMatrixPoints",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipVectorTransformMatrixPoints",
+   "resolved": "GdipVectorTransformMatrixPoints",
+   "delay": true
+  },
+  {
+   "symbol": "GdipTransformMatrixPointsI",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipTransformMatrixPointsI",
+   "resolved": "GdipTransformMatrixPointsI",
+   "delay": true
+  },
+  {
+   "symbol": "GdipCreateMatrix2",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipCreateMatrix2",
+   "resolved": "GdipCreateMatrix2",
+   "delay": true
+  },
+  {
+   "symbol": "GdipTransformMatrixPoints",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipTransformMatrixPoints",
+   "resolved": "GdipTransformMatrixPoints",
+   "delay": true
+  },
+  {
+   "symbol": "GdipCreatePen2",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipCreatePen2",
+   "resolved": "GdipCreatePen2",
+   "delay": true
+  },
+  {
+   "symbol": "GdipFillPolygonI",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipFillPolygonI",
+   "resolved": "GdipFillPolygonI",
+   "delay": true
+  },
+  {
+   "symbol": "GdipSetPenStartCap",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipSetPenStartCap",
+   "resolved": "GdipSetPenStartCap",
+   "delay": true
+  },
+  {
+   "symbol": "GdipSetPenEndCap",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipSetPenEndCap",
+   "resolved": "GdipSetPenEndCap",
+   "delay": true
+  },
+  {
+   "symbol": "GdipSetPenLineJoin",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipSetPenLineJoin",
+   "resolved": "GdipSetPenLineJoin",
+   "delay": true
+  },
+  {
+   "symbol": "GdipDrawPath",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipDrawPath",
+   "resolved": "GdipDrawPath",
+   "delay": true
+  },
+  {
+   "symbol": "GdipDrawPolygonI",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipDrawPolygonI",
+   "resolved": "GdipDrawPolygonI",
+   "delay": true
+  },
+  {
+   "symbol": "GdipDrawLinesI",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipDrawLinesI",
+   "resolved": "GdipDrawLinesI",
+   "delay": true
+  },
+  {
+   "symbol": "GdipDrawLineI",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipDrawLineI",
+   "resolved": "GdipDrawLineI",
+   "delay": true
+  },
+  {
+   "symbol": "GdipFillRegion",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipFillRegion",
+   "resolved": "GdipFillRegion",
+   "delay": true
+  },
+  {
+   "symbol": "GdipSetSolidFillColor",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipSetSolidFillColor",
+   "resolved": "GdipSetSolidFillColor",
+   "delay": true
+  },
+  {
+   "symbol": "GdipSetPenWidth",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipSetPenWidth",
+   "resolved": "GdipSetPenWidth",
+   "delay": true
+  },
+  {
+   "symbol": "GdipSetPenBrushFill",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipSetPenBrushFill",
+   "resolved": "GdipSetPenBrushFill",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetTextureWrapMode",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetTextureWrapMode",
+   "resolved": "GdipGetTextureWrapMode",
+   "delay": true
+  },
+  {
+   "symbol": "GdipSetTextureWrapMode",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipSetTextureWrapMode",
+   "resolved": "GdipSetTextureWrapMode",
+   "delay": true
+  },
+  {
+   "symbol": "GdipGetRegionBoundsI",
+   "dll": "gdiplus.dll",
+   "by": "name",
+   "value": "GdipGetRegionBoundsI",
+   "resolved": "GdipGetRegionBoundsI",
+   "delay": true
+  }
+ ],
+ "dlls": {
+  "ADVAPI32.dll": 24,
+  "KERNEL32.dll": 98,
+  "GDI32.dll": 72,
+  "USER32.dll": 99,
+  "MFC42u.dll": 587,
+  "msvcrt.dll": 83,
+  "OLEAUT32.dll": 11,
+  "api-ms-win-core-com-l1-1-0.dll": 16,
+  "api-ms-win-core-com-l1-1-1.dll": 1,
+  "api-ms-win-core-winrt-string-l1-1-0.dll": 4,
+  "api-ms-win-core-winrt-l1-1-0.dll": 1,
+  "api-ms-win-core-winrt-error-l1-1-0.dll": 1,
+  "api-ms-win-core-winrt-error-l1-1-1.dll": 1,
+  "RPCRT4.dll": 3,
+  "api-ms-win-core-string-l1-1-0.dll": 2,
+  "api-ms-win-core-synch-l1-1-0.dll": 5,
+  "api-ms-win-core-synch-l1-2-0.dll": 3,
+  "api-ms-win-core-processthreads-l1-1-0.dll": 3,
+  "api-ms-win-core-rtlsupport-l1-1-0.dll": 3,
+  "api-ms-win-core-errorhandling-l1-1-0.dll": 2,
+  "api-ms-win-core-debug-l1-1-0.dll": 1,
+  "api-ms-win-core-profile-l1-1-0.dll": 1,
+  "api-ms-win-core-sysinfo-l1-1-0.dll": 2,
+  "api-ms-win-core-localization-l2-1-0.dll": 1,
+  "api-ms-win-core-localization-l1-2-0.dll": 1,
+  "api-ms-win-core-libraryloader-l1-2-0.dll": 4,
+  "api-ms-win-core-file-l1-1-0.dll": 2,
+  "api-ms-win-core-registry-l1-1-0.dll": 4,
+  "api-ms-win-core-timezone-l1-1-0.dll": 1,
+  "api-ms-win-eventing-provider-l1-1-0.dll": 1,
+  "COMCTL32.dll": 6,
+  "COMDLG32.dll": 2,
+  "ole32.dll": 5,
+  "PROPSYS.dll": 5,
+  "SHELL32.dll": 17,
+  "SHLWAPI.dll": 5,
+  "WINMM.dll": 1,
+  "DismApi.DLL": 5,
+  "api-ms-win-core-featurestaging-l1-1-0.dll": 3
+ },
+ "delay": {
+  "gdiplus.dll": 107
+ },
+ "mfc42_exports": 6633,
+ "mfc42_named": 6362
+}

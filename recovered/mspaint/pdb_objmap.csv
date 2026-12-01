@@ -1,0 +1,1674 @@
+address,obj_path,mangled_name
+0x1400013e0,stream23,wil::details::`dynamic initializer for 'g_header_init_WilInitialize_ResultMacros_DesktopOrSystem_SuppressPrivateApiUse''
+0x140001420,stream23,wil::details::`dynamic initializer for 'g_header_init_InitializeResultExceptions''
+0x140001460,stream23,wil::details::`dynamic initializer for 'g_processLocalData''
+0x140001480,stream23,wil::details::`dynamic initializer for 'g_threadFailureCallbacks''
+0x1400014a0,stream23,wil::details::`dynamic initializer for 'g_header_init_InitializeResultHeader''
+0x1400014e0,stream23,wil::details::`dynamic initializer for 'g_header_init_WilInitialize_ResultMacros_DesktopOrSystem''
+0x140001510,stream23,`dynamic initializer for 'c_pasteEnterpriseDataMsg''
+0x140001530,stream36,`dynamic initializer for 'theImgBrush''
+0x140001560,stream37,`dynamic initializer for 'c_pasteEnterpriseDataMsg''
+0x140001590,stream38,`dynamic initializer for 'g_brSelectHorz''
+0x1400015b0,stream38,`dynamic initializer for 'g_brSelectVert''
+0x1400015d0,stream38,`dynamic initializer for 'm_bmSelectHorz''
+0x1400015f0,stream38,`dynamic initializer for 'm_bmSelectVert''
+0x140001610,stream39,`dynamic initializer for 'g_selectTool''
+0x140001660,stream39,`dynamic initializer for 'g_eraserTool''
+0x140001680,stream39,`dynamic initializer for 'g_airBrushTool''
+0x1400016a0,stream39,`dynamic initializer for 'g_floodTool''
+0x140001720,stream39,`dynamic initializer for 'g_pickColorTool''
+0x1400017d0,stream39,`dynamic initializer for 'g_zoomTool''
+0x140001860,stream40,`dynamic initializer for 'theBackupBrush''
+0x140001890,stream40,`dynamic initializer for 'c_pasteEnterpriseDataMsg''
+0x1400018c0,stream41,`dynamic initializer for 's_pKeyboardControlMap''
+0x140001920,stream42,wil::details::`dynamic initializer for 'g_header_init_InitializeStagingHeaderApi''
+0x140001960,stream43,`dynamic initializer for 'szClass''
+0x140001990,stream48,`dynamic initializer for 'g_BrushTool''
+0x1400019d0,stream48,`dynamic initializer for 'g_CaligraphicBrush45DegreeTool''
+0x140001a10,stream48,`dynamic initializer for 'g_CaligraphicBrush135DegreeTool''
+0x140001a50,stream48,`dynamic initializer for 'g_NaturalPencilTool''
+0x140001a90,stream48,`dynamic initializer for 'g_PencilTool''
+0x140001ae0,stream48,`dynamic initializer for 'g_OilTool''
+0x140001b20,stream48,`dynamic initializer for 'g_MarkerTool''
+0x140001b60,stream48,`dynamic initializer for 'g_CrayonTool''
+0x140001ba0,stream48,`dynamic initializer for 'g_WaterColorTool''
+0x140001be0,stream48,`dynamic initializer for 'g_BezierTool''
+0x140001c20,stream48,`dynamic initializer for 'g_LineTool''
+0x140001c60,stream48,`dynamic initializer for 'g_PolygonTool''
+0x140001ca0,stream48,`dynamic initializer for 'g_ShapeRectTool''
+0x140001ce0,stream48,`dynamic initializer for 'g_ShapeRoundRectTool''
+0x140001d20,stream48,`dynamic initializer for 'g_ShapeEllipseTool''
+0x140001d60,stream48,`dynamic initializer for 'g_ShapeTriangleTool''
+0x140001da0,stream48,`dynamic initializer for 'g_ShapeRightTriangleTool''
+0x140001de0,stream48,`dynamic initializer for 'g_ShapeDiamondTool''
+0x140001e20,stream48,`dynamic initializer for 'g_ShapePentagonTool''
+0x140001e60,stream48,`dynamic initializer for 'g_ShapeHexagonTool''
+0x140001ea0,stream48,`dynamic initializer for 'g_ShapeOvalCalloutTool''
+0x140001ee0,stream48,`dynamic initializer for 'g_ShapeCloudCalloutTool''
+0x140001f20,stream48,`dynamic initializer for 'g_ShapeRoundRectCalloutTool''
+0x140001f60,stream48,`dynamic initializer for 'g_ShapeLeftArrowTool''
+0x140001fa0,stream48,`dynamic initializer for 'g_ShapeRightArrowTool''
+0x140001fe0,stream48,`dynamic initializer for 'g_ShapeUpArrowTool''
+0x140002020,stream48,`dynamic initializer for 'g_ShapeDownArrowTool''
+0x140002060,stream48,`dynamic initializer for 'g_ShapeFourPointStarTool''
+0x1400020a0,stream48,`dynamic initializer for 'g_ShapeFivePointStarTool''
+0x1400020e0,stream48,`dynamic initializer for 'g_ShapeSixPointStarTool''
+0x140002120,stream48,`dynamic initializer for 'g_ShapeHeartTool''
+0x140002160,stream48,`dynamic initializer for 'g_ShapeLightningTool''
+0x1400021a0,stream52,`dynamic initializer for 'theApp''
+0x1400021c0,stream65,`dynamic initializer for 'g_freehandselectTool''
+0x1400022a0,stream66,`dynamic initializer for 'g_TextTool''
+0x140002340,stream70,`dynamic initializer for 'g_bmapDragHandle''
+0x140002360,stream70,`dynamic initializer for 'g_bmapDragHandle2''
+0x140002380,stream70,`dynamic initializer for 'brushHorizBorder''
+0x1400023a0,stream70,`dynamic initializer for 'brushVertBorder''
+0x1400023c0,stream70,`dynamic initializer for 'bitmapHorizBorder''
+0x1400023e0,stream70,`dynamic initializer for 'bitmapVertBorder''
+0x140002400,stream71,`dynamic initializer for 'theUndo''
+0x140002490,stream80,`dynamic initializer for 'RecoveryData::KnownDwordKeys''
+0x1400025a0,stream99,`dynamic initializer for 'PGS::PGSFactory::m_mapGraphicsToHDCBitmap''
+0x140002600,stream102,`dynamic initializer for 'PGS::PGSSkeletalStrokeHelper::m_rgPtBuffers''
+0x140002650,stream102,`dynamic initializer for 'PGS::PGSSkeletalStrokeHelper::m_rgPtAttribBuffers''
+0x1400026a0,stream102,`dynamic initializer for 'PGS::PGSSkeletalStrokeHelper::m_rgPolygonBuffer''
+0x1400026c0,stream10,std::`dynamic initializer for 'initlocks''
+0x1400026f0,stream11,std::`dynamic initializer for 'classic_locale''
+0x140002710,stream12,`dynamic initializer for 'init_atexit''
+0x140002730,stream12,std::`dynamic initializer for 'initlocks''
+0x140002760,stream21,`dynamic initializer for '_afxInitAppState''
+0x140014ec0,stream31,EditColorHook
+0x140018b48,stream72,Trace
+0x14001ea00,stream37,EdpRequestClipboardAccessAsync<<lambda_a3376921918389a6b29c988d0f35482d> >
+0x14001ed14,stream37,"StartOperationAndThen<enum Windows::Security::EnterpriseData::ProtectionPolicyEvaluationResult,<lambda_5ce82d8def377ca53c28a5680b08f9c1> >"
+0x14001eef0,stream37,"Microsoft::WRL::Details::DelegateArgTraits<long (__cdecl Windows::Foundation::IAsyncOperationCompletedHandler_impl<enum Windows::Security::EnterpriseData::ProtectionPolicyEvaluationResult>::*)(Windows::Foundation::IAsyncOperation<enum Windows::Security::EnterpriseData::ProtectionPolicyEvaluationResult> *,enum ABI::Windows::Foundation::AsyncStatus)>::DelegateInvokeHelper<Windows::Foundation::IAsyncOperationCompletedHandler<enum Windows::Security::EnterpriseData::ProtectionPolicyEvaluationResult>,<lambda_8fdca1ca5436a3c310ae99cf1f4e1f2a>,-1,Windows::Foundation::IAsyncOperation<enum Windows::Security::EnterpriseData::ProtectionPolicyEvaluationResult> *,enum ABI::Windows::Foundation::AsyncStatus>::Invoke"
+0x14001efd0,stream37,"Microsoft::WRL::Details::DelegateArgTraits<long (__cdecl Windows::Foundation::IAsyncOperationCompletedHandler_impl<enum Windows::Security::EnterpriseData::ProtectionPolicyEvaluationResult>::*)(Windows::Foundation::IAsyncOperation<enum Windows::Security::EnterpriseData::ProtectionPolicyEvaluationResult> *,enum ABI::Windows::Foundation::AsyncStatus)>::DelegateInvokeHelper<Windows::Foundation::IAsyncOperationCompletedHandler<enum Windows::Security::EnterpriseData::ProtectionPolicyEvaluationResult>,<lambda_8fdca1ca5436a3c310ae99cf1f4e1f2a>,-1,Windows::Foundation::IAsyncOperation<enum Windows::Security::EnterpriseData::ProtectionPolicyEvaluationResult> *,enum ABI::Windows::Foundation::AsyncStatus>::`scalar deleting destructor'"
+0x14001efd0,stream52,"Microsoft::WRL::Details::DelegateArgTraits<long (__cdecl Windows::Foundation::IAsyncOperationCompletedHandler_impl<Windows::Foundation::Internal::AggregateType<Windows::Storage::StorageFile *,Windows::Storage::IStorageFile *> >::*)(Windows::Foundation::IAsyncOperation<Windows::Storage::StorageFile *> *,enum ABI::Windows::Foundation::AsyncStatus)>::DelegateInvokeHelper<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Storage::StorageFile *>,<lambda_b765259178f69de6758d487465a1d521>,-1,Windows::Foundation::IAsyncOperation<Windows::Storage::StorageFile *> *,enum ABI::Windows::Foundation::AsyncStatus>::`scalar deleting destructor'"
+0x14001efd0,stream52,"Microsoft::WRL::Details::DelegateArgTraits<long (__cdecl Windows::Foundation::IAsyncOperationCompletedHandler_impl<Windows::Foundation::Internal::AggregateType<bool,unsigned char> >::*)(Windows::Foundation::IAsyncOperation<bool> *,enum ABI::Windows::Foundation::AsyncStatus)>::DelegateInvokeHelper<Windows::Foundation::IAsyncOperationCompletedHandler<bool>,<lambda_12bc77bf48f8e22ba4a6e085a75e885b>,-1,Windows::Foundation::IAsyncOperation<bool> *,enum ABI::Windows::Foundation::AsyncStatus>::`scalar deleting destructor'"
+0x14001efd0,stream79,"Microsoft::WRL::Details::DelegateArgTraits<long (__cdecl Windows::Foundation::IEventHandler_impl<IInspectable *>::*)(IInspectable *,IInspectable *)>::DelegateInvokeHelper<Windows::Foundation::IEventHandler<IInspectable *>,<lambda_d52fcddf69344b912edf41646ca01091>,-1,IInspectable *,IInspectable *>::`scalar deleting destructor'"
+0x140020e04,stream38,SetNewPalette
+0x140031b14,stream42,LoadIPTCFromFile
+0x140031cbc,stream42,LoadPropertyValuesFromFile
+0x140037588,stream50,CheckSaveTaskDlgBox
+0x14003ab04,stream51,RoundRect
+0x14003df40,stream52,<lambda_9d826c0399e0120021ead06a06490cd2>::<lambda_invoker_cdecl>
+0x140043fb0,stream52,<lambda_e25e1c567e504803b16d89f062b9d0ce>::<lambda_invoker_cdecl>
+0x1400444bc,stream52,`anonymous namespace'::CCoInitialize::CCoInitialize
+0x1400444e8,stream52,`anonymous namespace'::CCoInitialize::~CCoInitialize
+0x14004450c,stream52,`anonymous namespace'::CCoInitialize::GetResult
+0x140044740,stream52,<lambda_840280a4200089b667180fde9380d5d4>::<lambda_invoker_cdecl>
+0x140045850,stream52,<lambda_e143007ef52775d1565534cfc53d9445>::<lambda_invoker_cdecl>
+0x140045908,stream52,std::auto_ptr<`CPBApp::LaunchPaint3DWithPartialURI'::`3'::AsyncParams>::~auto_ptr<`CPBApp::LaunchPaint3DWithPartialURI'::`3'::AsyncParams>
+0x140045908,stream52,std::auto_ptr<`CPBApp::ModernPaintTryLaunchViaLaunchURIAsync'::`3'::AsyncParamsTryLaunchURI>::~auto_ptr<`CPBApp::ModernPaintTryLaunchViaLaunchURIAsync'::`3'::AsyncParamsTryLaunchURI>
+0x140047cfc,stream52,`anonymous namespace'::BlockForOperation<Windows::Storage::StorageFile *>
+0x140047f38,stream52,`anonymous namespace'::BlockForOperation<bool>
+0x1400480a0,stream52,`anonymous namespace'::Waiter<Windows::Storage::StorageFile *>::Complete
+0x1400480a0,stream52,`anonymous namespace'::Waiter<bool>::Complete
+0x140048104,stream52,`anonymous namespace'::Waiter<Windows::Storage::StorageFile *>::~Waiter<Windows::Storage::StorageFile *>
+0x140048104,stream52,`anonymous namespace'::Waiter<bool>::~Waiter<bool>
+0x140048310,stream52,"Microsoft::WRL::Details::DelegateArgTraits<long (__cdecl Windows::Foundation::IAsyncOperationCompletedHandler_impl<Windows::Foundation::Internal::AggregateType<Windows::Storage::StorageFile *,Windows::Storage::IStorageFile *> >::*)(Windows::Foundation::IAsyncOperation<Windows::Storage::StorageFile *> *,enum ABI::Windows::Foundation::AsyncStatus)>::DelegateInvokeHelper<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Storage::StorageFile *>,<lambda_b765259178f69de6758d487465a1d521>,-1,Windows::Foundation::IAsyncOperation<Windows::Storage::StorageFile *> *,enum ABI::Windows::Foundation::AsyncStatus>::Invoke"
+0x140048310,stream52,"Microsoft::WRL::Details::DelegateArgTraits<long (__cdecl Windows::Foundation::IAsyncOperationCompletedHandler_impl<Windows::Foundation::Internal::AggregateType<bool,unsigned char> >::*)(Windows::Foundation::IAsyncOperation<bool> *,enum ABI::Windows::Foundation::AsyncStatus)>::DelegateInvokeHelper<Windows::Foundation::IAsyncOperationCompletedHandler<bool>,<lambda_12bc77bf48f8e22ba4a6e085a75e885b>,-1,Windows::Foundation::IAsyncOperation<bool> *,enum ABI::Windows::Foundation::AsyncStatus>::Invoke"
+0x1400522f8,stream57,GetTempFileNameW
+0x1400523d0,stream57,CreateOptimumEncoderParameters
+0x140052498,stream57,SaveDIBGdiplus
+0x140052638,stream57,SaveDIBGdiplusWrapper
+0x14005265c,stream57,CopyWicMetadata
+0x140052de8,stream57,CopyWicFrameAndMetadata
+0x1400535e8,stream57,SetThumbnail
+0x1400537e8,stream57,AddIPTCToFile
+0x1400539d0,stream57,SavePropertyValuesToFile
+0x140053ad0,stream57,ReplaceFileW
+0x1400639a0,stream72,`anonymous namespace'::ProgressDialogHelper::ProgressCallback
+0x1400639c0,stream72,`anonymous namespace'::ProgressDialogHelper::DismissDialog
+0x140063c50,stream72,UninstallDialogCallback
+0x140064404,stream72,`anonymous namespace'::ProgressDialogHelper::~ProgressDialogHelper
+0x140068d48,stream76,_LoadImageWithWIC
+0x14006f3ec,stream79,"Microsoft::WRL::Callback<Windows::Foundation::IEventHandler<Windows::Security::EnterpriseData::ProtectedContentRevokedEventArgs *>,<lambda_76b22ced2297e863b26bfc5cafa8d69d> >"
+0x14006f5d0,stream79,"Microsoft::WRL::Details::DelegateArgTraits<long (__cdecl Windows::Foundation::IEventHandler_impl<IInspectable *>::*)(IInspectable *,IInspectable *)>::DelegateInvokeHelper<Windows::Foundation::IEventHandler<IInspectable *>,<lambda_d52fcddf69344b912edf41646ca01091>,-1,IInspectable *,IInspectable *>::Invoke"
+0x14006f670,stream79,"Microsoft::WRL::Details::DelegateArgTraits<long (__cdecl Windows::Foundation::IEventHandler_impl<Windows::Foundation::Internal::AggregateType<Windows::Security::EnterpriseData::ProtectedContentRevokedEventArgs *,Windows::Security::EnterpriseData::IProtectedContentRevokedEventArgs *> >::*)(IInspectable *,Windows::Security::EnterpriseData::IProtectedContentRevokedEventArgs *)>::DelegateInvokeHelper<Windows::Foundation::IEventHandler<Windows::Security::EnterpriseData::ProtectedContentRevokedEventArgs *>,<lambda_76b22ced2297e863b26bfc5cafa8d69d>,-1,IInspectable *,Windows::Security::EnterpriseData::IProtectedContentRevokedEventArgs *>::Invoke"
+0x14006fb00,stream79,"`WaitForCompletion<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Security::EnterpriseData::FileProtectionInfo *>,Windows::Foundation::IAsyncOperation<Windows::Security::EnterpriseData::FileProtectionInfo *> >'::`2'::FTMEventDelegate::Invoke"
+0x14006fb00,stream79,"`WaitForCompletion<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Storage::StorageFile *>,Windows::Foundation::IAsyncOperation<Windows::Storage::StorageFile *> >'::`2'::FTMEventDelegate::Invoke"
+0x14006fdd0,stream79,"`WaitForCompletion<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Storage::StorageFile *>,Windows::Foundation::IAsyncOperation<Windows::Storage::StorageFile *> >'::`2'::FTMEventDelegate::`scalar deleting destructor'"
+0x14006fe50,stream79,"`WaitForCompletion<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Security::EnterpriseData::FileProtectionInfo *>,Windows::Foundation::IAsyncOperation<Windows::Security::EnterpriseData::FileProtectionInfo *> >'::`2'::FTMEventDelegate::`scalar deleting destructor'"
+0x140070200,stream79,"Microsoft::WRL::Details::DelegateArgTraits<long (__cdecl Windows::Foundation::IEventHandler_impl<Windows::Foundation::Internal::AggregateType<Windows::Security::EnterpriseData::ProtectedContentRevokedEventArgs *,Windows::Security::EnterpriseData::IProtectedContentRevokedEventArgs *> >::*)(IInspectable *,Windows::Security::EnterpriseData::IProtectedContentRevokedEventArgs *)>::DelegateInvokeHelper<Windows::Foundation::IEventHandler<Windows::Security::EnterpriseData::ProtectedContentRevokedEventArgs *>,<lambda_76b22ced2297e863b26bfc5cafa8d69d>,-1,IInspectable *,Windows::Security::EnterpriseData::IProtectedContentRevokedEventArgs *>::`scalar deleting destructor'"
+0x140092e70,stream11,tidy_global
+0x1400942d8,stream13,dmul
+0x1400946d0,stream14,dmul
+0x140094a14,stream15,dmul
+0x140094f20,stream16,pre_c_init
+0x140095000,stream16,pre_cpp_init
+0x140095050,stream16,__wmainCRTStartup
+0x140096813,stream23,`wil::details::RecognizeCaughtExceptionFromCallback'::`1'::catch$0
+0x140096870,stream23,`wil::details::RecognizeCaughtExceptionFromCallback'::`1'::catch$1
+0x140096891,stream23,`wil::details::ResultFromCaughtExceptionInternal'::`1'::catch$0
+0x1400968e0,stream23,`wil::details::ResultFromCaughtExceptionInternal'::`1'::catch$1
+0x14009692e,stream23,`wil::details::ResultFromCaughtExceptionInternal'::`1'::catch$2
+0x140096966,stream23,`wil::details::ResultFromCaughtExceptionInternal'::`1'::catch$3
+0x1400969b5,stream23,`wil::details::ResultFromCaughtExceptionInternal'::`1'::catch$4
+0x140096a03,stream23,`wil::details::ResultFromCaughtExceptionInternal'::`1'::catch$5
+0x140096a51,stream23,`wil::details::ResultFromCaughtExceptionInternal'::`1'::catch$6
+0x140096a72,stream23,`wil::details_abi::ProcessLocalStorageData<wil::details_abi::ProcessLocalData>::Acquire'::`1'::dtor$0
+0x140096a84,stream23,`wil::details_abi::ProcessLocalStorageData<wil::details_abi::ProcessLocalData>::Acquire'::`1'::dtor$1
+0x140096a96,stream24,`CAttributeStore::LoadProfileSettings'::`1'::dtor$0
+0x140096aa8,stream24,`CAttributeStore::LoadProfileSettings'::`1'::dtor$1
+0x140096aba,stream24,`CAttributeStore::LoadProfileSettings'::`1'::dtor$2
+0x140096af1,stream24,`CAttributeStore::LoadProfileSettings'::`1'::dtor$3
+0x140096b07,stream24,`CAttributeStore::SaveProfileSettings'::`1'::dtor$0
+0x140096b19,stream24,`CAttributeStore::SaveProfileSettings'::`1'::dtor$2
+0x140096b50,stream24,`CAttributeStore::SaveProfileSettings'::`1'::dtor$3
+0x140096b66,stream24,`CAttributeStore::SaveProfileSettings'::`1'::dtor$6
+0x140096b78,stream24,`CAttributeStore::SaveProfileSettings'::`1'::dtor$8
+0x140096b8a,stream24,`CAttributeStore::SaveProfileSettings'::`1'::dtor$10
+0x140096b9c,stream24,`CAttributeStore::SaveProfileSettings'::`1'::dtor$11
+0x140096bae,stream102,"`std::vector<Gdiplus::PointF,std::allocator<Gdiplus::PointF> >::_Xlen'::`1'::dtor$0"
+0x140096bae,stream102,"`std::vector<PGS::PGSPointAttribute,std::allocator<PGS::PGSPointAttribute> >::_Xlen'::`1'::dtor$0"
+0x140096bae,stream102,"`std::vector<PGS::POLYGON2D,std::allocator<PGS::POLYGON2D> >::_Xlen'::`1'::dtor$0"
+0x140096bae,stream106,"`std::vector<PGS::PGSPoint,std::allocator<PGS::PGSPoint> >::_Xlen'::`1'::dtor$0"
+0x140096bae,stream109,"`std::vector<PGS::PGSPoint2,std::allocator<PGS::PGSPoint2> >::_Xlen'::`1'::dtor$0"
+0x140096bae,stream109,"`std::vector<PGS::PGSPoint2,std::allocator<PGS::PGSPoint2> >::_Xran'::`1'::dtor$0"
+0x140096bae,stream24,"`std::_Tree<std::_Tmap_traits<int,CExtendedAttribute,std::less<int>,std::allocator<std::pair<int const ,CExtendedAttribute> >,0> >::erase'::`1'::dtor$0"
+0x140096bae,stream24,`std::ios_base::clear'::`1'::dtor$0
+0x140096bae,stream24,`std::ios_base::clear'::`1'::dtor$1
+0x140096bae,stream24,`std::ios_base::clear'::`1'::dtor$2
+0x140096bae,stream25,"`std::vector<CWnd *,std::allocator<CWnd *> >::_Xlen'::`1'::dtor$0"
+0x140096bae,stream25,"`std::vector<double,std::allocator<double> >::_Xlen'::`1'::dtor$0"
+0x140096bae,stream25,"`std::vector<int,std::allocator<int> >::_Xlen'::`1'::dtor$0"
+0x140096bae,stream30,"`std::vector<GALLERYITEMINFO,std::allocator<GALLERYITEMINFO> >::_Xlen'::`1'::dtor$0"
+0x140096bae,stream39,"`std::vector<unsigned int,std::allocator<unsigned int> >::_Xlen'::`1'::dtor$0"
+0x140096bae,stream39,"`std::vector<unsigned int,std::allocator<unsigned int> >::_Xran'::`1'::dtor$0"
+0x140096bae,stream40,"`std::_Tree<std::_Tmap_traits<TOUCH_CURSOR,_mti,std::less<TOUCH_CURSOR>,std::allocator<std::pair<TOUCH_CURSOR const ,_mti> >,0> >::erase'::`1'::dtor$0"
+0x140096bae,stream40,"`std::vector<tagTOUCHINPUT,std::allocator<tagTOUCHINPUT> >::_Xlen'::`1'::dtor$0"
+0x140096bae,stream41,"`std::_Tree<std::_Tmap_traits<unsigned __int64,InputProcessor *,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const ,InputProcessor *> >,0> >::erase'::`1'::dtor$0"
+0x140096bae,stream47,`CPaintToolManager::AddOperation'::`1'::dtor$0
+0x140096bae,stream52,"`std::_Tree<std::_Tmap_traits<int,CPaintTool *,std::less<int>,std::allocator<std::pair<int const ,CPaintTool *> >,0> >::erase'::`1'::dtor$0"
+0x140096bae,stream52,"`std::_Tree<std::_Tmap_traits<int,std::list<SKELETAL_STROKE_MEDIA_PARAM *,std::allocator<SKELETAL_STROKE_MEDIA_PARAM *> >,std::less<int>,std::allocator<std::pair<int const ,std::list<SKELETAL_STROKE_MEDIA_PARAM *,std::allocator<SKELETAL_STROKE_MEDIA_PARAM *> > > >,0> >::erase'::`1'::dtor$0"
+0x140096bae,stream52,"`std::vector<CLayer *,std::allocator<CLayer *> >::_Xlen'::`1'::dtor$0"
+0x140096bae,stream52,"`std::vector<CString,std::allocator<CString> >::_Xlen'::`1'::dtor$0"
+0x140096bae,stream52,"`std::vector<_COMDLG_FILTERSPEC,std::allocator<_COMDLG_FILTERSPEC> >::_Xlen'::`1'::dtor$0"
+0x140096bae,stream60,"`std::_Tree<std::_Tmap_traits<int,CPaintShape *,std::less<int>,std::allocator<std::pair<int const ,CPaintShape *> >,0> >::erase'::`1'::dtor$0"
+0x140096bae,stream64,"`std::list<SKELETAL_STROKE_MEDIA_PARAM *,std::allocator<SKELETAL_STROKE_MEDIA_PARAM *> >::_Insert'::`1'::dtor$0"
+0x140096bae,stream73,"`std::vector<PANELPROPERTIES,std::allocator<PANELPROPERTIES> >::_Xlen'::`1'::dtor$0"
+0x140096bae,stream77,"`std::_Tree<std::_Tmap_traits<unsigned int,unsigned short,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,unsigned short> >,0> >::erase'::`1'::dtor$0"
+0x140096bae,stream78,"`std::_Tree<std::_Tmap_traits<unsigned int,GALLERYINFO *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,GALLERYINFO *> >,0> >::erase'::`1'::dtor$0"
+0x140096bae,stream78,"`std::vector<GALLERYCATEGORYINFO,std::allocator<GALLERYCATEGORYINFO> >::_Xran'::`1'::dtor$0"
+0x140096bae,stream78,"`std::vector<GALLERYITEMINFO,std::allocator<GALLERYITEMINFO> >::_Xran'::`1'::dtor$0"
+0x140096bae,stream82,"`std::vector<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::allocator<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> > >::_Xlen'::`1'::dtor$0"
+0x140096bae,stream9,`std::_String_base::_Xlen'::`1'::dtor$0
+0x140096bae,stream9,`std::_String_base::_Xran'::`1'::dtor$0
+0x140096bae,stream99,"`std::_Tree<std::_Tmap_traits<PGS::PGSGraphics *,PGS::PGSBitmap *,std::less<PGS::PGSGraphics *>,std::allocator<std::pair<PGS::PGSGraphics * const,PGS::PGSBitmap *> >,0> >::erase'::`1'::dtor$0"
+0x140096bc0,stream24,"`std::basic_stringbuf<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short> >::basic_stringbuf<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short> >'::`1'::dtor$0"
+0x140096bd2,stream24,"`std::_Tree<std::_Tmap_traits<int,CExtendedAttribute,std::less<int>,std::allocator<std::pair<int const ,CExtendedAttribute> >,0> >::_Insert'::`1'::dtor$0"
+0x140096bd2,stream30,"`std::_Getloctxt<unsigned short,std::istreambuf_iterator<unsigned short,std::char_traits<unsigned short> > >'::`1'::dtor$0"
+0x140096bd2,stream32,"`std::_Tree<std::_Tmap_traits<CCursorKey,int,std::less<CCursorKey>,std::allocator<std::pair<CCursorKey const ,int> >,0> >::_Insert'::`1'::dtor$0"
+0x140096bd2,stream40,"`std::_Tree<std::_Tmap_traits<TOUCH_CURSOR,_mti,std::less<TOUCH_CURSOR>,std::allocator<std::pair<TOUCH_CURSOR const ,_mti> >,0> >::_Insert'::`1'::dtor$0"
+0x140096bd2,stream41,"`std::_Tree<std::_Tmap_traits<unsigned __int64,InputProcessor *,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const ,InputProcessor *> >,0> >::_Insert'::`1'::dtor$0"
+0x140096bd2,stream47,`CPaintToolManager::GetBitmap'::`1'::dtor$0
+0x140096bd2,stream51,"`std::_Tree<std::_Tmap_traits<unsigned int,GALLERYINFO *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,GALLERYINFO *> >,0> >::_Insert'::`1'::dtor$0"
+0x140096bd2,stream51,"`std::_Tree<std::_Tmap_traits<unsigned int,unsigned short,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,unsigned short> >,0> >::_Insert'::`1'::dtor$0"
+0x140096bd2,stream60,"`std::_Tree<std::_Tmap_traits<int,CPaintShape *,std::less<int>,std::allocator<std::pair<int const ,CPaintShape *> >,0> >::_Insert'::`1'::dtor$0"
+0x140096bd2,stream64,"`std::_Tree<std::_Tmap_traits<int,std::list<SKELETAL_STROKE_MEDIA_PARAM *,std::allocator<SKELETAL_STROKE_MEDIA_PARAM *> >,std::less<int>,std::allocator<std::pair<int const ,std::list<SKELETAL_STROKE_MEDIA_PARAM *,std::allocator<SKELETAL_STROKE_MEDIA_PARAM *> > > >,0> >::_Insert'::`1'::dtor$0"
+0x140096bd2,stream69,"`std::_Tree<std::_Tmap_traits<int,CPaintTool *,std::less<int>,std::allocator<std::pair<int const ,CPaintTool *> >,0> >::_Insert'::`1'::dtor$0"
+0x140096bd2,stream77,"`std::_Tree<std::_Tmap_traits<_tagpropertykey,tagPROPVARIANT,std::less<_tagpropertykey>,std::allocator<std::pair<_tagpropertykey const ,tagPROPVARIANT> >,0> >::_Insert'::`1'::dtor$0"
+0x140096bd2,stream80,"`std::_Tree<std::_Tmap_traits<int,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::less<int>,std::allocator<std::pair<int const ,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> > >,0> >::_Insert'::`1'::dtor$0"
+0x140096bd2,stream80,"`std::_Tree<std::_Tmap_traits<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::less<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> >,std::allocator<std::pair<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> const ,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> > >,0> >::_Insert'::`1'::dtor$0"
+0x140096bd2,stream80,"`std::_Tree<std::_Tmap_traits<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,unsigned long,std::less<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> >,std::allocator<std::pair<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> const ,unsigned long> >,0> >::_Insert'::`1'::dtor$0"
+0x140096bd2,stream87,"`std::_Tree<std::_Tmap_traits<int,STYLUSRECORD,std::less<int>,std::allocator<std::pair<int const ,STYLUSRECORD> >,0> >::_Insert'::`1'::dtor$0"
+0x140096bd2,stream99,"`std::_Tree<std::_Tmap_traits<PGS::PGSGraphics *,PGS::PGSBitmap *,std::less<PGS::PGSGraphics *>,std::allocator<std::pair<PGS::PGSGraphics * const,PGS::PGSBitmap *> >,0> >::_Insert'::`1'::dtor$0"
+0x140096be4,stream24,"`std::basic_streambuf<unsigned short,std::char_traits<unsigned short> >::basic_streambuf<unsigned short,std::char_traits<unsigned short> >'::`1'::dtor$0"
+0x140096bfa,stream24,"`std::basic_ios<unsigned short,std::char_traits<unsigned short> >::init'::`1'::dtor$1"
+0x140096bfa,stream30,"`std::basic_istream<unsigned short,std::char_traits<unsigned short> >::operator>>'::`1'::dtor$1"
+0x140096bfa,stream30,"`std::basic_ostream<unsigned short,std::char_traits<unsigned short> >::operator<<'::`1'::dtor$1"
+0x140096bfa,stream30,"`std::num_put<unsigned short,std::ostreambuf_iterator<unsigned short,std::char_traits<unsigned short> > >::do_put'::`1'::dtor$0"
+0x140096bfa,stream47,"`std::basic_istream<unsigned short,std::char_traits<unsigned short> >::operator>>'::`1'::dtor$1"
+0x140096bfa,stream47,"`std::basic_ostream<unsigned short,std::char_traits<unsigned short> >::operator<<'::`1'::dtor$1"
+0x140096bfa,stream52,"`std::basic_istream<unsigned short,std::char_traits<unsigned short> >::operator>>'::`1'::dtor$1"
+0x140096bfa,stream52,"`std::basic_ostream<unsigned short,std::char_traits<unsigned short> >::operator<<'::`1'::dtor$1"
+0x140096c0c,stream24,"`std::_Tree<std::_Tmap_traits<int,CExtendedAttribute,std::less<int>,std::allocator<std::pair<int const ,CExtendedAttribute> >,0> >::_Buynode'::`1'::catch$0"
+0x140096c32,stream24,`std::_Locinfo::_Locinfo'::`1'::dtor$0
+0x140096c44,stream24,`std::_Locinfo::_Locinfo'::`1'::dtor$1
+0x140096c5a,stream24,`std::_Locinfo::_Locinfo'::`1'::dtor$2
+0x140096c70,stream24,`std::_Locinfo::_Locinfo'::`1'::dtor$3
+0x140096c86,stream24,`std::_Locinfo::_Locinfo'::`1'::dtor$4
+0x140096c9f,stream24,`std::use_facet<std::ctype<unsigned short> >'::`1'::dtor$0
+0x140096c9f,stream30,"`std::use_facet<std::num_get<unsigned short,std::istreambuf_iterator<unsigned short,std::char_traits<unsigned short> > > >'::`1'::dtor$0"
+0x140096c9f,stream30,"`std::use_facet<std::num_put<unsigned short,std::ostreambuf_iterator<unsigned short,std::char_traits<unsigned short> > > >'::`1'::dtor$0"
+0x140096c9f,stream30,`std::use_facet<std::numpunct<unsigned short> >'::`1'::dtor$0
+0x140096cb1,stream24,`std::use_facet<std::ctype<unsigned short> >'::`1'::dtor$2
+0x140096cb1,stream30,"`std::use_facet<std::num_get<unsigned short,std::istreambuf_iterator<unsigned short,std::char_traits<unsigned short> > > >'::`1'::dtor$2"
+0x140096cb1,stream30,"`std::use_facet<std::num_put<unsigned short,std::ostreambuf_iterator<unsigned short,std::char_traits<unsigned short> > > >'::`1'::dtor$2"
+0x140096cb1,stream30,`std::use_facet<std::numpunct<unsigned short> >'::`1'::dtor$2
+0x140096cb1,stream51,`CPBFrame::CPBFrame'::`1'::dtor$7
+0x140096cb1,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$0
+0x140096cb1,stream60,`CShapeStore::CreateRoundedRectangularCallout'::`1'::dtor$0
+0x140096cca,stream24,`std::use_facet<std::ctype<unsigned short> >'::`1'::dtor$3
+0x140096cca,stream30,"`std::use_facet<std::num_get<unsigned short,std::istreambuf_iterator<unsigned short,std::char_traits<unsigned short> > > >'::`1'::dtor$3"
+0x140096cca,stream30,"`std::use_facet<std::num_put<unsigned short,std::ostreambuf_iterator<unsigned short,std::char_traits<unsigned short> > > >'::`1'::dtor$3"
+0x140096cca,stream30,`std::use_facet<std::numpunct<unsigned short> >'::`1'::dtor$3
+0x140096cdc,stream24,`std::ios_base::failure::failure'::`1'::dtor$1
+0x140096cdc,stream24,`std::logic_error::logic_error'::`1'::dtor$0
+0x140096cdc,stream24,`std::runtime_error::runtime_error'::`1'::dtor$0
+0x140096cf5,stream24,"`std::basic_string<char,std::char_traits<char>,std::allocator<char>,_STL70>::_Copy'::`1'::catch$1"
+0x140096d61,stream24,"`std::basic_string<char,std::char_traits<char>,std::allocator<char>,_STL70>::_Copy'::`1'::catch$0"
+0x140096d8f,stream24,"`std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>::_Copy'::`1'::catch$1"
+0x140096dfe,stream24,"`std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>::_Copy'::`1'::catch$0"
+0x140096e2c,stream25,`CStatBar::CStatBar'::`1'::dtor$0
+0x140096e3e,stream25,`CStatBar::CStatBar'::`1'::dtor$1
+0x140096e5e,stream25,`CStatBar::CStatBar'::`1'::dtor$2
+0x140096e7e,stream25,`CStatBar::CStatBar'::`1'::dtor$3
+0x140096e9e,stream25,`CStatBar::CStatBar'::`1'::dtor$4
+0x140096ebe,stream25,`CStatBar::CStatBar'::`1'::dtor$5
+0x140096ede,stream25,`CStatBar::CStatBar'::`1'::dtor$7
+0x140096ef7,stream25,`CStatBar::CStatBar'::`1'::dtor$8
+0x140096f10,stream25,`CStatBar::CStatBar'::`1'::dtor$10
+0x140096f29,stream25,`CStatBar::CStatBar'::`1'::dtor$11
+0x140096f49,stream25,`CStatBar::CStatBar'::`1'::dtor$12
+0x140096f69,stream25,`CStatBar::CStatBar'::`1'::dtor$13
+0x140096f89,stream25,`CStatBar::CStatBar'::`1'::dtor$14
+0x140096fa2,stream25,`CStatBar::CStatBar'::`1'::dtor$15
+0x140096fbb,stream25,`CStatBar::CStatBar'::`1'::dtor$16
+0x140096fdb,stream25,`CStatBar::Create'::`1'::dtor$0
+0x140096ff4,stream25,`CStatBar::Create'::`1'::dtor$1
+0x140096ff4,stream52,`CPBApp::AddTools'::`1'::dtor$27
+0x140096ff4,stream73,"`std::vector<PANELPROPERTIES,std::allocator<PANELPROPERTIES> >::_Insert_n'::`1'::dtor$1"
+0x140097006,stream25,`CStatBar::Create'::`1'::dtor$2
+0x140097006,stream52,`CPBApp::AddTools'::`1'::dtor$30
+0x140097018,stream25,`CStatBar::Create'::`1'::dtor$3
+0x14009702a,stream25,`CStatBar::Create'::`1'::dtor$4
+0x14009703c,stream25,`CStatBar::Create'::`1'::dtor$6
+0x14009704e,stream25,`CStatBar::Create'::`1'::dtor$7
+0x140097064,stream25,`CStatBar::LoadFormatStrings'::`1'::catch$2
+0x14009709a,stream25,`CStatBar::LoadFormatStrings'::`1'::dtor$0
+0x14009709a,stream26,`CGdiObject::~CGdiObject'::`1'::dtor$1
+0x14009709a,stream26,`CWaitCursor::~CWaitCursor'::`1'::dtor$0
+0x14009709a,stream27,`CBmpStream::Create'::`1'::dtor$0
+0x14009709a,stream31,`CColors::CColors'::`1'::dtor$1
+0x14009709a,stream37,`CImgWnd::CmdCut'::`1'::dtor$0
+0x14009709a,stream50,`CPBDoc::OnUpdateDocument'::`1'::dtor$0
+0x14009709a,stream63,`CPBSrvrItem::OnRenderFileData'::`1'::dtor$0
+0x14009709a,stream65,`CFreehandSelectTool::AddPoint'::`1'::dtor$1
+0x14009709a,stream65,`CFreehandSelectTool::CopyPointsToMemArray'::`1'::dtor$0
+0x14009709a,stream65,`CFreehandSelectTool::CreatePolyRegion'::`1'::dtor$0
+0x14009709a,stream68,`CThumbNailView::RefreshImage'::`1'::dtor$0
+0x1400970ac,stream25,`CStatBar::OnSettingChange'::`1'::dtor$0
+0x1400970ac,stream26,`CBitmapObj::FinishUndo'::`1'::dtor$0
+0x1400970ac,stream28,`CmpMessageBox'::`1'::dtor$1
+0x1400970ac,stream29,`CodecUtil::CopyAlternateStreams'::`1'::dtor$3
+0x1400970ac,stream34,`CImageAttr::OnInitDialog'::`1'::dtor$0
+0x1400970ac,stream35,`CDataCallback::UpdateStatus'::`1'::dtor$1
+0x1400970ac,stream37,`CImgWnd::PasteImageClipOperation'::`1'::dtor$1
+0x1400970ac,stream49,`FormatFileSize'::`1'::dtor$0
+0x1400970ac,stream50,`CPBDoc::DoSave'::`1'::dtor$0
+0x1400970ac,stream52,`CPBApp::DoPromptFileName'::`1'::dtor$1
+0x1400970ac,stream52,`CPBApp::FileErrorMessageBox'::`1'::dtor$3
+0x1400970c5,stream25,`CStatBar::GetLocalizedString'::`1'::dtor$0
+0x1400970f9,stream25,`CStatBar::RefreshFileSize'::`1'::dtor$0
+0x1400970f9,stream29,`CodecUtil::CopyAlternateStreams'::`1'::dtor$1
+0x1400970f9,stream40,`CImgWnd::UpdateAccessibleDescription'::`1'::dtor$0
+0x1400970f9,stream44,`NarratorBridge::Announce'::`1'::dtor$0
+0x1400970f9,stream52,`CPBApp::InvokeSaveDialog'::`1'::dtor$10
+0x1400970f9,stream56,`CRulerBar::CreateGDIObjects'::`1'::dtor$0
+0x140097112,stream25,`CStatBar::RefreshFileSize'::`1'::dtor$1
+0x140097112,stream40,`CImgWnd::UpdateAccessibleName'::`1'::dtor$0
+0x140097112,stream52,`CPBApp::InvokeSaveDialog'::`1'::dtor$12
+0x14009712b,stream25,`CStatBar::SetXYPanelText'::`1'::dtor$0
+0x14009712b,stream31,`EditColorHook'::`1'::dtor$0
+0x14009712b,stream34,`CImageAttr::OnInitDialog'::`1'::dtor$1
+0x14009712b,stream34,`CImageAttr::OnInitDialog'::`1'::dtor$5
+0x14009712b,stream34,`CImageAttr::UpdateResolutionString'::`1'::dtor$0
+0x14009712b,stream34,`CImageAttr::UpdateResolutionString'::`1'::dtor$1
+0x14009712b,stream35,`CDataCallback::UpdateStatus'::`1'::dtor$0
+0x14009712b,stream35,`CWIAMgr::Acquire'::`1'::dtor$6
+0x14009712b,stream49,`FormatFileSize'::`1'::dtor$3
+0x14009712b,stream49,`FormatFileSize'::`1'::dtor$4
+0x14009712b,stream49,`FormatFileSize'::`1'::dtor$5
+0x14009712b,stream50,`CPBDoc::ReleaseFile'::`1'::dtor$0
+0x14009712b,stream52,`CPBApp::DoPromptFileName'::`1'::dtor$4
+0x14009712b,stream53,`CPBView::SetObject'::`1'::dtor$0
+0x14009712b,stream53,`CPBView::SetObject'::`1'::dtor$4
+0x14009712b,stream67,`CTedit::AddDynamicAnnotation'::`1'::dtor$2
+0x14009712b,stream74,`CAppletZoomControl::CreateValueMapAnnotation'::`1'::dtor$2
+0x14009712b,stream74,`CAppletZoomControl::CreateValueMapAnnotation'::`1'::dtor$4
+0x14009712b,stream74,`CAppletZoomControl::UpdateLabel'::`1'::dtor$0
+0x140097144,stream25,"`std::vector<CWnd *,std::allocator<CWnd *> >::_Insert_n'::`1'::catch$0"
+0x140097144,stream84,"`std::vector<CLayer *,std::allocator<CLayer *> >::_Insert_n'::`1'::catch$0"
+0x140097167,stream25,"`std::vector<CWnd *,std::allocator<CWnd *> >::_Insert_n'::`1'::catch$1"
+0x140097167,stream84,"`std::vector<CLayer *,std::allocator<CLayer *> >::_Insert_n'::`1'::catch$1"
+0x140097184,stream25,"`std::vector<double,std::allocator<double> >::_Insert_n'::`1'::catch$0"
+0x1400971a7,stream25,"`std::vector<double,std::allocator<double> >::_Insert_n'::`1'::catch$1"
+0x1400971c4,stream26,`CBitmapObj::CreateObject'::`1'::dtor$0
+0x1400971c4,stream31,`CColors::CreateObject'::`1'::dtor$0
+0x1400971c4,stream45,`CPaintPreviewView::CreateObject'::`1'::dtor$0
+0x1400971c4,stream50,`CPBDoc::CreateObject'::`1'::dtor$0
+0x1400971c4,stream51,`CPBFrame::CreateObject'::`1'::dtor$0
+0x1400971c4,stream53,`CPBView::CreateObject'::`1'::dtor$0
+0x1400971c4,stream53,`CPBView::CreateThumbNailView'::`1'::dtor$0
+0x1400971c4,stream53,`CPBView::OnCreate'::`1'::dtor$0
+0x1400971c4,stream53,`CPBView::OnCreate'::`1'::dtor$1
+0x1400971c4,stream53,`CPBView::OnCreate'::`1'::dtor$2
+0x1400971c4,stream53,`CPBView::OnEditPasteFrom'::`1'::dtor$0
+0x1400971c4,stream53,`CPBView::OnPreparePrinting'::`1'::dtor$0
+0x1400971c4,stream53,`CPBView::OnPreparePrinting'::`1'::dtor$1
+0x1400971c4,stream67,`CAttrEdit::CreateObject'::`1'::dtor$0
+0x1400971c4,stream67,`CTedit::CreateObject'::`1'::dtor$0
+0x1400971c4,stream71,`CUndoBmObj::BeginUndo'::`1'::dtor$0
+0x1400971d6,stream26,`CBitmapObj::CBitmapObj'::`1'::dtor$0
+0x1400971d6,stream26,`CFileException::CFileException'::`1'::dtor$0
+0x1400971d6,stream36,`CImgBrush::CImgBrush'::`1'::dtor$0
+0x1400971d6,stream36,`CImgBrush::~CImgBrush'::`1'::dtor$0
+0x1400971d6,stream54,`CPrintResObj::CPrintResObj'::`1'::dtor$0
+0x1400971e8,stream26,`CBitmapObj::Import'::`1'::dtor$0
+0x140097201,stream26,`CBitmapObj::Import'::`1'::dtor$1
+0x140097213,stream26,`SwapBitmaps'::`1'::dtor$0
+0x140097213,stream37,`CImgWnd::PasteImageClip'::`1'::dtor$3
+0x14009722c,stream26,`SwapBitmaps'::`1'::dtor$1
+0x140097245,stream26,`SwapBitmaps'::`1'::dtor$2
+0x14009725e,stream26,`SwapBitmaps'::`1'::dtor$3
+0x140097270,stream26,`CBitmapObj::SetIntProp'::`1'::dtor$0
+0x140097282,stream26,`CBitmapObj::SetSizeProp'::`1'::dtor$0
+0x140097294,stream26,`CWaitCursor::~CWaitCursor'::`1'::catch$2
+0x1400972cf,stream26,`CFileException::CFileException'::`1'::dtor$1
+0x1400972ec,stream26,`CGdiObject::~CGdiObject'::`1'::catch$3
+0x140097327,stream26,`CGdiObject::~CGdiObject'::`1'::dtor$0
+0x140097327,stream31,`CColors::CColors'::`1'::dtor$0
+0x140097327,stream39,`CAirBrushTool::CAirBrushTool'::`1'::dtor$0
+0x140097339,stream27,`CBmpStream::Create'::`1'::catch$3
+0x14009736a,stream28,`CmpMessageBox'::`1'::dtor$0
+0x14009736a,stream37,`CImgWnd::PasteImageClipOperation'::`1'::dtor$0
+0x14009736a,stream52,`CPBApp::DoPromptFileName'::`1'::dtor$2
+0x14009736a,stream52,`CPBApp::OnLocaleChange'::`1'::dtor$0
+0x14009736a,stream67,`CTedit::OnDestroy'::`1'::dtor$0
+0x14009736a,stream72,`ShowUninstallDialog'::`1'::dtor$1
+0x140097383,stream29,`CodecUtil::CopyAlternateStreams'::`1'::catch$4
+0x1400973fd,stream29,`CodecUtil::CopyAlternateStreams'::`1'::dtor$0
+0x1400973fd,stream34,`CImageAttr::OnInitDialog'::`1'::dtor$2
+0x1400973fd,stream49,`FormatFileSize'::`1'::dtor$2
+0x1400973fd,stream52,`CPBApp::DoPromptFileName'::`1'::dtor$12
+0x1400973fd,stream52,`CPBApp::InvokeSaveDialog'::`1'::dtor$11
+0x1400973fd,stream52,`CPBApp::OnAppAbout'::`1'::dtor$0
+0x1400973fd,stream53,`CPBView::SetObject'::`1'::dtor$1
+0x1400973fd,stream53,`CPBView::SetObject'::`1'::dtor$5
+0x1400973fd,stream58,`CPBApp::LoadProfileSettings'::`1'::dtor$0
+0x1400973fd,stream71,`CBmObjSequence::GetUndoSize'::`1'::dtor$0
+0x1400973fd,stream74,`CAppletZoomControl::Create'::`1'::dtor$0
+0x1400973fd,stream74,`CAppletZoomControl::CreateValueMapAnnotation'::`1'::dtor$0
+0x140097416,stream29,`CodecUtil::CopyAlternateStreams'::`1'::dtor$2
+0x140097416,stream34,`CImageAttr::OnInitDialog'::`1'::dtor$3
+0x140097416,stream50,`CPBDoc::SaveModified'::`1'::dtor$1
+0x140097416,stream52,`CPBApp::DoPromptFileName'::`1'::dtor$13
+0x140097416,stream52,`CPBApp::FileErrorMessageBox'::`1'::dtor$1
+0x14009742f,stream29,`CodecUtil::PersistedFileAttributes::CopyToFile'::`1'::catch$1
+0x140097461,stream29,`CodecUtil::PersistedFileAttributes::CopyToFile'::`1'::dtor$0
+0x14009747a,stream30,`CColorGallerySite::EndPreview'::`1'::dtor$0
+0x14009747a,stream30,`CColorGallerySite::Execute'::`1'::dtor$0
+0x14009747a,stream30,`CColorGallerySite::StartPreview'::`1'::dtor$0
+0x14009747a,stream30,`CColorGallerySite::UpdatePreview'::`1'::dtor$0
+0x14009747a,stream47,`CPaintToolManager::GetShapeThickness'::`1'::dtor$0
+0x14009747a,stream47,`CPaintToolManager::OnChangeBrushThickness'::`1'::dtor$0
+0x14009747a,stream47,`CPaintToolManager::OnChangeCaligraphicBrushThickness'::`1'::dtor$0
+0x14009747a,stream47,`CPaintToolManager::OnChangeCrayonThickness'::`1'::dtor$0
+0x14009747a,stream47,`CPaintToolManager::OnChangeFillColor'::`1'::dtor$0
+0x14009747a,stream47,`CPaintToolManager::OnChangeMarkerThickness'::`1'::dtor$0
+0x14009747a,stream47,`CPaintToolManager::OnChangeNaturalPencilThickness'::`1'::dtor$0
+0x14009747a,stream47,`CPaintToolManager::OnChangeOilThickness'::`1'::dtor$0
+0x14009747a,stream47,`CPaintToolManager::OnChangeShapeThickness'::`1'::dtor$0
+0x14009747a,stream47,`CPaintToolManager::OnChangeStrokeColor'::`1'::dtor$0
+0x14009747a,stream47,`CPaintToolManager::OnChangeWaterColorThickness'::`1'::dtor$0
+0x14009747a,stream48,`CPaintToolProxy::GetStrokeWidth'::`1'::dtor$0
+0x14009747a,stream48,`CPaintToolProxy::GetStrokeWidth'::`1'::dtor$10
+0x14009747a,stream48,`CPaintToolProxy::GetStrokeWidth'::`1'::dtor$12
+0x14009747a,stream48,`CPaintToolProxy::GetStrokeWidth'::`1'::dtor$14
+0x14009747a,stream48,`CPaintToolProxy::GetStrokeWidth'::`1'::dtor$2
+0x14009747a,stream48,`CPaintToolProxy::GetStrokeWidth'::`1'::dtor$4
+0x14009747a,stream48,`CPaintToolProxy::GetStrokeWidth'::`1'::dtor$6
+0x14009747a,stream48,`CPaintToolProxy::GetStrokeWidth'::`1'::dtor$8
+0x14009747a,stream52,`CPBApp::OnShapeFillColor'::`1'::dtor$0
+0x14009747a,stream52,`CPBApp::OnShapeFillCrayon'::`1'::dtor$0
+0x14009747a,stream52,`CPBApp::OnShapeFillMarker'::`1'::dtor$0
+0x14009747a,stream52,`CPBApp::OnShapeFillNaturalPencil'::`1'::dtor$0
+0x14009747a,stream52,`CPBApp::OnShapeFillNone'::`1'::dtor$0
+0x14009747a,stream52,`CPBApp::OnShapeFillOil'::`1'::dtor$0
+0x14009747a,stream52,`CPBApp::OnShapeFillWaterColor'::`1'::dtor$0
+0x14009747a,stream52,`CPBApp::OnShapeOutlineColor'::`1'::dtor$0
+0x14009747a,stream52,`CPBApp::OnShapeOutlineCrayon'::`1'::dtor$0
+0x14009747a,stream52,`CPBApp::OnShapeOutlineMarker'::`1'::dtor$0
+0x14009747a,stream52,`CPBApp::OnShapeOutlineNaturalPencil'::`1'::dtor$0
+0x14009747a,stream52,`CPBApp::OnShapeOutlineNone'::`1'::dtor$0
+0x14009747a,stream52,`CPBApp::OnShapeOutlineOil'::`1'::dtor$0
+0x14009747a,stream52,`CPBApp::OnShapeOutlineWaterColor'::`1'::dtor$0
+0x14009747a,stream53,`CPBView::OnEditAntialiasingShapes'::`1'::dtor$0
+0x14009747a,stream53,`CPBView::OnUpdateColorsFill'::`1'::dtor$0
+0x14009747a,stream53,`CPBView::OnUpdateColorsStroke'::`1'::dtor$0
+0x14009747a,stream53,`CPBView::OnUpdateEditAntialiasingShapes'::`1'::dtor$0
+0x14009747a,stream59,`CShapeModesGallery::GetSelectedItemIndex'::`1'::dtor$0
+0x14009747a,stream59,`CShapeModesGallery::GetSelectedItemIndex'::`1'::dtor$1
+0x14009747a,stream61,`CToolSizeGallerySite::GetSelectedItemIndex'::`1'::dtor$0
+0x14009747a,stream89,`CBrushTool::GetCrossSection'::`1'::dtor$0
+0x14009747a,stream93,`CPaintPolygonToolCreatingState::NewPointInToleranceLevel'::`1'::dtor$0
+0x14009747a,stream97,`CStrokeTool::Activate'::`1'::dtor$0
+0x14009747a,stream97,`CStrokeTool::CreateBrush'::`1'::dtor$0
+0x14009747a,stream97,`CStrokeTool::OnNotify'::`1'::dtor$0
+0x14009748c,stream30,`CColorGallerySite::EndPreview'::`1'::dtor$1
+0x14009748c,stream30,`CColorGallerySite::SetNewColor'::`1'::dtor$0
+0x14009748c,stream30,`CColorGallerySite::StartPreview'::`1'::dtor$2
+0x14009748c,stream97,`CStrokeTool::CreateBrush'::`1'::dtor$1
+0x14009749e,stream30,`CColorGallerySite::SetNewColor'::`1'::dtor$2
+0x1400974b0,stream30,"`std::list<unsigned long,std::allocator<unsigned long> >::_Buynode'::`1'::catch$0"
+0x1400974b0,stream52,"`std::list<IPaintListener *,std::allocator<IPaintListener *> >::_Buynode'::`1'::catch$0"
+0x1400974b0,stream64,"`std::list<SKELETAL_STROKE_MEDIA_PARAM *,std::allocator<SKELETAL_STROKE_MEDIA_PARAM *> >::_Buynode'::`1'::catch$0"
+0x1400974b0,stream86,"`std::list<CPaintPrimitive *,std::allocator<CPaintPrimitive *> >::_Buynode'::`1'::catch$0"
+0x1400974d6,stream30,"`std::basic_ostream<unsigned short,std::char_traits<unsigned short> >::operator<<'::`1'::catch$8"
+0x1400974d6,stream47,"`std::basic_ostream<unsigned short,std::char_traits<unsigned short> >::operator<<'::`1'::catch$8"
+0x14009752f,stream30,"`std::basic_ostream<unsigned short,std::char_traits<unsigned short> >::operator<<'::`1'::dtor$0"
+0x14009752f,stream47,"`std::basic_ostream<unsigned short,std::char_traits<unsigned short> >::operator<<'::`1'::dtor$0"
+0x14009752f,stream52,"`std::basic_ostream<unsigned short,std::char_traits<unsigned short> >::operator<<'::`1'::dtor$0"
+0x140097541,stream30,"`std::basic_istream<unsigned short,std::char_traits<unsigned short> >::operator>>'::`1'::catch$9"
+0x14009759a,stream30,"`std::basic_istream<unsigned short,std::char_traits<unsigned short> >::operator>>'::`1'::dtor$0"
+0x14009759a,stream47,"`std::basic_istream<unsigned short,std::char_traits<unsigned short> >::operator>>'::`1'::dtor$0"
+0x14009759a,stream52,"`std::basic_istream<unsigned short,std::char_traits<unsigned short> >::operator>>'::`1'::dtor$0"
+0x1400975ac,stream30,"`std::basic_istream<unsigned short,std::char_traits<unsigned short> >::operator>>'::`1'::dtor$2"
+0x1400975ac,stream47,"`std::basic_istream<unsigned short,std::char_traits<unsigned short> >::operator>>'::`1'::dtor$2"
+0x1400975ac,stream52,"`std::basic_istream<unsigned short,std::char_traits<unsigned short> >::operator>>'::`1'::dtor$2"
+0x1400975be,stream30,"`std::list<unsigned long,std::allocator<unsigned long> >::_Buynode'::`1'::catch$0"
+0x1400975e4,stream30,"`std::vector<GALLERYITEMINFO,std::allocator<GALLERYITEMINFO> >::_Insert_n'::`1'::catch$0"
+0x140097607,stream30,"`std::vector<GALLERYITEMINFO,std::allocator<GALLERYITEMINFO> >::_Insert_n'::`1'::catch$1"
+0x140097624,stream30,"`std::num_get<unsigned short,std::istreambuf_iterator<unsigned short,std::char_traits<unsigned short> > >::do_get'::`1'::dtor$0"
+0x140097636,stream30,"`std::num_get<unsigned short,std::istreambuf_iterator<unsigned short,std::char_traits<unsigned short> > >::do_get'::`1'::dtor$1"
+0x140097636,stream52,`CPBApp::InitInstance'::`1'::dtor$9
+0x140097648,stream30,"`std::num_get<unsigned short,std::istreambuf_iterator<unsigned short,std::char_traits<unsigned short> > >::do_get'::`1'::dtor$2"
+0x140097648,stream30,"`std::num_get<unsigned short,std::istreambuf_iterator<unsigned short,std::char_traits<unsigned short> > >::do_get'::`1'::dtor$3"
+0x140097648,stream52,`CPBApp::InitInstance'::`1'::dtor$7
+0x14009765a,stream30,"`std::num_get<unsigned short,std::istreambuf_iterator<unsigned short,std::char_traits<unsigned short> > >::do_get'::`1'::dtor$4"
+0x14009766c,stream30,"`std::num_put<unsigned short,std::ostreambuf_iterator<unsigned short,std::char_traits<unsigned short> > >::do_put'::`1'::dtor$1"
+0x14009766c,stream80,`RecoveryData::CleanUp'::`1'::dtor$0
+0x14009766c,stream80,"`std::map<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::less<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> >,std::allocator<std::pair<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> const ,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> > > >::operator[]'::`1'::dtor$0"
+0x14009767e,stream30,"`std::num_put<unsigned short,std::ostreambuf_iterator<unsigned short,std::char_traits<unsigned short> > >::do_put'::`1'::dtor$2"
+0x14009767e,stream30,"`std::num_put<unsigned short,std::ostreambuf_iterator<unsigned short,std::char_traits<unsigned short> > >::do_put'::`1'::dtor$3"
+0x14009767e,stream80,`RecoveryData::GetKeyValues'::`1'::dtor$1
+0x140097690,stream30,"`std::num_get<unsigned short,std::istreambuf_iterator<unsigned short,std::char_traits<unsigned short> > >::_Getffld'::`1'::dtor$0"
+0x1400976a2,stream30,"`std::num_get<unsigned short,std::istreambuf_iterator<unsigned short,std::char_traits<unsigned short> > >::_Getffld'::`1'::dtor$1"
+0x1400976b4,stream30,"`std::num_get<unsigned short,std::istreambuf_iterator<unsigned short,std::char_traits<unsigned short> > >::_Getifld'::`1'::dtor$0"
+0x1400976c6,stream30,"`std::num_get<unsigned short,std::istreambuf_iterator<unsigned short,std::char_traits<unsigned short> > >::_Getifld'::`1'::dtor$1"
+0x1400976d8,stream30,"`std::num_put<unsigned short,std::ostreambuf_iterator<unsigned short,std::char_traits<unsigned short> > >::_Iput'::`1'::dtor$0"
+0x1400976ea,stream30,"`std::num_put<unsigned short,std::ostreambuf_iterator<unsigned short,std::char_traits<unsigned short> > >::_Iput'::`1'::dtor$1"
+0x1400976fc,stream30,"`std::num_put<unsigned short,std::ostreambuf_iterator<unsigned short,std::char_traits<unsigned short> > >::_Fput'::`1'::dtor$0"
+0x14009770e,stream30,"`std::num_put<unsigned short,std::ostreambuf_iterator<unsigned short,std::char_traits<unsigned short> > >::_Fput'::`1'::dtor$1"
+0x140097720,stream30,"`std::num_put<unsigned short,std::ostreambuf_iterator<unsigned short,std::char_traits<unsigned short> > >::_Fput'::`1'::dtor$2"
+0x140097732,stream30,`std::use_facet<std::numpunct<unsigned short> >'::`1'::dtor$4
+0x140097744,stream30,`std::numpunct<unsigned short>::_Init'::`1'::catch$0
+0x14009776a,stream102,"`std::_Uninit_copy<Gdiplus::PointF *,Gdiplus::PointF *,std::allocator<Gdiplus::PointF> >'::`1'::catch$0"
+0x14009776a,stream102,"`std::_Uninit_copy<PGS::PGSPointAttribute *,PGS::PGSPointAttribute *,std::allocator<PGS::PGSPointAttribute> >'::`1'::catch$0"
+0x14009776a,stream102,"`std::_Uninit_copy<PGS::POLYGON2D *,PGS::POLYGON2D *,std::allocator<PGS::POLYGON2D> >'::`1'::catch$0"
+0x14009776a,stream102,"`std::_Uninit_fill_n<Gdiplus::PointF *,unsigned __int64,Gdiplus::PointF,std::allocator<Gdiplus::PointF> >'::`1'::catch$0"
+0x14009776a,stream102,"`std::_Uninit_fill_n<PGS::PGSPointAttribute *,unsigned __int64,PGS::PGSPointAttribute,std::allocator<PGS::PGSPointAttribute> >'::`1'::catch$0"
+0x14009776a,stream102,"`std::_Uninit_fill_n<PGS::POLYGON2D *,unsigned __int64,PGS::POLYGON2D,std::allocator<PGS::POLYGON2D> >'::`1'::catch$0"
+0x14009776a,stream106,"`std::_Uninit_copy<PGS::PGSPoint *,PGS::PGSPoint *,std::allocator<PGS::PGSPoint> >'::`1'::catch$0"
+0x14009776a,stream106,"`std::_Uninit_copy<std::_Vector_const_iterator<PGS::PGSPoint,std::allocator<PGS::PGSPoint> >,PGS::PGSPoint *,std::allocator<PGS::PGSPoint> >'::`1'::catch$0"
+0x14009776a,stream106,"`std::_Uninit_fill_n<PGS::PGSPoint *,unsigned __int64,PGS::PGSPoint,std::allocator<PGS::PGSPoint> >'::`1'::catch$0"
+0x14009776a,stream109,"`std::_Uninit_copy<PGS::PGSPoint2 *,PGS::PGSPoint2 *,std::allocator<PGS::PGSPoint2> >'::`1'::catch$0"
+0x14009776a,stream109,"`std::_Uninit_fill_n<PGS::PGSPoint2 *,unsigned __int64,PGS::PGSPoint2,std::allocator<PGS::PGSPoint2> >'::`1'::catch$0"
+0x14009776a,stream30,"`std::_Uninit_copy<GALLERYITEMINFO *,GALLERYITEMINFO *,std::allocator<GALLERYITEMINFO> >'::`1'::catch$0"
+0x14009776a,stream30,"`std::_Uninit_fill_n<GALLERYITEMINFO *,unsigned __int64,GALLERYITEMINFO,std::allocator<GALLERYITEMINFO> >'::`1'::catch$0"
+0x14009776a,stream40,"`std::_Uninit_copy<tagTOUCHINPUT *,tagTOUCHINPUT *,std::allocator<tagTOUCHINPUT> >'::`1'::catch$0"
+0x14009776a,stream40,"`std::_Uninit_fill_n<tagTOUCHINPUT *,unsigned __int64,tagTOUCHINPUT,std::allocator<tagTOUCHINPUT> >'::`1'::catch$0"
+0x14009776a,stream52,"`std::_Uninit_copy<_COMDLG_FILTERSPEC *,_COMDLG_FILTERSPEC *,std::allocator<_COMDLG_FILTERSPEC> >'::`1'::catch$0"
+0x14009776a,stream52,"`std::_Uninit_copy<std::_Vector_const_iterator<unsigned int,std::allocator<unsigned int> >,unsigned int *,std::allocator<unsigned int> >'::`1'::catch$0"
+0x14009776a,stream52,"`std::_Uninit_fill_n<_COMDLG_FILTERSPEC *,unsigned __int64,_COMDLG_FILTERSPEC,std::allocator<_COMDLG_FILTERSPEC> >'::`1'::catch$0"
+0x14009776a,stream73,"`std::_Uninit_copy<std::_Vector_iterator<int,std::allocator<int> >,int *,std::allocator<int> >'::`1'::catch$0"
+0x14009776a,stream74,"`std::_Uninit_copy<std::_Vector_const_iterator<double,std::allocator<double> >,double *,std::allocator<double> >'::`1'::catch$0"
+0x140097787,stream30,"`std::basic_istream<unsigned short,std::char_traits<unsigned short> >::_Ipfx'::`1'::catch$5"
+0x1400977e0,stream30,"`std::basic_istream<unsigned short,std::char_traits<unsigned short> >::_Ipfx'::`1'::dtor$0"
+0x1400977f2,stream30,"`std::basic_ostream<unsigned short,std::char_traits<unsigned short> >::_Osfx'::`1'::catch$0"
+0x140097813,stream30,"`std::basic_ostream<unsigned short,std::char_traits<unsigned short> >::sentry::sentry'::`1'::dtor$0"
+0x140097825,stream31,`CColors::CColors'::`1'::catch$3
+0x14009786e,stream31,`CColors::EditColor'::`1'::dtor$0
+0x140097880,stream32,"`std::_Tree<std::_Tmap_traits<CCursorKey,int,std::less<CCursorKey>,std::allocator<std::pair<CCursorKey const ,int> >,0> >::_Buynode'::`1'::catch$0"
+0x140097880,stream41,"`std::_Tree<std::_Tmap_traits<unsigned __int64,InputProcessor *,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const ,InputProcessor *> >,0> >::_Buynode'::`1'::catch$0"
+0x140097880,stream51,"`std::_Tree<std::_Tmap_traits<unsigned int,GALLERYINFO *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,GALLERYINFO *> >,0> >::_Buynode'::`1'::catch$0"
+0x140097880,stream60,"`std::_Tree<std::_Tmap_traits<int,CPaintShape *,std::less<int>,std::allocator<std::pair<int const ,CPaintShape *> >,0> >::_Buynode'::`1'::catch$0"
+0x140097880,stream69,"`std::_Tree<std::_Tmap_traits<int,CPaintTool *,std::less<int>,std::allocator<std::pair<int const ,CPaintTool *> >,0> >::_Buynode'::`1'::catch$0"
+0x140097880,stream99,"`std::_Tree<std::_Tmap_traits<PGS::PGSGraphics *,PGS::PGSBitmap *,std::less<PGS::PGSGraphics *>,std::allocator<std::pair<PGS::PGSGraphics * const,PGS::PGSBitmap *> >,0> >::_Buynode'::`1'::catch$0"
+0x1400978a6,stream33,`GetHalftoneBrush'::`1'::dtor$1
+0x1400978a6,stream38,`DIBToBitmap'::`1'::dtor$0
+0x1400978a6,stream49,`CreateMonoBitmap'::`1'::dtor$1
+0x1400978b8,stream34,`CImageAttr::OnInitDialog'::`1'::dtor$4
+0x1400978b8,stream49,`DoubleToLocalisedString'::`1'::dtor$0
+0x1400978b8,stream49,`FormatFileSize'::`1'::dtor$1
+0x1400978b8,stream50,`CPBDoc::SerializeBitmap'::`1'::dtor$0
+0x1400978b8,stream50,`CPBDoc::SerializeBitmap'::`1'::dtor$2
+0x1400978b8,stream52,`CPBApp::DoPromptFileName'::`1'::dtor$5
+0x1400978b8,stream52,`CPBApp::FileErrorMessageBox'::`1'::dtor$2
+0x1400978b8,stream52,`CPBApp::InitInstance'::`1'::dtor$10
+0x1400978b8,stream53,`CPBView::OnViewViewPicture'::`1'::dtor$0
+0x1400978b8,stream53,`CPBView::SetObject'::`1'::dtor$2
+0x1400978b8,stream53,`CPBView::SetObject'::`1'::dtor$3
+0x1400978b8,stream68,`CFloatThumbNailView::Create'::`1'::dtor$0
+0x1400978b8,stream74,`CAppletZoomControl::CreateToolTipCtrl'::`1'::dtor$0
+0x1400978b8,stream74,`CAppletZoomControl::CreateToolTipCtrl'::`1'::dtor$1
+0x1400978b8,stream74,`CAppletZoomControl::CreateToolTipCtrl'::`1'::dtor$2
+0x1400978b8,stream74,`CAppletZoomControl::CreateToolTipCtrl'::`1'::dtor$3
+0x1400978b8,stream74,`CAppletZoomControl::CreateValueMapAnnotation'::`1'::dtor$1
+0x1400978b8,stream74,`CAppletZoomControl::CreateValueMapAnnotation'::`1'::dtor$3
+0x1400978b8,stream74,`CAppletZoomControl::GetLocalizedPercentageString'::`1'::dtor$2
+0x1400978d1,stream34,`CStretchSkewDlg::SetAccessibleName'::`1'::dtor$0
+0x1400978d1,stream40,`CImgWnd::UpdateAccessibleName'::`1'::dtor$3
+0x1400978d1,stream52,`CPBApp::GetMRUList'::`1'::dtor$0
+0x1400978d1,stream67,`CTedit::AddDynamicAnnotation'::`1'::dtor$0
+0x1400978ea,stream35,`CWIAMgr::CWIAMgr'::`1'::dtor$0
+0x1400978fc,stream35,`CWIAMgr::CWIAMgr'::`1'::dtor$1
+0x140097912,stream35,`CWIAMgr::CWIAMgr'::`1'::dtor$2
+0x140097928,stream35,`CWIAMgr::CWIAMgr'::`1'::dtor$3
+0x14009793e,stream35,`CWIAMgr::CWIAMgr'::`1'::dtor$4
+0x140097954,stream35,`CWIAMgr::Acquire'::`1'::dtor$1
+0x140097954,stream35,`CWIAMgr::SelectSource'::`1'::dtor$0
+0x140097954,stream35,`WiaGetNumDevices'::`1'::dtor$1
+0x140097954,stream57,`CopyWicMetadata'::`1'::dtor$2
+0x140097954,stream76,`SetXmlDoc2ndLevelProperty'::`1'::dtor$0
+0x140097966,stream35,`CWIAMgr::Acquire'::`1'::dtor$0
+0x140097966,stream35,`ReadPropertyLong'::`1'::dtor$0
+0x140097966,stream40,`CImgWnd::ShowContextMenu'::`1'::dtor$0
+0x140097966,stream57,`CopyWicFrameAndMetadata'::`1'::dtor$8
+0x140097966,stream76,`_LoadImageWithWIC'::`1'::dtor$2
+0x140097978,stream35,`CWIAMgr::Acquire'::`1'::dtor$2
+0x14009798a,stream35,`CWIAMgr::Acquire'::`1'::dtor$3
+0x14009798a,stream47,`CPaintToolManager::DisableMultiTouch'::`1'::dtor$0
+0x14009798a,stream47,`CPaintToolManager::EnableMultiTouch'::`1'::dtor$0
+0x14009798a,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::dtor$8
+0x14009799c,stream35,`CWIAMgr::Acquire'::`1'::dtor$4
+0x14009799c,stream76,`XmlStringToStream'::`1'::dtor$2
+0x14009799c,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::dtor$12
+0x1400979ae,stream35,`CWIAMgr::Acquire'::`1'::dtor$5
+0x1400979ae,stream60,`CShapeStore::CreateShapes'::`1'::dtor$0
+0x1400979ae,stream60,`CShapeStore::CreateShapes'::`1'::dtor$107
+0x1400979ae,stream60,`CShapeStore::CreateShapes'::`1'::dtor$12
+0x1400979ae,stream60,`CShapeStore::CreateShapes'::`1'::dtor$122
+0x1400979ae,stream60,`CShapeStore::CreateShapes'::`1'::dtor$15
+0x1400979ae,stream60,`CShapeStore::CreateShapes'::`1'::dtor$22
+0x1400979ae,stream60,`CShapeStore::CreateShapes'::`1'::dtor$29
+0x1400979ae,stream60,`CShapeStore::CreateShapes'::`1'::dtor$38
+0x1400979ae,stream60,`CShapeStore::CreateShapes'::`1'::dtor$49
+0x1400979ae,stream60,`CShapeStore::CreateShapes'::`1'::dtor$62
+0x1400979ae,stream60,`CShapeStore::CreateShapes'::`1'::dtor$77
+0x1400979ae,stream60,`CShapeStore::CreateShapes'::`1'::dtor$9
+0x1400979ae,stream60,`CShapeStore::CreateShapes'::`1'::dtor$92
+0x1400979c7,stream35,`CEventCallback::Register'::`1'::dtor$0
+0x1400979c7,stream35,`CWIAMgr::Acquire'::`1'::dtor$8
+0x1400979c7,stream42,`LoadDIBGdiplus'::`1'::dtor$1
+0x1400979c7,stream57,`CopyWicFrameAndMetadata'::`1'::dtor$5
+0x1400979c7,stream57,`CopyWicMetadata'::`1'::dtor$5
+0x1400979c7,stream76,`_LoadImageWithWIC'::`1'::dtor$1
+0x1400979d9,stream35,`CWIAMgr::Acquire'::`1'::dtor$9
+0x1400979d9,stream35,`WiaGetNumDevices'::`1'::dtor$0
+0x1400979d9,stream57,`CopyWicMetadata'::`1'::dtor$1
+0x1400979d9,stream76,`_LoadImageWithWIC'::`1'::dtor$0
+0x1400979eb,stream35,`CWIAMgr::Acquire'::`1'::dtor$10
+0x1400979fd,stream35,`CWIAMgr::Acquire'::`1'::dtor$50
+0x140097a0f,stream35,`CWIAMgr::Acquire'::`1'::dtor$51
+0x140097a25,stream35,`CWIAMgr::Acquire'::`1'::dtor$52
+0x140097a3b,stream36,`CImgBrush::CImgBrush'::`1'::dtor$1
+0x140097a3b,stream36,`CImgBrush::~CImgBrush'::`1'::dtor$1
+0x140097a51,stream36,`CImgBrush::CImgBrush'::`1'::dtor$2
+0x140097a51,stream36,`CImgBrush::~CImgBrush'::`1'::dtor$2
+0x140097a67,stream36,`CImgBrush::CImgBrush'::`1'::dtor$3
+0x140097a67,stream36,`CImgBrush::~CImgBrush'::`1'::dtor$3
+0x140097a84,stream36,`CImgBrush::CImgBrush'::`1'::dtor$4
+0x140097a84,stream36,`CImgBrush::~CImgBrush'::`1'::dtor$4
+0x140097a9a,stream36,`CImgBrush::~CImgBrush'::`1'::catch$11
+0x140097abb,stream36,`CImgBrush::~CImgBrush'::`1'::dtor$5
+0x140097ad8,stream36,`CImgBrush::~CImgBrush'::`1'::dtor$6
+0x140097af1,stream36,`CImgBrush::SetSize'::`1'::dtor$0
+0x140097af1,stream53,`CPBView::OnImageStretchSkew'::`1'::dtor$2
+0x140097b0a,stream36,`CImgBrush::SetSize'::`1'::dtor$1
+0x140097b0a,stream37,`CImgWnd::PasteImageClip'::`1'::dtor$4
+0x140097b1c,stream36,`CImgBrush::SetSize'::`1'::dtor$2
+0x140097b1c,stream62,`CImgWnd::CmdSkewBrush'::`1'::dtor$0
+0x140097b35,stream36,`CImgBrush::SetSize'::`1'::dtor$3
+0x140097b47,stream36,`CImgBrush::ColorToMonoBitBlt'::`1'::dtor$0
+0x140097b47,stream37,`CImgWnd::CopyDC'::`1'::dtor$0
+0x140097b47,stream40,`CImgWnd::DrawImage'::`1'::dtor$2
+0x140097b47,stream68,`CThumbNailView::DrawImage'::`1'::dtor$0
+0x140097b60,stream36,`CImgBrush::ColorToMonoBitBlt'::`1'::dtor$1
+0x140097b60,stream39,`CEraserTool::OnDrag'::`1'::dtor$0
+0x140097b72,stream37,`CImgWnd::CmdCopy'::`1'::dtor$0
+0x140097b72,stream37,`CImgWnd::CmdCopy'::`1'::dtor$1
+0x140097b72,stream51,`CPBFrame::InitRibbonUI'::`1'::dtor$0
+0x140097b72,stream53,`CPBView::OnViewViewPicture'::`1'::dtor$1
+0x140097b84,stream37,`CImgWnd::CmdCut'::`1'::catch$2
+0x140097bc1,stream37,`CImgWnd::CopyDC'::`1'::dtor$1
+0x140097bd3,stream37,`CImgWnd::PasteImageClip'::`1'::dtor$0
+0x140097be5,stream37,`CImgWnd::PasteImageClip'::`1'::dtor$1
+0x140097bf7,stream37,`CImgWnd::PasteImageClip'::`1'::dtor$2
+0x140097bf7,stream37,`CImgWnd::PasteImageClip'::`1'::dtor$6
+0x140097c10,stream37,`CImgWnd::PasteImageClip'::`1'::dtor$5
+0x140097c22,stream37,`CImgWnd::PasteImageClip'::`1'::dtor$7
+0x140097c22,stream56,`CRulerBar::OnPaint'::`1'::dtor$2
+0x140097c34,stream37,`CImgWnd::PasteImageClip'::`1'::dtor$8
+0x140097c46,stream37,`CImgWnd::PasteImageFile'::`1'::dtor$0
+0x140097c46,stream70,`CTracker::DrawHandles'::`1'::dtor$0
+0x140097c5f,stream37,`CImgWnd::PasteImageFile'::`1'::dtor$1
+0x140097c71,stream37,`EdpRequestClipboardAccessAsync<<lambda_a3376921918389a6b29c988d0f35482d> >'::`1'::dtor$0
+0x140097c83,stream37,`EdpRequestClipboardAccessAsync<<lambda_a3376921918389a6b29c988d0f35482d> >'::`1'::dtor$2
+0x140097c83,stream52,`CPBApp::LaunchPaint3DWithPartialURI'::`1'::dtor$8
+0x140097c95,stream37,`EdpRequestClipboardAccessAsync<<lambda_a3376921918389a6b29c988d0f35482d> >'::`1'::dtor$3
+0x140097c95,stream52,`CPBApp::LaunchPaint3DWithPartialURI'::`1'::dtor$10
+0x140097c95,stream52,`CPBApp::ModernPaintTryLaunchViaLaunchURI'::`1'::dtor$1
+0x140097ca7,stream37,`EdpRequestClipboardAccessAsync<<lambda_a3376921918389a6b29c988d0f35482d> >'::`1'::dtor$4
+0x140097ca7,stream52,`CPBApp::LaunchPaint3DWithPartialURI'::`1'::dtor$4
+0x140097ca7,stream52,`CPBApp::ModernPaintTryLaunchViaApplicationActivationManager'::`1'::dtor$0
+0x140097ca7,stream52,`CPBApp::ModernPaintTryLaunchViaLaunchURI'::`1'::dtor$6
+0x140097cb9,stream37,`EdpRequestClipboardAccessAsync<<lambda_a3376921918389a6b29c988d0f35482d> >'::`1'::dtor$5
+0x140097cb9,stream52,`CPBApp::InvokeSaveDialog'::`1'::dtor$0
+0x140097cb9,stream52,`CPBApp::LaunchPaint3DWithPartialURI'::`1'::dtor$6
+0x140097cb9,stream52,`CPBApp::ModernPaintTryLaunchViaApplicationActivationManager'::`1'::dtor$1
+0x140097cb9,stream52,`CPBApp::ModernPaintTryLaunchViaLaunchURI'::`1'::dtor$3
+0x140097ccb,stream37,"`StartOperationAndThen<enum Windows::Security::EnterpriseData::ProtectionPolicyEvaluationResult,<lambda_5ce82d8def377ca53c28a5680b08f9c1> >'::`1'::dtor$0"
+0x140097cdd,stream38,`CreateImg'::`1'::catch$14
+0x140097d0c,stream38,`CreateImg'::`1'::dtor$0
+0x140097d1e,stream38,`CreateImg'::`1'::dtor$1
+0x140097d37,stream38,`CreateImg'::`1'::dtor$2
+0x140097d37,stream40,`CImgWnd::UpdateCompositedBitmap'::`1'::dtor$0
+0x140097d50,stream38,`CreateImg'::`1'::dtor$3
+0x140097d62,stream38,`SelInScreenFirst'::`1'::catch$1
+0x140097d87,stream38,`SelInScreenFirst'::`1'::dtor$0
+0x140097da0,stream38,`DIBToBitmap'::`1'::dtor$1
+0x140097db9,stream38,`CreateDIBPalette'::`1'::catch$3
+0x140097de2,stream38,`CreateDIBPalette'::`1'::dtor$0
+0x140097df4,stream38,`PickupSelection'::`1'::catch$5
+0x140097e28,stream38,`PickupSelection'::`1'::dtor$0
+0x140097e3a,stream39,`CEraserTool::CEraserTool'::`1'::dtor$0
+0x140097e4c,stream39,`CEraserTool::CEraserTool'::`1'::dtor$1
+0x140097e62,stream39,`CEraserTool::OnDrag'::`1'::dtor$1
+0x140097e7b,stream39,`CEraserTool::OnDrag'::`1'::dtor$2
+0x140097e8d,stream39,`CEraserTool::OnDrag'::`1'::dtor$3
+0x140097e9f,stream39,`CEraserTool::OnShowDragger'::`1'::dtor$0
+0x140097e9f,stream68,`CThumbNailView::RefreshImage'::`1'::dtor$1
+0x140097eb8,stream39,`CAirBrushTool::CAirBrushTool'::`1'::dtor$1
+0x140097ece,stream39,`CFloodTool::OnStartDrag'::`1'::dtor$0
+0x140097ee0,stream39,`CSelectTool::InvertSelectRect'::`1'::dtor$0
+0x140097ee0,stream39,`CZoomTool::InvertZoomRect'::`1'::dtor$0
+0x140097ef9,stream39,"`std::vector<unsigned int,std::allocator<unsigned int> >::_Insert_n'::`1'::catch$0"
+0x140097f1c,stream39,"`std::vector<unsigned int,std::allocator<unsigned int> >::_Insert_n'::`1'::catch$1"
+0x140097f39,stream40,`CImgWnd::CImgWnd'::`1'::dtor$0
+0x140097f52,stream40,`CImgWnd::CImgWnd'::`1'::dtor$1
+0x140097f6b,stream40,`CImgWnd::CImgWnd'::`1'::dtor$2
+0x140097f84,stream40,`CImgWnd::CImgWnd'::`1'::dtor$3
+0x140097f9d,stream40,`CImgWnd::Create'::`1'::dtor$0
+0x140097faf,stream40,`CImgWnd::UpdateAccessibleName'::`1'::dtor$1
+0x140097faf,stream52,`CPBApp::InvokeSaveDialog'::`1'::dtor$13
+0x140097faf,stream67,`CTedit::AddDynamicAnnotation'::`1'::dtor$1
+0x140097fc8,stream40,`CImgWnd::UpdateAccessibleName'::`1'::dtor$2
+0x140097fe1,stream40,`CImgWnd::AnnotateHelpText'::`1'::dtor$0
+0x140097fe1,stream40,`CImgWnd::UpdateAccessibleDescription'::`1'::dtor$1
+0x140097fe1,stream52,`CPBApp::InvokeSaveDialog'::`1'::dtor$2
+0x140097fe1,stream53,`CPBView::SetTheWallpaper'::`1'::dtor$0
+0x140097fe1,stream56,`CRulerBar::CreateGDIObjects'::`1'::dtor$1
+0x140097fe1,stream77,`CGenericCommandSite::XGenericCommandSiteCommandHandler::UpdateProperty'::`1'::dtor$1
+0x140097ffa,stream40,`CImgWnd::OnPaint'::`1'::dtor$0
+0x140098013,stream40,`CImgWnd::DrawImage'::`1'::dtor$1
+0x140098013,stream40,`CImgWnd::DrawImage'::`1'::dtor$7
+0x14009802c,stream40,`CImgWnd::DrawImage'::`1'::dtor$3
+0x14009803e,stream40,`CImgWnd::DrawImage'::`1'::dtor$4
+0x140098057,stream40,`CImgWnd::DrawImage'::`1'::dtor$5
+0x140098069,stream40,`CImgWnd::DrawImage'::`1'::dtor$6
+0x140098082,stream40,`CImgWnd::DrawImage'::`1'::dtor$8
+0x140098094,stream40,`CImgWnd::CmdInvertSelect'::`1'::dtor$0
+0x1400980a6,stream40,`CImgWnd::DrawGrid'::`1'::dtor$0
+0x1400980b8,stream40,`CImgWnd::DrawGrid'::`1'::dtor$1
+0x1400980ca,stream40,`CImgWnd::MakeBrush'::`1'::catch$5
+0x140098101,stream40,`CImgWnd::MakeBrush'::`1'::dtor$0
+0x140098101,stream50,`CPBDoc::LoadFromStorage'::`1'::dtor$3
+0x140098113,stream40,`CImgWnd::EraseTracker'::`1'::dtor$0
+0x140098113,stream51,`CPBFrame::OnDevModeChange'::`1'::dtor$0
+0x140098113,stream51,`CPBFrame::OnWinIniChange'::`1'::dtor$0
+0x14009812c,stream40,"`std::vector<tagTOUCHINPUT,std::allocator<tagTOUCHINPUT> >::_Insert_n'::`1'::catch$0"
+0x14009814f,stream40,"`std::vector<tagTOUCHINPUT,std::allocator<tagTOUCHINPUT> >::_Insert_n'::`1'::catch$1"
+0x14009816c,stream40,"`std::_Tree<std::_Tmap_traits<TOUCH_CURSOR,_mti,std::less<TOUCH_CURSOR>,std::allocator<std::pair<TOUCH_CURSOR const ,_mti> >,0> >::_Buynode'::`1'::catch$0"
+0x140098192,stream40,"`std::_Tree<std::_Tmap_traits<TOUCH_CURSOR,_mti,std::less<TOUCH_CURSOR>,std::allocator<std::pair<TOUCH_CURSOR const ,_mti> >,0> >::_Buynode'::`1'::catch$0"
+0x1400981b8,stream41,"`std::_Tree<std::_Tmap_traits<unsigned __int64,InputProcessor *,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const ,InputProcessor *> >,0> >::_Buynode'::`1'::catch$0"
+0x1400981b8,stream52,"`std::_Tree<std::_Tmap_traits<CCursorKey,int,std::less<CCursorKey>,std::allocator<std::pair<CCursorKey const ,int> >,0> >::_Buynode'::`1'::catch$0"
+0x1400981b8,stream52,"`std::_Tree<std::_Tmap_traits<int,CPaintTool *,std::less<int>,std::allocator<std::pair<int const ,CPaintTool *> >,0> >::_Buynode'::`1'::catch$0"
+0x1400981b8,stream60,"`std::_Tree<std::_Tmap_traits<int,CPaintShape *,std::less<int>,std::allocator<std::pair<int const ,CPaintShape *> >,0> >::_Buynode'::`1'::catch$0"
+0x1400981b8,stream78,"`std::_Tree<std::_Tmap_traits<unsigned int,GALLERYINFO *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,GALLERYINFO *> >,0> >::_Buynode'::`1'::catch$0"
+0x1400981b8,stream99,"`std::_Tree<std::_Tmap_traits<PGS::PGSGraphics *,PGS::PGSBitmap *,std::less<PGS::PGSGraphics *>,std::allocator<std::pair<PGS::PGSGraphics * const,PGS::PGSBitmap *> >,0> >::_Buynode'::`1'::catch$0"
+0x1400981de,stream42,`LoadDIBGdiplus'::`1'::dtor$0
+0x1400981f0,stream42,`LoadIPTCFromFile'::`1'::dtor$0
+0x140098209,stream43,`CMiniFrmWnd::CMiniFrmWnd'::`1'::dtor$0
+0x140098222,stream44,`CNarratorBridge::Get'::`1'::dtor$0
+0x140098234,stream44,`NarratorBridge::Announce'::`1'::dtor$2
+0x14009824d,stream45,`CPaintPreviewView::CPaintPreviewView'::`1'::dtor$0
+0x140098266,stream46,`PaintRecoveryCallback::LoadDocument'::`1'::dtor$0
+0x140098266,stream52,"`std::operator+<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short> >'::`1'::dtor$0"
+0x140098266,stream80,`RecoveryData::CleanUp'::`1'::dtor$2
+0x140098266,stream80,`RecoveryData::CleanUp'::`1'::dtor$3
+0x140098266,stream80,`RecoveryData::GetOriginalFilename'::`1'::dtor$0
+0x140098266,stream80,`RecoveryData::GetOriginalFilename'::`1'::dtor$1
+0x140098266,stream80,"`std::map<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::less<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> >,std::allocator<std::pair<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> const ,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> > > >::operator[]'::`1'::dtor$2"
+0x140098266,stream80,"`std::map<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,unsigned long,std::less<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> >,std::allocator<std::pair<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> const ,unsigned long> > >::operator[]'::`1'::dtor$0"
+0x140098266,stream80,"`std::operator+<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short> >'::`1'::dtor$0"
+0x140098266,stream81,`RecoveryHandler::StartRecovery'::`1'::dtor$2
+0x140098278,stream46,`PaintRecoveryCallback::LoadDocument'::`1'::dtor$1
+0x140098278,stream80,`RecoveryData::CleanUp'::`1'::dtor$1
+0x140098278,stream81,`RecoveryHandler::StartRecovery'::`1'::dtor$1
+0x14009828a,stream47,`CPaintToolManager::GetStrokeMediaParam'::`1'::dtor$0
+0x14009828a,stream47,`CPaintToolManager::RealizeMediaBitmap'::`1'::dtor$0
+0x14009828a,stream52,`CPBApp::UninitializePaintApp'::`1'::dtor$0
+0x14009829c,stream47,"`std::list<CPaintToolManager::OPERATION_RECORD,std::allocator<CPaintToolManager::OPERATION_RECORD> >::_Buynode'::`1'::catch$0"
+0x1400982c2,stream47,"`std::list<BITMAP_RESOURCE_RECORD,std::allocator<BITMAP_RESOURCE_RECORD> >::_Buynode'::`1'::catch$0"
+0x1400982e8,stream47,"`std::basic_istream<unsigned short,std::char_traits<unsigned short> >::operator>>'::`1'::catch$9"
+0x140098341,stream47,"`std::list<CPaintToolManager::OPERATION_RECORD,std::allocator<CPaintToolManager::OPERATION_RECORD> >::_Buynode'::`1'::catch$0"
+0x140098367,stream47,"`std::list<BITMAP_RESOURCE_RECORD,std::allocator<BITMAP_RESOURCE_RECORD> >::_Buynode'::`1'::catch$0"
+0x14009838d,stream48,`CPaintToolProxy::SetStrokeWidth'::`1'::dtor$0
+0x14009838d,stream98,`CShapeToolCreatingState::OnEnterState'::`1'::dtor$2
+0x14009839f,stream49,`GetBitmapForColorSwatch'::`1'::dtor$0
+0x1400983b1,stream49,`GetBitmapForColorSwatch'::`1'::dtor$1
+0x1400983c3,stream49,`GetBitmapForColorSwatch'::`1'::dtor$2
+0x1400983d5,stream49,`CreateMonoBitmap'::`1'::dtor$0
+0x1400983d5,stream56,`CRulerBar::OnPaint'::`1'::dtor$1
+0x1400983ee,stream49,`CreateMonoBitmap'::`1'::dtor$2
+0x140098400,stream49,`DrawHighContrastCanvasBorder'::`1'::dtor$0
+0x140098412,stream50,`CPBDoc::CreateObject'::`1'::dtor$1
+0x14009842b,stream50,`CPBDoc::SetDibHandle'::`1'::dtor$0
+0x14009842b,stream51,`CPBFrame::OnAcquire'::`1'::dtor$0
+0x14009842b,stream51,`CPBFrame::OnSelectSource'::`1'::dtor$0
+0x14009842b,stream71,`CUndoBmObj::DoUndo'::`1'::dtor$0
+0x14009843d,stream50,`CPBDoc::GetFile'::`1'::dtor$0
+0x14009844f,stream50,`CheckSaveTaskDlgBox'::`1'::dtor$0
+0x140098468,stream50,`CPBDoc::SaveModified'::`1'::catch$4
+0x1400984a9,stream50,`CPBDoc::SaveModified'::`1'::dtor$0
+0x1400984a9,stream77,`CGenericCommandSite::XGenericCommandSiteCommandHandler::Execute'::`1'::dtor$0
+0x1400984bb,stream50,`CPBDoc::DoSave'::`1'::catch$8
+0x1400984ea,stream50,`CPBDoc::DoSave'::`1'::dtor$1
+0x1400984ea,stream50,`CPBDoc::DoSave'::`1'::dtor$3
+0x1400984ea,stream52,`CPBApp::FileErrorMessageBox'::`1'::dtor$0
+0x1400984ea,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::dtor$11
+0x140098503,stream50,`CPBDoc::DoSave'::`1'::dtor$4
+0x140098515,stream50,`CPBDoc::DoSave'::`1'::dtor$5
+0x140098527,stream50,`CPBDoc::LogOLETelemetryData'::`1'::dtor$0
+0x140098527,stream76,`XmlStringToStream'::`1'::dtor$0
+0x140098539,stream50,`CPBDoc::LogOLETelemetryData'::`1'::dtor$1
+0x14009854b,stream50,`CPBDoc::CreateNewDocument'::`1'::dtor$0
+0x14009854b,stream50,`CPBDoc::OnGetEmbeddedItem'::`1'::dtor$0
+0x14009854b,stream53,`CPBView::CreateThumbNailView'::`1'::dtor$2
+0x14009854b,stream53,`CPBView::SetView'::`1'::dtor$0
+0x14009854b,stream66,`CTextTool::CreateTextEditObject'::`1'::dtor$0
+0x14009855d,stream50,`CPBDoc::OnGetLinkedItem'::`1'::dtor$0
+0x14009855d,stream52,`CPBApp::InitInstance'::`1'::dtor$1
+0x14009855d,stream52,`CPBApp::InitInstance'::`1'::dtor$2
+0x14009856f,stream50,`CPBDoc::SerializeBitmap'::`1'::dtor$1
+0x140098581,stream50,`CPBDoc::SaveToStorage'::`1'::catch$8
+0x1400985f0,stream50,`CPBDoc::SaveToStorage'::`1'::dtor$0
+0x140098609,stream50,`CPBDoc::SaveToStorage'::`1'::dtor$1
+0x14009861b,stream50,`CPBDoc::SaveToStorage'::`1'::dtor$2
+0x140098634,stream50,`CPBDoc::SaveToStorage'::`1'::dtor$3
+0x140098646,stream50,`CPBDoc::SaveToStorage'::`1'::dtor$4
+0x140098646,stream52,`CPBApp::DoPromptFileName'::`1'::dtor$10
+0x140098646,stream52,`CPBApp::DoPromptFileName'::`1'::dtor$11
+0x140098646,stream52,`CPBApp::DoPromptFileName'::`1'::dtor$7
+0x140098646,stream52,`CPBApp::DoPromptFileName'::`1'::dtor$8
+0x140098646,stream52,`CPBApp::DoPromptFileName'::`1'::dtor$9
+0x140098646,stream52,`CPBApp::OnClickEditInPaint3D'::`1'::dtor$2
+0x140098646,stream52,`CPBApp::OnFileOpen'::`1'::dtor$0
+0x140098646,stream67,`CTedit::SetFontName'::`1'::dtor$1
+0x140098646,stream72,`ShowUninstallDialog'::`1'::dtor$0
+0x140098646,stream74,`CAppletZoomControl::GetLocalizedPercentageString'::`1'::dtor$0
+0x140098646,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::dtor$1
+0x140098646,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::dtor$10
+0x14009865f,stream50,`CPBDoc::LoadFromStorage'::`1'::catch$7
+0x1400986d0,stream50,`CPBDoc::LoadFromStorage'::`1'::dtor$0
+0x1400986e9,stream50,`CPBDoc::LoadFromStorage'::`1'::dtor$1
+0x1400986fb,stream50,`CPBDoc::LoadFromStorage'::`1'::dtor$2
+0x140098714,stream50,`CPBDoc::OnUpdateDocument'::`1'::catch$3
+0x140098755,stream51,`CPBFrame::CPBFrame'::`1'::dtor$0
+0x14009876e,stream51,`CPBFrame::CPBFrame'::`1'::dtor$1
+0x140098787,stream51,`CPBFrame::CPBFrame'::`1'::dtor$2
+0x1400987a0,stream51,`CPBFrame::CPBFrame'::`1'::dtor$3
+0x1400987b9,stream51,`CPBFrame::CPBFrame'::`1'::dtor$4
+0x1400987d2,stream51,`CPBFrame::CPBFrame'::`1'::dtor$5
+0x1400987eb,stream51,`CPBFrame::CPBFrame'::`1'::dtor$6
+0x140098804,stream51,`CPBFrame::OnFilePageSetup'::`1'::dtor$0
+0x140098816,stream51,`CPBFrame::InitRibbonUI'::`1'::dtor$1
+0x140098816,stream57,`CopyWicFrameAndMetadata'::`1'::dtor$0
+0x140098816,stream57,`CopyWicMetadata'::`1'::dtor$3
+0x140098828,stream51,`CPBFrame::UpdateRibbon'::`1'::dtor$0
+0x140098828,stream57,`CopyWicFrameAndMetadata'::`1'::dtor$11
+0x140098828,stream57,`CopyWicFrameAndMetadata'::`1'::dtor$6
+0x140098828,stream57,`CopyWicMetadata'::`1'::dtor$4
+0x140098828,stream76,`SaveRibbon'::`1'::dtor$0
+0x14009883a,stream51,`CPBFrame::GetGalleryInfo'::`1'::dtor$0
+0x14009883a,stream51,`CPBFrame::GetGalleryInfo'::`1'::dtor$1
+0x14009883a,stream51,`CPBFrame::GetGalleryInfo'::`1'::dtor$2
+0x14009883a,stream51,`CPBFrame::GetGalleryInfo'::`1'::dtor$3
+0x14009883a,stream51,`CPBFrame::GetGalleryInfo'::`1'::dtor$4
+0x14009883a,stream51,`CPBFrame::GetGalleryInfo'::`1'::dtor$5
+0x140098853,stream51,`CPBFrame::GetGalleryInfo'::`1'::dtor$10
+0x140098853,stream51,`CPBFrame::GetGalleryInfo'::`1'::dtor$12
+0x140098853,stream51,`CPBFrame::GetGalleryInfo'::`1'::dtor$14
+0x140098853,stream51,`CPBFrame::GetGalleryInfo'::`1'::dtor$16
+0x140098853,stream51,`CPBFrame::GetGalleryInfo'::`1'::dtor$6
+0x140098853,stream51,`CPBFrame::GetGalleryInfo'::`1'::dtor$8
+0x140098869,stream51,"`std::_Tree<std::_Tmap_traits<unsigned int,unsigned short,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,unsigned short> >,0> >::_Buynode'::`1'::catch$0"
+0x14009888f,stream52,`CPBApp::CPBApp'::`1'::dtor$0
+0x1400988a8,stream52,`CPBApp::CPBApp'::`1'::dtor$1
+0x1400988c1,stream52,`CPBApp::CPBApp'::`1'::dtor$2
+0x1400988da,stream52,`CPBApp::CPBApp'::`1'::dtor$3
+0x1400988f3,stream52,`CPBApp::CPBApp'::`1'::dtor$4
+0x14009890c,stream52,`CPBApp::CPBApp'::`1'::dtor$5
+0x140098925,stream52,`CPBApp::CPBApp'::`1'::dtor$6
+0x14009893e,stream52,`CPBApp::CPBApp'::`1'::dtor$7
+0x140098957,stream52,`CPBApp::CPBApp'::`1'::dtor$8
+0x140098977,stream52,`CPBApp::CPBApp'::`1'::dtor$9
+0x140098997,stream52,`CPBApp::CPBApp'::`1'::dtor$10
+0x1400989b7,stream52,`CPBApp::CPBApp'::`1'::dtor$11
+0x1400989d7,stream52,`CPBApp::CPBApp'::`1'::dtor$12
+0x1400989f7,stream52,`CPBApp::CPBApp'::`1'::dtor$13
+0x140098a17,stream52,`CPBApp::CPBApp'::`1'::dtor$14
+0x140098a30,stream52,`CPBApp::CPBApp'::`1'::dtor$15
+0x140098a50,stream52,`CPBApp::CPBApp'::`1'::dtor$16
+0x140098a70,stream52,`CPBApp::CPBApp'::`1'::dtor$17
+0x140098a89,stream52,`CPBApp::CPBApp'::`1'::dtor$18
+0x140098aa2,stream52,`CPBApp::CPBApp'::`1'::dtor$19
+0x140098abb,stream52,`CPBApp::CPBApp'::`1'::dtor$20
+0x140098ad4,stream52,`CPBApp::CPBApp'::`1'::dtor$21
+0x140098aed,stream52,`CPBApp::CPBApp'::`1'::dtor$22
+0x140098b06,stream52,`CPBApp::CPBApp'::`1'::dtor$23
+0x140098b26,stream52,`CPBApp::CPBApp'::`1'::dtor$24
+0x140098b46,stream52,`CPBApp::CPBApp'::`1'::dtor$25
+0x140098b66,stream52,`CPBApp::CPBApp'::`1'::dtor$26
+0x140098b78,stream52,`CPBApp::CPBApp'::`1'::dtor$29
+0x140098b8e,stream52,`CPBApp::InitInstance'::`1'::dtor$0
+0x140098ba0,stream52,`CPBApp::InitInstance'::`1'::dtor$3
+0x140098ba0,stream52,`CPBApp::InitInstance'::`1'::dtor$5
+0x140098ba0,stream52,`CPBApp::ModernPaintTryLaunchViaLaunchURIAsync'::`1'::dtor$0
+0x140098bb9,stream52,`CPBApp::InitInstance'::`1'::dtor$4
+0x140098be6,stream52,`CPBApp::InitInstance'::`1'::dtor$6
+0x140098c13,stream52,`CPBApp::InitInstance'::`1'::dtor$17
+0x140098c13,stream52,`CPBApp::InitInstance'::`1'::dtor$8
+0x140098c2c,stream52,`CPBApp::InitInstance'::`1'::dtor$14
+0x140098c3e,stream52,`CPBApp::InitInstance'::`1'::dtor$15
+0x140098c54,stream52,`CPBApp::InitInstance'::`1'::dtor$16
+0x140098c6a,stream52,`CPBApp::InitInstance'::`1'::dtor$19
+0x140098c7c,stream52,`CPBApp::InitInstance'::`1'::dtor$20
+0x140098c99,stream52,`CPBApp::GetDefaultFolderPath'::`1'::catch$6
+0x140098cba,stream52,`CPBApp::GetDefaultFolderPath'::`1'::dtor$1
+0x140098ccc,stream52,`CPBApp::InvokeSaveDialog'::`1'::catch$25
+0x140098d01,stream52,`CPBApp::InvokeSaveDialog'::`1'::dtor$1
+0x140098d1a,stream52,`CPBApp::InvokeSaveDialog'::`1'::dtor$3
+0x140098d33,stream52,`CPBApp::InvokeSaveDialog'::`1'::dtor$4
+0x140098d45,stream52,`CPBApp::InvokeSaveDialog'::`1'::dtor$5
+0x140098d57,stream52,`CPBApp::InvokeSaveDialog'::`1'::dtor$6
+0x140098d69,stream52,`CPBApp::InvokeSaveDialog'::`1'::dtor$7
+0x140098d7b,stream52,`CPBApp::InvokeSaveDialog'::`1'::dtor$8
+0x140098d8d,stream52,`CPBApp::InvokeSaveDialog'::`1'::dtor$9
+0x140098d8d,stream74,`CAppletZoomControl::Create'::`1'::dtor$2
+0x140098d8d,stream74,`CAppletZoomControl::Create'::`1'::dtor$3
+0x140098d8d,stream74,`CAppletZoomControl::Create'::`1'::dtor$4
+0x140098d8d,stream74,`CAppletZoomControl::Create'::`1'::dtor$5
+0x140098da6,stream52,`CPBApp::InvokeSaveDialog'::`1'::dtor$14
+0x140098db8,stream52,`CPBApp::InvokeSaveDialog'::`1'::dtor$15
+0x140098dd1,stream52,`CPBApp::InvokeSaveDialog'::`1'::dtor$16
+0x140098dd1,stream76,`ConvertWICBitmapToHBITMAP'::`1'::dtor$0
+0x140098de3,stream52,`CPBApp::InvokeSaveDialog'::`1'::dtor$17
+0x140098de3,stream52,`CPBApp::ModernPaintTryLaunchViaApplicationActivationManager'::`1'::dtor$2
+0x140098df5,stream52,`CPBApp::InvokeSaveDialog'::`1'::dtor$18
+0x140098e07,stream52,`CPBApp::InvokeSaveDialog'::`1'::dtor$19
+0x140098e19,stream52,`CPBApp::DoPromptFileName'::`1'::dtor$0
+0x140098e2b,stream52,`CPBApp::DoPromptFileName'::`1'::dtor$3
+0x140098e2b,stream72,`ShowUninstallDialog'::`1'::dtor$2
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$0
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$10
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$12
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$14
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$16
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$18
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$2
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$20
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$22
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$24
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$26
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$28
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$30
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$32
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$34
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$36
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$38
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$4
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$40
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$42
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$44
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$46
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$48
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$50
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$52
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$6
+0x140098e44,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$8
+0x140098e44,stream59,`CShapeModesGallery::Execute'::`1'::dtor$0
+0x140098e44,stream59,`CShapeModesGallery::Execute'::`1'::dtor$1
+0x140098e44,stream61,`CToolSizeGallerySite::Execute'::`1'::dtor$0
+0x140098e44,stream61,`CToolSizeGallerySite::Execute'::`1'::dtor$1
+0x140098e44,stream98,`CShapeTool::InvertColor'::`1'::dtor$1
+0x140098e44,stream98,`CShapeTool::OnAttributeChanged'::`1'::dtor$8
+0x140098e44,stream98,`CShapeTool::OnAttributeChanged'::`1'::dtor$9
+0x140098e44,stream98,`CShapeTool::SendUpdateColor'::`1'::dtor$0
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$1
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$11
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$13
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$15
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$17
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$19
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$21
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$23
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$25
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$27
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$29
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$3
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$31
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$33
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$35
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$37
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$39
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$41
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$43
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$45
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$47
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$49
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$5
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$51
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$53
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$7
+0x140098e56,stream52,`CPBApp::InitializeAttributes'::`1'::dtor$9
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$0
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$1
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$10
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$11
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$12
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$13
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$14
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$15
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$16
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$17
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$18
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$19
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$2
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$20
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$21
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$22
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$23
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$24
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$25
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$26
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$28
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$3
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$31
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$34
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$37
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$4
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$40
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$5
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$6
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$7
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$8
+0x140098e6f,stream52,`CPBApp::AddTools'::`1'::dtor$9
+0x140098e6f,stream60,`CShapeStore::CreateHeart'::`1'::dtor$0
+0x140098e88,stream52,`CPBApp::AddTools'::`1'::dtor$33
+0x140098e9a,stream52,`CPBApp::AddTools'::`1'::dtor$36
+0x140098eac,stream52,`CPBApp::AddTools'::`1'::dtor$39
+0x140098ebe,stream52,`CPBApp::InitialiseRTS'::`1'::catch$1
+0x140098f28,stream52,`CPBApp::InitialiseRTS'::`1'::dtor$0
+0x140098f28,stream52,`CPBApp::LaunchPaint3DWithPartialURI'::`1'::dtor$0
+0x140098f41,stream52,`CPBApp::OnImgWndChange'::`1'::catch$2
+0x140098fa0,stream52,`CPBApp::OnImgWndChange'::`1'::dtor$0
+0x140098fa0,stream57,`CopyWicFrameAndMetadata'::`1'::dtor$1
+0x140098fa0,stream57,`CopyWicMetadata'::`1'::dtor$0
+0x140098fa0,stream76,`LoadRibbon'::`1'::dtor$0
+0x140098fa0,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::dtor$3
+0x140098fa0,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::dtor$6
+0x140098fb2,stream52,`CPBApp::GetMRUList'::`1'::catch$1
+0x140098fd3,stream52,`CPBApp::LaunchModernPaintAndExitIfNecessary'::`1'::catch$1
+0x140098fff,stream52,`CPBApp::LaunchModernPaintAndExitIfNecessary'::`1'::dtor$0
+0x140098fff,stream81,`RecoveryHandler::ProcessTimerThread'::`1'::dtor$0
+0x140098fff,stream82,`RestartHandler::RegisterRestart'::`1'::dtor$0
+0x140099011,stream52,`CPBApp::ModernPaintCheckCommandLine'::`1'::dtor$0
+0x140099011,stream80,`RecoveryData::GetFilenameToSave'::`1'::dtor$1
+0x140099023,stream52,`CPBApp::ModernPaintTryLaunchViaLaunchURIAsync'::`1'::catch$4
+0x140099055,stream52,`<lambda_840280a4200089b667180fde9380d5d4>::<lambda_invoker_cdecl>'::`1'::dtor$0
+0x140099067,stream52,`<lambda_840280a4200089b667180fde9380d5d4>::<lambda_invoker_cdecl>'::`1'::dtor$1
+0x140099079,stream52,`<lambda_840280a4200089b667180fde9380d5d4>::<lambda_invoker_cdecl>'::`1'::dtor$2
+0x140099079,stream82,`RestartHandler::IsRestart'::`1'::dtor$1
+0x14009908b,stream52,`CPBApp::ModernPaintTryLaunchViaLaunchURI'::`1'::catch$12
+0x1400990c0,stream52,`CPBApp::ModernPaintTryLaunchViaLaunchURI'::`1'::dtor$0
+0x1400990c0,stream81,`RecoveryHandler::SaveRecoveryData'::`1'::dtor$8
+0x1400990c0,stream81,`RecoveryHandler::SaveRecoveryData'::`1'::dtor$9
+0x1400990d2,stream52,`CPBApp::ModernPaintTryLaunchViaLaunchURI'::`1'::dtor$4
+0x1400990ff,stream52,`CPBApp::ModernPaintTryLaunchViaLaunchURI'::`1'::dtor$5
+0x140099111,stream52,`CPBApp::ModernPaintTryLaunchViaLaunchURI'::`1'::dtor$8
+0x140099123,stream52,`CPBApp::ModernPaintTryLaunchViaLaunchURI'::`1'::dtor$9
+0x140099123,stream80,`RecoveryData::Load'::`1'::dtor$0
+0x140099123,stream81,`RecoveryHandler::CleanUp'::`1'::dtor$0
+0x140099123,stream81,`RecoveryHandler::SaveRecoveryData'::`1'::dtor$0
+0x140099135,stream52,`CPBApp::ModernPaintTryLaunchViaLaunchURI'::`1'::dtor$10
+0x140099135,stream80,`RecoveryData::CleanSubKeys'::`1'::dtor$2
+0x140099147,stream52,`CPBApp::ModernPaintTryLaunchViaLaunchURI'::`1'::dtor$11
+0x140099159,stream52,`CPBApp::ModernPaintTryLaunchAndExit'::`1'::catch$1
+0x14009918b,stream52,`CPBApp::ModernPaintTryLaunchAndExit'::`1'::dtor$0
+0x14009919d,stream52,`CPBApp::OnClickEditInPaint3D'::`1'::catch$5
+0x1400991d2,stream52,`CPBApp::OnClickEditInPaint3D'::`1'::dtor$0
+0x1400991e4,stream52,`CPBApp::OnClickEditInPaint3D'::`1'::dtor$1
+0x1400991e4,stream52,`CPBApp::OnClickEditInPaint3D'::`1'::dtor$3
+0x1400991e4,stream80,`RecoveryData::GetRecoveryFilename'::`1'::dtor$1
+0x1400991e4,stream80,`RecoveryData::GetRecoveryFilename'::`1'::dtor$2
+0x1400991e4,stream80,`RecoveryData::Load'::`1'::dtor$1
+0x1400991e4,stream81,`RecoveryHandler::CleanUp'::`1'::dtor$1
+0x1400991e4,stream81,`RecoveryHandler::SaveRecoveryData'::`1'::dtor$1
+0x1400991e4,stream81,`RecoveryHandler::SaveRecoveryData'::`1'::dtor$10
+0x1400991e4,stream81,`RecoveryHandler::SaveRecoveryData'::`1'::dtor$11
+0x1400991e4,stream81,`RecoveryHandler::SaveRecoveryData'::`1'::dtor$2
+0x1400991e4,stream81,`RecoveryHandler::SaveRecoveryData'::`1'::dtor$3
+0x1400991e4,stream81,`RecoveryHandler::SaveRecoveryData'::`1'::dtor$4
+0x1400991e4,stream81,`RecoveryHandler::SaveRecoveryData'::`1'::dtor$5
+0x1400991e4,stream81,`RecoveryHandler::SaveRecoveryData'::`1'::dtor$6
+0x1400991e4,stream81,`RecoveryHandler::SaveRecoveryData'::`1'::dtor$7
+0x1400991f6,stream52,`CPBApp::OnClickEditInPaint3D'::`1'::dtor$4
+0x140099208,stream52,`CPBApp::LaunchPaint3DWithPartialURI'::`1'::catch$12
+0x14009923d,stream52,`CPBApp::LaunchPaint3DWithPartialURI'::`1'::dtor$3
+0x14009923d,stream80,"`std::map<int,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::less<int>,std::allocator<std::pair<int const ,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> > > >::operator[]'::`1'::dtor$0"
+0x14009923d,stream82,"`std::vector<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::allocator<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> > >::_Insert_n'::`1'::dtor$0"
+0x14009924f,stream52,`CPBApp::LaunchPaint3DWithPartialURI'::`1'::dtor$5
+0x14009924f,stream52,`CPBApp::LaunchPaint3DWithPartialURI'::`1'::dtor$7
+0x14009924f,stream52,`CPBApp::LaunchPaint3DWithPartialURI'::`1'::dtor$9
+0x140099261,stream52,`<lambda_e143007ef52775d1565534cfc53d9445>::<lambda_invoker_cdecl>'::`1'::dtor$0
+0x140099273,stream52,`<lambda_e143007ef52775d1565534cfc53d9445>::<lambda_invoker_cdecl>'::`1'::dtor$1
+0x140099285,stream52,`ATL::CComObject<CRTSPacketHandler>::CComObject<CRTSPacketHandler>'::`1'::dtor$1
+0x140099297,stream52,"`std::vector<unsigned int,std::allocator<unsigned int> >::vector<unsigned int,std::allocator<unsigned int> >'::`1'::catch$0"
+0x1400992bd,stream52,"`std::basic_ostream<unsigned short,std::char_traits<unsigned short> >::operator<<'::`1'::catch$8"
+0x140099316,stream52,"`std::basic_ostream<unsigned short,std::char_traits<unsigned short> >::operator<<'::`1'::catch$8"
+0x14009936f,stream52,"`std::basic_istream<unsigned short,std::char_traits<unsigned short> >::operator>>'::`1'::catch$9"
+0x1400993c8,stream52,"`std::basic_istream<unsigned short,std::char_traits<unsigned short> >::operator>>'::`1'::catch$9"
+0x140099421,stream52,"`std::basic_istream<unsigned short,std::char_traits<unsigned short> >::operator>>'::`1'::dtor$0"
+0x140099433,stream52,"`std::basic_istream<unsigned short,std::char_traits<unsigned short> >::operator>>'::`1'::dtor$2"
+0x140099445,stream52,"`std::vector<_COMDLG_FILTERSPEC,std::allocator<_COMDLG_FILTERSPEC> >::_Insert_n'::`1'::catch$0"
+0x140099468,stream52,"`std::vector<_COMDLG_FILTERSPEC,std::allocator<_COMDLG_FILTERSPEC> >::_Insert_n'::`1'::catch$1"
+0x140099485,stream52,"`std::vector<CString,std::allocator<CString> >::_Insert_n'::`1'::catch$1"
+0x1400994b5,stream52,"`std::vector<CString,std::allocator<CString> >::_Insert_n'::`1'::catch$2"
+0x1400994f1,stream52,"`std::vector<CString,std::allocator<CString> >::_Insert_n'::`1'::dtor$0"
+0x14009950a,stream52,"`std::_Tree<std::_Tmap_traits<int,CExtendedAttribute,std::less<int>,std::allocator<std::pair<int const ,CExtendedAttribute> >,0> >::_Buynode'::`1'::catch$0"
+0x14009950a,stream52,"`std::_Tree<std::_Tmap_traits<int,std::list<SKELETAL_STROKE_MEDIA_PARAM *,std::allocator<SKELETAL_STROKE_MEDIA_PARAM *> >,std::less<int>,std::allocator<std::pair<int const ,std::list<SKELETAL_STROKE_MEDIA_PARAM *,std::allocator<SKELETAL_STROKE_MEDIA_PARAM *> > > >,0> >::_Buynode'::`1'::catch$0"
+0x140099530,stream52,``anonymous namespace'::BlockForOperation<Windows::Storage::StorageFile *>'::`1'::dtor$0
+0x140099530,stream52,``anonymous namespace'::BlockForOperation<bool>'::`1'::dtor$0
+0x140099542,stream52,``anonymous namespace'::BlockForOperation<Windows::Storage::StorageFile *>'::`1'::dtor$1
+0x140099542,stream52,``anonymous namespace'::BlockForOperation<bool>'::`1'::dtor$1
+0x140099542,stream76,`ConvertWICBitmapToHBITMAP'::`1'::dtor$2
+0x140099554,stream52,"`std::_Uninit_fill_n<CString *,unsigned __int64,CString,std::allocator<CString> >'::`1'::catch$0"
+0x140099591,stream52,"`std::_Uninit_copy<CString *,CString *,std::allocator<CString> >'::`1'::catch$0"
+0x1400995ce,stream52,"`std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>::_Construct<unsigned short *>'::`1'::catch$0"
+0x1400995f9,stream53,`CPBView::DestroyThumbNailView'::`1'::catch$0
+0x14009961a,stream53,`CPBView::CreateThumbNailView'::`1'::dtor$1
+0x14009962c,stream53,`CPBView::OnImageAttributes'::`1'::dtor$0
+0x14009963e,stream53,`CPBView::OnImageAttributes'::`1'::dtor$1
+0x140099657,stream53,`CPBView::OnImageAttributes'::`1'::dtor$2
+0x140099677,stream53,`CPBView::OnImageAttributes'::`1'::dtor$3
+0x140099697,stream53,`CPBView::OnFilePrintPreview'::`1'::dtor$0
+0x1400996b0,stream53,`CPBView::OnEditPasteFrom'::`1'::catch$3
+0x1400996d1,stream53,`CPBView::OnEditPasteFrom'::`1'::dtor$1
+0x1400996d1,stream67,`CTedit::GetDefaultMinSize'::`1'::dtor$1
+0x1400996d1,stream72,`UninstallPaint'::`1'::dtor$7
+0x1400996ea,stream53,`CPBView::OnImageStretchSkew'::`1'::dtor$0
+0x1400996fc,stream53,`CPBView::OnImageStretchSkew'::`1'::dtor$1
+0x14009970e,stream53,`CPBView::OnViewViewPicture'::`1'::dtor$2
+0x140099727,stream53,`CPBView::OnViewViewPicture'::`1'::dtor$3
+0x140099739,stream55,`CImgWnd::CmdRot'::`1'::dtor$0
+0x14009974b,stream55,`CImgWnd::CmdRot'::`1'::dtor$1
+0x140099764,stream55,`CImgWnd::CmdRot'::`1'::dtor$2
+0x140099776,stream56,`CRulerBar::CRulerBar'::`1'::dtor$0
+0x140099776,stream67,`CTedit::CTedit'::`1'::dtor$0
+0x14009978f,stream56,`CRulerBar::CRulerBar'::`1'::dtor$1
+0x1400997a8,stream56,`CRulerBar::CRulerBar'::`1'::dtor$2
+0x1400997c1,stream56,`CRulerBar::CRulerBar'::`1'::dtor$3
+0x1400997da,stream56,`CRulerBar::CRulerBar'::`1'::dtor$4
+0x1400997f3,stream56,`CRulerBar::CRulerBar'::`1'::dtor$5
+0x14009980c,stream56,`CRulerBar::OnPaint'::`1'::dtor$0
+0x140099825,stream56,`CRulerFiller::OnPaint'::`1'::dtor$0
+0x14009983e,stream56,`CRulerFiller::OnPaint'::`1'::dtor$1
+0x140099850,stream57,`CopyWicMetadata'::`1'::catch$14
+0x140099885,stream57,`CopyWicMetadata'::`1'::dtor$6
+0x140099897,stream57,`CopyWicFrameAndMetadata'::`1'::dtor$2
+0x1400998a9,stream57,`CopyWicFrameAndMetadata'::`1'::dtor$3
+0x1400998a9,stream76,`LoadImageResource'::`1'::dtor$2
+0x1400998a9,stream76,`_CreateXmlDomDocumentFromClsid'::`1'::dtor$0
+0x1400998a9,stream77,`CGenericCommandSite::XGenericCommandSiteCommandHandler::UpdateProperty'::`1'::dtor$10
+0x1400998a9,stream77,`CGenericCommandSite::XGenericCommandSiteCommandHandler::UpdateProperty'::`1'::dtor$6
+0x1400998a9,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::dtor$14
+0x1400998a9,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::dtor$16
+0x1400998bb,stream57,`CopyWicFrameAndMetadata'::`1'::dtor$10
+0x1400998bb,stream57,`CopyWicFrameAndMetadata'::`1'::dtor$4
+0x1400998bb,stream57,`CopyWicFrameAndMetadata'::`1'::dtor$7
+0x1400998bb,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::dtor$0
+0x1400998bb,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::dtor$18
+0x1400998cd,stream57,`SetThumbnail'::`1'::dtor$0
+0x1400998df,stream57,`SetThumbnail'::`1'::dtor$1
+0x1400998f1,stream57,`AddIPTCToFile'::`1'::catch$1
+0x140099923,stream57,`AddIPTCToFile'::`1'::dtor$0
+0x14009993c,stream57,`ReplaceFileW'::`1'::catch$1
+0x140099974,stream57,`ReplaceFileW'::`1'::dtor$0
+0x140099986,stream60,`CShapeStore::CreateFourPointedStar'::`1'::dtor$5
+0x140099986,stream60,`CShapeStore::CreateLightning'::`1'::dtor$4
+0x140099986,stream60,`CShapeStore::CreateShapes'::`1'::dtor$1
+0x140099986,stream60,`CShapeStore::CreateShapes'::`1'::dtor$114
+0x140099986,stream60,`CShapeStore::CreateShapes'::`1'::dtor$33
+0x140099986,stream60,`CShapeStore::CreateShapes'::`1'::dtor$42
+0x140099986,stream60,`CShapeStore::CreateShapes'::`1'::dtor$54
+0x140099986,stream60,`CShapeStore::CreateShapes'::`1'::dtor$68
+0x140099986,stream60,`CShapeStore::CreateShapes'::`1'::dtor$84
+0x140099986,stream60,`CShapeStore::CreateShapes'::`1'::dtor$99
+0x140099998,stream60,`CShapeStore::CreateFourPointedStar'::`1'::dtor$2
+0x140099998,stream60,`CShapeStore::CreateLightning'::`1'::dtor$1
+0x140099998,stream60,`CShapeStore::CreateShapes'::`1'::dtor$113
+0x140099998,stream60,`CShapeStore::CreateShapes'::`1'::dtor$18
+0x140099998,stream60,`CShapeStore::CreateShapes'::`1'::dtor$2
+0x140099998,stream60,`CShapeStore::CreateShapes'::`1'::dtor$25
+0x140099998,stream60,`CShapeStore::CreateShapes'::`1'::dtor$32
+0x140099998,stream60,`CShapeStore::CreateShapes'::`1'::dtor$41
+0x140099998,stream60,`CShapeStore::CreateShapes'::`1'::dtor$53
+0x140099998,stream60,`CShapeStore::CreateShapes'::`1'::dtor$67
+0x140099998,stream60,`CShapeStore::CreateShapes'::`1'::dtor$83
+0x140099998,stream60,`CShapeStore::CreateShapes'::`1'::dtor$98
+0x1400999aa,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$3
+0x1400999aa,stream60,`CShapeStore::CreateFourPointedStar'::`1'::dtor$3
+0x1400999aa,stream60,`CShapeStore::CreateHeart'::`1'::dtor$2
+0x1400999aa,stream60,`CShapeStore::CreateLightning'::`1'::dtor$2
+0x1400999aa,stream60,`CShapeStore::CreateShapes'::`1'::dtor$112
+0x1400999aa,stream60,`CShapeStore::CreateShapes'::`1'::dtor$17
+0x1400999aa,stream60,`CShapeStore::CreateShapes'::`1'::dtor$24
+0x1400999aa,stream60,`CShapeStore::CreateShapes'::`1'::dtor$3
+0x1400999aa,stream60,`CShapeStore::CreateShapes'::`1'::dtor$31
+0x1400999aa,stream60,`CShapeStore::CreateShapes'::`1'::dtor$40
+0x1400999aa,stream60,`CShapeStore::CreateShapes'::`1'::dtor$52
+0x1400999aa,stream60,`CShapeStore::CreateShapes'::`1'::dtor$66
+0x1400999aa,stream60,`CShapeStore::CreateShapes'::`1'::dtor$82
+0x1400999aa,stream60,`CShapeStore::CreateShapes'::`1'::dtor$97
+0x1400999bc,stream60,`CShapeStore::CreateFourPointedStar'::`1'::dtor$4
+0x1400999bc,stream60,`CShapeStore::CreateLightning'::`1'::dtor$3
+0x1400999bc,stream60,`CShapeStore::CreateShapes'::`1'::dtor$111
+0x1400999bc,stream60,`CShapeStore::CreateShapes'::`1'::dtor$16
+0x1400999bc,stream60,`CShapeStore::CreateShapes'::`1'::dtor$23
+0x1400999bc,stream60,`CShapeStore::CreateShapes'::`1'::dtor$30
+0x1400999bc,stream60,`CShapeStore::CreateShapes'::`1'::dtor$39
+0x1400999bc,stream60,`CShapeStore::CreateShapes'::`1'::dtor$4
+0x1400999bc,stream60,`CShapeStore::CreateShapes'::`1'::dtor$51
+0x1400999bc,stream60,`CShapeStore::CreateShapes'::`1'::dtor$65
+0x1400999bc,stream60,`CShapeStore::CreateShapes'::`1'::dtor$81
+0x1400999bc,stream60,`CShapeStore::CreateShapes'::`1'::dtor$96
+0x1400999ce,stream60,`CShapeStore::CreateShapes'::`1'::dtor$10
+0x1400999ce,stream60,`CShapeStore::CreateShapes'::`1'::dtor$108
+0x1400999ce,stream60,`CShapeStore::CreateShapes'::`1'::dtor$124
+0x1400999ce,stream60,`CShapeStore::CreateShapes'::`1'::dtor$13
+0x1400999ce,stream60,`CShapeStore::CreateShapes'::`1'::dtor$69
+0x1400999ce,stream60,`CShapeStore::CreateShapes'::`1'::dtor$78
+0x1400999ce,stream60,`CShapeStore::CreateShapes'::`1'::dtor$93
+0x1400999ce,stream60,`CShapeStore::CreateSixPointedStar'::`1'::dtor$6
+0x1400999e0,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$7
+0x1400999e0,stream60,`CShapeStore::CreateShapes'::`1'::dtor$110
+0x1400999e0,stream60,`CShapeStore::CreateShapes'::`1'::dtor$123
+0x1400999e0,stream60,`CShapeStore::CreateShapes'::`1'::dtor$43
+0x1400999e0,stream60,`CShapeStore::CreateShapes'::`1'::dtor$50
+0x1400999e0,stream60,`CShapeStore::CreateShapes'::`1'::dtor$64
+0x1400999e0,stream60,`CShapeStore::CreateShapes'::`1'::dtor$80
+0x1400999e0,stream60,`CShapeStore::CreateShapes'::`1'::dtor$95
+0x1400999e0,stream60,`CShapeStore::CreateSixPointedStar'::`1'::dtor$7
+0x1400999f2,stream60,`CShapeStore::CreateFourPointedStar'::`1'::dtor$6
+0x1400999f2,stream60,`CShapeStore::CreateLightning'::`1'::dtor$5
+0x1400999f2,stream60,`CShapeStore::CreateShapes'::`1'::dtor$109
+0x1400999f2,stream60,`CShapeStore::CreateShapes'::`1'::dtor$125
+0x1400999f2,stream60,`CShapeStore::CreateShapes'::`1'::dtor$55
+0x1400999f2,stream60,`CShapeStore::CreateShapes'::`1'::dtor$63
+0x1400999f2,stream60,`CShapeStore::CreateShapes'::`1'::dtor$79
+0x1400999f2,stream60,`CShapeStore::CreateShapes'::`1'::dtor$94
+0x140099a04,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$1
+0x140099a04,stream60,`CShapeStore::CreateRoundedRectangularCallout'::`1'::dtor$1
+0x140099a16,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$2
+0x140099a16,stream60,`CShapeStore::CreateFivePointedStar'::`1'::dtor$1
+0x140099a28,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$4
+0x140099a28,stream60,`CShapeStore::CreateRoundedRectangularCallout'::`1'::dtor$7
+0x140099a28,stream60,`CShapeStore::CreateSixPointedStar'::`1'::dtor$3
+0x140099a3a,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$5
+0x140099a3a,stream60,`CShapeStore::CreateFivePointedStar'::`1'::dtor$5
+0x140099a4c,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$6
+0x140099a4c,stream60,`CShapeStore::CreateFourPointedStar'::`1'::dtor$7
+0x140099a4c,stream60,`CShapeStore::CreateLightning'::`1'::dtor$6
+0x140099a5e,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$8
+0x140099a5e,stream60,`CShapeStore::CreateFivePointedStar'::`1'::dtor$9
+0x140099a70,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$9
+0x140099a70,stream60,`CShapeStore::CreateLightning'::`1'::dtor$10
+0x140099a82,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$10
+0x140099a82,stream60,`CShapeStore::CreateSixPointedStar'::`1'::dtor$11
+0x140099a94,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$11
+0x140099aa6,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$12
+0x140099ab8,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$13
+0x140099aca,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$14
+0x140099adc,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$15
+0x140099aee,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$16
+0x140099b00,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$17
+0x140099b12,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$18
+0x140099b24,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$19
+0x140099b36,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$20
+0x140099b48,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$21
+0x140099b5a,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$22
+0x140099b6c,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$23
+0x140099b7e,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$24
+0x140099b90,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$25
+0x140099ba2,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$26
+0x140099bb4,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$27
+0x140099bc6,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$28
+0x140099bd8,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$29
+0x140099bea,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$30
+0x140099bfc,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$31
+0x140099c0e,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$32
+0x140099c20,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$33
+0x140099c32,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$34
+0x140099c44,stream60,`CShapeStore::CreateCloudCallout'::`1'::dtor$35
+0x140099c56,stream60,`CShapeStore::CreateHeart'::`1'::dtor$3
+0x140099c56,stream60,`CShapeStore::CreateRoundedRectangularCallout'::`1'::dtor$2
+0x140099c56,stream60,`CShapeStore::CreateSixPointedStar'::`1'::dtor$5
+0x140099c68,stream60,`CShapeStore::CreateRoundedRectangularCallout'::`1'::dtor$3
+0x140099c7a,stream60,`CShapeStore::CreateFivePointedStar'::`1'::dtor$7
+0x140099c7a,stream60,`CShapeStore::CreateRoundedRectangularCallout'::`1'::dtor$4
+0x140099c8c,stream60,`CShapeStore::CreateRoundedRectangularCallout'::`1'::dtor$5
+0x140099c8c,stream60,`CShapeStore::CreateSixPointedStar'::`1'::dtor$1
+0x140099c9e,stream60,`CShapeStore::CreateRoundedRectangularCallout'::`1'::dtor$6
+0x140099c9e,stream60,`CShapeStore::CreateSixPointedStar'::`1'::dtor$2
+0x140099cb0,stream60,`CShapeStore::CreateLightning'::`1'::dtor$8
+0x140099cb0,stream60,`CShapeStore::CreateRoundedRectangularCallout'::`1'::dtor$8
+0x140099cc2,stream60,`CShapeStore::CreateRoundedRectangularCallout'::`1'::dtor$9
+0x140099cc2,stream60,`CShapeStore::CreateSixPointedStar'::`1'::dtor$4
+0x140099cd4,stream60,`CShapeStore::CreateRoundedRectangularCallout'::`1'::dtor$10
+0x140099cd4,stream60,`CShapeStore::CreateSixPointedStar'::`1'::dtor$9
+0x140099ce6,stream60,`CShapeStore::CreateFourPointedStar'::`1'::dtor$0
+0x140099cff,stream60,`CShapeStore::CreateFourPointedStar'::`1'::dtor$1
+0x140099d11,stream60,`CShapeStore::CreateFourPointedStar'::`1'::dtor$8
+0x140099d11,stream60,`CShapeStore::CreateHeart'::`1'::dtor$1
+0x140099d11,stream60,`CShapeStore::CreateLightning'::`1'::dtor$7
+0x140099d23,stream60,`CShapeStore::CreateFivePointedStar'::`1'::dtor$0
+0x140099d3c,stream60,`CShapeStore::CreateFivePointedStar'::`1'::dtor$2
+0x140099d4e,stream60,`CShapeStore::CreateFivePointedStar'::`1'::dtor$3
+0x140099d60,stream60,`CShapeStore::CreateFivePointedStar'::`1'::dtor$4
+0x140099d60,stream60,`CShapeStore::CreateHeart'::`1'::dtor$4
+0x140099d72,stream60,`CShapeStore::CreateFivePointedStar'::`1'::dtor$6
+0x140099d84,stream60,`CShapeStore::CreateFivePointedStar'::`1'::dtor$8
+0x140099d96,stream60,`CShapeStore::CreateFivePointedStar'::`1'::dtor$10
+0x140099da8,stream60,`CShapeStore::CreateSixPointedStar'::`1'::dtor$0
+0x140099dc1,stream60,`CShapeStore::CreateSixPointedStar'::`1'::dtor$8
+0x140099dd3,stream60,`CShapeStore::CreateSixPointedStar'::`1'::dtor$10
+0x140099de5,stream60,`CShapeStore::CreateSixPointedStar'::`1'::dtor$12
+0x140099df7,stream60,`CShapeStore::CreateLightning'::`1'::dtor$0
+0x140099e10,stream60,`CShapeStore::CreateLightning'::`1'::dtor$9
+0x140099e22,stream60,`CShapeStore::CreateLightning'::`1'::dtor$11
+0x140099e34,stream62,`CImgWnd::CmdSkewBrush'::`1'::dtor$1
+0x140099e46,stream62,`CImgWnd::CmdSkewBrush'::`1'::dtor$2
+0x140099e58,stream62,`CImgWnd::CmdSkewBrush'::`1'::dtor$3
+0x140099e6a,stream63,`CPBSrvrItem::CPBSrvrItem'::`1'::dtor$0
+0x140099e83,stream63,`CPBSrvrItem::OnGetClipboardData'::`1'::catch$3
+0x140099ecf,stream63,`CPBSrvrItem::OnGetClipboardData'::`1'::dtor$0
+0x140099ee1,stream63,`CPBSrvrItem::OnGetClipboardData'::`1'::dtor$1
+0x140099ef3,stream63,`CPBSrvrItem::OnRenderFileData'::`1'::catch$3
+0x140099f2f,stream64,`CSSMediaStore::AddMedia'::`1'::dtor$0
+0x140099f41,stream64,`CSSMediaStore::AddMedia'::`1'::dtor$1
+0x140099f53,stream64,`CSSMediaStore::AddMedia'::`1'::dtor$2
+0x140099f65,stream64,"`std::list<SKELETAL_STROKE_MEDIA_PARAM *,std::allocator<SKELETAL_STROKE_MEDIA_PARAM *> >::list<SKELETAL_STROKE_MEDIA_PARAM *,std::allocator<SKELETAL_STROKE_MEDIA_PARAM *> >'::`1'::catch$0"
+0x140099f8b,stream64,"`std::list<SKELETAL_STROKE_MEDIA_PARAM *,std::allocator<SKELETAL_STROKE_MEDIA_PARAM *> >::_Buynode'::`1'::catch$0"
+0x140099f8b,stream85,"`std::list<IPaintListener *,std::allocator<IPaintListener *> >::_Buynode'::`1'::catch$0"
+0x140099f8b,stream86,"`std::list<CPaintPrimitive *,std::allocator<CPaintPrimitive *> >::_Buynode'::`1'::catch$0"
+0x140099fb1,stream64,"`std::_Tree<std::_Tmap_traits<int,std::list<SKELETAL_STROKE_MEDIA_PARAM *,std::allocator<SKELETAL_STROKE_MEDIA_PARAM *> >,std::less<int>,std::allocator<std::pair<int const ,std::list<SKELETAL_STROKE_MEDIA_PARAM *,std::allocator<SKELETAL_STROKE_MEDIA_PARAM *> > > >,0> >::_Buynode'::`1'::catch$2"
+0x140099fd7,stream64,"`std::list<SKELETAL_STROKE_MEDIA_PARAM *,std::allocator<SKELETAL_STROKE_MEDIA_PARAM *> >::_Insert<std::list<SKELETAL_STROKE_MEDIA_PARAM *,std::allocator<SKELETAL_STROKE_MEDIA_PARAM *> >::const_iterator>'::`1'::catch$0"
+0x14009a041,stream65,``dynamic initializer for 'g_freehandselectTool'''::`1'::dtor$0
+0x14009a053,stream65,`CFreehandSelectTool::CreatePolyRegion'::`1'::catch$4
+0x14009a0a5,stream65,`CFreehandSelectTool::OnDrag'::`1'::catch$3
+0x14009a0d6,stream65,`CFreehandSelectTool::OnDrag'::`1'::dtor$0
+0x14009a0e8,stream65,`CFreehandSelectTool::CopyPointsToMemArray'::`1'::catch$3
+0x14009a11f,stream65,`CFreehandSelectTool::AddPoint'::`1'::catch$3
+0x14009a160,stream67,`CAttrEdit::CAttrEdit'::`1'::dtor$0
+0x14009a172,stream67,`CTedit::GetBitmap'::`1'::dtor$0
+0x14009a184,stream67,`CTedit::GetDefaultMinSize'::`1'::dtor$0
+0x14009a196,stream67,`CTedit::OnNcPaint'::`1'::dtor$0
+0x14009a1a8,stream67,`CTedit::OnContextMenu'::`1'::dtor$0
+0x14009a1ba,stream67,`CTedit::GetFontName'::`1'::dtor$0
+0x14009a1ee,stream67,`CTedit::SetFontName'::`1'::dtor$0
+0x14009a207,stream68,`CThumbNailView::OnPaint'::`1'::dtor$0
+0x14009a220,stream68,`CThumbNailView::RefreshImage'::`1'::catch$3
+0x14009a249,stream71,``dynamic initializer for 'theUndo'''::`1'::dtor$0
+0x14009a25b,stream71,`CBmObjSequence::RetrieveStr'::`1'::catch$0
+0x14009a27c,stream71,`CUndoBmObj::BeginUndo'::`1'::dtor$1
+0x14009a295,stream71,`CUndoBmObj::BeginUndo'::`1'::dtor$2
+0x14009a2b2,stream72,`UninstallPaint'::`1'::dtor$0
+0x14009a2c4,stream72,`UninstallPaint'::`1'::dtor$1
+0x14009a2d6,stream72,`UninstallPaint'::`1'::dtor$2
+0x14009a2e8,stream73,`CAppletStatusBar::SetIndicators'::`1'::dtor$0
+0x14009a2fa,stream73,`CAppletStatusBar::SetIndicators'::`1'::dtor$1
+0x14009a30c,stream73,"`std::vector<PANELPROPERTIES,std::allocator<PANELPROPERTIES> >::reserve'::`1'::catch$0"
+0x14009a332,stream73,"`std::vector<int,std::allocator<int> >::reserve'::`1'::catch$0"
+0x14009a358,stream73,"`std::vector<PANELPROPERTIES,std::allocator<PANELPROPERTIES> >::_Insert_n'::`1'::catch$3"
+0x14009a38e,stream73,"`std::vector<PANELPROPERTIES,std::allocator<PANELPROPERTIES> >::_Insert_n'::`1'::catch$4"
+0x14009a3ca,stream73,"`std::vector<PANELPROPERTIES,std::allocator<PANELPROPERTIES> >::_Insert_n'::`1'::dtor$0"
+0x14009a3dc,stream73,"`std::vector<PANELPROPERTIES,std::allocator<PANELPROPERTIES> >::_Insert_n'::`1'::dtor$2"
+0x14009a3f2,stream73,"`std::vector<int,std::allocator<int> >::_Insert_n'::`1'::catch$0"
+0x14009a415,stream73,"`std::vector<int,std::allocator<int> >::_Insert_n'::`1'::catch$1"
+0x14009a432,stream73,"`std::_Uninit_fill_n<PANELPROPERTIES *,unsigned __int64,PANELPROPERTIES,std::allocator<PANELPROPERTIES> >'::`1'::catch$2"
+0x14009a468,stream73,"`std::_Uninit_fill_n<PANELPROPERTIES *,unsigned __int64,PANELPROPERTIES,std::allocator<PANELPROPERTIES> >'::`1'::dtor$0"
+0x14009a47a,stream73,"`std::_Uninit_fill_n<PANELPROPERTIES *,unsigned __int64,PANELPROPERTIES,std::allocator<PANELPROPERTIES> >'::`1'::dtor$1"
+0x14009a490,stream73,"`std::_Uninit_copy<std::_Vector_iterator<PANELPROPERTIES,std::allocator<PANELPROPERTIES> >,PANELPROPERTIES *,std::allocator<PANELPROPERTIES> >'::`1'::catch$2"
+0x14009a4c6,stream73,"`std::_Uninit_copy<PANELPROPERTIES *,PANELPROPERTIES *,std::allocator<PANELPROPERTIES> >'::`1'::dtor$0"
+0x14009a4c6,stream73,"`std::_Uninit_copy<std::_Vector_iterator<PANELPROPERTIES,std::allocator<PANELPROPERTIES> >,PANELPROPERTIES *,std::allocator<PANELPROPERTIES> >'::`1'::dtor$0"
+0x14009a4d8,stream73,"`std::_Uninit_copy<PANELPROPERTIES *,PANELPROPERTIES *,std::allocator<PANELPROPERTIES> >'::`1'::dtor$1"
+0x14009a4d8,stream73,"`std::_Uninit_copy<std::_Vector_iterator<PANELPROPERTIES,std::allocator<PANELPROPERTIES> >,PANELPROPERTIES *,std::allocator<PANELPROPERTIES> >'::`1'::dtor$1"
+0x14009a4ee,stream73,"`std::_Uninit_copy<PANELPROPERTIES *,PANELPROPERTIES *,std::allocator<PANELPROPERTIES> >'::`1'::catch$2"
+0x14009a524,stream74,`CAppletZoomControl::Create'::`1'::dtor$1
+0x14009a53d,stream74,`CAppletZoomControl::GetLocalizedPercentageString'::`1'::dtor$1
+0x14009a571,stream74,"`std::vector<double,std::allocator<double> >::_Insert<std::_Vector_const_iterator<double,std::allocator<double> > >'::`1'::catch$0"
+0x14009a594,stream74,"`std::vector<double,std::allocator<double> >::_Insert<std::_Vector_const_iterator<double,std::allocator<double> > >'::`1'::catch$1"
+0x14009a5b1,stream75,`CAppletPopoutButton::CAppletPopoutButton'::`1'::dtor$0
+0x14009a5ca,stream75,`CAppletPopoutButton::Create'::`1'::dtor$0
+0x14009a5e3,stream75,`CAppletPopoutButton::DrawItem'::`1'::dtor$0
+0x14009a5fc,stream76,`ConvertWICBitmapToHBITMAP'::`1'::dtor$1
+0x14009a60e,stream76,`SaveRibbonData'::`1'::dtor$0
+0x14009a620,stream76,`SaveRibbonData'::`1'::dtor$1
+0x14009a632,stream76,`SaveRibbonData'::`1'::dtor$2
+0x14009a644,stream76,`LoadRibbon'::`1'::dtor$1
+0x14009a656,stream76,`XmlStringToStream'::`1'::dtor$1
+0x14009a668,stream76,`XmlStringToStream'::`1'::dtor$3
+0x14009a67a,stream76,`LoadImageResource'::`1'::dtor$0
+0x14009a68c,stream76,`LoadImageResource'::`1'::dtor$1
+0x14009a69e,stream77,`CApplication::Initialize'::`1'::catch$2
+0x14009a6c5,stream77,`CApplication::Initialize'::`1'::dtor$0
+0x14009a6c5,stream77,`CApplication::Initialize'::`1'::dtor$1
+0x14009a6d7,stream77,`CGenericCommandSite::CGenericCommandSite'::`1'::dtor$0
+0x14009a6d7,stream78,`CGenericGallerySite::CGenericGallerySite'::`1'::dtor$0
+0x14009a6f0,stream77,`CGenericCommandSite::CGenericCommandSite'::`1'::dtor$1
+0x14009a706,stream77,`CGenericCommandSite::CGenericCommandSite'::`1'::dtor$2
+0x14009a71c,stream77,`CGenericCommandSite::XGenericCommandSiteCommandHandler::UpdateProperty'::`1'::catch$27
+0x14009a73d,stream77,`CGenericCommandSite::XGenericCommandSiteCommandHandler::UpdateProperty'::`1'::dtor$0
+0x14009a73d,stream77,`CGenericCommandSite::XGenericCommandSiteCommandHandler::UpdateProperty'::`1'::dtor$3
+0x14009a73d,stream77,`CGenericCommandSite::XGenericCommandSiteCommandHandler::UpdateProperty'::`1'::dtor$4
+0x14009a73d,stream77,`CGenericCommandSite::XGenericCommandSiteCommandHandler::UpdateProperty'::`1'::dtor$5
+0x14009a73d,stream77,`CGenericCommandSite::XGenericCommandSiteCommandHandler::UpdateProperty'::`1'::dtor$7
+0x14009a74f,stream77,`CGenericCommandSite::XGenericCommandSiteCommandHandler::UpdateProperty'::`1'::dtor$8
+0x14009a761,stream77,`CGenericCommandSite::XGenericCommandSiteCommandHandler::UpdateProperty'::`1'::dtor$9
+0x14009a773,stream77,`CGenericCommandSite::XGenericCommandSiteCommandHandler::Execute'::`1'::catch$2
+0x14009a7f3,stream77,`CSimplePropertySet::CSimplePropertySet'::`1'::dtor$0
+0x14009a80c,stream77,"`std::_Tree<std::_Tmap_traits<_tagpropertykey,tagPROPVARIANT,std::less<_tagpropertykey>,std::allocator<std::pair<_tagpropertykey const ,tagPROPVARIANT> >,0> >::_Buynode'::`1'::catch$0"
+0x14009a832,stream77,"`std::_Tree<std::_Tmap_traits<_tagpropertykey,tagPROPVARIANT,std::less<_tagpropertykey>,std::allocator<std::pair<_tagpropertykey const ,tagPROPVARIANT> >,0> >::_Buynode'::`1'::catch$0"
+0x14009a832,stream80,"`std::_Tree<std::_Tmap_traits<int,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::less<int>,std::allocator<std::pair<int const ,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> > >,0> >::_Buynode'::`1'::catch$0"
+0x14009a832,stream80,"`std::_Tree<std::_Tmap_traits<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,unsigned long,std::less<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> >,std::allocator<std::pair<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> const ,unsigned long> >,0> >::_Buynode'::`1'::catch$0"
+0x14009a858,stream77,"`std::_Tree<std::_Tmap_traits<unsigned int,unsigned short,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,unsigned short> >,0> >::_Buynode'::`1'::catch$0"
+0x14009a87e,stream78,`CGenericGallerySite::CGenericGallerySite'::`1'::dtor$1
+0x14009a894,stream78,`CGenericGallerySite::CGenericGallerySite'::`1'::dtor$2
+0x14009a8aa,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::catch$39
+0x14009a8ce,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::catch$38
+0x14009a8f0,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::catch$40
+0x14009a914,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::catch$41
+0x14009a93c,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::dtor$2
+0x14009a94e,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::dtor$17
+0x14009a94e,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::dtor$4
+0x14009a94e,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::dtor$5
+0x14009a960,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::dtor$7
+0x14009a972,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::dtor$9
+0x14009a984,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::dtor$13
+0x14009a984,stream78,`CGenericGallerySite::XGenericGallerySiteCommandHandler::UpdateProperty'::`1'::dtor$15
+0x14009a996,stream80,``dynamic initializer for 'RecoveryData::KnownDwordKeys'''::`1'::dtor$0
+0x14009a9a8,stream80,``dynamic initializer for 'RecoveryData::KnownDwordKeys'''::`1'::dtor$1
+0x14009a9ba,stream80,``dynamic initializer for 'RecoveryData::KnownDwordKeys'''::`1'::dtor$2
+0x14009a9cc,stream80,``dynamic initializer for 'RecoveryData::KnownDwordKeys'''::`1'::dtor$3
+0x14009a9de,stream80,`RecoveryData::RecoveryData'::`1'::dtor$0
+0x14009a9f0,stream80,`RecoveryData::RecoveryData'::`1'::dtor$1
+0x14009aa06,stream80,`RecoveryData::RecoveryData'::`1'::dtor$2
+0x14009aa1c,stream80,`RecoveryData::RecoveryData'::`1'::dtor$3
+0x14009aa32,stream101,`PGS::PGSTextureSkeletalStrokeBrush::Clone'::`1'::dtor$0
+0x14009aa32,stream80,`RecoveryData::CleanSubKeys'::`1'::dtor$0
+0x14009aa4b,stream80,`RecoveryData::CleanSubKeys'::`1'::dtor$1
+0x14009aa5d,stream80,`RecoveryData::GetKeyValues'::`1'::dtor$0
+0x14009aa6f,stream80,`RecoveryData::GetKeyValues'::`1'::dtor$2
+0x14009aa6f,stream80,`RecoveryData::GetKeyValues'::`1'::dtor$3
+0x14009aa81,stream80,`RecoveryData::Save'::`1'::dtor$0
+0x14009aa81,stream80,`RecoveryData::Save'::`1'::dtor$1
+0x14009aa81,stream80,`RecoveryData::Save'::`1'::dtor$4
+0x14009aa81,stream80,`RecoveryData::Save'::`1'::dtor$5
+0x14009aa93,stream80,`RecoveryData::Save'::`1'::dtor$2
+0x14009aaa5,stream80,`RecoveryData::Save'::`1'::dtor$3
+0x14009aab7,stream80,`RecoveryData::GetFilenameToSave'::`1'::dtor$0
+0x14009aab7,stream80,`RecoveryData::GetRecoveryFilename'::`1'::dtor$0
+0x14009aae4,stream80,`RecoveryData::IsValid'::`1'::dtor$0
+0x14009aae4,stream80,`RecoveryData::IsValid'::`1'::dtor$1
+0x14009aae4,stream80,`RecoveryData::IsValid'::`1'::dtor$2
+0x14009aae4,stream82,`RestartHandler::RegisterRestart'::`1'::dtor$1
+0x14009aaf6,stream80,"`std::map<int,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::less<int>,std::allocator<std::pair<int const ,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> > > >::operator[]'::`1'::dtor$1"
+0x14009ab08,stream80,"`std::map<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::less<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> >,std::allocator<std::pair<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> const ,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> > > >::operator[]'::`1'::dtor$1"
+0x14009ab1a,stream80,"`std::_Tree<std::_Tmap_traits<int,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::less<int>,std::allocator<std::pair<int const ,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> > >,0> >::_Buynode'::`1'::catch$2"
+0x14009ab40,stream80,"`std::_Tree<std::_Tmap_traits<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,unsigned long,std::less<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> >,std::allocator<std::pair<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> const ,unsigned long> >,0> >::_Buynode'::`1'::catch$2"
+0x14009ab66,stream80,"`std::_Tree<std::_Tmap_traits<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::less<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> >,std::allocator<std::pair<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> const ,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> > >,0> >::_Buynode'::`1'::catch$3"
+0x14009ab8c,stream80,"`std::_Tree<std::_Tmap_traits<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::less<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> >,std::allocator<std::pair<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> const ,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> > >,0> >::_Buynode'::`1'::dtor$1"
+0x14009ab9e,stream80,"`std::_Tree<std::_Tmap_traits<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::less<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> >,std::allocator<std::pair<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> const ,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> > >,0> >::_Buynode'::`1'::catch$0"
+0x14009abc4,stream81,`RecoveryHandler::StartRecovery'::`1'::dtor$3
+0x14009abf1,stream82,`RestartHandler::IsRestart'::`1'::dtor$0
+0x14009ac03,stream82,`RestartHandler::_tokenizeW'::`1'::dtor$0
+0x14009ac15,stream82,`RestartHandler::_tokenizeW'::`1'::dtor$1
+0x14009ac27,stream82,`RestartHandler::_tokenizeW'::`1'::dtor$2
+0x14009ac5b,stream82,`RestartHandler::_tokenizeW'::`1'::dtor$3
+0x14009ac71,stream82,`RestartHandler::_tokenizeW'::`1'::dtor$6
+0x14009ac87,stream82,`RestartHandler::_tokenizeW'::`1'::dtor$10
+0x14009ac99,stream82,"`std::vector<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::allocator<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> > >::_Insert_n'::`1'::catch$1"
+0x14009acc6,stream82,"`std::vector<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::allocator<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> > >::_Insert_n'::`1'::catch$2"
+0x14009acff,stream82,"`std::operator>><unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short> >'::`1'::catch$9"
+0x14009ad58,stream82,"`std::operator>><unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short> >'::`1'::dtor$0"
+0x14009ad6a,stream82,"`std::operator>><unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short> >'::`1'::dtor$1"
+0x14009ad7c,stream82,"`std::operator>><unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short> >'::`1'::dtor$2"
+0x14009ad8e,stream82,"`std::_Uninit_fill_n<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> *,unsigned __int64,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70>,std::allocator<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> > >'::`1'::catch$0"
+0x14009adc9,stream82,"`std::_Uninit_copy<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> *,std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> *,std::allocator<std::basic_string<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>,_STL70> > >'::`1'::catch$0"
+0x14009ae04,stream83,`CAttribute::CAttribute'::`1'::dtor$0
+0x14009ae16,stream85,`CEventPublisher::AddListener'::`1'::dtor$0
+0x14009ae16,stream86,`CPaintShape::AddPrimitive'::`1'::dtor$0
+0x14009ae28,stream87,"`std::_Tree<std::_Tmap_traits<int,STYLUSRECORD,std::less<int>,std::allocator<std::pair<int const ,STYLUSRECORD> >,0> >::_Buynode'::`1'::catch$0"
+0x14009ae4e,stream87,"`std::_Tree<std::_Tmap_traits<int,STYLUSRECORD,std::less<int>,std::allocator<std::pair<int const ,STYLUSRECORD> >,0> >::_Buynode'::`1'::catch$0"
+0x14009ae74,stream88,`CPencilTool::CPencilTool'::`1'::dtor$0
+0x14009ae74,stream89,`CBrushTool::CBrushTool'::`1'::dtor$0
+0x14009ae74,stream90,`CCaligraphicBrushTool::CCaligraphicBrushTool'::`1'::dtor$0
+0x14009ae74,stream96,`CSkeletalStrokeTool::CSkeletalStrokeTool'::`1'::dtor$1
+0x14009ae86,stream91,`CLineTool::CLineTool'::`1'::dtor$0
+0x14009ae86,stream92,`CBezierTool::CBezierTool'::`1'::dtor$0
+0x14009ae86,stream93,`CPaintPolygonTool::CPaintPolygonTool'::`1'::dtor$0
+0x14009ae86,stream95,`CAutoShapeTool::CAutoShapeTool'::`1'::dtor$0
+0x14009ae98,stream91,`CLineToolCreatingState::OnEnterState'::`1'::dtor$0
+0x14009aeb1,stream91,`CLineToolCreatingState::OnStylusUp'::`1'::dtor$0
+0x14009aeb1,stream93,`CPaintPolygonToolCreatingState::OnStylusUp'::`1'::dtor$0
+0x14009aeb1,stream98,`CShapeToolModifyingState::OnStylusDown'::`1'::dtor$0
+0x14009aec3,stream92,`CBezierToolCreatingState::OnEnterState'::`1'::dtor$0
+0x14009aec3,stream93,`CPaintPolygonToolCreatingState::OnEnterState'::`1'::dtor$0
+0x14009aedc,stream92,`CBezierToolCreatingState::OnStylusDown'::`1'::dtor$0
+0x14009aedc,stream93,`CPaintPolygonToolCreatingState::Deactivate'::`1'::dtor$0
+0x14009aedc,stream93,`CPaintPolygonToolCreatingState::OnFlipHorizontal'::`1'::dtor$0
+0x14009aedc,stream93,`CPaintPolygonToolCreatingState::OnFlipVertical'::`1'::dtor$0
+0x14009aedc,stream93,`CPaintPolygonToolCreatingState::OnInvertColor'::`1'::dtor$0
+0x14009aedc,stream93,`CPaintPolygonToolCreatingState::OnRotate'::`1'::dtor$0
+0x14009aeee,stream92,`CBezierToolCreatingState::OnStylusUp'::`1'::dtor$0
+0x14009aeee,stream93,`CPaintPolygonToolCreatingState::OnStylusDown'::`1'::dtor$0
+0x14009af00,stream92,`CBezierToolCreatingState::Deactivate'::`1'::dtor$0
+0x14009af00,stream92,`CBezierToolCreatingState::OnFlipHorizontal'::`1'::dtor$0
+0x14009af00,stream92,`CBezierToolCreatingState::OnFlipVertical'::`1'::dtor$0
+0x14009af00,stream92,`CBezierToolCreatingState::OnInvertColor'::`1'::dtor$0
+0x14009af00,stream92,`CBezierToolCreatingState::OnRotate'::`1'::dtor$0
+0x14009af00,stream97,`CStrokeTool::OnClearSelection'::`1'::dtor$0
+0x14009af00,stream97,`CStrokeToolCreatingState::DiscardOperationAndTransition'::`1'::dtor$0
+0x14009af00,stream97,`CStrokeToolInitState::OnStylusDown'::`1'::dtor$0
+0x14009af00,stream97,`CStrokeToolModifyingState::OnEnterState'::`1'::dtor$0
+0x14009af00,stream98,`CShapeToolCreatingState::DiscardOperationAndTransition'::`1'::dtor$0
+0x14009af00,stream98,`CShapeToolInitState::OnStylusDown'::`1'::dtor$0
+0x14009af00,stream98,`CShapeToolModifyingState::Deactivate'::`1'::dtor$0
+0x14009af00,stream98,`CShapeToolModifyingState::OnClearSelection'::`1'::dtor$0
+0x14009af00,stream98,`CShapeToolModifyingState::OnStylusDown'::`1'::dtor$1
+0x14009af12,stream93,`CPaintPolygonToolCreatingState::OnEnterState'::`1'::dtor$1
+0x14009af24,stream93,`CPaintPolygonToolCreatingState::OnEnterState'::`1'::dtor$2
+0x14009af3d,stream94,`CRectTool::CRectTool'::`1'::dtor$0
+0x14009af4f,stream104,`CDrawLineOperation::Clone'::`1'::dtor$0
+0x14009af4f,stream105,`CDrawBezierOperation::Clone'::`1'::dtor$0
+0x14009af4f,stream106,`CDrawPolygonOperation::Clone'::`1'::dtor$0
+0x14009af4f,stream107,`CDrawRectAutoShapeOperation::Clone'::`1'::dtor$0
+0x14009af4f,stream108,`CDrawAutoShapeOperation::Clone'::`1'::dtor$0
+0x14009af4f,stream110,`CDrawShapeOperation::Clone'::`1'::dtor$0
+0x14009af4f,stream94,`CRectToolCreatingState::CreateDrawShapeOperation'::`1'::dtor$0
+0x14009af4f,stream95,`CAutoShapeToolCreatingState::CreateDrawShapeOperation'::`1'::dtor$0
+0x14009af68,stream107,`CDrawRectAutoShapeOperation::Clone'::`1'::dtor$1
+0x14009af68,stream94,`CRectToolCreatingState::CreateDrawShapeOperation'::`1'::dtor$1
+0x14009af7a,stream96,`CSkeletalStrokeTool::CSkeletalStrokeTool'::`1'::dtor$0
+0x14009af8c,stream96,`CSkeletalStrokeTool::CreateBrush'::`1'::dtor$0
+0x14009af8c,stream98,`CShapeTool::InvertColor'::`1'::dtor$0
+0x14009af8c,stream98,`CShapeTool::OnAttributeChanged'::`1'::dtor$0
+0x14009af8c,stream98,`CShapeTool::OnAttributeChanged'::`1'::dtor$10
+0x14009af8c,stream98,`CShapeTool::OnAttributeChanged'::`1'::dtor$13
+0x14009af8c,stream98,`CShapeTool::OnAttributeChanged'::`1'::dtor$3
+0x14009af8c,stream98,`CShapeTool::OnAttributeChanged'::`1'::dtor$4
+0x14009af8c,stream98,`CShapeTool::OnAttributeChanged'::`1'::dtor$5
+0x14009af8c,stream98,`CShapeTool::SendUpdateColor'::`1'::dtor$4
+0x14009af8c,stream98,`CShapeTool::SendUpdateColor'::`1'::dtor$5
+0x14009af9e,stream96,`CSkeletalStrokeTool::CreateBrush'::`1'::dtor$1
+0x14009af9e,stream97,`CStrokeTool::OnStylusDown'::`1'::dtor$0
+0x14009af9e,stream98,`CShapeTool::SendUpdateColor'::`1'::dtor$3
+0x14009afb0,stream96,"`std::vector<unsigned int,std::allocator<unsigned int> >::_Insert<std::_Vector_const_iterator<unsigned int,std::allocator<unsigned int> > >'::`1'::catch$0"
+0x14009afd3,stream96,"`std::vector<unsigned int,std::allocator<unsigned int> >::_Insert<std::_Vector_const_iterator<unsigned int,std::allocator<unsigned int> > >'::`1'::catch$1"
+0x14009aff0,stream97,`CStrokeTool::CStrokeTool'::`1'::dtor$0
+0x14009aff0,stream98,`CShapeTool::CShapeTool'::`1'::dtor$0
+0x14009b002,stream97,`CStrokeTool::CStrokeTool'::`1'::dtor$1
+0x14009b018,stream97,`CStrokeTool::CreateOperation'::`1'::dtor$0
+0x14009b031,stream97,`CStrokeTool::OnStylusDown'::`1'::dtor$2
+0x14009b043,stream97,`CStrokeToolCreatingState::OnStylusUp'::`1'::dtor$0
+0x14009b055,stream97,"`std::list<CStrokeTool::OPERATION_RECORD,std::allocator<CStrokeTool::OPERATION_RECORD> >::_Buynode'::`1'::catch$0"
+0x14009b07b,stream97,"`std::list<CStrokeTool::OPERATION_RECORD,std::allocator<CStrokeTool::OPERATION_RECORD> >::_Buynode'::`1'::catch$0"
+0x14009b0a1,stream98,`CShapeTool::CShapeTool'::`1'::dtor$1
+0x14009b0ba,stream98,`CShapeTool::CShapeTool'::`1'::dtor$2
+0x14009b0d3,stream98,`CShapeTool::CShapeTool'::`1'::dtor$3
+0x14009b0ec,stream98,`CShapeTool::InvertColor'::`1'::dtor$2
+0x14009b0ec,stream98,`CShapeTool::OnAttributeChanged'::`1'::dtor$11
+0x14009b0ec,stream98,`CShapeTool::OnAttributeChanged'::`1'::dtor$14
+0x14009b0ec,stream98,`CShapeTool::OnAttributeChanged'::`1'::dtor$2
+0x14009b0ec,stream98,`CShapeTool::OnAttributeChanged'::`1'::dtor$6
+0x14009b0ec,stream98,`CShapeTool::SendUpdateColor'::`1'::dtor$1
+0x14009b0fe,stream98,`CShapeTool::InvertColor'::`1'::dtor$3
+0x14009b0fe,stream98,`CShapeTool::OnAttributeChanged'::`1'::dtor$1
+0x14009b0fe,stream98,`CShapeTool::OnAttributeChanged'::`1'::dtor$12
+0x14009b0fe,stream98,`CShapeTool::OnAttributeChanged'::`1'::dtor$15
+0x14009b0fe,stream98,`CShapeTool::OnAttributeChanged'::`1'::dtor$7
+0x14009b0fe,stream98,`CShapeTool::SendUpdateColor'::`1'::dtor$2
+0x14009b110,stream98,`CShapeToolCreatingState::OnStylusUp'::`1'::dtor$0
+0x14009b110,stream98,`CShapeToolModifyingState::OnKeyDown'::`1'::dtor$0
+0x14009b122,stream98,`CShapeToolCreatingState::OnEnterState'::`1'::dtor$0
+0x14009b134,stream98,`CShapeToolCreatingState::OnEnterState'::`1'::dtor$1
+0x14009b146,stream98,`CShapeToolCreatingState::OnEnterState'::`1'::dtor$3
+0x14009b158,stream98,`CShapeToolCreatingState::OnEnterState'::`1'::dtor$4
+0x14009b16a,stream98,`CShapeToolCreatingState::OnEnterState'::`1'::dtor$5
+0x14009b17c,stream99,`PGS::PGSFactory::CreateTextureSkeletalStrokeBrush'::`1'::dtor$0
+0x14009b195,stream99,`PGS::PGSFactory::CreateTextureSkeletalStrokeBrush'::`1'::dtor$1
+0x14009b1a7,stream99,`PGS::PGSFactory::CreateTextureSkeletalStrokeBrush'::`1'::dtor$2
+0x14009b1bd,stream100,`PGS::PGSGraphics::FillRectangle'::`1'::dtor$0
+0x14009b1cf,stream101,`PGS::PGSTextureSkeletalStrokeBrush::PGSTextureSkeletalStrokeBrush'::`1'::dtor$0
+0x14009b1e1,stream101,`PGS::PGSTextureSkeletalStrokeBrush::PGSTextureSkeletalStrokeBrush'::`1'::dtor$1
+0x14009b1f7,stream102,`PGS::PGSSkeletalStrokeHelper::Stroke'::`1'::dtor$0
+0x14009b209,stream102,"`std::vector<PGS::POLYGON2D,std::allocator<PGS::POLYGON2D> >::_Insert_n'::`1'::catch$0"
+0x14009b22c,stream102,"`std::vector<PGS::POLYGON2D,std::allocator<PGS::POLYGON2D> >::_Insert_n'::`1'::catch$1"
+0x14009b249,stream102,"`std::vector<PGS::PGSPointAttribute,std::allocator<PGS::PGSPointAttribute> >::_Insert_n'::`1'::catch$0"
+0x14009b26c,stream102,"`std::vector<PGS::PGSPointAttribute,std::allocator<PGS::PGSPointAttribute> >::_Insert_n'::`1'::catch$1"
+0x14009b289,stream102,"`std::vector<Gdiplus::PointF,std::allocator<Gdiplus::PointF> >::_Insert_n'::`1'::catch$0"
+0x14009b2ac,stream102,"`std::vector<Gdiplus::PointF,std::allocator<Gdiplus::PointF> >::_Insert_n'::`1'::catch$1"
+0x14009b2c9,stream103,`PGS::PGSHelper::GetTanPt'::`1'::catch$3
+0x14009b2ea,stream105,`CDrawBezierOperation::GetTransformedRect'::`1'::dtor$0
+0x14009b2ea,stream106,`CDrawPolygonOperation::GetTransformedRect'::`1'::dtor$0
+0x14009b2fc,stream106,`CDrawPolygonOperation::CDrawPolygonOperation'::`1'::dtor$0
+0x14009b30e,stream106,`CDrawPolygonOperation::CDrawPolygonOperation'::`1'::dtor$1
+0x14009b327,stream106,`CDrawPolygonOperation::CDrawPolygonOperation'::`1'::dtor$2
+0x14009b340,stream106,`CDrawPolygonOperation::GetRenderPath'::`1'::dtor$0
+0x14009b352,stream106,"`std::vector<PGS::PGSPoint,std::allocator<PGS::PGSPoint> >::vector<PGS::PGSPoint,std::allocator<PGS::PGSPoint> >'::`1'::catch$0"
+0x14009b378,stream106,"`std::vector<PGS::PGSPoint,std::allocator<PGS::PGSPoint> >::_Insert_n'::`1'::catch$0"
+0x14009b39b,stream106,"`std::vector<PGS::PGSPoint,std::allocator<PGS::PGSPoint> >::_Insert_n'::`1'::catch$1"
+0x14009b3b8,stream106,"`std::vector<PGS::PGSPoint,std::allocator<PGS::PGSPoint> >::_Insert<std::_Vector_const_iterator<PGS::PGSPoint,std::allocator<PGS::PGSPoint> > >'::`1'::catch$0"
+0x14009b3db,stream106,"`std::vector<PGS::PGSPoint,std::allocator<PGS::PGSPoint> >::_Insert<std::_Vector_const_iterator<PGS::PGSPoint,std::allocator<PGS::PGSPoint> > >'::`1'::catch$1"
+0x14009b3f8,stream108,`CDrawAutoShapeOperation::GetRenderPath'::`1'::dtor$0
+0x14009b40a,stream108,`CDrawAutoShapeOperation::GetRenderPath'::`1'::dtor$1
+0x14009b420,stream109,`CDrawStrokeOperation::CDrawStrokeOperation'::`1'::dtor$0
+0x14009b432,stream109,`CDrawStrokeOperation::CDrawStrokeOperation'::`1'::dtor$1
+0x14009b448,stream109,`CDrawStrokeOperation::CDrawStrokeOperation'::`1'::dtor$2
+0x14009b461,stream109,"`std::vector<PGS::PGSPoint2,std::allocator<PGS::PGSPoint2> >::_Insert_n'::`1'::catch$0"
+0x14009b484,stream109,"`std::vector<PGS::PGSPoint2,std::allocator<PGS::PGSPoint2> >::_Insert_n'::`1'::catch$1"
+0x14009b4a1,stream110,`CDrawShapeOperation::CDrawShapeOperation'::`1'::dtor$0
+0x14009b4b3,stream11,`std::locale::_Init'::`1'::dtor$0
+0x14009b4c5,stream11,`std::locale::_Init'::`1'::dtor$1
+0x14009b4d7,stream11,`std::locale::_Init'::`1'::dtor$2
+0x14009b4e9,stream11,`std::locale::_Locimp::_Locimp_dtor'::`1'::dtor$0
+0x14009b4fb,stream16,__wmainCRTStartup$filt$0
+0x14009b51f,stream17,``eh vector destructor iterator''::`1'::fin$0
+0x14009b551,stream17,`__ArrayUnwind'::`1'::filt$0
+0x14009b599,stream18,_onexit$fin$0
+0x14009b5ba,stream19,`operator new'::`1'::catch$0
+0x14009b5e0,stream20,_IsNonwritableInCurrentImage$filt$0
+0x14009b606,stream22,``eh vector constructor iterator''::`1'::fin$0
+0x14009b640,stream23,wil::details::`dynamic atexit destructor for 'g_processLocalData''
+0x14009b670,stream23,wil::details::`dynamic atexit destructor for 'g_threadFailureCallbacks''
+0x14009b6f0,stream33,`GetHalftoneBrush'::`2'::`dynamic atexit destructor for 'halftoneBrush''
+0x14009b710,stream33,`GetAlphaHalftoneBrush'::`2'::`dynamic atexit destructor for 'alphaHalfToneBrush''
+0x14009b740,stream33,`GetAlphaHalftoneBrush'::`2'::`dynamic atexit destructor for 'alphaHalfToneBitmap''
+0x14009b770,stream36,`dynamic atexit destructor for 'theImgBrush''
+0x14009b790,stream38,`dynamic atexit destructor for 'g_brSelectHorz''
+0x14009b7b0,stream38,`dynamic atexit destructor for 'g_brSelectVert''
+0x14009b7d0,stream38,`dynamic atexit destructor for 'm_bmSelectHorz''
+0x14009b7f0,stream38,`dynamic atexit destructor for 'm_bmSelectVert''
+0x14009b810,stream39,`dynamic atexit destructor for 'g_selectTool''
+0x14009b830,stream39,`dynamic atexit destructor for 'g_eraserTool''
+0x14009b880,stream39,`dynamic atexit destructor for 'g_airBrushTool''
+0x14009b8d0,stream39,`dynamic atexit destructor for 'g_floodTool''
+0x14009b8f0,stream39,`dynamic atexit destructor for 'g_pickColorTool''
+0x14009b910,stream39,`dynamic atexit destructor for 'g_zoomTool''
+0x14009b930,stream40,`dynamic atexit destructor for 'theBackupBrush''
+0x14009b950,stream40,`CImgWnd::Create'::`2'::`dynamic atexit destructor for 'sImgWndClass''
+0x14009b970,stream41,`dynamic atexit destructor for 's_pKeyboardControlMap''
+0x14009b9d0,stream43,`dynamic atexit destructor for 'szClass''
+0x14009ba40,stream48,`dynamic atexit destructor for 'g_BrushTool''
+0x14009ba60,stream48,`dynamic atexit destructor for 'g_CaligraphicBrush45DegreeTool''
+0x14009ba80,stream48,`dynamic atexit destructor for 'g_CaligraphicBrush135DegreeTool''
+0x14009baa0,stream48,`dynamic atexit destructor for 'g_NaturalPencilTool''
+0x14009bac0,stream48,`dynamic atexit destructor for 'g_PencilTool''
+0x14009bae0,stream48,`dynamic atexit destructor for 'g_OilTool''
+0x14009bb00,stream48,`dynamic atexit destructor for 'g_MarkerTool''
+0x14009bb20,stream48,`dynamic atexit destructor for 'g_CrayonTool''
+0x14009bb40,stream48,`dynamic atexit destructor for 'g_WaterColorTool''
+0x14009bb60,stream48,`dynamic atexit destructor for 'g_BezierTool''
+0x14009bb80,stream48,`dynamic atexit destructor for 'g_LineTool''
+0x14009bba0,stream48,`dynamic atexit destructor for 'g_PolygonTool''
+0x14009bbc0,stream48,`dynamic atexit destructor for 'g_ShapeRectTool''
+0x14009bbe0,stream48,`dynamic atexit destructor for 'g_ShapeRoundRectTool''
+0x14009bc00,stream48,`dynamic atexit destructor for 'g_ShapeEllipseTool''
+0x14009bc20,stream48,`dynamic atexit destructor for 'g_ShapeTriangleTool''
+0x14009bc40,stream48,`dynamic atexit destructor for 'g_ShapeRightTriangleTool''
+0x14009bc60,stream48,`dynamic atexit destructor for 'g_ShapeDiamondTool''
+0x14009bc80,stream48,`dynamic atexit destructor for 'g_ShapePentagonTool''
+0x14009bca0,stream48,`dynamic atexit destructor for 'g_ShapeHexagonTool''
+0x14009bcc0,stream48,`dynamic atexit destructor for 'g_ShapeOvalCalloutTool''
+0x14009bce0,stream48,`dynamic atexit destructor for 'g_ShapeCloudCalloutTool''
+0x14009bd00,stream48,`dynamic atexit destructor for 'g_ShapeRoundRectCalloutTool''
+0x14009bd20,stream48,`dynamic atexit destructor for 'g_ShapeLeftArrowTool''
+0x14009bd40,stream48,`dynamic atexit destructor for 'g_ShapeRightArrowTool''
+0x14009bd60,stream48,`dynamic atexit destructor for 'g_ShapeUpArrowTool''
+0x14009bd80,stream48,`dynamic atexit destructor for 'g_ShapeDownArrowTool''
+0x14009bda0,stream48,`dynamic atexit destructor for 'g_ShapeFourPointStarTool''
+0x14009bdc0,stream48,`dynamic atexit destructor for 'g_ShapeFivePointStarTool''
+0x14009bde0,stream48,`dynamic atexit destructor for 'g_ShapeSixPointStarTool''
+0x14009be00,stream48,`dynamic atexit destructor for 'g_ShapeHeartTool''
+0x14009be20,stream48,`dynamic atexit destructor for 'g_ShapeLightningTool''
+0x14009be40,stream52,`dynamic atexit destructor for 'theApp''
+0x14009be60,stream65,`dynamic atexit destructor for 'g_freehandselectTool''
+0x14009bea0,stream66,`dynamic atexit destructor for 'g_TextTool''
+0x14009bec0,stream70,`dynamic atexit destructor for 'g_bmapDragHandle''
+0x14009bee0,stream70,`dynamic atexit destructor for 'g_bmapDragHandle2''
+0x14009bf00,stream70,`dynamic atexit destructor for 'brushHorizBorder''
+0x14009bf20,stream70,`dynamic atexit destructor for 'brushVertBorder''
+0x14009bf40,stream70,`dynamic atexit destructor for 'bitmapHorizBorder''
+0x14009bf60,stream70,`dynamic atexit destructor for 'bitmapVertBorder''
+0x14009bf80,stream71,`dynamic atexit destructor for 'theUndo''
+0x14009bfe0,stream80,`dynamic atexit destructor for 'RecoveryData::KnownDwordKeys''
+0x14009c010,stream99,`dynamic atexit destructor for 'PGS::PGSFactory::m_mapGraphicsToHDCBitmap''
+0x14009c020,stream102,`dynamic atexit destructor for 'PGS::PGSSkeletalStrokeHelper::m_rgPtBuffers''
+0x14009c050,stream102,`dynamic atexit destructor for 'PGS::PGSSkeletalStrokeHelper::m_rgPtAttribBuffers''
+0x14009c080,stream102,`dynamic atexit destructor for 'PGS::PGSSkeletalStrokeHelper::m_rgPolygonBuffer''
+0x14009c0c0,stream10,std::`dynamic atexit destructor for 'initlocks''
+0x14009c0e0,stream11,std::`dynamic atexit destructor for 'classic_locale''
+0x14009c100,stream12,`dynamic atexit destructor for 'init_atexit''
+0x14009c150,stream12,std::`dynamic atexit destructor for 'initlocks''

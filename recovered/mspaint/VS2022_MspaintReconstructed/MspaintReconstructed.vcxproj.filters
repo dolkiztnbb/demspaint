@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="RecoveredPseudocode">
+      <UniqueIdentifier>{e093ba48-f144-5ee3-8636-5ecf8c4d03ee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="RecoveredDeclarations">
+      <UniqueIdentifier>{84ce6c03-1d29-57d0-926b-0e74736d1840}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="RecoveredTypes">
+      <UniqueIdentifier>{19702db8-9a22-59d6-926f-fd53ca4b0107}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="RecoveredData">
+      <UniqueIdentifier>{530fbce1-72bd-5e53-8856-d21e3f345d95}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,1853 @@
+[
+ {
+  "name": "CTempImageList",
+  "size": 16,
+  "chain": [
+   "CTempImageList",
+   "CImageList",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CView",
+  "size": 136,
+  "chain": [
+   "CView",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CMiniDockFrameWnd",
+  "size": 640,
+  "chain": [
+   "CMiniDockFrameWnd",
+   "CMiniFrameWnd",
+   "CFrameWnd",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CTempWnd",
+  "size": 128,
+  "chain": [
+   "CTempWnd",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CTempGdiObject",
+  "size": 16,
+  "chain": [
+   "CTempGdiObject",
+   "CGdiObject",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CTempDC",
+  "size": 32,
+  "chain": [
+   "CTempDC",
+   "CDC",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CTempMenu",
+  "size": 16,
+  "chain": [
+   "CTempMenu",
+   "CMenu",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CCmdTarget",
+  "size": 64,
+  "chain": [
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleObjectFactory",
+  "size": 136,
+  "chain": [
+   "COleObjectFactory",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleClientItem",
+  "size": 216,
+  "chain": [
+   "COleClientItem",
+   "CDocItem",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleServerItem",
+  "size": 224,
+  "chain": [
+   "COleServerItem",
+   "CDocItem",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CPaintDC",
+  "size": 112,
+  "chain": [
+   "CPaintDC",
+   "CDC",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CObject",
+  "size": 8,
+  "chain": [
+   "CObject"
+  ]
+ },
+ {
+  "name": "CException",
+  "size": 16,
+  "chain": [
+   "CException",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CFile",
+  "size": 32,
+  "chain": [
+   "CFile",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CStdioFile",
+  "size": 40,
+  "chain": [
+   "CStdioFile",
+   "CFile",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CMemFile",
+  "size": 64,
+  "chain": [
+   "CMemFile",
+   "CFile",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CSyncObject",
+  "size": 16,
+  "chain": [
+   "CSyncObject",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CWnd",
+  "size": 128,
+  "chain": [
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CControlBar",
+  "size": 208,
+  "chain": [
+   "CControlBar",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CFrameWnd",
+  "size": 336,
+  "chain": [
+   "CFrameWnd",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CMiniFrameWnd",
+  "size": 360,
+  "chain": [
+   "CMiniFrameWnd",
+   "CFrameWnd",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CComboBox",
+  "size": 128,
+  "chain": [
+   "CComboBox",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CListBox",
+  "size": 128,
+  "chain": [
+   "CListBox",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CButton",
+  "size": 128,
+  "chain": [
+   "CButton",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CImageList",
+  "size": 16,
+  "chain": [
+   "CImageList",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CDialog",
+  "size": 192,
+  "chain": [
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CPropertyPage",
+  "size": 280,
+  "chain": [
+   "CPropertyPage",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CPropertySheet",
+  "size": 264,
+  "chain": [
+   "CPropertySheet",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CDC",
+  "size": 32,
+  "chain": [
+   "CDC",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CGdiObject",
+  "size": 16,
+  "chain": [
+   "CGdiObject",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CMenu",
+  "size": 16,
+  "chain": [
+   "CMenu",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CDocument",
+  "size": 160,
+  "chain": [
+   "CDocument",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CDocTemplate",
+  "size": 192,
+  "chain": [
+   "CDocTemplate",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CCtrlView",
+  "size": 152,
+  "chain": [
+   "CCtrlView",
+   "CView",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CScrollView",
+  "size": 184,
+  "chain": [
+   "CScrollView",
+   "CView",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CFormView",
+  "size": 216,
+  "chain": [
+   "CFormView",
+   "CScrollView",
+   "CView",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CInternetConnection",
+  "size": 48,
+  "chain": [
+   "CInternetConnection",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CInternetFile",
+  "size": 120,
+  "chain": [
+   "CInternetFile",
+   "CStdioFile",
+   "CFile",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CFileFind",
+  "size": 56,
+  "chain": [
+   "CFileFind",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CWinThread",
+  "size": 200,
+  "chain": [
+   "CWinThread",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CWinApp",
+  "size": 360,
+  "chain": [
+   "CWinApp",
+   "CWinThread",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CAsyncSocket",
+  "size": 16,
+  "chain": [
+   "CAsyncSocket",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleLinkingDoc",
+  "size": 328,
+  "chain": [
+   "COleLinkingDoc",
+   "COleDocument",
+   "CDocument",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleLinksDialog",
+  "size": 312,
+  "chain": [
+   "COleLinksDialog",
+   "COleDialog",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleDialog",
+  "size": 200,
+  "chain": [
+   "COleDialog",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleDocument",
+  "size": 256,
+  "chain": [
+   "COleDocument",
+   "CDocument",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleIPFrameWnd",
+  "size": 496,
+  "chain": [
+   "COleIPFrameWnd",
+   "CFrameWnd",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleStreamFile",
+  "size": 48,
+  "chain": [
+   "COleStreamFile",
+   "CFile",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleServerDoc",
+  "size": 432,
+  "chain": [
+   "COleServerDoc",
+   "COleLinkingDoc",
+   "COleDocument",
+   "CDocument",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CMonikerFile",
+  "size": 56,
+  "chain": [
+   "CMonikerFile",
+   "COleStreamFile",
+   "CFile",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CAsyncMonikerFile",
+  "size": 88,
+  "chain": [
+   "CAsyncMonikerFile",
+   "CMonikerFile",
+   "COleStreamFile",
+   "CFile",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COlePropertyPage",
+  "size": 400,
+  "chain": [
+   "COlePropertyPage",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CDataPathProperty",
+  "size": 104,
+  "chain": [
+   "CDataPathProperty",
+   "CAsyncMonikerFile",
+   "CMonikerFile",
+   "COleStreamFile",
+   "CFile",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CColorPropPage",
+  "size": 2864,
+  "chain": [
+   "CColorPropPage",
+   "CStockPropPage",
+   "COlePropertyPage",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CFontPropPage",
+  "size": 1152,
+  "chain": [
+   "CFontPropPage",
+   "CStockPropPage",
+   "COlePropertyPage",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CPicturePropPage",
+  "size": 688,
+  "chain": [
+   "CPicturePropPage",
+   "CStockPropPage",
+   "COlePropertyPage",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CStockPropPage",
+  "size": 424,
+  "chain": [
+   "CStockPropPage",
+   "COlePropertyPage",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CInvalidArgException",
+  "size": 288,
+  "chain": [
+   "CInvalidArgException",
+   "CException",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CNotSupportedException",
+  "size": 288,
+  "chain": [
+   "CNotSupportedException",
+   "CException",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CMemoryException",
+  "size": 288,
+  "chain": [
+   "CMemoryException",
+   "CException",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CArchiveException",
+  "size": 32,
+  "chain": [
+   "CArchiveException",
+   "CException",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CSharedFile",
+  "size": 88,
+  "chain": [
+   "CSharedFile",
+   "CMemFile",
+   "CFile",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CFileException",
+  "size": 32,
+  "chain": [
+   "CFileException",
+   "CException",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CPtrArray",
+  "size": 40,
+  "chain": [
+   "CPtrArray",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CUIntArray",
+  "size": 40,
+  "chain": [
+   "CUIntArray",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CPtrList",
+  "size": 56,
+  "chain": [
+   "CPtrList",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CMapPtrToPtr",
+  "size": 56,
+  "chain": [
+   "CMapPtrToPtr",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CMapPtrToWord",
+  "size": 56,
+  "chain": [
+   "CMapPtrToWord",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CMapStringToPtr",
+  "size": 56,
+  "chain": [
+   "CMapStringToPtr",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CMapWordToPtr",
+  "size": 56,
+  "chain": [
+   "CMapWordToPtr",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CCriticalSection",
+  "size": 56,
+  "chain": [
+   "CCriticalSection",
+   "CSyncObject",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CMutex",
+  "size": 16,
+  "chain": [
+   "CMutex",
+   "CSyncObject",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CSemaphore",
+  "size": 16,
+  "chain": [
+   "CSemaphore",
+   "CSyncObject",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CEvent",
+  "size": 16,
+  "chain": [
+   "CEvent",
+   "CSyncObject",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CMDIChildWnd",
+  "size": 352,
+  "chain": [
+   "CMDIChildWnd",
+   "CFrameWnd",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CMDIFrameWnd",
+  "size": 344,
+  "chain": [
+   "CMDIFrameWnd",
+   "CFrameWnd",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CToolTipCtrl",
+  "size": 184,
+  "chain": [
+   "CToolTipCtrl",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CToolBar",
+  "size": 264,
+  "chain": [
+   "CToolBar",
+   "CControlBar",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CDialogBar",
+  "size": 232,
+  "chain": [
+   "CDialogBar",
+   "CControlBar",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CStatusBar",
+  "size": 216,
+  "chain": [
+   "CStatusBar",
+   "CControlBar",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CDockBar",
+  "size": 280,
+  "chain": [
+   "CDockBar",
+   "CControlBar",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CPreviewDC",
+  "size": 88,
+  "chain": [
+   "CPreviewDC",
+   "CDC",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CMetaFileDC",
+  "size": 32,
+  "chain": [
+   "CMetaFileDC",
+   "CDC",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CReBar",
+  "size": 208,
+  "chain": [
+   "CReBar",
+   "CControlBar",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CScrollBar",
+  "size": 128,
+  "chain": [
+   "CScrollBar",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CEdit",
+  "size": 128,
+  "chain": [
+   "CEdit",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CStatic",
+  "size": 128,
+  "chain": [
+   "CStatic",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CRichEditCtrl",
+  "size": 128,
+  "chain": [
+   "CRichEditCtrl",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CStatusBarCtrl",
+  "size": 128,
+  "chain": [
+   "CStatusBarCtrl",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CToolBarCtrl",
+  "size": 128,
+  "chain": [
+   "CToolBarCtrl",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CListCtrl",
+  "size": 128,
+  "chain": [
+   "CListCtrl",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CTreeCtrl",
+  "size": 128,
+  "chain": [
+   "CTreeCtrl",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CTabCtrl",
+  "size": 128,
+  "chain": [
+   "CTabCtrl",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CAnimateCtrl",
+  "size": 128,
+  "chain": [
+   "CAnimateCtrl",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CHotKeyCtrl",
+  "size": 128,
+  "chain": [
+   "CHotKeyCtrl",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CHeaderCtrl",
+  "size": 128,
+  "chain": [
+   "CHeaderCtrl",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CComboBoxEx",
+  "size": 128,
+  "chain": [
+   "CComboBoxEx",
+   "CComboBox",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CProgressCtrl",
+  "size": 128,
+  "chain": [
+   "CProgressCtrl",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CSliderCtrl",
+  "size": 128,
+  "chain": [
+   "CSliderCtrl",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CSpinButtonCtrl",
+  "size": 128,
+  "chain": [
+   "CSpinButtonCtrl",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CDragListBox",
+  "size": 136,
+  "chain": [
+   "CDragListBox",
+   "CListBox",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CCheckListBox",
+  "size": 136,
+  "chain": [
+   "CCheckListBox",
+   "CListBox",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CBitmapButton",
+  "size": 192,
+  "chain": [
+   "CBitmapButton",
+   "CButton",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CPropertyPageEx",
+  "size": 296,
+  "chain": [
+   "CPropertyPageEx",
+   "CPropertyPage",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CPropertySheetEx",
+  "size": 360,
+  "chain": [
+   "CPropertySheetEx",
+   "CPropertySheet",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CFileDialog",
+  "size": 1000,
+  "chain": [
+   "CFileDialog",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CPrintDialog",
+  "size": 320,
+  "chain": [
+   "CPrintDialog",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CPageSetupDialog",
+  "size": 320,
+  "chain": [
+   "CPageSetupDialog",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CColorDialog",
+  "size": 264,
+  "chain": [
+   "CColorDialog",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CFontDialog",
+  "size": 520,
+  "chain": [
+   "CFontDialog",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CFindReplaceDialog",
+  "size": 784,
+  "chain": [
+   "CFindReplaceDialog",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CReBarCtrl",
+  "size": 128,
+  "chain": [
+   "CReBarCtrl",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CIPAddressCtrl",
+  "size": 128,
+  "chain": [
+   "CIPAddressCtrl",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CRgn",
+  "size": 16,
+  "chain": [
+   "CRgn",
+   "CGdiObject",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CPalette",
+  "size": 16,
+  "chain": [
+   "CPalette",
+   "CGdiObject",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CBitmap",
+  "size": 16,
+  "chain": [
+   "CBitmap",
+   "CGdiObject",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CFont",
+  "size": 16,
+  "chain": [
+   "CFont",
+   "CGdiObject",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CBrush",
+  "size": 16,
+  "chain": [
+   "CBrush",
+   "CGdiObject",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CPen",
+  "size": 16,
+  "chain": [
+   "CPen",
+   "CGdiObject",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CWindowDC",
+  "size": 40,
+  "chain": [
+   "CWindowDC",
+   "CDC",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CClientDC",
+  "size": 40,
+  "chain": [
+   "CClientDC",
+   "CDC",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CUserException",
+  "size": 288,
+  "chain": [
+   "CUserException",
+   "CException",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CResourceException",
+  "size": 288,
+  "chain": [
+   "CResourceException",
+   "CException",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CSingleDocTemplate",
+  "size": 200,
+  "chain": [
+   "CSingleDocTemplate",
+   "CDocTemplate",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CMultiDocTemplate",
+  "size": 272,
+  "chain": [
+   "CMultiDocTemplate",
+   "CDocTemplate",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CDocManager",
+  "size": 64,
+  "chain": [
+   "CDocManager",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CSplitterWnd",
+  "size": 280,
+  "chain": [
+   "CSplitterWnd",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CEditView",
+  "size": 232,
+  "chain": [
+   "CEditView",
+   "CCtrlView",
+   "CView",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CPreviewView",
+  "size": 408,
+  "chain": [
+   "CPreviewView",
+   "CScrollView",
+   "CView",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CTreeView",
+  "size": 152,
+  "chain": [
+   "CTreeView",
+   "CCtrlView",
+   "CView",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CListView",
+  "size": 152,
+  "chain": [
+   "CListView",
+   "CCtrlView",
+   "CView",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CGopherFileFind",
+  "size": 72,
+  "chain": [
+   "CGopherFileFind",
+   "CFileFind",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CFtpFileFind",
+  "size": 72,
+  "chain": [
+   "CFtpFileFind",
+   "CFileFind",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CGopherConnection",
+  "size": 48,
+  "chain": [
+   "CGopherConnection",
+   "CInternetConnection",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CHttpConnection",
+  "size": 56,
+  "chain": [
+   "CHttpConnection",
+   "CInternetConnection",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CFtpConnection",
+  "size": 56,
+  "chain": [
+   "CFtpConnection",
+   "CInternetConnection",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CInternetSession",
+  "size": 40,
+  "chain": [
+   "CInternetSession",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CGopherFile",
+  "size": 144,
+  "chain": [
+   "CGopherFile",
+   "CInternetFile",
+   "CStdioFile",
+   "CFile",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CHttpFile",
+  "size": 136,
+  "chain": [
+   "CHttpFile",
+   "CInternetFile",
+   "CStdioFile",
+   "CFile",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CInternetException",
+  "size": 32,
+  "chain": [
+   "CInternetException",
+   "CException",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CRecordset",
+  "size": 440,
+  "chain": [
+   "CRecordset",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CDatabase",
+  "size": 144,
+  "chain": [
+   "CDatabase",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CDBException",
+  "size": 40,
+  "chain": [
+   "CDBException",
+   "CException",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CRecordView",
+  "size": 224,
+  "chain": [
+   "CRecordView",
+   "CFormView",
+   "CScrollView",
+   "CView",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CLongBinary",
+  "size": 24,
+  "chain": [
+   "CLongBinary",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleDBRecordView",
+  "size": 224,
+  "chain": [
+   "COleDBRecordView",
+   "CFormView",
+   "CScrollView",
+   "CView",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CSocketFile",
+  "size": 48,
+  "chain": [
+   "CSocketFile",
+   "CFile",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CSocket",
+  "size": 40,
+  "chain": [
+   "CSocket",
+   "CAsyncSocket",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleDispatchException",
+  "size": 64,
+  "chain": [
+   "COleDispatchException",
+   "CException",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COlePasteSpecialDialog",
+  "size": 368,
+  "chain": [
+   "COlePasteSpecialDialog",
+   "COleDialog",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleUpdateDialog",
+  "size": 320,
+  "chain": [
+   "COleUpdateDialog",
+   "COleLinksDialog",
+   "COleDialog",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleChangeIconDialog",
+  "size": 816,
+  "chain": [
+   "COleChangeIconDialog",
+   "COleDialog",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleConvertDialog",
+  "size": 392,
+  "chain": [
+   "COleConvertDialog",
+   "COleDialog",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleInsertDialog",
+  "size": 896,
+  "chain": [
+   "COleInsertDialog",
+   "COleDialog",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleBusyDialog",
+  "size": 288,
+  "chain": [
+   "COleBusyDialog",
+   "COleDialog",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleChangeSourceDialog",
+  "size": 376,
+  "chain": [
+   "COleChangeSourceDialog",
+   "COleDialog",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COlePropertiesDialog",
+  "size": 600,
+  "chain": [
+   "COlePropertiesDialog",
+   "COleDialog",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleException",
+  "size": 24,
+  "chain": [
+   "COleException",
+   "CException",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CRichEditDoc",
+  "size": 440,
+  "chain": [
+   "CRichEditDoc",
+   "COleServerDoc",
+   "COleLinkingDoc",
+   "COleDocument",
+   "CDocument",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CRichEditView",
+  "size": 512,
+  "chain": [
+   "CRichEditView",
+   "CCtrlView",
+   "CView",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CMonthCalCtrl",
+  "size": 128,
+  "chain": [
+   "CMonthCalCtrl",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CDateTimeCtrl",
+  "size": 128,
+  "chain": [
+   "CDateTimeCtrl",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CHtmlView",
+  "size": 352,
+  "chain": [
+   "CHtmlView",
+   "CFormView",
+   "CScrollView",
+   "CView",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CDocObjectServerItem",
+  "size": 224,
+  "chain": [
+   "CDocObjectServerItem",
+   "COleServerItem",
+   "CDocItem",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CDocObjectServer",
+  "size": 144,
+  "chain": [
+   "CDocObjectServer",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleDocIPFrameWnd",
+  "size": 504,
+  "chain": [
+   "COleDocIPFrameWnd",
+   "COleIPFrameWnd",
+   "CFrameWnd",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleDocObjectItem",
+  "size": 256,
+  "chain": [
+   "COleDocObjectItem",
+   "COleClientItem",
+   "CDocItem",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleResizeBar",
+  "size": 288,
+  "chain": [
+   "COleResizeBar",
+   "CControlBar",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleControl",
+  "size": 808,
+  "chain": [
+   "COleControl",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "COleControlModule",
+  "size": 360,
+  "chain": [
+   "COleControlModule",
+   "CWinApp",
+   "CWinThread",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CCachedDataPathProperty",
+  "size": 168,
+  "chain": [
+   "CCachedDataPathProperty",
+   "CDataPathProperty",
+   "CAsyncMonikerFile",
+   "CMonikerFile",
+   "COleStreamFile",
+   "CFile",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CWindowlessDC",
+  "size": 40,
+  "chain": [
+   "CWindowlessDC",
+   "CDC",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CDynLinkLibrary",
+  "size": 128,
+  "chain": [
+   "CDynLinkLibrary",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CByteArray",
+  "size": 40,
+  "chain": [
+   "CByteArray",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CDWordArray",
+  "size": 40,
+  "chain": [
+   "CDWordArray",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CObArray",
+  "size": 40,
+  "chain": [
+   "CObArray",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CStringArray",
+  "size": 40,
+  "chain": [
+   "CStringArray",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CWordArray",
+  "size": 40,
+  "chain": [
+   "CWordArray",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CObList",
+  "size": 56,
+  "chain": [
+   "CObList",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CStringList",
+  "size": 56,
+  "chain": [
+   "CStringList",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CMapStringToOb",
+  "size": 56,
+  "chain": [
+   "CMapStringToOb",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CMapStringToString",
+  "size": 56,
+  "chain": [
+   "CMapStringToString",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CMapWordToOb",
+  "size": 56,
+  "chain": [
+   "CMapWordToOb",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CDockState",
+  "size": 96,
+  "chain": [
+   "CDockState",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CDocItem",
+  "size": 72,
+  "chain": [
+   "CDocItem",
+   "CCmdTarget",
+   "CObject"
+  ]
+ },
+ {
+  "name": "CRichEditCntrItem",
+  "size": 232,
+  "chain": [
+   "CRichEditCntrItem",
+   "COleClientItem",
+   "CDocItem",
+   "CCmdTarget",
+   "CObject"
+  ]
+ }
+]

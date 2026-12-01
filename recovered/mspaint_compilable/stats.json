@@ -1,0 +1,11 @@
+{
+ "total": 3010,
+ "states": {
+  "full": 2468,
+  "stub": 542
+ },
+ "externals": 1941,
+ "chunks": 63,
+ "dropped": 407,
+ "iterations": 2
+}

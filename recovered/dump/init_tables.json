@@ -1,0 +1,21 @@
+[
+ {
+  "va": "0x7ff7ed86d540",
+  "slots": 4,
+  "methods": [
+   "RtlDisownModuleHeapAllocation",
+   "GetContextAndNotifyFailure",
+   "RtlDllShutdownInProgress",
+   "DebugBreak"
+  ]
+ },
+ {
+  "va": "0x7ff7ed86d590",
+  "slots": 3,
+  "methods": [
+   "ThrowResultExceptionInternal",
+   "WilDynamicLoadRaiseFailFastException",
+   "GetCurrentModuleName"
+  ]
+ }
+]

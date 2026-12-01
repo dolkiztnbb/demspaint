@@ -1,0 +1,1519 @@
+2026-11-30 17:24:05 INFO  (LoggingInitialization) Using log config file: jar:file:/home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-30 17:24:05 INFO  (LoggingInitialization) Using log file: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/application.log  
+2026-11-30 17:24:05 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-30 17:24:05 INFO  (Preferences) Loading user preferences: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-11-30 17:24:05 INFO  (ClassSearcher) Searching for classes...  
+2026-11-30 17:24:06 INFO  (ClassSearcher) Class search complete (1031 ms)  
+2026-11-30 17:24:06 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-30 17:24:06 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-30 17:24:06 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-30 17:24:06 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 150 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-11-30 17:24:06 INFO  (DefaultTrustManagerFactory) Loaded 150 trusted CA certificates from the OS trust store.  
+2026-11-30 17:24:07 INFO  (DefaultTrustManagerFactory) Loaded 117 trusted CA certificates from the Java default trust store.  
+2026-11-30 17:24:07 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/user-ghidra/fscache2  
+2026-11-30 17:24:07 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-11-30 17:24:07 INFO  (AnalyzeHeadless) Headless startup complete (2674 ms)  
+2026-11-30 17:24:07 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-11-30 17:24:07 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts  
+2026-11-30 17:24:07 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-11-30 17:24:07 ERROR (HeadlessAnalyzer) Abort due to Headless analyzer error: Path element starting with '.' is not permitted java.lang.IllegalArgumentException: Path element starting with '.' is not permitted
+	at ghidra.util.NamingUtilities.checkName(NamingUtilities.java:108)
+	at ghidra.framework.protocol.ghidra.GhidraURL.checkValidProjectPath(GhidraURL.java:440)
+	at ghidra.framework.protocol.ghidra.GhidraURL.checkLocalAbsolutePath(GhidraURL.java:421)
+	at ghidra.framework.model.ProjectLocator.<init>(ProjectLocator.java:75)
+	at ghidra.framework.model.ProjectLocator.<init>(ProjectLocator.java:60)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processLocal(HeadlessAnalyzer.java:432)
+	at ghidra.app.util.headless.AnalyzeHeadless.launch(AnalyzeHeadless.java:211)
+	at ghidra.GhidraLauncher.launch(GhidraLauncher.java:78)
+	at ghidra.Ghidra.main(Ghidra.java:41)
+ 
+2026-11-30 17:24:12 INFO  (LoggingInitialization) Using log config file: jar:file:/home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-30 17:24:12 INFO  (LoggingInitialization) Using log file: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/application.log  
+2026-11-30 17:24:12 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-30 17:24:12 INFO  (Preferences) Loading user preferences: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-11-30 17:24:12 INFO  (ClassSearcher) Searching for classes...  
+2026-11-30 17:24:13 INFO  (ClassSearcher) Class search complete (1134 ms)  
+2026-11-30 17:24:13 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-30 17:24:13 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-30 17:24:13 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-30 17:24:13 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 150 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-11-30 17:24:13 INFO  (DefaultTrustManagerFactory) Loaded 150 trusted CA certificates from the OS trust store.  
+2026-11-30 17:24:13 INFO  (DefaultTrustManagerFactory) Loaded 117 trusted CA certificates from the Java default trust store.  
+2026-11-30 17:24:14 INFO  (AnalyzeHeadless) Headless startup complete (2822 ms)  
+2026-11-30 17:24:14 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-11-30 17:24:14 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts  
+2026-11-30 17:24:14 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-11-30 17:24:14 INFO  (HeadlessAnalyzer) Creating project: /tmp/gp/PaintProj  
+2026-11-30 17:24:14 DEBUG (DefaultProjectManager) No tools found; Installing default tools  
+2026-11-30 17:24:14 DEBUG (DefaultProjectManager) 	no recent project directories found  
+2026-11-30 17:24:14 INFO  (DefaultProject) Creating project: /tmp/gp/PaintProj  
+2026-11-30 17:24:14 INFO  (HeadlessAnalyzer) REPORT: Processing input files:   
+2026-11-30 17:24:14 INFO  (HeadlessAnalyzer)      project: /tmp/gp/PaintProj  
+2026-11-30 17:24:14 INFO  (HeadlessAnalyzer) IMPORTING: file:///home/user/.cache/work/pdbin/mspaint.exe  
+2026-11-30 17:24:16 DEBUG (SleighLanguage) Took 609ms (251ms inside lock) to initialize language /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.slaspec -> /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.sla  
+2026-11-30 17:24:16 INFO  (ProgramLoader) Using Loader: Portable Executable (PE)  
+2026-11-30 17:24:16 INFO  (ProgramLoader) Using Language/Compiler: x86:LE:64:default:windows  
+2026-11-30 17:24:16 INFO  (ProgramLoader) Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib64]  
+2026-11-30 17:24:17 INFO  (TLSDirectory) TLS callbacks at 1400ab1b8  
+2026-11-30 17:24:20 INFO  (ProgramLoader) Additional info:
+Loading file:///home/user/.cache/work/pdbin/mspaint.exe?MD5=fa534c7c1f54f9fb8ba99fc99c505651...
+------------------------------------------------
+
+Searching 8 paths for library ADVAPI32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-COM-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-COM-L1-1-1.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-DEBUG-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-ERRORHANDLING-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-FEATURESTAGING-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-FILE-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-LIBRARYLOADER-L1-2-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-LOCALIZATION-L1-2-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-LOCALIZATION-L2-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-PROCESSTHREADS-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-PROFILE-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-REGISTRY-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-RTLSUPPORT-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-STRING-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-SYNCH-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-SYNCH-L1-2-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-SYSINFO-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-TIMEZONE-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-WINRT-ERROR-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-WINRT-ERROR-L1-1-1.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-WINRT-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-WINRT-STRING-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-EVENTING-PROVIDER-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library COMCTL32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library COMDLG32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library DISMAPI.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library GDI32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library GDIPLUS.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library KERNEL32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library MFC42U.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library MSVCRT.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library OLE32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library OLEAUT32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library PROPSYS.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library RPCRT4.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library SHELL32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library SHLWAPI.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library USER32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library WINMM.DLL...
+Library not found.
+------------------------------------------------
+
+Applying /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/symbols/win64/mfc42u.exports
+Linking the External Programs of 'mspaint.exe' to imported libraries...
+  [ADVAPI32.DLL] -> not found in project
+  [KERNEL32.DLL] -> not found in project
+  [GDI32.DLL] -> not found in project
+  [USER32.DLL] -> not found in project
+  [MFC42U.DLL] -> not found in project
+  [MSVCRT.DLL] -> not found in project
+  [OLEAUT32.DLL] -> not found in project
+  [API-MS-WIN-CORE-COM-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-COM-L1-1-1.DLL] -> not found in project
+  [API-MS-WIN-CORE-WINRT-STRING-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-WINRT-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-WINRT-ERROR-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-WINRT-ERROR-L1-1-1.DLL] -> not found in project
+  [RPCRT4.DLL] -> not found in project
+  [API-MS-WIN-CORE-STRING-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-SYNCH-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-SYNCH-L1-2-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-PROCESSTHREADS-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-RTLSUPPORT-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-ERRORHANDLING-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-DEBUG-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-PROFILE-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-SYSINFO-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-LOCALIZATION-L2-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-LOCALIZATION-L1-2-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-LIBRARYLOADER-L1-2-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-FILE-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-REGISTRY-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-TIMEZONE-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-EVENTING-PROVIDER-L1-1-0.DLL] -> not found in project
+  [COMCTL32.DLL] -> not found in project
+  [COMDLG32.DLL] -> not found in project
+  [OLE32.DLL] -> not found in project
+  [PROPSYS.DLL] -> not found in project
+  [SHELL32.DLL] -> not found in project
+  [SHLWAPI.DLL] -> not found in project
+  [WINMM.DLL] -> not found in project
+  [DISMAPI.DLL] -> not found in project
+  [API-MS-WIN-CORE-FEATURESTAGING-L1-1-0.DLL] -> not found in project
+  [GDIPLUS.DLL] -> not found in project
+------------------------------------------------
+
+  
+2026-11-30 17:24:20 INFO  (HeadlessAnalyzer) IMPORTING: Loaded 0 additional files  
+2026-11-30 17:24:20 INFO  (HeadlessAnalyzer) ANALYZING all memory and code: file:///home/user/.cache/work/pdbin/mspaint.exe  
+2026-11-30 17:24:20 WARN  (NoReturnFunctionAnalyzer) Ignoring leading '_' chars on no-return name '___raise_securityfailure' specified in file: /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/PEFunctionsThatDoNotReturn  
+2026-11-30 17:24:20 WARN  (NoReturnFunctionAnalyzer) Ignoring leading '_' chars on no-return name '___report_rangecheckfailure' specified in file: /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/PEFunctionsThatDoNotReturn  
+2026-11-30 17:24:20 INFO  (DWARFAnalyzer) Unable to find DWARF information, skipping DWARF analysis  
+2026-11-30 17:24:20 DEBUG (SymbolServerService) SymbolServerService: querying Program's Import Location - /home/user/.cache/work/pdbin for mspaint.pdb, c21e22f8-88e5-c75b-2502-a31437463b4e, 1, 0, ???  
+2026-11-30 17:24:20 DEBUG (SymbolServerService) SymbolServerService: got 1 results from Program's Import Location - /home/user/.cache/work/pdbin  
+2026-11-30 17:24:20 DEBUG (SymbolServerService) SymbolServerService: found 1 matches  
+2026-11-30 17:24:20 DEBUG (SymbolServerService) SymbolServerService: getting symbol file: /home/user/.cache/work/pdbin/mspaint.pdb  
+2026-11-30 17:24:20 DEBUG (SymbolServerService) SymbolServerService: local file now: /home/user/.cache/work/pdbin/mspaint.pdb  
+2026-11-30 17:24:20 INFO  (PdbUniversalAnalyzer) PDB analyzer parsing file: /home/user/.cache/work/pdbin/mspaint.pdb  
+2026-11-30 17:24:20 INFO  (DefaultPdbApplicator) resolveCount: 0  
+2026-11-30 17:24:20 INFO  (DefaultPdbApplicator) conflictCount: 0  
+2026-11-30 17:24:22 INFO  (DefaultPdbApplicator) PDB Types and Main Symbols Processing Terminated Normally  
+2026-11-30 17:24:22 INFO  (PdbUniversalAnalyzer) PDB Universal: scheduling PDB Function Internals Analysis  
+2026-11-30 17:24:22 INFO  (PackedDatabaseCache) Packed database cache: /var/tmp/user-ghidra/packed-db-cache  
+2026-11-30 17:24:22 DEBUG (PackedDatabaseCache) Caching packed database: /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/win32/windows_vs12_64.gdt  
+2026-11-30 17:24:22 DEBUG (PackedDatabase) Unpacking database /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/win32/windows_vs12_64.gdt -> /var/tmp/user-ghidra/packed-db-cache/pdb1A8AA66E/db.1.gbf  
+2026-11-30 17:24:22 DEBUG (PackedDatabaseCache) Cache update completed: /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/win32/windows_vs12_64.gdt  
+2026-11-30 17:24:24 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:24 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:24 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:24 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:25 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:25 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:25 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:25 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:25 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:25 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:33 INFO  (DecompilerSwitchAnalyzer) hit non-returning function, restarting decompiler switch analyzer later  
+2026-11-30 17:24:51 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: void * __ptr64  
+2026-11-30 17:24:51 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: void * __ptr64  
+2026-11-30 17:24:52 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:52 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:52 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:52 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:52 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:52 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:52 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:52 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:53 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:53 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:53 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:53 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:53 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: void * __ptr64  
+2026-11-30 17:24:53 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: void * __ptr64  
+2026-11-30 17:24:53 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:53 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: long  
+2026-11-30 17:24:58 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: windows_vs12_64  
+2026-11-30 17:24:58 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: windows_vs12_64  
+2026-11-30 17:25:00 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: windows_vs12_64  
+2026-11-30 17:25:26 INFO  (DefaultPdbApplicator) PDB Function Internals Processing Terminated Normally  
+2026-11-30 17:25:26 INFO  (DefaultPdbApplicator) PDB Applicator Reporting  
+2026-11-30 17:25:26 INFO  (DefaultPdbApplicator) PDB Applicator Reporting Terminated Normally  
+2026-11-30 17:25:29 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    ASCII Strings                              0.465 secs
+    Apply Data Archives                        0.464 secs
+    Call Convention ID                         0.064 secs
+    Call-Fixup Installer                       0.290 secs
+    Create Address Tables                      0.270 secs
+    Create Address Tables - One Time           0.276 secs
+    Create Function                            0.106 secs
+    DWARF                                      0.003 secs
+    Data Reference                             0.409 secs
+    Decompiler Parameter ID                    3.907 secs
+    Decompiler Switch Analysis                 1.377 secs
+    Decompiler Switch Analysis - One Time     11.740 secs
+    Demangler Microsoft                        2.274 secs
+    Disassemble Entry Points                   5.300 secs
+    Disassemble Entry Points - One Time        0.006 secs
+    Embedded Media                             0.027 secs
+    External Entry References                  0.000 secs
+    Function ID                                1.717 secs
+    Function Start Search                      0.079 secs
+    Non-Returning Functions - Discovered       0.847 secs
+    Non-Returning Functions - Known            0.041 secs
+    PDB Universal                              1.430 secs
+    PDB Universal Function Internals           0.067 secs
+    PDB Universal Reporting                    0.001 secs
+    Reference                                  0.414 secs
+    Scalar Operand References                  1.233 secs
+    Shared Return Calls                        0.422 secs
+    Source Language Support                    0.012 secs
+    Stack                                      6.574 secs
+    Subroutine References                      0.196 secs
+    Subroutine References - One Time           0.052 secs
+    Variadic Function Signature Override       2.217 secs
+    Windows x86 PE Exception Handling          3.340 secs
+    Windows x86 PE RTTI Analyzer               2.691 secs
+    Windows x86 Thread Environment Block (TEB) Analyzer     0.022 secs
+    WindowsResourceReference                  14.944 secs
+    x86 Constant Reference Analyzer            5.757 secs
+-----------------------------------------------------
+     Total Time   69 secs
+-----------------------------------------------------
+  
+2026-11-30 17:25:29 INFO  (HeadlessAnalyzer) REPORT: Analysis succeeded for file: file:///home/user/.cache/work/pdbin/mspaint.exe  
+2026-11-30 17:25:29 INFO  (LocalFileSystem) /mspaint.exe: file created (user)  
+2026-11-30 17:25:29 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for: /mspaint.exe (PaintProj:/mspaint.exe)  
+2026-11-30 17:25:29 INFO  (HeadlessAnalyzer) REPORT: Import succeeded  
+2026-11-30 17:25:38 INFO  (LoggingInitialization) Using log config file: jar:file:/home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-30 17:25:38 INFO  (LoggingInitialization) Using log file: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/application.log  
+2026-11-30 17:25:38 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-30 17:25:38 INFO  (Preferences) Loading user preferences: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-11-30 17:25:38 INFO  (ClassSearcher) Searching for classes...  
+2026-11-30 17:25:39 INFO  (ClassSearcher) Class search complete (1334 ms)  
+2026-11-30 17:25:39 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-30 17:25:39 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-30 17:25:39 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-30 17:25:39 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 150 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-11-30 17:25:39 INFO  (DefaultTrustManagerFactory) Loaded 150 trusted CA certificates from the OS trust store.  
+2026-11-30 17:25:40 INFO  (DefaultTrustManagerFactory) Loaded 117 trusted CA certificates from the Java default trust store.  
+2026-11-30 17:25:40 INFO  (AnalyzeHeadless) Headless startup complete (2953 ms)  
+2026-11-30 17:25:40 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-11-30 17:25:40 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /tmp/sc  
+2026-11-30 17:25:40 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-11-30 17:25:40 INFO  (HeadlessAnalyzer) Opening existing project: /tmp/gp/PaintProj  
+2026-11-30 17:25:40 INFO  (HeadlessProject) Opening project: /tmp/gp/PaintProj  
+2026-11-30 17:25:42 DEBUG (SleighLanguage) Took 635ms (258ms inside lock) to initialize language /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.slaspec -> /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.sla  
+2026-11-30 17:25:43 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /mspaint.exe  
+2026-11-30 17:25:43 INFO  (HeadlessAnalyzer) REPORT: Execute script: Report.java   
+2026-11-30 17:25:44 ERROR (HeadlessAnalyzer) Report.java:32: error: for-each not applicable to expression type
+        for (DataType dt : currentProgram.getDataTypeManager().getAllDataTypes()) {
+                                                                              ^
+  required: array or java.lang.Iterable
+  found:    java.util.Iterator<ghidra.program.model.data.DataType>
+skipping /tmp/sc/Report.java
+  
+2026-11-30 17:25:44 ERROR (HeadlessAnalyzer) REPORT SCRIPT ERROR: Report.java : The class could not be found. It must be the public class of the .java file: Report not found by 826ab337 [1] ghidra.app.script.GhidraScriptLoadException: The class could not be found. It must be the public class of the .java file: Report not found by 826ab337 [1]
+	at ghidra.app.script.JavaScriptProvider.getScriptInstance(JavaScriptProvider.java:114)
+	at ghidra.app.util.headless.HeadlessAnalyzer.runScriptsList(HeadlessAnalyzer.java:929)
+	at ghidra.app.util.headless.HeadlessAnalyzer.analyzeProgram(HeadlessAnalyzer.java:1107)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processFileNoImport(HeadlessAnalyzer.java:1206)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processFolderNoImport(HeadlessAnalyzer.java:1376)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processNoImport(HeadlessAnalyzer.java:1405)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processLocal(HeadlessAnalyzer.java:461)
+	at ghidra.app.util.headless.AnalyzeHeadless.launch(AnalyzeHeadless.java:211)
+	at ghidra.GhidraLauncher.launch(GhidraLauncher.java:78)
+	at ghidra.Ghidra.main(Ghidra.java:41)
+Caused by: java.lang.ClassNotFoundException: Report not found by 826ab337 [1]
+	at org.apache.felix.framework.BundleWiringImpl.findClassOrResourceByDelegation(BundleWiringImpl.java:1591)
+	at org.apache.felix.framework.BundleWiringImpl.access$300(BundleWiringImpl.java:79)
+	at org.apache.felix.framework.BundleWiringImpl$BundleClassLoader.loadClass(BundleWiringImpl.java:1976)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+	at org.apache.felix.framework.Felix.loadBundleClass(Felix.java:2116)
+	at org.apache.felix.framework.BundleImpl.loadClass(BundleImpl.java:986)
+	at ghidra.app.script.JavaScriptProvider.loadClass(JavaScriptProvider.java:166)
+	at ghidra.app.script.JavaScriptProvider.getScriptInstance(JavaScriptProvider.java:97)
+	... 9 more
+ 
+2026-11-30 17:25:44 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /mspaint.exe  
+2026-11-30 17:25:48 INFO  (LoggingInitialization) Using log config file: jar:file:/home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-30 17:25:48 INFO  (LoggingInitialization) Using log file: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/application.log  
+2026-11-30 17:25:48 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-30 17:25:48 INFO  (Preferences) Loading user preferences: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-11-30 17:25:48 INFO  (ClassSearcher) Searching for classes...  
+2026-11-30 17:25:49 INFO  (ClassSearcher) Class search complete (1022 ms)  
+2026-11-30 17:25:49 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-30 17:25:49 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-30 17:25:49 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-30 17:25:49 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 150 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-11-30 17:25:49 INFO  (DefaultTrustManagerFactory) Loaded 150 trusted CA certificates from the OS trust store.  
+2026-11-30 17:25:49 INFO  (DefaultTrustManagerFactory) Loaded 117 trusted CA certificates from the Java default trust store.  
+2026-11-30 17:25:49 INFO  (AnalyzeHeadless) Headless startup complete (2630 ms)  
+2026-11-30 17:25:49 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-11-30 17:25:50 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /tmp/sc  
+2026-11-30 17:25:50 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-11-30 17:25:50 INFO  (HeadlessAnalyzer) Opening existing project: /tmp/gp/PaintProj  
+2026-11-30 17:25:50 INFO  (HeadlessProject) Opening project: /tmp/gp/PaintProj  
+2026-11-30 17:25:51 DEBUG (SleighLanguage) Took 523ms (185ms inside lock) to initialize language /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.slaspec -> /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.sla  
+2026-11-30 17:25:52 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /mspaint.exe  
+2026-11-30 17:25:52 INFO  (HeadlessAnalyzer) REPORT: Execute script: Report.java   
+2026-11-30 17:25:54 INFO  (HeadlessAnalyzer) SCRIPT: /tmp/sc/Report.java  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java> TOTAL_FUNCTIONS=3691  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java> NAMED_FUNCTIONS=3691  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java> CPP_FUNCTIONS=92  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java> DATA_TYPES=2371  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java> SYMBOLS=36988  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java> --- sample class-like functions ---  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<void*___ptr64,void_(__cdecl*)(void*___ptr64),&void___cdecl_wil::details::ReleaseMutex(void*___ptr64),wistd::integral_constant<unsigned___int64,2>,void*___ptr64,void*___ptr64,0,std::nullptr_t>_>_>  @ 140004150  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~unique_any_t<wil::mutex_t<wil::details::unique_storage<wil::details::resource_policy<void*___ptr64,void_(__cdecl*)(void*___ptr64),&void___cdecl_wil::details::CloseHandle(void*___ptr64),wistd::integral_constant<unsigned___int64,0>,void*___ptr64,void*___ptr64,0,std::nullptr_t>_>,wil::err_returncode_policy>_>  @ 140004f04  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~basic_stringbuf<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>  @ 1400068f4  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   basic_stringbuf<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>  @ 140006d68  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   basic_streambuf<unsigned_short,std::char_traits<unsigned_short>_>  @ 1400073ec  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   use_facet<std::ctype<unsigned_short>_>  @ 140007cf4  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~basic_streambuf<unsigned_short,std::char_traits<unsigned_short>_>  @ 140008738  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~basic_istream<unsigned_short,std::char_traits<unsigned_short>_>  @ 1400087f8  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~basic_ostream<unsigned_short,std::char_traits<unsigned_short>_>  @ 140008888  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   basic_string<char,std::char_traits<char>,std::allocator<char>,_STL70>  @ 1400089ac  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~basic_string<char,std::char_traits<char>,std::allocator<char>,_STL70>  @ 140008e48  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~basic_ios<unsigned_short,std::char_traits<unsigned_short>_>  @ 140008fb4  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>,_STL70>  @ 140009560  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~vector<double,std::allocator<double>_>  @ 14000abf0  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   basic_string<char,std::char_traits<char>,std::allocator<char>,_STL70>  @ 1400135cc  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   use_facet<std::num_put<unsigned_short,std::ostreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>_>  @ 140013a18  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   use_facet<std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>_>  @ 140013bb8  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   operator==<unsigned_short,std::char_traits<unsigned_short>_>  @ 140013d58  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   use_facet<std::numpunct<unsigned_short>_>  @ 140013e54  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   _Getloctxt<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>  @ 140013ff4  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   _Uninit_fill_n<PGS::PGSPointAttribute*___ptr64,unsigned___int64,PGS::PGSPointAttribute,std::allocator<PGS::PGSPointAttribute>_>  @ 14001432c  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   _Uninit_copy<GALLERYITEMINFO*___ptr64,GALLERYITEMINFO*___ptr64,std::allocator<GALLERYITEMINFO>_>  @ 140014364  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IAsyncInfo>_>  @ 14001ece0  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   StartOperationAndThen<enum_Windows::Security::EnterpriseData::ProtectionPolicyEvaluationResult,<lambda_5ce82d8def377ca53c28a5680b08f9c1>_>  @ 14001ed14  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~map<TOUCH_CURSOR,_mti,std::less<TOUCH_CURSOR>,std::allocator<std::pair<TOUCH_CURSOR_const_,_mti>_>_>  @ 140026360  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~_Tree<std::_Tmap_traits<TOUCH_CURSOR,_mti,std::less<TOUCH_CURSOR>,std::allocator<std::pair<TOUCH_CURSOR_const_,_mti>_>,0>_>  @ 14002fa18  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   _Uninit_fill_n<tagTOUCHINPUT*___ptr64,unsigned___int64,tagTOUCHINPUT,std::allocator<tagTOUCHINPUT>_>  @ 140030284  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   _Uninit_copy<tagTOUCHINPUT*___ptr64,tagTOUCHINPUT*___ptr64,std::allocator<tagTOUCHINPUT>_>  @ 1400302c8  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~list<CPaintToolManager::OPERATION_RECORD,std::allocator<CPaintToolManager::OPERATION_RECORD>_>  @ 140034c00  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<Gdiplus::ImageCodecInfo*___ptr64,void*___ptr64_(__cdecl*)(void*___ptr64),&void*___ptr64___cdecl_LocalFree(void*___ptr64),wistd::integral_constant<unsigned___int64,0>,Gdiplus::ImageCodecInfo*___ptr64,Gdiplus::ImageCodecInfo*___ptr64,0,std::nullptr_t>_>_>  @ 140040694  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<CFileType*___ptr64,void_(__cdecl*)(CFileType*___ptr64),&void___cdecl_CFileTypeArrayDeleter(struct_CFileType*___ptr64),wistd::integral_constant<unsigned___int64,0>,CFileType*___ptr64,CFileType*___ptr64,0,std::nullptr_t>_>_>  @ 1400406c4  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~auto_ptr<`CPBApp::LaunchPaint3DWithPartialURI'::__l3::AsyncParams>  @ 140045908  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~vector<CString,std::allocator<CString>_>  @ 140045b48  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~_Tree<std::_Tmap_traits<int,std::list<SKELETAL_STROKE_MEDIA_PARAM*___ptr64,std::allocator<SKELETAL_STROKE_MEDIA_PARAM*___ptr64>_>,std::less<int>,std::allocator<std::pair<int_const_,std::list<SKELETAL_STROKE_MEDIA_PARAM*___ptr64,std::allocator<SKELETAL_STROKE_MEDIA_PARAM*___ptr64>_>_>_>,0>_>  @ 140045bc0  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~_Tree<std::_Tmap_traits<int,CPaintTool*___ptr64,std::less<int>,std::allocator<std::pair<int_const_,CPaintTool*___ptr64>_>,0>_>  @ 140045f44  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~_Tree<std::_Tmap_traits<int,CExtendedAttribute,std::less<int>,std::allocator<std::pair<int_const_,CExtendedAttribute>_>,0>_>  @ 140045fe8  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   vector<unsigned_int,std::allocator<unsigned_int>_>  @ 14004608c  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   BlockForOperation<Windows::Storage::StorageFile_*>  @ 140047cfc  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   operator+<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>  @ 140047e84  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   ~pair<int_const_,std::list<SKELETAL_STROKE_MEDIA_PARAM*___ptr64,std::allocator<SKELETAL_STROKE_MEDIA_PARAM*___ptr64>_>_>  @ 140048088  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java> --- PDB type namespaces sample ---  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /ehdata.h/__ehstate_t  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /__int64  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /__int64 *  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /Demangler/__POSITION  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /Demangler/__POSITION *  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /Demangler/__POSITION * *  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /__uint64  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /__uint64 *  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /winnt.h/_ACL  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /winnt.h/_ACL_INFORMATION_CLASS  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /Demangler/_AFX_OCC_DIALOG_INFO  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /Demangler/_AFX_OCC_DIALOG_INFO *  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /Demangler/_AFX_THREAD_STATE  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /Demangler/_AFX_THREAD_STATE *  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /Demangler/ATL/_ATL_INTMAP_ENTRY  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /Demangler/ATL/_ATL_INTMAP_ENTRY *  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /wingdi.h/_BLENDFUNCTION  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /Demangler/_COMDLG_FILTERSPEC  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /Demangler/_COMDLG_FILTERSPEC *  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /excpt.h/_CONTEXT  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /excpt.h/_CONTEXT *  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /xlocinfo.h/_Ctypevec  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /xlocinfo.h/_Ctypevec *  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /xlocinfo.h/_Cvtvec  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /xlocinfo.h/_Cvtvec *  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /wingdi.h/_devicemodeW  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /excpt.h/_DISPATCHER_CONTEXT  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /excpt.h/_DISPATCHER_CONTEXT *  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /xmath.h/_Dval  
+2026-11-30 17:25:54 INFO  (GhidraScript) Report.java>   /xmath.h/_Dval *  
+2026-11-30 17:25:54 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /mspaint.exe  
+2026-11-30 17:25:57 INFO  (LoggingInitialization) Using log config file: jar:file:/home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-30 17:25:57 INFO  (LoggingInitialization) Using log file: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/application.log  
+2026-11-30 17:25:57 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-30 17:25:57 INFO  (Preferences) Loading user preferences: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-11-30 17:25:57 INFO  (ClassSearcher) Searching for classes...  
+2026-11-30 17:25:58 INFO  (ClassSearcher) Class search complete (1062 ms)  
+2026-11-30 17:25:58 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-30 17:25:58 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-30 17:25:58 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-30 17:25:59 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 150 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-11-30 17:25:59 INFO  (DefaultTrustManagerFactory) Loaded 150 trusted CA certificates from the OS trust store.  
+2026-11-30 17:25:59 INFO  (DefaultTrustManagerFactory) Loaded 117 trusted CA certificates from the Java default trust store.  
+2026-11-30 17:25:59 INFO  (AnalyzeHeadless) Headless startup complete (2720 ms)  
+2026-11-30 17:25:59 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-11-30 17:25:59 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /tmp/sc  
+2026-11-30 17:25:59 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-11-30 17:25:59 INFO  (HeadlessAnalyzer) Opening existing project: /tmp/gp/PaintProj  
+2026-11-30 17:26:00 INFO  (HeadlessProject) Opening project: /tmp/gp/PaintProj  
+2026-11-30 17:26:01 DEBUG (SleighLanguage) Took 696ms (277ms inside lock) to initialize language /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.slaspec -> /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.sla  
+2026-11-30 17:26:02 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /mspaint.exe  
+2026-11-30 17:26:02 INFO  (HeadlessAnalyzer) REPORT: Execute script: Report.java   
+2026-11-30 17:26:02 INFO  (HeadlessAnalyzer) SCRIPT: /tmp/sc/Report.java  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java> TOTAL_FUNCTIONS=3691  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java> NAMED_FUNCTIONS=3691  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java> CPP_FUNCTIONS=92  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java> DATA_TYPES=2371  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java> SYMBOLS=36988  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java> --- sample class-like functions ---  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<void*___ptr64,void_(__cdecl*)(void*___ptr64),&void___cdecl_wil::details::ReleaseMutex(void*___ptr64),wistd::integral_constant<unsigned___int64,2>,void*___ptr64,void*___ptr64,0,std::nullptr_t>_>_>  @ 140004150  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~unique_any_t<wil::mutex_t<wil::details::unique_storage<wil::details::resource_policy<void*___ptr64,void_(__cdecl*)(void*___ptr64),&void___cdecl_wil::details::CloseHandle(void*___ptr64),wistd::integral_constant<unsigned___int64,0>,void*___ptr64,void*___ptr64,0,std::nullptr_t>_>,wil::err_returncode_policy>_>  @ 140004f04  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~basic_stringbuf<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>  @ 1400068f4  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   basic_stringbuf<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>  @ 140006d68  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   basic_streambuf<unsigned_short,std::char_traits<unsigned_short>_>  @ 1400073ec  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   use_facet<std::ctype<unsigned_short>_>  @ 140007cf4  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~basic_streambuf<unsigned_short,std::char_traits<unsigned_short>_>  @ 140008738  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~basic_istream<unsigned_short,std::char_traits<unsigned_short>_>  @ 1400087f8  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~basic_ostream<unsigned_short,std::char_traits<unsigned_short>_>  @ 140008888  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   basic_string<char,std::char_traits<char>,std::allocator<char>,_STL70>  @ 1400089ac  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~basic_string<char,std::char_traits<char>,std::allocator<char>,_STL70>  @ 140008e48  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~basic_ios<unsigned_short,std::char_traits<unsigned_short>_>  @ 140008fb4  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>,_STL70>  @ 140009560  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~vector<double,std::allocator<double>_>  @ 14000abf0  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   basic_string<char,std::char_traits<char>,std::allocator<char>,_STL70>  @ 1400135cc  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   use_facet<std::num_put<unsigned_short,std::ostreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>_>  @ 140013a18  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   use_facet<std::num_get<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>_>  @ 140013bb8  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   operator==<unsigned_short,std::char_traits<unsigned_short>_>  @ 140013d58  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   use_facet<std::numpunct<unsigned_short>_>  @ 140013e54  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   _Getloctxt<unsigned_short,std::istreambuf_iterator<unsigned_short,std::char_traits<unsigned_short>_>_>  @ 140013ff4  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   _Uninit_fill_n<PGS::PGSPointAttribute*___ptr64,unsigned___int64,PGS::PGSPointAttribute,std::allocator<PGS::PGSPointAttribute>_>  @ 14001432c  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   _Uninit_copy<GALLERYITEMINFO*___ptr64,GALLERYITEMINFO*___ptr64,std::allocator<GALLERYITEMINFO>_>  @ 140014364  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IAsyncInfo>_>  @ 14001ece0  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   StartOperationAndThen<enum_Windows::Security::EnterpriseData::ProtectionPolicyEvaluationResult,<lambda_5ce82d8def377ca53c28a5680b08f9c1>_>  @ 14001ed14  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~map<TOUCH_CURSOR,_mti,std::less<TOUCH_CURSOR>,std::allocator<std::pair<TOUCH_CURSOR_const_,_mti>_>_>  @ 140026360  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~_Tree<std::_Tmap_traits<TOUCH_CURSOR,_mti,std::less<TOUCH_CURSOR>,std::allocator<std::pair<TOUCH_CURSOR_const_,_mti>_>,0>_>  @ 14002fa18  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   _Uninit_fill_n<tagTOUCHINPUT*___ptr64,unsigned___int64,tagTOUCHINPUT,std::allocator<tagTOUCHINPUT>_>  @ 140030284  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   _Uninit_copy<tagTOUCHINPUT*___ptr64,tagTOUCHINPUT*___ptr64,std::allocator<tagTOUCHINPUT>_>  @ 1400302c8  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~list<CPaintToolManager::OPERATION_RECORD,std::allocator<CPaintToolManager::OPERATION_RECORD>_>  @ 140034c00  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<Gdiplus::ImageCodecInfo*___ptr64,void*___ptr64_(__cdecl*)(void*___ptr64),&void*___ptr64___cdecl_LocalFree(void*___ptr64),wistd::integral_constant<unsigned___int64,0>,Gdiplus::ImageCodecInfo*___ptr64,Gdiplus::ImageCodecInfo*___ptr64,0,std::nullptr_t>_>_>  @ 140040694  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<CFileType*___ptr64,void_(__cdecl*)(CFileType*___ptr64),&void___cdecl_CFileTypeArrayDeleter(struct_CFileType*___ptr64),wistd::integral_constant<unsigned___int64,0>,CFileType*___ptr64,CFileType*___ptr64,0,std::nullptr_t>_>_>  @ 1400406c4  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~auto_ptr<`CPBApp::LaunchPaint3DWithPartialURI'::__l3::AsyncParams>  @ 140045908  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~vector<CString,std::allocator<CString>_>  @ 140045b48  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~_Tree<std::_Tmap_traits<int,std::list<SKELETAL_STROKE_MEDIA_PARAM*___ptr64,std::allocator<SKELETAL_STROKE_MEDIA_PARAM*___ptr64>_>,std::less<int>,std::allocator<std::pair<int_const_,std::list<SKELETAL_STROKE_MEDIA_PARAM*___ptr64,std::allocator<SKELETAL_STROKE_MEDIA_PARAM*___ptr64>_>_>_>,0>_>  @ 140045bc0  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~_Tree<std::_Tmap_traits<int,CPaintTool*___ptr64,std::less<int>,std::allocator<std::pair<int_const_,CPaintTool*___ptr64>_>,0>_>  @ 140045f44  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~_Tree<std::_Tmap_traits<int,CExtendedAttribute,std::less<int>,std::allocator<std::pair<int_const_,CExtendedAttribute>_>,0>_>  @ 140045fe8  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   vector<unsigned_int,std::allocator<unsigned_int>_>  @ 14004608c  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   BlockForOperation<Windows::Storage::StorageFile_*>  @ 140047cfc  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   operator+<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>_>  @ 140047e84  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   ~pair<int_const_,std::list<SKELETAL_STROKE_MEDIA_PARAM*___ptr64,std::allocator<SKELETAL_STROKE_MEDIA_PARAM*___ptr64>_>_>  @ 140048088  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java> --- PDB type namespaces sample ---  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /ehdata.h/__ehstate_t  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /__int64  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /__int64 *  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /Demangler/__POSITION  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /Demangler/__POSITION *  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /Demangler/__POSITION * *  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /__uint64  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /__uint64 *  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /winnt.h/_ACL  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /winnt.h/_ACL_INFORMATION_CLASS  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /Demangler/_AFX_OCC_DIALOG_INFO  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /Demangler/_AFX_OCC_DIALOG_INFO *  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /Demangler/_AFX_THREAD_STATE  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /Demangler/_AFX_THREAD_STATE *  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /Demangler/ATL/_ATL_INTMAP_ENTRY  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /Demangler/ATL/_ATL_INTMAP_ENTRY *  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /wingdi.h/_BLENDFUNCTION  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /Demangler/_COMDLG_FILTERSPEC  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /Demangler/_COMDLG_FILTERSPEC *  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /excpt.h/_CONTEXT  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /excpt.h/_CONTEXT *  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /xlocinfo.h/_Ctypevec  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /xlocinfo.h/_Ctypevec *  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /xlocinfo.h/_Cvtvec  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /xlocinfo.h/_Cvtvec *  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /wingdi.h/_devicemodeW  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /excpt.h/_DISPATCHER_CONTEXT  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /excpt.h/_DISPATCHER_CONTEXT *  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /xmath.h/_Dval  
+2026-11-30 17:26:02 INFO  (GhidraScript) Report.java>   /xmath.h/_Dval *  
+2026-11-30 17:26:02 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /mspaint.exe  
+2026-11-30 17:26:22 INFO  (LoggingInitialization) Using log config file: jar:file:/home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-30 17:26:22 INFO  (LoggingInitialization) Using log file: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/application.log  
+2026-11-30 17:26:22 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-30 17:26:22 INFO  (Preferences) Loading user preferences: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-11-30 17:26:22 INFO  (ClassSearcher) Searching for classes...  
+2026-11-30 17:26:24 INFO  (ClassSearcher) Class search complete (1363 ms)  
+2026-11-30 17:26:24 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-30 17:26:24 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-30 17:26:24 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-30 17:26:24 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 150 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-11-30 17:26:24 INFO  (DefaultTrustManagerFactory) Loaded 150 trusted CA certificates from the OS trust store.  
+2026-11-30 17:26:24 INFO  (DefaultTrustManagerFactory) Loaded 117 trusted CA certificates from the Java default trust store.  
+2026-11-30 17:26:25 INFO  (AnalyzeHeadless) Headless startup complete (3303 ms)  
+2026-11-30 17:26:25 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-11-30 17:26:25 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /tmp/sc  
+2026-11-30 17:26:25 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-11-30 17:26:25 INFO  (HeadlessAnalyzer) Opening existing project: /tmp/gp/PaintProj  
+2026-11-30 17:26:25 INFO  (HeadlessProject) Opening project: /tmp/gp/PaintProj  
+2026-11-30 17:26:27 DEBUG (SleighLanguage) Took 734ms (222ms inside lock) to initialize language /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.slaspec -> /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.sla  
+2026-11-30 17:26:28 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /mspaint.exe  
+2026-11-30 17:26:28 INFO  (HeadlessAnalyzer) REPORT: Execute script: Probe.java   
+2026-11-30 17:26:30 INFO  (HeadlessAnalyzer) SCRIPT: /tmp/sc/Probe.java  
+2026-11-30 17:26:30 INFO  (GhidraScript) Probe.java> SOURCE_FILE_MANAGER=ghidra.program.database.sourcemap.SourceFileManagerDB@4a5c6b30  
+2026-11-30 17:26:30 INFO  (GhidraScript) Probe.java> DT /Demangler/__POSITION size=1 class=StructureDB  
+2026-11-30 17:26:30 INFO  (GhidraScript) Probe.java> DT /winnt.h/_ACL size=8 class=StructureDB  
+2026-11-30 17:26:30 INFO  (GhidraScript) Probe.java>     +0 BYTE AclRevision  
+2026-11-30 17:26:30 INFO  (GhidraScript) Probe.java>     +1 BYTE Sbz1  
+2026-11-30 17:26:30 INFO  (GhidraScript) Probe.java>     +2 WORD AclSize  
+2026-11-30 17:26:30 INFO  (GhidraScript) Probe.java>     +4 WORD AceCount  
+2026-11-30 17:26:30 INFO  (GhidraScript) Probe.java>     +6 WORD Sbz2  
+2026-11-30 17:26:30 INFO  (GhidraScript) Probe.java> DT /Demangler/_AFX_OCC_DIALOG_INFO size=1 class=StructureDB  
+2026-11-30 17:26:30 INFO  (GhidraScript) Probe.java> DT /Demangler/std/_List_nod<CPaintPrimitive*___ptr64,std::allocator<CPaintPrimitive*___ptr64>_>/_Node size=1 class=StructureDB  
+2026-11-30 17:26:30 INFO  (GhidraScript) Probe.java> DT /Demangler/std/_List_nod<CPaintToolManager::OPERATION_RECORD,std::allocator<CPaintToolManager::OPERATION_RECORD>_>/_Node size=1 class=StructureDB  
+2026-11-30 17:26:30 INFO  (GhidraScript) Probe.java> DT /Demangler/std/_List_nod<IPaintListener*___ptr64,std::allocator<IPaintListener*___ptr64>_>/_Node size=1 class=StructureDB  
+2026-11-30 17:26:30 INFO  (GhidraScript) Probe.java> SAMPLE_FUNC=CPBApp sig=undefined __thiscall CPBApp(CPBApp * this) ns=CPBApp  
+2026-11-30 17:26:31 INFO  (GhidraScript) Probe.java> DECOMP_OK=true  
+2026-11-30 17:26:31 INFO  (GhidraScript) Probe.java> ---- C ----  
+2026-11-30 17:26:31 INFO  (GhidraScript) Probe.java> 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* public: __cdecl CPBApp::CPBApp(void) __ptr64 */
+
+CPBApp * __thiscall CPBApp::CPBApp(CPBApp *this)
+
+{
+  CPBApp *this_00;
+  _Tree<std::_Tmap_traits<int,CExtendedAttribute,std::less<int>,std::allocator<std::pair<int_const_,CExtendedAttribute>_>,0>_>
+  *this_01;
+  undefined4 local_30 [2];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined4 local_18;
+  
+  this_00 = &theApp;
+  CWinApp::CWinApp((CWinApp *)&theApp,(ushort *)0x0);
+  _theApp = _vftable__for__CWinApp__;
+  _DAT_1400de908 = _vftable__for__IAppRibbonService__;
+  DAT_1400de910 = 0;
+  _DAT_1400de918 = 0;
+  DAT_1400de920 = 0;
+  _DAT_1400de950 = CEventPublisher::_vftable_;
+  _DAT_1400de960 =
+       std::list<IPaintListener*___ptr64,std::allocator<IPaintListener*___ptr64>_>::_Buynode
+                 ((list<IPaintListener*___ptr64,std::allocator<IPaintListener*___ptr64>_> *)this_00)
+  ;
+  _DAT_1400de968 = 0;
+  _DAT_1400de950 = CCanvas::_vftable_;
+  _DAT_1400de978 = 0;
+  _DAT_1400de980 = 0;
+  uRam00000001400de988 = 0;
+  _DAT_1400de990 = CUndoAdapter::_vftable_;
+  _DAT_1400de998 = CPaintToolManager::_vftable__for__IPaintListener__;
+  _DAT_14  
+2026-11-30 17:26:31 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /mspaint.exe  
+2026-11-30 17:27:09 INFO  (LoggingInitialization) Using log config file: jar:file:/home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-30 17:27:09 INFO  (LoggingInitialization) Using log file: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/application.log  
+2026-11-30 17:27:09 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-30 17:27:09 INFO  (Preferences) Loading user preferences: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-11-30 17:27:09 INFO  (ClassSearcher) Searching for classes...  
+2026-11-30 17:27:10 INFO  (ClassSearcher) Class search complete (1383 ms)  
+2026-11-30 17:27:10 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-30 17:27:10 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-30 17:27:10 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-30 17:27:11 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 150 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-11-30 17:27:11 INFO  (DefaultTrustManagerFactory) Loaded 150 trusted CA certificates from the OS trust store.  
+2026-11-30 17:27:11 INFO  (DefaultTrustManagerFactory) Loaded 117 trusted CA certificates from the Java default trust store.  
+2026-11-30 17:27:11 INFO  (AnalyzeHeadless) Headless startup complete (3353 ms)  
+2026-11-30 17:27:11 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-11-30 17:27:12 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/user/tools/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts  
+2026-11-30 17:27:12 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-11-30 17:27:12 INFO  (HeadlessAnalyzer) Opening existing project: /tmp/gp/PaintProj  
+2026-11-30 17:27:12 INFO  (HeadlessProject) Opening project: /tmp/gp/PaintProj  
+2026-11-30 17:27:13 DEBUG (SleighLanguage) Took 724ms (302ms inside lock) to initialize language /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.slaspec -> /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.sla  
+2026-11-30 17:27:15 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /mspaint.exe  
+2026-11-30 17:27:15 INFO  (HeadlessAnalyzer) REPORT: Execute script: Exporter.java '/home/user/recovered/mspaint'   
+2026-11-30 17:27:17 ERROR (HeadlessAnalyzer) Exporter.java:89: error: incompatible types: ghidra.program.model.listing.FunctionSignature cannot be converted to java.lang.String
+            String sig = sanitize(f.getSignature());
+                                                ^
+Exporter.java:113: error: incompatible types: ghidra.program.model.listing.FunctionSignature cannot be converted to java.lang.String
+                pw.println("// " + sanitize(f.getSignature()));
+                                                          ^
+Exporter.java:203: error: cannot find symbol
+                sb.append(s.isUnion() ? "union " : "struct ").append(clean(s.getName())).append(" {\n");
+                           ^
+  symbol:   method isUnion()
+  location: variable s of type ghidra.program.model.data.Structure
+Exporter.java:213: error: reference to Enum is ambiguous
+            if (dt instanceof Enum) {
+                              ^
+  both interface ghidra.program.model.data.Enum in ghidra.program.model.data and class java.lang.Enum in java.lang match
+Exporter.java:214: error: reference to Enum is ambiguous
+                Enum en = (Enum) dt;
+                ^
+  both interface ghidra.program.model.data.Enum in ghidra.program.model.data and class java.lang.Enum in java.lang match
+Exporter.java:214: error: reference to Enum is ambiguous
+                Enum en = (Enum) dt;
+                           ^
+  both interface ghidra.program.model.data.Enum in ghidra.program.model.data and class java.lang.Enum in java.lang match
+Exporter.java:256: error: reference to Enum is ambiguous
+        if (dt instanceof Enum) return "enum " + clean(n);
+                          ^
+  both interface ghidra.program.model.data.Enum in ghidra.program.model.data and class java.lang.Enum in java.lang match
+Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+skipping /home/user/tools/ghidra_scripts/Exporter.java
+  
+2026-11-30 17:27:17 ERROR (HeadlessAnalyzer) REPORT SCRIPT ERROR: Exporter.java : The class could not be found. It must be the public class of the .java file: Exporter not found by e501c6eb [1] ghidra.app.script.GhidraScriptLoadException: The class could not be found. It must be the public class of the .java file: Exporter not found by e501c6eb [1]
+	at ghidra.app.script.JavaScriptProvider.getScriptInstance(JavaScriptProvider.java:114)
+	at ghidra.app.util.headless.HeadlessAnalyzer.runScriptsList(HeadlessAnalyzer.java:929)
+	at ghidra.app.util.headless.HeadlessAnalyzer.analyzeProgram(HeadlessAnalyzer.java:1107)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processFileNoImport(HeadlessAnalyzer.java:1206)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processFolderNoImport(HeadlessAnalyzer.java:1376)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processNoImport(HeadlessAnalyzer.java:1405)
+	at ghidra.app.util.headless.HeadlessAnalyzer.processLocal(HeadlessAnalyzer.java:461)
+	at ghidra.app.util.headless.AnalyzeHeadless.launch(AnalyzeHeadless.java:211)
+	at ghidra.GhidraLauncher.launch(GhidraLauncher.java:78)
+	at ghidra.Ghidra.main(Ghidra.java:41)
+Caused by: java.lang.ClassNotFoundException: Exporter not found by e501c6eb [1]
+	at org.apache.felix.framework.BundleWiringImpl.findClassOrResourceByDelegation(BundleWiringImpl.java:1591)
+	at org.apache.felix.framework.BundleWiringImpl.access$300(BundleWiringImpl.java:79)
+	at org.apache.felix.framework.BundleWiringImpl$BundleClassLoader.loadClass(BundleWiringImpl.java:1976)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:490)
+	at org.apache.felix.framework.Felix.loadBundleClass(Felix.java:2116)
+	at org.apache.felix.framework.BundleImpl.loadClass(BundleImpl.java:986)
+	at ghidra.app.script.JavaScriptProvider.loadClass(JavaScriptProvider.java:166)
+	at ghidra.app.script.JavaScriptProvider.getScriptInstance(JavaScriptProvider.java:97)
+	... 9 more
+ 
+2026-11-30 17:27:17 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /mspaint.exe  
+2026-11-30 17:27:22 INFO  (LoggingInitialization) Using log config file: jar:file:/home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-30 17:27:22 INFO  (LoggingInitialization) Using log file: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/application.log  
+2026-11-30 17:27:22 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-30 17:27:22 INFO  (Preferences) Loading user preferences: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-11-30 17:27:22 INFO  (ClassSearcher) Searching for classes...  
+2026-11-30 17:27:23 INFO  (ClassSearcher) Class search complete (1260 ms)  
+2026-11-30 17:27:23 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-30 17:27:24 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-30 17:27:24 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-30 17:27:24 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 150 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-11-30 17:27:24 INFO  (DefaultTrustManagerFactory) Loaded 150 trusted CA certificates from the OS trust store.  
+2026-11-30 17:27:24 INFO  (DefaultTrustManagerFactory) Loaded 117 trusted CA certificates from the Java default trust store.  
+2026-11-30 17:27:24 INFO  (AnalyzeHeadless) Headless startup complete (3083 ms)  
+2026-11-30 17:27:24 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-11-30 17:27:25 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/user/tools/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts  
+2026-11-30 17:27:25 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-11-30 17:27:25 INFO  (HeadlessAnalyzer) Opening existing project: /tmp/gp/PaintProj  
+2026-11-30 17:27:25 INFO  (HeadlessProject) Opening project: /tmp/gp/PaintProj  
+2026-11-30 17:27:26 DEBUG (SleighLanguage) Took 702ms (231ms inside lock) to initialize language /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.slaspec -> /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.sla  
+2026-11-30 17:27:27 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /mspaint.exe  
+2026-11-30 17:27:27 INFO  (HeadlessAnalyzer) REPORT: Execute script: Exporter.java '/home/user/recovered/mspaint'   
+2026-11-30 17:27:29 INFO  (HeadlessAnalyzer) SCRIPT: /home/user/tools/ghidra_scripts/Exporter.java  
+2026-11-30 17:28:09 INFO  (GhidraScript) Exporter.java> FUNCTIONS=3691 DECOMPILED=3417 MODULES=1  
+2026-11-30 17:28:09 INFO  (GhidraScript) Exporter.java> TYPES=577 HEADERS=196  
+2026-11-30 17:28:09 INFO  (GhidraScript) Exporter.java> EXPORT_DONE /home/user/recovered/mspaint  
+2026-11-30 17:28:09 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /mspaint.exe  
+2026-11-30 17:31:23 INFO  (LoggingInitialization) Using log config file: jar:file:/home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-30 17:31:23 INFO  (LoggingInitialization) Using log file: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/application.log  
+2026-11-30 17:31:23 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-30 17:31:23 INFO  (Preferences) Loading user preferences: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-11-30 17:31:23 INFO  (ClassSearcher) Searching for classes...  
+2026-11-30 17:31:25 INFO  (ClassSearcher) Class search complete (1303 ms)  
+2026-11-30 17:31:25 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-30 17:31:25 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-30 17:31:25 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-30 17:31:25 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 150 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-11-30 17:31:25 INFO  (DefaultTrustManagerFactory) Loaded 150 trusted CA certificates from the OS trust store.  
+2026-11-30 17:31:25 INFO  (DefaultTrustManagerFactory) Loaded 117 trusted CA certificates from the Java default trust store.  
+2026-11-30 17:31:26 INFO  (AnalyzeHeadless) Headless startup complete (2965 ms)  
+2026-11-30 17:31:26 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-11-30 17:31:26 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts  
+2026-11-30 17:31:26 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-11-30 17:31:26 INFO  (HeadlessAnalyzer) Creating project: /tmp/gp/MfcProj  
+2026-11-30 17:31:26 INFO  (DefaultProject) Creating project: /tmp/gp/MfcProj  
+2026-11-30 17:31:26 INFO  (HeadlessAnalyzer) REPORT: Processing input files:   
+2026-11-30 17:31:26 INFO  (HeadlessAnalyzer)      project: /tmp/gp/MfcProj  
+2026-11-30 17:31:26 INFO  (HeadlessAnalyzer) IMPORTING: file:///home/user/.cache/work/pdbin2/mfc42u.dll  
+2026-11-30 17:31:28 DEBUG (SleighLanguage) Took 578ms (244ms inside lock) to initialize language /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.slaspec -> /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.sla  
+2026-11-30 17:31:28 INFO  (ProgramLoader) Using Loader: Portable Executable (PE)  
+2026-11-30 17:31:28 INFO  (ProgramLoader) Using Language/Compiler: x86:LE:64:default:windows  
+2026-11-30 17:31:28 INFO  (ProgramLoader) Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib64]  
+2026-11-30 17:31:28 INFO  (TLSDirectory) TLS callbacks at 1800fd448  
+2026-11-30 17:31:28 WARN  (ExportDataDirectory) Invalid or missing function at 180138490  
+2026-11-30 17:31:32 INFO  (ProgramLoader) Additional info:
+Loading file:///home/user/.cache/work/pdbin2/mfc42u.dll?MD5=090c36af2493b75924c4129d7f85d39a...
+------------------------------------------------
+
+Searching 8 paths for library ADVAPI32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-COM-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-COM-L2-1-1.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-DEBUG-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-ERRORHANDLING-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-FILE-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-FILE-L1-2-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-HANDLE-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-LIBRARYLOADER-L1-2-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-LIBRARYLOADER-L1-2-1.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-LOCALIZATION-L1-2-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-MEMORY-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-PROCESSENVIRONMENT-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-PROCESSTHREADS-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-PROFILE-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-REGISTRY-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-STRING-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-SYNCH-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-SYNCH-L1-2-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-SYNCH-L1-2-1.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-CORE-SYSINFO-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library API-MS-WIN-SECURITY-BASE-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library COMCTL32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library COMDLG32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library EXT-MS-WIN-ODBC-ODBC32-L1-1-0.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library GDI32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library KERNEL32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library MSVCRT.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library OLE32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library OLEAUT32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library OLEDLG.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library SHELL32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library URLMON.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library USER32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library WININET.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library WINSPOOL.DRV...
+Library not found.
+------------------------------------------------
+
+Searching 8 paths for library WS2_32.DLL...
+Library not found.
+------------------------------------------------
+
+Applying /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/symbols/win64/mfc42u.exports
+Linking the External Programs of 'mfc42u.dll' to imported libraries...
+  [MSVCRT.DLL] -> not found in project
+  [API-MS-WIN-CORE-DEBUG-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-ERRORHANDLING-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-FILE-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-FILE-L1-2-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-HANDLE-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-LIBRARYLOADER-L1-2-1.DLL] -> not found in project
+  [API-MS-WIN-CORE-LIBRARYLOADER-L1-2-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-LOCALIZATION-L1-2-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-REGISTRY-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-MEMORY-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-PROCESSENVIRONMENT-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-PROCESSTHREADS-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-PROFILE-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-STRING-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-SYNCH-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-SYNCH-L1-2-1.DLL] -> not found in project
+  [API-MS-WIN-CORE-SYNCH-L1-2-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-SYSINFO-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-SECURITY-BASE-L1-1-0.DLL] -> not found in project
+  [API-MS-WIN-CORE-COM-L1-1-0.DLL] -> not found in project
+  [KERNEL32.DLL] -> not found in project
+  [USER32.DLL] -> not found in project
+  [GDI32.DLL] -> not found in project
+  [OLEAUT32.DLL] -> not found in project
+  [OLE32.DLL] -> not found in project
+  [API-MS-WIN-CORE-COM-L2-1-1.DLL] -> not found in project
+  [SHELL32.DLL] -> not found in project
+  [COMDLG32.DLL] -> not found in project
+  [COMCTL32.DLL] -> not found in project
+  [ADVAPI32.DLL] -> not found in project
+  [WINSPOOL.DRV] -> not found in project
+  [OLEDLG.DLL] -> not found in project
+  [WININET.DLL] -> not found in project
+  [WS2_32.DLL] -> not found in project
+  [EXT-MS-WIN-ODBC-ODBC32-L1-1-0.DLL] -> not found in project
+  [URLMON.DLL] -> not found in project
+------------------------------------------------
+
+  
+2026-11-30 17:31:32 INFO  (HeadlessAnalyzer) IMPORTING: Loaded 0 additional files  
+2026-11-30 17:31:33 INFO  (HeadlessAnalyzer) ANALYZING all memory and code: file:///home/user/.cache/work/pdbin2/mfc42u.dll  
+2026-11-30 17:31:33 WARN  (NoReturnFunctionAnalyzer) Ignoring leading '_' chars on no-return name '___raise_securityfailure' specified in file: /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/PEFunctionsThatDoNotReturn  
+2026-11-30 17:31:33 WARN  (NoReturnFunctionAnalyzer) Ignoring leading '_' chars on no-return name '___report_rangecheckfailure' specified in file: /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/PEFunctionsThatDoNotReturn  
+2026-11-30 17:31:33 INFO  (DWARFAnalyzer) Unable to find DWARF information, skipping DWARF analysis  
+2026-11-30 17:31:33 DEBUG (SymbolServerService) SymbolServerService: querying Program's Import Location - /home/user/.cache/work/pdbin2 for mfc42u.pdb, d053eba1-a005-90d1-aa65-477c5760463e, 1, 0, ???  
+2026-11-30 17:31:33 DEBUG (SymbolServerService) SymbolServerService: got 1 results from Program's Import Location - /home/user/.cache/work/pdbin2  
+2026-11-30 17:31:33 DEBUG (SymbolServerService) SymbolServerService: found 1 matches  
+2026-11-30 17:31:33 DEBUG (SymbolServerService) SymbolServerService: getting symbol file: /home/user/.cache/work/pdbin2/mfc42u.pdb  
+2026-11-30 17:31:33 DEBUG (SymbolServerService) SymbolServerService: local file now: /home/user/.cache/work/pdbin2/mfc42u.pdb  
+2026-11-30 17:31:33 INFO  (PdbUniversalAnalyzer) PDB analyzer parsing file: /home/user/.cache/work/pdbin2/mfc42u.pdb  
+2026-11-30 17:31:33 INFO  (DefaultPdbApplicator) resolveCount: 0  
+2026-11-30 17:31:33 INFO  (DefaultPdbApplicator) conflictCount: 0  
+2026-11-30 17:31:35 INFO  (DefaultPdbApplicator) PDB Types and Main Symbols Processing Terminated Normally  
+2026-11-30 17:31:35 INFO  (PdbUniversalAnalyzer) PDB Universal: scheduling PDB Function Internals Analysis  
+2026-11-30 17:31:35 INFO  (PackedDatabaseCache) Packed database cache: /var/tmp/user-ghidra/packed-db-cache  
+2026-11-30 17:31:35 DEBUG (PackedDatabaseCache) Using cached packed database: /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/win32/windows_vs12_64.gdt  
+2026-11-30 17:31:49 INFO  (DecompilerSwitchAnalyzer) hit non-returning function, restarting decompiler switch analyzer later  
+2026-11-30 17:32:08 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: void * __ptr64  
+2026-11-30 17:32:08 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: void * __ptr64  
+2026-11-30 17:32:10 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: void * __ptr64  
+2026-11-30 17:32:10 INFO  (TypeDescriptorModel) Unprocessed TypeDescriptor: void * __ptr64  
+2026-11-30 17:32:17 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: windows_vs12_64  
+2026-11-30 17:32:17 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: windows_vs12_64  
+2026-11-30 17:32:21 ERROR (DemangledVariable) Not enough space to create DataType ushort *  
+2026-11-30 17:32:21 ERROR (DemangledVariable) Not enough space to create DataType ushort *  
+2026-11-30 17:32:21 ERROR (DemangledVariable) Not enough space to create DataType ushort *  
+2026-11-30 17:32:21 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: windows_vs12_64  
+2026-11-30 17:32:40 INFO  (DefaultPdbApplicator) PDB Function Internals Processing Terminated Normally  
+2026-11-30 17:32:40 INFO  (DefaultPdbApplicator) PDB Applicator Reporting  
+2026-11-30 17:32:40 INFO  (DefaultPdbApplicator) PDB Applicator Reporting Terminated Normally  
+2026-11-30 17:32:44 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    ASCII Strings                              0.566 secs
+    Apply Data Archives                        0.737 secs
+    Call Convention ID                         0.177 secs
+    Call-Fixup Installer                       0.230 secs
+    Create Address Tables                      0.503 secs
+    Create Address Tables - One Time           0.571 secs
+    Create Function                            0.112 secs
+    DWARF                                      0.003 secs
+    Data Reference                             0.707 secs
+    Decompiler Parameter ID                    3.903 secs
+    Decompiler Switch Analysis                 1.226 secs
+    Decompiler Switch Analysis - One Time      8.360 secs
+    Demangler Microsoft                        3.986 secs
+    Disassemble Entry Points                   6.687 secs
+    Disassemble Entry Points - One Time        0.020 secs
+    Embedded Media                             0.033 secs
+    External Entry References                  0.064 secs
+    Function ID                                2.633 secs
+    Function Start Search                      0.097 secs
+    Non-Returning Functions - Discovered       1.465 secs
+    Non-Returning Functions - Known            0.061 secs
+    PDB Universal                              1.858 secs
+    PDB Universal Function Internals           0.092 secs
+    PDB Universal Reporting                    0.001 secs
+    Reference                                  0.561 secs
+    Scalar Operand References                  1.881 secs
+    Shared Return Calls                        0.597 secs
+    Source Language Support                    0.008 secs
+    Stack                                      9.019 secs
+    Subroutine References                      0.291 secs
+    Subroutine References - One Time           0.068 secs
+    Variadic Function Signature Override       3.441 secs
+    Windows x86 PE Exception Handling          3.720 secs
+    Windows x86 PE RTTI Analyzer               3.802 secs
+    Windows x86 Thread Environment Block (TEB) Analyzer     0.026 secs
+    WindowsResourceReference                   4.791 secs
+    x86 Constant Reference Analyzer            9.161 secs
+-----------------------------------------------------
+     Total Time   71 secs
+-----------------------------------------------------
+  
+2026-11-30 17:32:44 INFO  (HeadlessAnalyzer) REPORT: Analysis succeeded for file: file:///home/user/.cache/work/pdbin2/mfc42u.dll  
+2026-11-30 17:32:44 INFO  (LocalFileSystem) /mfc42u.dll: file created (user)  
+2026-11-30 17:32:44 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for: /mfc42u.dll (MfcProj:/mfc42u.dll)  
+2026-11-30 17:32:44 INFO  (HeadlessAnalyzer) REPORT: Import succeeded  
+2026-11-30 17:32:47 INFO  (LoggingInitialization) Using log config file: jar:file:/home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-30 17:32:47 INFO  (LoggingInitialization) Using log file: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/application.log  
+2026-11-30 17:32:47 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-30 17:32:47 INFO  (Preferences) Loading user preferences: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-11-30 17:32:47 INFO  (ClassSearcher) Searching for classes...  
+2026-11-30 17:32:49 INFO  (ClassSearcher) Class search complete (1214 ms)  
+2026-11-30 17:32:49 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-30 17:32:49 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-30 17:32:49 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-30 17:32:49 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 150 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-11-30 17:32:49 INFO  (DefaultTrustManagerFactory) Loaded 150 trusted CA certificates from the OS trust store.  
+2026-11-30 17:32:49 INFO  (DefaultTrustManagerFactory) Loaded 117 trusted CA certificates from the Java default trust store.  
+2026-11-30 17:32:49 INFO  (AnalyzeHeadless) Headless startup complete (2828 ms)  
+2026-11-30 17:32:49 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-11-30 17:32:50 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /tmp/sc  
+2026-11-30 17:32:50 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-11-30 17:32:50 INFO  (HeadlessAnalyzer) Opening existing project: /tmp/gp/MfcProj  
+2026-11-30 17:32:50 INFO  (HeadlessProject) Opening project: /tmp/gp/MfcProj  
+2026-11-30 17:32:51 DEBUG (SleighLanguage) Took 650ms (259ms inside lock) to initialize language /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.slaspec -> /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.sla  
+2026-11-30 17:32:52 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /mfc42u.dll  
+2026-11-30 17:32:52 INFO  (HeadlessAnalyzer) REPORT: Execute script: Report.java   
+2026-11-30 17:32:53 INFO  (HeadlessAnalyzer) SCRIPT: /tmp/sc/Report.java  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java> TOTAL_FUNCTIONS=8007  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java> NAMED_FUNCTIONS=7987  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java> CPP_FUNCTIONS=1  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java> DATA_TYPES=2711  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java> SYMBOLS=59088  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java> --- sample class-like functions ---  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   ~CAtlSafeAllocBufferManager<ATL::_ATL_SAFE_ALLOCA_IMPL::_CCRTAllocator>  @ 18001a358  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java> --- PDB type namespaces sample ---  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /ehdata.h/__ehstate_t  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /__int64  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /__int64 *  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /__int64 * *  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /Demangler/__POSITION  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /Demangler/__POSITION *  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /Demangler/__POSITION * *  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /crtdefs.h/__time64_t  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /__uint64  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /__uint64 *  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /_AFX_BASE_MODULE_STATE  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /_AFX_BASE_MODULE_STATE *  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /_AFX_CHECKLIST_STATE  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /_AFX_COLOR_STATE  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /Demangler/_AFX_CONTROLPOS  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /_AFX_DB_STATE  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /_AFX_EDIT_STATE  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /_AFX_MAIL_STATE  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /Demangler/_AFX_OCC_DIALOG_INFO  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /Demangler/_AFX_OCC_DIALOG_INFO *  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /Demangler/_AFX_OLDPROPSHEETHEADER  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /Demangler/_AFX_OLDPROPSHEETHEADER *  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /_AFX_OLE_STATE  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /_AFX_OLE_STATE *  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /_AFX_PROPPAGEFONTINFO  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /_AFX_RICHEDIT_STATE  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /_AFX_RICHEDIT_STATE *  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /_AFX_SOCK_STATE  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /_AFX_SOCK_STATE *  
+2026-11-30 17:32:53 INFO  (GhidraScript) Report.java>   /_AFX_THREAD_STATE  
+2026-11-30 17:32:53 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /mfc42u.dll  
+2026-11-30 17:32:57 INFO  (LoggingInitialization) Using log config file: jar:file:/home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-30 17:32:57 INFO  (LoggingInitialization) Using log file: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/application.log  
+2026-11-30 17:32:57 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-30 17:32:57 INFO  (Preferences) Loading user preferences: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-11-30 17:32:57 INFO  (ClassSearcher) Searching for classes...  
+2026-11-30 17:32:59 INFO  (ClassSearcher) Class search complete (1192 ms)  
+2026-11-30 17:32:59 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-30 17:32:59 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-30 17:32:59 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-30 17:32:59 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 150 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-11-30 17:32:59 INFO  (DefaultTrustManagerFactory) Loaded 150 trusted CA certificates from the OS trust store.  
+2026-11-30 17:32:59 INFO  (DefaultTrustManagerFactory) Loaded 117 trusted CA certificates from the Java default trust store.  
+2026-11-30 17:32:59 INFO  (AnalyzeHeadless) Headless startup complete (2867 ms)  
+2026-11-30 17:32:59 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-11-30 17:33:00 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/user/tools/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts  
+2026-11-30 17:33:00 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-11-30 17:33:00 INFO  (HeadlessAnalyzer) Opening existing project: /tmp/gp/MfcProj  
+2026-11-30 17:33:00 INFO  (HeadlessProject) Opening project: /tmp/gp/MfcProj  
+2026-11-30 17:33:01 DEBUG (SleighLanguage) Took 551ms (178ms inside lock) to initialize language /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.slaspec -> /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.sla  
+2026-11-30 17:33:02 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /mfc42u.dll  
+2026-11-30 17:33:02 INFO  (HeadlessAnalyzer) REPORT: Execute script: Exporter.java '/home/user/recovered/mfc42u'   
+2026-11-30 17:33:02 INFO  (HeadlessAnalyzer) SCRIPT: /home/user/tools/ghidra_scripts/Exporter.java  
+2026-11-30 17:33:48 INFO  (GhidraScript) Exporter.java> FUNCTIONS=8007 DECOMPILED=7988 MODULES=1  
+2026-11-30 17:33:48 INFO  (GhidraScript) Exporter.java> TYPES=728 HEADERS=269  
+2026-11-30 17:33:48 INFO  (GhidraScript) Exporter.java> EXPORT_DONE /home/user/recovered/mfc42u  
+2026-11-30 17:33:48 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /mfc42u.dll  
+2026-11-30 17:47:03 INFO  (LoggingInitialization) Using log config file: jar:file:/home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-30 17:47:03 INFO  (LoggingInitialization) Using log file: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/application.log  
+2026-11-30 17:47:03 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-30 17:47:03 INFO  (Preferences) Loading user preferences: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-11-30 17:47:03 INFO  (ClassSearcher) Searching for classes...  
+2026-11-30 17:47:04 INFO  (ClassSearcher) Class search complete (1202 ms)  
+2026-11-30 17:47:04 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-30 17:47:04 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-30 17:47:04 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-30 17:47:04 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 150 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-11-30 17:47:04 INFO  (DefaultTrustManagerFactory) Loaded 150 trusted CA certificates from the OS trust store.  
+2026-11-30 17:47:05 INFO  (DefaultTrustManagerFactory) Loaded 117 trusted CA certificates from the Java default trust store.  
+2026-11-30 17:47:05 INFO  (AnalyzeHeadless) Headless startup complete (2844 ms)  
+2026-11-30 17:47:05 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-11-30 17:47:05 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/user/tools/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts  
+2026-11-30 17:47:05 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-11-30 17:47:05 INFO  (HeadlessAnalyzer) Opening existing project: /tmp/gp/PaintProj  
+2026-11-30 17:47:05 INFO  (HeadlessProject) Opening project: /tmp/gp/PaintProj  
+2026-11-30 17:47:07 DEBUG (SleighLanguage) Took 591ms (255ms inside lock) to initialize language /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.slaspec -> /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.sla  
+2026-11-30 17:47:08 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /mspaint.exe  
+2026-11-30 17:47:08 INFO  (HeadlessAnalyzer) REPORT: Execute script: TypeDump.java '/tmp/types_mspaint.tsv'   
+2026-11-30 17:47:09 INFO  (HeadlessAnalyzer) SCRIPT: /home/user/tools/ghidra_scripts/TypeDump.java  
+2026-11-30 17:47:10 INFO  (GhidraScript) TypeDump.java> TYPE_DUMP_DONE /tmp/types_mspaint.tsv  
+2026-11-30 17:47:10 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /mspaint.exe  
+2026-11-30 17:47:11 INFO  (LoggingInitialization) Using log config file: jar:file:/home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-30 17:47:11 INFO  (LoggingInitialization) Using log file: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/application.log  
+2026-11-30 17:47:11 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-30 17:47:11 INFO  (Preferences) Loading user preferences: /home/user/.config/ghidra/ghidra_12.2_PUBLIC/preferences  
+2026-11-30 17:47:11 INFO  (ClassSearcher) Searching for classes...  
+2026-11-30 17:47:12 INFO  (ClassSearcher) Class search complete (1209 ms)  
+2026-11-30 17:47:12 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-30 17:47:12 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-30 17:47:12 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-30 17:47:12 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 150 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-11-30 17:47:12 INFO  (DefaultTrustManagerFactory) Loaded 150 trusted CA certificates from the OS trust store.  
+2026-11-30 17:47:13 INFO  (DefaultTrustManagerFactory) Loaded 117 trusted CA certificates from the Java default trust store.  
+2026-11-30 17:47:13 INFO  (AnalyzeHeadless) Headless startup complete (2981 ms)  
+2026-11-30 17:47:13 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-11-30 17:47:13 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/user/tools/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Swift/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts  
+2026-11-30 17:47:13 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-11-30 17:47:13 INFO  (HeadlessAnalyzer) Opening existing project: /tmp/gp/MfcProj  
+2026-11-30 17:47:14 INFO  (HeadlessProject) Opening project: /tmp/gp/MfcProj  
+2026-11-30 17:47:15 DEBUG (SleighLanguage) Took 605ms (227ms inside lock) to initialize language /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.slaspec -> /home/user/.cache/tools/ghidra_12.2_PUBLIC/Ghidra/Processors/x86/data/languages/x86-64.sla  
+2026-11-30 17:47:16 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /mfc42u.dll  
+2026-11-30 17:47:16 INFO  (HeadlessAnalyzer) REPORT: Execute script: TypeDump.java '/tmp/types_mfc42u.tsv'   
+2026-11-30 17:47:16 INFO  (HeadlessAnalyzer) SCRIPT: /home/user/tools/ghidra_scripts/TypeDump.java  
+2026-11-30 17:47:16 INFO  (GhidraScript) TypeDump.java> TYPE_DUMP_DONE /tmp/types_mfc42u.tsv  
+2026-11-30 17:47:16 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /mfc42u.dll  

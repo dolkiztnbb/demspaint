@@ -1,0 +1,27 @@
+{
+ "win32": 374,
+ "mfc42u": 101,
+ "reverted": [
+  "CloseHandle",
+  "DebugBreak",
+  "GetCursorPos",
+  "RaiseException",
+  "ReleaseMutex",
+  "SetCursorPos",
+  "Write",
+  "abort",
+  "atan2",
+  "atan2f",
+  "cosf",
+  "free",
+  "malloc",
+  "memchr",
+  "memcmp",
+  "memcpy",
+  "memset",
+  "rand",
+  "sinf",
+  "sqrtf",
+  "tanf"
+ ]
+}

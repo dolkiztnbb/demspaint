@@ -1,0 +1,176 @@
+{
+ "CStatBar": {
+  "size": 1648,
+  "schema": 65535,
+  "rva": 644736,
+  "pfnCreateObject": 0
+ },
+ "CBitmapObj": {
+  "size": 2552,
+  "schema": 65535,
+  "rva": 644888,
+  "pfnCreateObject": 5368756160
+ },
+ "CColors": {
+  "size": 32,
+  "schema": 65535,
+  "rva": 645624,
+  "pfnCreateObject": 5368793312
+ },
+ "CImgTool": {
+  "size": 80,
+  "schema": 65535,
+  "rva": 651216,
+  "pfnCreateObject": 0
+ },
+ "CFreehandTool": {
+  "size": 80,
+  "schema": 65535,
+  "rva": 651176,
+  "pfnCreateObject": 0
+ },
+ "CEraserTool": {
+  "size": 112,
+  "schema": 65535,
+  "rva": 651136,
+  "pfnCreateObject": 0
+ },
+ "CAirBrushTool": {
+  "size": 120,
+  "schema": 65535,
+  "rva": 651096,
+  "pfnCreateObject": 0
+ },
+ "CPickColorTool": {
+  "size": 88,
+  "schema": 65535,
+  "rva": 651056,
+  "pfnCreateObject": 0
+ },
+ "CFloodTool": {
+  "size": 80,
+  "schema": 65535,
+  "rva": 651016,
+  "pfnCreateObject": 0
+ },
+ "CSelectTool": {
+  "size": 96,
+  "schema": 65535,
+  "rva": 650976,
+  "pfnCreateObject": 0
+ },
+ "CZoomTool": {
+  "size": 80,
+  "schema": 65535,
+  "rva": 650936,
+  "pfnCreateObject": 0
+ },
+ "CMiniFrmWnd": {
+  "size": 336,
+  "schema": 65535,
+  "rva": 653456,
+  "pfnCreateObject": 0
+ },
+ "CPaintPreviewView": {
+  "size": 424,
+  "schema": 65535,
+  "rva": 653888,
+  "pfnCreateObject": 5368916592
+ },
+ "CPaintToolProxy": {
+  "size": 80,
+  "schema": 65535,
+  "rva": 656168,
+  "pfnCreateObject": 0
+ },
+ "CPBDoc": {
+  "size": 504,
+  "schema": 65535,
+  "rva": 657392,
+  "pfnCreateObject": 5368933008
+ },
+ "C_PrintDialogEx": {
+  "size": 464,
+  "schema": 65535,
+  "rva": 665184,
+  "pfnCreateObject": 0
+ },
+ "CPBView": {
+  "size": 216,
+  "schema": 65535,
+  "rva": 665768,
+  "pfnCreateObject": 5369008864
+ },
+ "CPrintResObj": {
+  "size": 112,
+  "schema": 65535,
+  "rva": 665856,
+  "pfnCreateObject": 0
+ },
+ "CRulerFiller": {
+  "size": 128,
+  "schema": 65535,
+  "rva": 666016,
+  "pfnCreateObject": 0
+ },
+ "CPBSrvrItem": {
+  "size": 232,
+  "schema": 65535,
+  "rva": 667456,
+  "pfnCreateObject": 0
+ },
+ "CFreehandSelectTool": {
+  "size": 224,
+  "schema": 65535,
+  "rva": 667872,
+  "pfnCreateObject": 0
+ },
+ "CTextTool": {
+  "size": 104,
+  "schema": 65535,
+  "rva": 668288,
+  "pfnCreateObject": 0
+ },
+ "CAttrEdit": {
+  "size": 184,
+  "schema": 65535,
+  "rva": 670464,
+  "pfnCreateObject": 5369088416
+ },
+ "CTedit": {
+  "size": 504,
+  "schema": 65535,
+  "rva": 670504,
+  "pfnCreateObject": 5369088496
+ },
+ "CThumbNailView": {
+  "size": 144,
+  "schema": 65535,
+  "rva": 672720,
+  "pfnCreateObject": 0
+ },
+ "CFloatThumbNailView": {
+  "size": 360,
+  "schema": 65535,
+  "rva": 672680,
+  "pfnCreateObject": 0
+ },
+ "CFullScreenThumbNailView": {
+  "size": 360,
+  "schema": 65535,
+  "rva": 672640,
+  "pfnCreateObject": 0
+ },
+ "CUndoBmObj": {
+  "size": 2664,
+  "schema": 65535,
+  "rva": 672888,
+  "pfnCreateObject": 0
+ },
+ "CAppletStatusBar": {
+  "size": 280,
+  "schema": 65535,
+  "rva": 673504,
+  "pfnCreateObject": 0
+ }
+}

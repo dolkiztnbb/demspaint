@@ -1,0 +1,1938 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{7A1C3B2E-9F4D-4A11-9C3E-2B5D6E7F8A90}</ProjectGuid>
+    <Keyword>MFCProj</Keyword>
+    <RootNamespace>MspaintReconstructed</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseOfMfc>Dynamic</UseOfMfc>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="PaintApp.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="framework.h" />
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="TargetVer.h" />
+    <ClInclude Include="PaintApp.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\src\AppletStatusBar.lib.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\AppletZoomControl.lib.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\Restart_Recovery.lib.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\_no_compiland.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\apribbon.lib.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\attributestore.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\bar.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\basepaint.lib.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\bmobject.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\bmpstrm.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\codecmetadatautil.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\colorgallerysite.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\colorsrc.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\edpapphelper.lib.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\global.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\imaging.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\imgbrush.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\imgcpyps.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\imgsuprt.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\imgtools.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\imgwnd.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\inputprocessor.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\loadimag.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\mfcs42u.lib.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\minifwnd.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\msvcrt.lib.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\narratorbridge.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\ntstc_msvcrt.lib.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\paintTools.lib.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\paintpreviewview.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\paintrts.lib.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\painttoolmanager.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\painttoolproxy.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\paintutil.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\pbrusdoc.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\pbrusfrm.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\pbrush.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\pbrusvw.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\pgs.lib.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\printres.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\rotate.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\ruler.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\saveimag.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\shapestore.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\skew.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\srvritem.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\ssmediastore.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\stdafx.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\t_fhsel.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\t_text.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\tedit.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\thumnail.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\tracker.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\undo.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\src\uninstall.cpp.c">
+      <Filter>RecoveredPseudocode</Filter>
+    </None>
+    <None Include="..\include\AFX_EXCEPTION_LINK.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\Acl.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\Bitmap.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\Brush.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CAbstractSelectionTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CAirBrushTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CAppletPopoutButton.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CAppletStatusBar.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CAppletZoomControl.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CApplication.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CAttrEdit.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CAttribute.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CAttributeStore.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CAttributeValue_double_5_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CAttributeValue_int_2_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CAttributeValue_unsigned_int_3_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CAttributeValue_unsigned_long_7_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CAutoShapeTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CAutoShapeToolCreatingState.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CBezierTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CBezierToolCreatingState.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CBitmap.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CBitmapObj.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CBmObjSequence.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CBmpStream.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CBrush.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CBrushTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CButton.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CByteArray.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CCaligraphicBrushTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CCanvas.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CCmdTarget.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CCoInitialize.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CColorDialog.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CColorGallerySite.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CColors.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CComBSTR.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CComObjectRootBase.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CComObject_CFontSite_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CComObject_CRTSPacketHandler_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CComPtrArray_IWiaItem_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CComQIPtr_IXMLDOMDocument2__struct___s_GUID_const__GUID_2933bf95_7b36_11d2_b20e_00c04f983e.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CComVariant.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CCommonDialog.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CControlBar.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CCursorStore.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CDataCallback.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CDefaultFontHelper.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CDialog.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CDocument.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CDragger.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CDrawAutoShapeOperation.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CDrawBezierOperation.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CDrawLineOperation.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CDrawPolygonOperation.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CDrawRectAutoShapeOperation.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CDrawShapeOperation.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CDrawStrokeOperation.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CDummyCmdUI.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CEmptyStateChangeArg.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CEraserTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CEventCallback.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CEventPublisher.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CException.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CFileException.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CFloatThumbNailView.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CFloodTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CFont.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CFontSite.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CFontTableReader.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CFrameWnd.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CFreehandSelectTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CFreehandTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CFullScreenThumbNailView.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CGdiObject.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CGdiplusInit.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CGenericCommandSite.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CGenericGallerySite.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CGetBandedDataThreadData.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CImageAttr.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CImagingMgr.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CImgBrush.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CImgTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CImgWnd.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CLayer.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CLineTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CLineToolCreatingState.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CLineToolModifyingState.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CMSFTRichEditCtrl.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CMarshalInterfaceOnce_IWiaDataTransfer_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CMarshalStream.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CMarshaledInterface.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CMenu.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CMiniFrmWnd.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CMouseStylusHandler.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CNarratorBridge.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CObject.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\COleDocument.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\COleLinkingDoc.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\COleServerDoc.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\COleServerItem.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\COleTemplateServer.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\COpenFileName.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\COperation.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\COperationStockImpl.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPBApp.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPBDoc.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPBFrame.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPBSrvrItem.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPBView.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPageSetupData.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPaintPolygonTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPaintPolygonToolCreatingState.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPaintPreviewView.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPaintPrimitive.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPaintShape.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPaintTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPaintToolGallerySite.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPaintToolManager.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPaintToolProxy.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPalette.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPen.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPencilTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPencilToolCreatingState.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPickColorTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPreviewView.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPrimitiveArc.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPrimitiveBezier.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPrimitiveEllipse.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPrimitiveLine.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPrimitiveRoundedRect.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPrintDialog.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CPrintResObj.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CProgressCtrl.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CProgressDialog.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CRTSPacketFilter.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CRTSPacketHandler.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CRTSStylusHandler.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CRectTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CRectToolCreatingState.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CRefAttributeValue_unsigned_int_3_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CRefAttributeValue_unsigned_long_7_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CRegKey.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CRgn.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CRibbonBar.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CRulerBar.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CRulerFiller.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CSSMediaStore.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CScrollView.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CSelectTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CShapeModesGallery.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CShapeStore.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CShapeTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CShapeToolCreatingState.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CShapeToolInitState.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CShapeToolModifyingState.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CSimplePropertySet.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CSkeletalStrokeTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CSliderCtrl.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CStatBar.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CStatic.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CStatusBar.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CStgMedium.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CStretchSkewDlg.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CStrokeTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CStrokeToolCreatingState.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CStrokeToolInitState.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CStrokeToolModifyingState.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CStylusHandler.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CTedit.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CTempBitmap.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CTextTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CThumbNailView.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CToolSizeGallerySite.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CToolStateStockImpl.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CToolStore.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CTracker.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CUndoAdapter.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CUndoBmObj.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CView.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CWIAMgr.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CWaitCursor.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CWinApp.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CWinThread.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CWindowDecorator.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CWnd.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CZoomTool.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\C_PrintDialogEx.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\CodecUtil.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\ComPtr_IShellItem_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\DelegateInvokeHelper_Windows__Foundation__IAsyncOperationCompletedHandler_Windows__Storage.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\DelegateInvokeHelper_Windows__Foundation__IAsyncOperationCompletedHandler_enum_Windows__Se.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\DelegateInvokeHelper_Windows__Foundation__IEventHandler_IInspectable_____lambda_d52fcddf69.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\DelegateInvokeHelper_Windows__Foundation__IEventHandler_Windows__Security__EnterpriseData_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\DelegateTraits__1_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\Details.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\FTMEventDelegate.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\FtmBase.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\Global.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\Graphics.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\HString.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\HStringReference.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\Image.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\ImplementsHelper_Microsoft__WRL__RuntimeClassFlags_2__1_Microsoft__WRL__Details__Implement.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\InputProcessor.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\MFC42U_DLL.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\Matrix.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\NarratorBridge.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\PANELPROPERTIES.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\PGS.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\PGSBitmap.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\PGSBrush.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\PGSColor.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\PGSFactory.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\PGSGraphics.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\PGSHelper.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\PGSMatrix.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\PGSPath.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\PGSSkeletalStrokeBitmap.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\PGSSkeletalStrokeHelper.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\PGSSolidBrush.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\PGSTextureBrush.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\PGSTextureSkeletalStrokeBrush.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\PaintRecoveryCallback.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\Pen.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\PersistedFileAttributes.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\ProcessLocalStorageData_wil__details_abi__ProcessLocalData_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\ProgressDialogHelper.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\RecoveryCallback.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\RecoveryData.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\RecoveryHandler.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\Region.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\RestartHandler.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\ResultException.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\RuntimeClassImpl_Microsoft__WRL__RuntimeClassFlags_2__1_0_0_IUnknown_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\RuntimeClassImpl_Microsoft__WRL__RuntimeClassFlags_2__1_0_0_Windows__Foundation__IAsyncOpe.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\RuntimeClassImpl_Microsoft__WRL__RuntimeClassFlags_2__1_0_0_Windows__Foundation__IAsyncOpe_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\RuntimeClassImpl_Microsoft__WRL__RuntimeClassFlags_2__1_0_0_Windows__Foundation__IAsyncOpe__.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\RuntimeClassImpl_Microsoft__WRL__RuntimeClassFlags_2__1_0_0_Windows__Foundation__IAsyncOpe___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\RuntimeClassImpl_Microsoft__WRL__RuntimeClassFlags_2__1_0_0_Windows__Foundation__IAsyncOpe____.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\RuntimeClassImpl_Microsoft__WRL__RuntimeClassFlags_2__1_0_0_Windows__Foundation__IEventHan.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\RuntimeClassImpl_Microsoft__WRL__RuntimeClassFlags_2__1_0_0_Windows__Foundation__IEventHan_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\RuntimeClass_Microsoft__WRL__RuntimeClassFlags_2__Windows__Foundation__IAsyncOperationComp.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\RuntimeClass_Microsoft__WRL__RuntimeClassFlags_2__Windows__Foundation__IAsyncOperationComp_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\SemaphoreValue.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\StoredFailureInfo.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\StylusPluginImpl_IStylusAsyncPlugin_CRTSPacketHandler_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\ThreadFailureCallbackHolder.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\ThreadLocalData.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\VirtualCursor.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\WRL.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\Waiter_Windows__Storage__StorageFile___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\XGenericCommandSiteCommandHandler.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\XGenericGallerySiteCommandHandler.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\XPBPersistStg.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\XPrintDialogCallback.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\XRibbonApplication.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\XSimplePropSet.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Fac_node.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Init_locks.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Locimp.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Locinfo.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Lockit.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Mutex.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Sentry_base.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_String_base.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Tree_std___Tmap_traits_CCursorKey_int_std__less_CCursorKey__std__allocator_std__pair_CCur.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Tree_std___Tmap_traits_PGS__PGSGraphics____ptr64_PGS__PGSBitmap____ptr64_std__less_PGS__P.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Tree_std___Tmap_traits_TOUCH_CURSOR__mti_std__less_TOUCH_CURSOR__std__allocator_std__pair.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Tree_std___Tmap_traits__tagpropertykey_tagPROPVARIANT_std__less__tagpropertykey__std__all.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Tree_std___Tmap_traits_int_CExtendedAttribute_std__less_int__std__allocator_std__pair_int.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Tree_std___Tmap_traits_int_CPaintShape____ptr64_std__less_int__std__allocator_std__pair_i.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Tree_std___Tmap_traits_int_CPaintTool____ptr64_std__less_int__std__allocator_std__pair_in.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Tree_std___Tmap_traits_int_STYLUSRECORD_std__less_int__std__allocator_std__pair_int_const.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Tree_std___Tmap_traits_int_std__basic_string_unsigned_short_std__char_traits_unsigned_sho.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Tree_std___Tmap_traits_int_std__list_SKELETAL_STROKE_MEDIA_PARAM____ptr64_std__allocator_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Tree_std___Tmap_traits_std__basic_string_unsigned_short_std__char_traits_unsigned_short__.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Tree_std___Tmap_traits_std__basic_string_unsigned_short_std__char_traits_unsigned_short___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Tree_std___Tmap_traits_unsigned___int64_InputProcessor____ptr64_std__less_unsigned___int6.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Tree_std___Tmap_traits_unsigned_int_GALLERYINFO____ptr64_std__less_unsigned_int__std__all.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_Tree_std___Tmap_traits_unsigned_int_unsigned_short_std__less_unsigned_int__std__allocator.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\__l1.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\__l2.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_anonymous_namespace_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_dynamic_atexit_destructor_for__RecoveryData.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_dynamic_initializer_for__RecoveryData.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_lambda_840280a4200089b667180fde9380d5d4_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_lambda_9d826c0399e0120021ead06a06490cd2_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_lambda_e143007ef52775d1565534cfc53d9445_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_lambda_e25e1c567e504803b16d89f062b9d0ce_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\_tlgWriteTemplate_long___cdecl__tlgProvider_t_const____ptr64_void_const____ptr64__GUID_con.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\allocator_std___Tree_nod_std___Tmap_traits_int_STYLUSRECORD_std__less_int__std__allocator_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\auto_ptr__CPBApp__LaunchPaint3DWithPartialURI_____l3__AsyncParams_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\bad_alloc.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\basic_ios_unsigned_short_std__char_traits_unsigned_short___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\basic_iostream_unsigned_short_std__char_traits_unsigned_short___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\basic_istream_unsigned_short_std__char_traits_unsigned_short___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\basic_istringstream_unsigned_short_std__char_traits_unsigned_short__std__allocator_unsigne.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\basic_ostream_unsigned_short_std__char_traits_unsigned_short___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\basic_ostringstream_unsigned_short_std__char_traits_unsigned_short__std__allocator_unsigne.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\basic_streambuf_unsigned_short_std__char_traits_unsigned_short___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\basic_string_char_std__char_traits_char__std__allocator_char___STL70_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\basic_string_unsigned_short_std__char_traits_unsigned_short__std__allocator_unsigned_short.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\basic_stringbuf_unsigned_short_std__char_traits_unsigned_short__std__allocator_unsigned_sh.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\basic_stringstream_unsigned_short_std__char_traits_unsigned_short__std__allocator_unsigned.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\ctype_unsigned_short_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\deque_unsigned_int_std__allocator_unsigned_int___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\details_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\details_abi.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\exception.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\facet.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\failure.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\in1diag3.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\ios_base.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\istreambuf_iterator_unsigned_short_std__char_traits_unsigned_short___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\iterator.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\length_error.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\less_std__basic_string_unsigned_short_std__char_traits_unsigned_short__std__allocator_unsi.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\list_BITMAP_RESOURCE_RECORD_std__allocator_BITMAP_RESOURCE_RECORD___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\list_CPaintPrimitive____ptr64_std__allocator_CPaintPrimitive____ptr64___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\list_CPaintToolManager__OPERATION_RECORD_std__allocator_CPaintToolManager__OPERATION_RECOR.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\list_CStrokeTool__OPERATION_RECORD_std__allocator_CStrokeTool__OPERATION_RECORD___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\list_IPaintListener____ptr64_std__allocator_IPaintListener____ptr64___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\list_SKELETAL_STROKE_MEDIA_PARAM____ptr64_std__allocator_SKELETAL_STROKE_MEDIA_PARAM____pt.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\list_unsigned_long_std__allocator_unsigned_long___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\locale.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\logic_error.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\map_CCursorKey_int_std__less_CCursorKey__std__allocator_std__pair_CCursorKey_const__int___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\map_TOUCH_CURSOR__mti_std__less_TOUCH_CURSOR__std__allocator_std__pair_TOUCH_CURSOR_const_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\map_int_CExtendedAttribute_std__less_int__std__allocator_std__pair_int_const__CExtendedAtt.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\map_int_CPaintShape____ptr64_std__less_int__std__allocator_std__pair_int_const__CPaintShap.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\map_int_std__basic_string_unsigned_short_std__char_traits_unsigned_short__std__allocator_u.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\map_std__basic_string_unsigned_short_std__char_traits_unsigned_short__std__allocator_unsig.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\map_std__basic_string_unsigned_short_std__char_traits_unsigned_short__std__allocator_unsig_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\map_unsigned_int_unsigned_short_std__less_unsigned_int__std__allocator_std__pair_unsigned_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\num_get_unsigned_short_std__istreambuf_iterator_unsigned_short_std__char_traits_unsigned_s.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\num_put_unsigned_short_std__ostreambuf_iterator_unsigned_short_std__char_traits_unsigned_s.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\numpunct_unsigned_short_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\out_of_range.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\pair_int_const__std__basic_string_unsigned_short_std__char_traits_unsigned_short__std__all.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\pair_int_const__std__list_SKELETAL_STROKE_MEDIA_PARAM____ptr64_std__allocator_SKELETAL_STR.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\pair_std__basic_string_unsigned_short_std__char_traits_unsigned_short__std__allocator_unsi.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\runtime_error.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\sentry.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\shared_buffer.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\std.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\type_info.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\unique_any_t_wil__details__unique_storage_wil__details__resource_policy_CFileType____ptr64.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\unique_any_t_wil__details__unique_storage_wil__details__resource_policy_Gdiplus__ImageCode.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\unique_any_t_wil__details__unique_storage_wil__details__resource_policy_unsigned_int_long_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\unique_any_t_wil__details__unique_storage_wil__details__resource_policy_unsigned_short____.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\unique_any_t_wil__details__unique_storage_wil__details__resource_policy_void____ptr64_void.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\unique_any_t_wil__mutex_t_wil__details__unique_storage_wil__details__resource_policy_void_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\unique_call_long____cdecl___void___long___cdecl_DismShutdown_void__1_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\unique_call_void____cdecl___void___void___cdecl_CoUninitialize_void__1_.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\vector_CString_std__allocator_CString___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\vector_CWnd____ptr64_std__allocator_CWnd____ptr64___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\vector_GALLERYITEMINFO_std__allocator_GALLERYITEMINFO___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\vector_Gdiplus__PointF_std__allocator_Gdiplus__PointF___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\vector_PANELPROPERTIES_std__allocator_PANELPROPERTIES___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\vector_PGS__PGSPoint2_std__allocator_PGS__PGSPoint2___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\vector_PGS__PGSPointAttribute_std__allocator_PGS__PGSPointAttribute___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\vector_PGS__PGSPoint_std__allocator_PGS__PGSPoint___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\vector_PGS__POLYGON2D_std__allocator_PGS__POLYGON2D___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\vector__COMDLG_FILTERSPEC_std__allocator__COMDLG_FILTERSPEC___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\vector_double_std__allocator_double___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\vector_int_std__allocator_int___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\vector_std__basic_string_unsigned_short_std__char_traits_unsigned_short__std__allocator_un.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\vector_tagTOUCHINPUT_std__allocator_tagTOUCHINPUT___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\vector_unsigned_int_std__allocator_unsigned_int___.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\include\wil.h">
+      <Filter>RecoveredDeclarations</Filter>
+    </None>
+    <None Include="..\types\ATL.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CAirBrushTool.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CAppletPopoutButton.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CApplication.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CAttrEdit.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CAttributeValue_unsigned_long_7_.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CAutoShapeTool.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CAutoShapeToolCreatingState.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CBezierTool.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CBezierToolCreatingState.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CBitmap.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CBitmapObj.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CBrushTool.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CCaligraphicBrushTool.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CColors.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CDataCallback.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CDragger.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CDrawAutoShapeOperation.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CDrawBezierOperation.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CDrawLineOperation.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CDrawPolygonOperation.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CDrawRectAutoShapeOperation.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CDrawShapeOperation.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CDummyCmdUI.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CEmptyStateChangeArg.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CEraserTool.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CEventCallback.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CEventPublisher.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CException.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CFG.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CFileException.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CFloatThumbNailView.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CFloodTool.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CFont.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CFontSite.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CFreehandSelectTool.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CFullScreenThumbNailView.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CGdiObject.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CGenericCommandSite.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CGenericGallerySite.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CImageAttr.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CImagingMgr.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CImgBrush.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CImgTool.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CImgWnd.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CLIENT_ID.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CLineTool.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CLineToolCreatingState.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CLineToolModifyingState.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CMSFTRichEditCtrl.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CMarshaledInterface.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CMiniFrmWnd.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CMouseStylusHandler.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CPBApp.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CPBDoc.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CPBFrame.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CPBSrvrItem.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CPaintPolygonTool.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CPaintPolygonToolCreatingState.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CPaintPreviewView.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CPaintToolGallerySite.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CPaintToolManager.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CPen.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CPencilToolCreatingState.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CPickColorTool.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CPrintResObj.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CProgressCtrl.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CRTSPacketHandler.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CRTSStylusHandler.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CRectTool.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CRectToolCreatingState.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CRefAttributeValue_unsigned_int_3_.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CRgn.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CRulerBar.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CRulerFiller.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CSelectTool.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CShapeModesGallery.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CShapeTool.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CShapeToolCreatingState.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CShapeToolInitState.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CShapeToolModifyingState.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CSimplePropertySet.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CSkeletalStrokeTool.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CSliderCtrl.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CStatBar.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CStatic.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CStrokeToolModifyingState.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CTempBitmap.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CThumbNailView.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CToolSizeGallerySite.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CToolStateStockImpl.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CUndoAdapter.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CUndoBmObj.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CWIAMgr.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\CZoomTool.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\C_PrintDialogEx.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\DOS.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\FuncInfo.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\GUID.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\Gdiplus.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\HandlerType.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\IMAGE_RESOURCE_DIRECTORY_ENTRY_DirectoryStruct.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\IMAGE_RESOURCE_DIRECTORY_ENTRY_DirectoryUnion.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\IMAGE_RICH_HEADER.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\IPToStateMapEntry.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\ImageBaseOffset32.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\ImageBaseOffset64.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\MUIResource.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\Microsoft.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\PDB.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\PE.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\PEx64_UnwindInfo.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\PGS.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\RTTIBaseClassDescriptor.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\RTTIBaseClassDescriptor__32_____image-base-relative__.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\RTTIBaseClassDescriptor__32_____image-base-relative____32_____image-base-relative__.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\RTTIClassHierarchyDescriptor.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\RTTICompleteObjectLocator.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\StylusPluginImpl_IStylusAsyncPlugin_CRTSPacketHandler_.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\TerminatedCString.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\TerminatedUnicode.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\TryBlockMapEntry.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\UnwindMapEntry.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\WinDef.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\__int64.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\__uint64.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\_s_FuncInfo.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\_s_HandlerType.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\_s_IPToStateMapEntry.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\_s_TryBlockMapEntry.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\_s_UnwindMapEntry.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\_s__RTTIBaseClassDescriptor.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\_s__RTTIClassHierarchyDescriptor.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\_s__RTTICompleteObjectLocator.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\accctrl.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\basetsd.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\bool.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\byte.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\char.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\commctrl.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\commdlg.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\crtdefs.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\double.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\dword.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\ehdata.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\evntprov.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\excpt.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\float.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\guiddef.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\int.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\int64_t.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\long.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\longdouble.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\longlong.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\math.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\objidl.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\propidl.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\qword.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\rpc.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\rpcdce.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\shellapi.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\shobjidl.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\short.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\shtypes.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\std.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\stdlib.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\string.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\type_info.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\uchar.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\uint.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\uint64_t.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\ulong.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\ulonglong.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\undefined1.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\undefined2.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\undefined4.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\undefined8.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\unicode.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\unknwn.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\ushort.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\vadefs.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\void.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\wchar16.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\wchar_t.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\wil.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\winbase.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\wingdi.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\winnls.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\winnt.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\winreg.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\winsmcrd.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\winuser.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\word.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\wtypes.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\xlocinfo.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\types\xmath.h">
+      <Filter>RecoveredTypes</Filter>
+    </None>
+    <None Include="..\functions.csv">
+      <Filter>RecoveredData</Filter>
+    </None>
+    <None Include="..\modules.csv">
+      <Filter>RecoveredData</Filter>
+    </None>
+    <None Include="..\symbols.csv">
+      <Filter>RecoveredData</Filter>
+    </None>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

@@ -1,0 +1,586 @@
+[
+ {
+  "name": "CUndoBmObj",
+  "size": 2664,
+  "own_bytes": 112,
+  "chain": [
+   "CUndoBmObj",
+   "CBitmapObj",
+   "CObject"
+  ],
+  "sizes": [
+   2664,
+   2552,
+   8
+  ],
+  "own_fields_at": 2552
+ },
+ {
+  "name": "CBitmapObj",
+  "size": 2552,
+  "own_bytes": 2544,
+  "chain": [
+   "CBitmapObj",
+   "CObject"
+  ],
+  "sizes": [
+   2552,
+   8
+  ],
+  "own_fields_at": 8
+ },
+ {
+  "name": "CPBFrame",
+  "size": 2400,
+  "own_bytes": 2064,
+  "chain": [
+   "CPBFrame",
+   "CFrameWnd",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ],
+  "sizes": [
+   2400,
+   336,
+   128,
+   64,
+   8
+  ],
+  "own_fields_at": 336
+ },
+ {
+  "name": "CStatBar",
+  "size": 1648,
+  "own_bytes": 1368,
+  "chain": [
+   "CStatBar",
+   "CAppletStatusBar",
+   "CStatusBar",
+   "CControlBar",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ],
+  "sizes": [
+   1648,
+   280,
+   216,
+   208,
+   128,
+   64,
+   8
+  ],
+  "own_fields_at": 280
+ },
+ {
+  "name": "CPBDoc",
+  "size": 504,
+  "own_bytes": 72,
+  "chain": [
+   "CPBDoc",
+   "COleServerDoc",
+   "COleLinkingDoc",
+   "COleDocument",
+   "CDocument",
+   "CCmdTarget",
+   "CObject"
+  ],
+  "sizes": [
+   504,
+   432,
+   328,
+   256,
+   160,
+   64,
+   8
+  ],
+  "own_fields_at": 432
+ },
+ {
+  "name": "CTedit",
+  "size": 504,
+  "own_bytes": 376,
+  "chain": [
+   "CTedit",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ],
+  "sizes": [
+   504,
+   128,
+   64,
+   8
+  ],
+  "own_fields_at": 128
+ },
+ {
+  "name": "C_PrintDialogEx",
+  "size": 464,
+  "own_bytes": 144,
+  "chain": [
+   "C_PrintDialogEx",
+   "CPrintDialog",
+   "CDialog",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ],
+  "sizes": [
+   464,
+   320,
+   192,
+   128,
+   64,
+   8
+  ],
+  "own_fields_at": 320
+ },
+ {
+  "name": "CPaintPreviewView",
+  "size": 424,
+  "own_bytes": 16,
+  "chain": [
+   "CPaintPreviewView",
+   "CPreviewView",
+   "CScrollView",
+   "CView",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ],
+  "sizes": [
+   424,
+   408,
+   184,
+   136,
+   128,
+   64,
+   8
+  ],
+  "own_fields_at": 408
+ },
+ {
+  "name": "CImgWnd",
+  "size": 416,
+  "own_bytes": 288,
+  "chain": [
+   "CImgWnd",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ],
+  "sizes": [
+   416,
+   128,
+   64,
+   8
+  ],
+  "own_fields_at": 128
+ },
+ {
+  "name": "CFullScreenThumbNailView",
+  "size": 360,
+  "own_bytes": 24,
+  "chain": [
+   "CFullScreenThumbNailView",
+   "CFrameWnd",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ],
+  "sizes": [
+   360,
+   336,
+   128,
+   64,
+   8
+  ],
+  "own_fields_at": 336
+ },
+ {
+  "name": "CFloatThumbNailView",
+  "size": 360,
+  "own_bytes": 24,
+  "chain": [
+   "CFloatThumbNailView",
+   "CMiniFrmWnd",
+   "CFrameWnd",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ],
+  "sizes": [
+   360,
+   336,
+   336,
+   128,
+   64,
+   8
+  ],
+  "own_fields_at": 336
+ },
+ {
+  "name": "CMiniFrmWnd",
+  "size": 336,
+  "own_bytes": 0,
+  "chain": [
+   "CMiniFrmWnd",
+   "CFrameWnd",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ],
+  "sizes": [
+   336,
+   336,
+   128,
+   64,
+   8
+  ],
+  "own_fields_at": 336
+ },
+ {
+  "name": "CAppletStatusBar",
+  "size": 280,
+  "own_bytes": 64,
+  "chain": [
+   "CAppletStatusBar",
+   "CStatusBar",
+   "CControlBar",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ],
+  "sizes": [
+   280,
+   216,
+   208,
+   128,
+   64,
+   8
+  ],
+  "own_fields_at": 216
+ },
+ {
+  "name": "CRulerBar",
+  "size": 272,
+  "own_bytes": 144,
+  "chain": [
+   "CRulerBar",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ],
+  "sizes": [
+   272,
+   128,
+   64,
+   8
+  ],
+  "own_fields_at": 128
+ },
+ {
+  "name": "CPBSrvrItem",
+  "size": 232,
+  "own_bytes": 8,
+  "chain": [
+   "CPBSrvrItem",
+   "COleServerItem",
+   "CDocItem",
+   "CCmdTarget",
+   "CObject"
+  ],
+  "sizes": [
+   232,
+   224,
+   72,
+   64,
+   8
+  ],
+  "own_fields_at": 224
+ },
+ {
+  "name": "CFreehandSelectTool",
+  "size": 224,
+  "own_bytes": 144,
+  "chain": [
+   "CFreehandSelectTool",
+   "CImgTool",
+   "CObject"
+  ],
+  "sizes": [
+   224,
+   80,
+   8
+  ],
+  "own_fields_at": 80
+ },
+ {
+  "name": "CPBView",
+  "size": 216,
+  "own_bytes": 80,
+  "chain": [
+   "CPBView",
+   "CView",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ],
+  "sizes": [
+   216,
+   136,
+   128,
+   64,
+   8
+  ],
+  "own_fields_at": 136
+ },
+ {
+  "name": "CAttrEdit",
+  "size": 184,
+  "own_bytes": 56,
+  "chain": [
+   "CAttrEdit",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ],
+  "sizes": [
+   184,
+   128,
+   64,
+   8
+  ],
+  "own_fields_at": 128
+ },
+ {
+  "name": "CThumbNailView",
+  "size": 144,
+  "own_bytes": 16,
+  "chain": [
+   "CThumbNailView",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ],
+  "sizes": [
+   144,
+   128,
+   64,
+   8
+  ],
+  "own_fields_at": 128
+ },
+ {
+  "name": "CRulerFiller",
+  "size": 128,
+  "own_bytes": 0,
+  "chain": [
+   "CRulerFiller",
+   "CWnd",
+   "CCmdTarget",
+   "CObject"
+  ],
+  "sizes": [
+   128,
+   128,
+   64,
+   8
+  ],
+  "own_fields_at": 128
+ },
+ {
+  "name": "CAirBrushTool",
+  "size": 120,
+  "own_bytes": 40,
+  "chain": [
+   "CAirBrushTool",
+   "CFreehandTool",
+   "CImgTool",
+   "CObject"
+  ],
+  "sizes": [
+   120,
+   80,
+   80,
+   8
+  ],
+  "own_fields_at": 80
+ },
+ {
+  "name": "CEraserTool",
+  "size": 112,
+  "own_bytes": 32,
+  "chain": [
+   "CEraserTool",
+   "CFreehandTool",
+   "CImgTool",
+   "CObject"
+  ],
+  "sizes": [
+   112,
+   80,
+   80,
+   8
+  ],
+  "own_fields_at": 80
+ },
+ {
+  "name": "CPrintResObj",
+  "size": 112,
+  "own_bytes": 104,
+  "chain": [
+   "CPrintResObj",
+   "CObject"
+  ],
+  "sizes": [
+   112,
+   8
+  ],
+  "own_fields_at": 8
+ },
+ {
+  "name": "CTextTool",
+  "size": 104,
+  "own_bytes": 8,
+  "chain": [
+   "CTextTool",
+   "CSelectTool",
+   "CImgTool",
+   "CObject"
+  ],
+  "sizes": [
+   104,
+   96,
+   80,
+   8
+  ],
+  "own_fields_at": 96
+ },
+ {
+  "name": "CSelectTool",
+  "size": 96,
+  "own_bytes": 16,
+  "chain": [
+   "CSelectTool",
+   "CImgTool",
+   "CObject"
+  ],
+  "sizes": [
+   96,
+   80,
+   8
+  ],
+  "own_fields_at": 80
+ },
+ {
+  "name": "CPickColorTool",
+  "size": 88,
+  "own_bytes": 8,
+  "chain": [
+   "CPickColorTool",
+   "CImgTool",
+   "CObject"
+  ],
+  "sizes": [
+   88,
+   80,
+   8
+  ],
+  "own_fields_at": 80
+ },
+ {
+  "name": "CZoomTool",
+  "size": 80,
+  "own_bytes": 0,
+  "chain": [
+   "CZoomTool",
+   "CImgTool",
+   "CObject"
+  ],
+  "sizes": [
+   80,
+   80,
+   8
+  ],
+  "own_fields_at": 80
+ },
+ {
+  "name": "CFloodTool",
+  "size": 80,
+  "own_bytes": 0,
+  "chain": [
+   "CFloodTool",
+   "CImgTool",
+   "CObject"
+  ],
+  "sizes": [
+   80,
+   80,
+   8
+  ],
+  "own_fields_at": 80
+ },
+ {
+  "name": "CFreehandTool",
+  "size": 80,
+  "own_bytes": 0,
+  "chain": [
+   "CFreehandTool",
+   "CImgTool",
+   "CObject"
+  ],
+  "sizes": [
+   80,
+   80,
+   8
+  ],
+  "own_fields_at": 80
+ },
+ {
+  "name": "CImgTool",
+  "size": 80,
+  "own_bytes": 72,
+  "chain": [
+   "CImgTool",
+   "CObject"
+  ],
+  "sizes": [
+   80,
+   8
+  ],
+  "own_fields_at": 8
+ },
+ {
+  "name": "CPaintToolProxy",
+  "size": 80,
+  "own_bytes": 0,
+  "chain": [
+   "CPaintToolProxy",
+   "CImgTool",
+   "CObject"
+  ],
+  "sizes": [
+   80,
+   80,
+   8
+  ],
+  "own_fields_at": 80
+ },
+ {
+  "name": "CColors",
+  "size": 32,
+  "own_bytes": 24,
+  "chain": [
+   "CColors",
+   "CObject"
+  ],
+  "sizes": [
+   32,
+   8
+  ],
+  "own_fields_at": 8
+ }
+]
