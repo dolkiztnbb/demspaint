@@ -14,6 +14,9 @@
 using std::type_info;
 using std::exception;
 using std::nothrow_t;
+#if !defined(_MSC_VER) && !defined(__STDC_LIB_EXT1__)
+typedef std::size_t rsize_t;      // C11 Annex K, borrowed from the CRT headers
+#endif
 #define __thiscall
 #define __cdecl
 #define __fastcall

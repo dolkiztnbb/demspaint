@@ -4873,7 +4873,7 @@ LAB_140062d2d:
 LAB_140062d22:
         __ext_Retrieve(p0,local_20,iVar1);
       }
-LAB_140062d8d:
+LAB_140062d8d:;
     } while ((int64_t)*(int *)(p0 + 0x30) < *(int64_t *)(p0 + 0x10));
   }
   __ext_CString_CString((CString *)(p0 + 0x38));

@@ -1291,7 +1291,7 @@ LAB_14006754c:
     dVar8 = __ext_GetNextLowerPreset(p0,dVar1);
 LAB_140067554:
     *(double *)(p0 + 0x478) = dVar8;
-LAB_14006755c:
+LAB_14006755c:;
   }
   else {
     if (p1 == 1) {
