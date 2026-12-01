@@ -234,6 +234,24 @@ def drop_leading_comments(text):
     return '\n'.join(lines[i:])
 
 
+LABEL_LINE = re.compile(r'^(\s*)(LAB_[0-9A-Za-z_]+:)\s*$')
+
+
+def fix_bare_labels(text):
+    """A goto target may land on the last statement of a block, which the
+    decompiler emits as `LAB_x:` right before `}` or `} while (...)`.  C++ needs
+    a statement after a label, so such a label gets an empty statement."""
+    lines = text.split('\n')
+    for i, line in enumerate(lines):
+        m = LABEL_LINE.match(line)
+        if not m:
+            continue
+        nxt = next((l.strip() for l in lines[i + 1:] if l.strip()), '')
+        if nxt.startswith('}') or nxt.startswith('while'):
+            lines[i] = f'{m.group(1)}{m.group(2)};'
+    return '\n'.join(lines)
+
+
 def parse_function(b):
     body = drop_leading_comments(b['body'])
     body = strip_templates(body, BASES)
@@ -301,6 +319,9 @@ PRELUDE = r'''// Generated from Ghidra pseudocode of a decompiled PE. Compiles a
 using std::type_info;
 using std::exception;
 using std::nothrow_t;
+#if !defined(_MSC_VER) && !defined(__STDC_LIB_EXT1__)
+typedef std::size_t rsize_t;      // C11 Annex K, borrowed from the CRT headers
+#endif
 #define __thiscall
 #define __cdecl
 #define __fastcall
@@ -606,7 +627,7 @@ def main():
         f['params'] = re.sub(r'\.\.\.\s*[A-Za-z_]\w*', '...', f['params'])
         f['ret'] = rewrite(f['ret'], 'type')
         f['params'] = rewrite(f['params'], 'type')
-        f['body'] = rewrite(f['body'], 'body')
+        f['body'] = fix_bare_labels(rewrite(f['body'], 'body'))
     print(f"rewritten identifiers: types={len(body_types)} globals={len(body_globals)}",
           flush=True)
 

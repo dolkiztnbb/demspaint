@@ -30,7 +30,10 @@ MSVC-clean:
   stand-ins; the 19 names the CRT already declares (`memcpy_s`, `_vsnwprintf`,
   `_CxxThrowException`, `__RTDynamicCast`, ...) are permissive `__shim_call`
   macros instead of redefinitions.
-* `recovered.h` no longer re-typedefs `errno_t`, `rsize_t`, `onexit_t`.
+* `recovered.h` no longer re-typedefs `errno_t`, `rsize_t`, `onexit_t` — with
+  one exception: on non-MSVC compilers a fallback `typedef std::size_t rsize_t`
+  is emitted, because MSVC declares that C11 Annex K type and glibc/libstdc++
+  do not (the decompiled bodies use it for `memcpy_s`-style locals).
 
 Result: **52 of 63 translation units compile** with
 
@@ -45,4 +48,7 @@ pointer to `uint64_t`, comparing `char *` with `uint8_t *`, ambiguous
 `Any`/`ExtAny` operators, and calling an `ExtAny`. Closing them needs explicit
 casts in the generated bodies (or a `-fpermissive` compiler).
 
-`make` is the g++ path and still works where g++ 13+ is available.
+`make` is the g++ path: all 63 translation units parse again with g++ 12/13
+(`0` errors). Two generated bodies used to end a block right after a `goto`
+target (`LAB_xxx:` as the last line of a `do { }` or `if { }` body), which C++
+rejects; `mk_compilable2.py` now appends an empty statement to such labels.
