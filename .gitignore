@@ -1,0 +1,12 @@
+.vs/
+*.ipch
+*.VC.db
+*.VC.opendb
+*.sdf
+*.suo
+*.user
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+ipch/
