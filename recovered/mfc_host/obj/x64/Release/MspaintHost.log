@@ -1,1 +1,2 @@
-﻿  MspaintHost.vcxproj -> C:\Users\admin\Downloads\workspace-01a23279-a4c7-7dad-a8dd-001ce5ffddc2\recovered\mfc_host\bin\x64\Release\MspaintHost.exe
+﻿C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(538,5): warning MSB8028: The intermediate directory (C:\Users\admin\Documents\demspaint\recovered\mfc_host\obj\x64\Release\) contains files shared from another project (PaintCore.vcxproj).  This can lead to incorrect clean and rebuild behavior.
+  MspaintHost.vcxproj -> C:\Users\admin\Documents\demspaint\recovered\mfc_host\bin\x64\Release\MspaintHost.exe

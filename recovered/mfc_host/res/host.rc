@@ -1,0 +1,9 @@
+// Host-only resources (kept separate from the authentic mspaint.rc, which is
+// regenerated from mspaint.exe.mui by tools/gui_emit.py).
+//
+// The Paint icon is not part of the MUI resource set, so it is taken from the
+// installed Paint binary (C:\Windows\System32\mspaint.exe) and embedded here.
+#include <windows.h>
+#include "resource.h"
+
+IDI_MAIN ICON "mspaint.ico"

@@ -1,4 +1,4 @@
-// Generated from Ghidra pseudocode of a decompiled PE. Compiles and links.
+﻿// Generated from Ghidra pseudocode of a decompiled PE. Compiles and links.
 // Functions whose machine code could not be transliterated are stubs (STUBBED).
 #pragma once
 #include <cstdint>
@@ -3214,7 +3214,7 @@ typedef uint8_t func_void_EXCEPTION_RECORD_ptr_CONTEXT_ptr_ulong; // _func_void_
 typedef uint8_t func_void_bool_FailureInfo_ptr; // _func_void_bool_FailureInfo_ptr
 typedef uint8_t func_void_void_ptr; // _func_void_void_ptr
 typedef uint8_t mti; // _mti
-typedef uint8_t onexit_t; // _onexit_t
+// onexit_t: UCRT already declares _onexit_t (and onexit_t is a macro alias)
 typedef uint8_t tagpropertykey; // _tagpropertykey
 typedef uint8_t tlgProvider_t; // _tlgProvider_t
 typedef uint8_t tlgWrapSz_unsigned_short; // _tlgWrapSz<unsigned_short>
@@ -3268,7 +3268,6 @@ typedef uint8_t ctype_base; // ctype_base
 typedef uint8_t deque_unsigned_int_std_allocator_unsigned_int; // deque<unsigned_int,std::allocator<unsigned_int>_>
 typedef uint8_t dt_7c9e0e97; // dt_7c9e0e97
 typedef uint8_t eUNITS; // eUNITS
-typedef uint8_t errno_t; // errno_t
 typedef uint8_t facet; // facet
 typedef uint8_t failure; // failure
 typedef uint8_t forward_iterator_tag; // forward_iterator_tag
@@ -3325,7 +3324,6 @@ typedef uint8_t pair_std_basic_string_unsigned_short_std_char_traits_unsigned_sh
 typedef uint8_t pair_unsigned_int64_const_InputProcessor_ptr64; // pair<unsigned___int64_const_,InputProcessor*___ptr64>
 typedef uint8_t pair_unsigned_int_const_GALLERYINFO_ptr64; // pair<unsigned_int_const_,GALLERYINFO*___ptr64>
 typedef uint8_t pair_unsigned_int_const_unsigned_short; // pair<unsigned_int_const_,unsigned_short>
-typedef uint8_t rsize_t; // rsize_t
 typedef uint8_t runtime_error; // runtime_error
 typedef uint8_t sentry; // sentry
 typedef uint8_t shared_buffer; // shared_buffer

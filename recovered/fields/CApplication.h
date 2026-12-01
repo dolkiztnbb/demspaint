@@ -1,0 +1,14 @@
+// Inferred fields for CApplication (size=0x70, own fields at 0x0)
+// Heuristic reconstruction from typed accesses in Ghidra pseudocode.
+// Names are synthetic; verify against the live-memory dump before use.
+#pragma once
+#include <stdint.h>
+
+struct CApplication {
+    uint8_t _pad_0[0x48];
+    longlong field_48;  // 2 access(es); {'longlong': 2}
+    longlong field_50;  // 2 access(es); {'longlong': 2}
+    longlong field_58;  // 2 access(es); {'longlong': 2}
+    IAppRibbonService * field_60;  // 2 access(es); {'IAppRibbonService *': 2}
+    IUIRibbonService * field_68;  // 1 access(es); {'IUIRibbonService *': 1}
+};

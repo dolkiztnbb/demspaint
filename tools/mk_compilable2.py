@@ -66,6 +66,8 @@ RESERVED_TYPE_NAMES = set(TYPE_MAP.values()) | set(TYPE_MAP.keys()) | {
     # provided by the C/C++ runtime, must not be re-typedef'd
     'time_t', 'clock_t', 'mbstate_t', 'FILE', 'va_list', 'type_info', 'exception',
     'div_t', 'ldiv_t', 'lldiv_t', 'tm', 'nothrow_t', 'new_handler', 'terminate_handler',
+    # MSVC/UCRT typedefs that collide with the generated placeholders
+    'onexit_t', '_onexit_t', 'errno_t', 'rsize_t',
 }
 CTRL_KEYWORDS = {
     'if', 'else', 'for', 'while', 'do', 'switch', 'case', 'default', 'break', 'continue',

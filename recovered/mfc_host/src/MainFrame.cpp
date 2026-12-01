@@ -25,6 +25,15 @@ BOOL CMainFrame::CreateHost()
                 WS_OVERLAPPEDWINDOW, rc))
         return FALSE;
 
+    // The original Paint icon is not in the MUI; it is embedded from the
+    // installed System32\mspaint.exe (see res/host.rc).
+    HICON hIcon = AfxGetApp()->LoadIcon(IDI_MAIN);
+    if (hIcon)
+    {
+        SetIcon(hIcon, TRUE);
+        SetIcon(hIcon, FALSE);
+    }
+
     HMENU hMenu = ::LoadMenu(AfxGetInstanceHandle(), MAKEINTRESOURCE(IDR_MAIN_MENU));
     if (hMenu)
     {

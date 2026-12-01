@@ -1,0 +1,5 @@
+// Types recovered from PDB for: PEx64_UnwindInfo.h
+// Generated declaration dump - layouts and names come from the debug symbols.
+#pragma once
+#include <stdint.h>
+

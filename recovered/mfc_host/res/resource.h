@@ -11,6 +11,9 @@
 #define IDD_WGA          51200
 #define IDB_WGA          51209
 
+// host-only icon (from C:\Windows\System32\mspaint.exe; not in the MUI)
+#define IDI_MAIN         101
+
 // commands used by the context menu
 #define ID_E120          0xE120
 #define ID_E122          0xE122

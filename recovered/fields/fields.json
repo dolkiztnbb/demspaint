@@ -1,0 +1,12818 @@
+{
+ "CAbstractSelectionTool": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 84,
+  "fields": {
+   "80": {
+    "type": "int",
+    "count": 10,
+    "all": {
+     "int": 10
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   }
+  }
+ },
+ "CAirBrushTool": {
+  "size": 120,
+  "own_fields_at": 80,
+  "inferred_size": 116,
+  "fields": {
+   "56": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "112": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "CAppletPopoutButton": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 220,
+  "fields": {
+   "64": {
+    "type": "HWND",
+    "count": 6,
+    "all": {
+     "longlong": 2,
+     "HWND": 6
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "128": {
+    "type": "CImageList",
+    "count": 1,
+    "all": {
+     "CImageList": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   },
+   "136": {
+    "type": "HIMAGELIST",
+    "count": 14,
+    "all": {
+     "HIMAGELIST": 14
+    },
+    "kind": {
+     "load": 7,
+     "addr": 7
+    }
+   },
+   "144": {
+    "type": "uint",
+    "count": 2,
+    "all": {
+     "uint": 2,
+     "short": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "148": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "152": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "156": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "160": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "164": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "168": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "172": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "undefined4": 2,
+     "int": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "176": {
+    "type": "CGdiObject",
+    "count": 2,
+    "all": {
+     "CGdiObject": 2,
+     "CBrush": 1
+    },
+    "kind": {
+     "addr": 3
+    }
+   },
+   "192": {
+    "type": "CGdiObject",
+    "count": 2,
+    "all": {
+     "CGdiObject": 2,
+     "CPen": 1
+    },
+    "kind": {
+     "addr": 3
+    }
+   },
+   "212": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "216": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "CAppletStatusBar": {
+  "size": 280,
+  "own_fields_at": 216,
+  "inferred_size": 280,
+  "fields": {
+   "64": {
+    "type": "HWND",
+    "count": 2,
+    "all": {
+     "HWND": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "156": {
+    "type": "int",
+    "count": 10,
+    "all": {
+     "int": 10
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "224": {
+    "type": "PANELPROPERTIES *",
+    "count": 1,
+    "all": {
+     "PANELPROPERTIES *": 1,
+     "longlong": 16
+    },
+    "kind": {
+     "load": 9,
+     "addr": 8
+    }
+   },
+   "232": {
+    "type": "PANELPROPERTIES *",
+    "count": 2,
+    "all": {
+     "PANELPROPERTIES *": 2,
+     "longlong": 8
+    },
+    "kind": {
+     "load": 6,
+     "addr": 4
+    }
+   },
+   "240": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "256": {
+    "type": "longlong",
+    "count": 16,
+    "all": {
+     "longlong": 16
+    },
+    "kind": {
+     "load": 8,
+     "addr": 8
+    }
+   },
+   "264": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "longlong": 4,
+     "undefined4 *": 3
+    },
+    "kind": {
+     "load": 5,
+     "addr": 2
+    }
+   },
+   "272": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CAppletZoomControl": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 1256,
+  "fields": {
+   "64": {
+    "type": "HWND",
+    "count": 4,
+    "all": {
+     "HWND": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "192": {
+    "type": "HWND",
+    "count": 2,
+    "all": {
+     "HWND": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "312": {
+    "type": "CStatic",
+    "count": 1,
+    "all": {
+     "CStatic": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   },
+   "440": {
+    "type": "CStatic",
+    "count": 1,
+    "all": {
+     "CStatic": 1,
+     "CWnd": 1
+    },
+    "kind": {
+     "addr": 2
+    }
+   },
+   "504": {
+    "type": "HWND",
+    "count": 4,
+    "all": {
+     "HWND": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "568": {
+    "type": "CAppletPopoutButton",
+    "count": 1,
+    "all": {
+     "CAppletPopoutButton": 1,
+     "CWnd": 1
+    },
+    "kind": {
+     "addr": 2
+    }
+   },
+   "632": {
+    "type": "HWND",
+    "count": 2,
+    "all": {
+     "HWND": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "792": {
+    "type": "CAppletPopoutButton",
+    "count": 1,
+    "all": {
+     "CAppletPopoutButton": 1,
+     "CWnd": 1
+    },
+    "kind": {
+     "addr": 2
+    }
+   },
+   "856": {
+    "type": "HWND",
+    "count": 2,
+    "all": {
+     "HWND": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "1016": {
+    "type": "CSliderCtrl",
+    "count": 1,
+    "all": {
+     "CSliderCtrl": 1,
+     "CWnd": 1
+    },
+    "kind": {
+     "addr": 2
+    }
+   },
+   "1080": {
+    "type": "HWND",
+    "count": 12,
+    "all": {
+     "HWND": 12
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "1144": {
+    "type": "double",
+    "count": 18,
+    "all": {
+     "double": 18,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 10,
+     "addr": 10
+    }
+   },
+   "1152": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "int": 6
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "1160": {
+    "type": "IZoomListener *",
+    "count": 1,
+    "all": {
+     "IZoomListener *": 1,
+     "undefined8": 10,
+     "longlong": 12
+    },
+    "kind": {
+     "load": 12,
+     "addr": 11
+    }
+   },
+   "1168": {
+    "type": "LPVOID",
+    "count": 3,
+    "all": {
+     "LPVOID": 3
+    },
+    "kind": {
+     "load": 1,
+     "addr": 2
+    }
+   },
+   "1184": {
+    "type": "double *",
+    "count": 3,
+    "all": {
+     "longlong": 10,
+     "double *": 3
+    },
+    "kind": {
+     "load": 8,
+     "addr": 5
+    }
+   },
+   "1192": {
+    "type": "double *",
+    "count": 4,
+    "all": {
+     "longlong": 8,
+     "double *": 4
+    },
+    "kind": {
+     "load": 8,
+     "addr": 4
+    }
+   },
+   "1208": {
+    "type": "double",
+    "count": 12,
+    "all": {
+     "double": 12
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "1216": {
+    "type": "double",
+    "count": 8,
+    "all": {
+     "double": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "1224": {
+    "type": "CAppletPopoutButton *",
+    "count": 2,
+    "all": {
+     "longlong": 6,
+     "CAppletPopoutButton *": 2,
+     "CSliderCtrl *": 1,
+     "CWnd *": 1
+    },
+    "kind": {
+     "load": 7,
+     "addr": 3
+    }
+   },
+   "1232": {
+    "type": "CAppletPopoutButton *",
+    "count": 2,
+    "all": {
+     "CAppletPopoutButton *": 2,
+     "CSliderCtrl *": 1,
+     "CWnd *": 1
+    },
+    "kind": {
+     "load": 4
+    }
+   },
+   "1240": {
+    "type": "CGdiObject",
+    "count": 2,
+    "all": {
+     "CGdiObject": 2
+    },
+    "kind": {
+     "addr": 2
+    }
+   },
+   "1248": {
+    "type": "WPARAM",
+    "count": 2,
+    "all": {
+     "WPARAM": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CApplication": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 112,
+  "fields": {
+   "72": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "80": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "88": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "96": {
+    "type": "IAppRibbonService *",
+    "count": 2,
+    "all": {
+     "IAppRibbonService *": 2
+    },
+    "kind": {
+     "load": 2
+    }
+   },
+   "104": {
+    "type": "IUIRibbonService *",
+    "count": 1,
+    "all": {
+     "IUIRibbonService *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   }
+  }
+ },
+ "CAttrEdit": {
+  "size": 184,
+  "own_fields_at": 128,
+  "inferred_size": 180,
+  "fields": {
+   "64": {
+    "type": "HWND",
+    "count": 8,
+    "all": {
+     "HWND": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "128": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "132": {
+    "type": "RECT",
+    "count": 1,
+    "all": {
+     "RECT": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   },
+   "140": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "152": {
+    "type": "CTedit *",
+    "count": 2,
+    "all": {
+     "CTedit *": 2,
+     "longlong": 12
+    },
+    "kind": {
+     "load": 8,
+     "addr": 6
+    }
+   },
+   "160": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "164": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "168": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "172": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "176": {
+    "type": "undefined4",
+    "count": 8,
+    "all": {
+     "undefined4": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   }
+  }
+ },
+ "CAttribute": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 40,
+  "fields": {
+   "16": {
+    "type": "_Node *",
+    "count": 1,
+    "all": {
+     "_Node *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "24": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "32": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CAutoShapeTool": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 280,
+  "fields": {
+   "16": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "24": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "32": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "272": {
+    "type": "CPaintShape *",
+    "count": 1,
+    "all": {
+     "CPaintShape *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   }
+  }
+ },
+ "CAutoShapeToolCreatingState": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 48,
+  "fields": {
+   "16": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "20": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "40": {
+    "type": "longlong",
+    "count": 8,
+    "all": {
+     "longlong": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   }
+  }
+ },
+ "CBezierTool": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 40,
+  "fields": {
+   "16": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1,
+     "void *": 1
+    },
+    "kind": {
+     "load": 2
+    }
+   },
+   "24": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1,
+     "void *": 1
+    },
+    "kind": {
+     "load": 2
+    }
+   },
+   "32": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "CBezierToolCreatingState": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 56,
+  "fields": {
+   "16": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "20": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "40": {
+    "type": "int",
+    "count": 16,
+    "all": {
+     "undefined4": 2,
+     "int": 16
+    },
+    "kind": {
+     "load": 9,
+     "addr": 9
+    }
+   },
+   "48": {
+    "type": "longlong",
+    "count": 24,
+    "all": {
+     "longlong": 24,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 13,
+     "addr": 13
+    }
+   }
+  }
+ },
+ "CBitmapObj": {
+  "size": 2552,
+  "own_fields_at": 8,
+  "inferred_size": 2552,
+  "fields": {
+   "16": {
+    "type": "int",
+    "count": 8,
+    "all": {
+     "undefined4": 2,
+     "int": 8
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "20": {
+    "type": "int",
+    "count": 10,
+    "all": {
+     "undefined4": 2,
+     "int": 10
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "24": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "undefined4": 10,
+     "int": 6
+    },
+    "kind": {
+     "load": 8,
+     "addr": 8
+    }
+   },
+   "28": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "32": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "36": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "40": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "44": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "52": {
+    "type": "uint",
+    "count": 4,
+    "all": {
+     "undefined4": 6,
+     "int": 2,
+     "uint": 4
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "56": {
+    "type": "HGLOBAL",
+    "count": 10,
+    "all": {
+     "HGLOBAL": 10,
+     "longlong": 10,
+     "void *": 2
+    },
+    "kind": {
+     "load": 12,
+     "addr": 10
+    }
+   },
+   "64": {
+    "type": "uint",
+    "count": 6,
+    "all": {
+     "undefined4": 6,
+     "uint": 6,
+     "int": 2
+    },
+    "kind": {
+     "load": 7,
+     "addr": 7
+    }
+   },
+   "68": {
+    "type": "uint",
+    "count": 6,
+    "all": {
+     "uint": 6,
+     "ulong": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "80": {
+    "type": "uint",
+    "count": 1,
+    "all": {
+     "uint": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   },
+   "88": {
+    "type": "undefined8",
+    "count": 1,
+    "all": {
+     "undefined8": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   },
+   "96": {
+    "type": "PROPVARIANT",
+    "count": 1,
+    "all": {
+     "PROPVARIANT": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   },
+   "2496": {
+    "type": "CObList",
+    "count": 2,
+    "all": {
+     "CObList": 2
+    },
+    "kind": {
+     "addr": 2
+    }
+   },
+   "2504": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   }
+  }
+ },
+ "CBmObjSequence": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 52,
+  "fields": {
+   "16": {
+    "type": "longlong",
+    "count": 10,
+    "all": {
+     "longlong": 10
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "48": {
+    "type": "int",
+    "count": 22,
+    "all": {
+     "int": 22,
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 13,
+     "addr": 13
+    }
+   }
+  }
+ },
+ "CBmpStream": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 40,
+  "fields": {
+   "16": {
+    "type": "HGLOBAL",
+    "count": 20,
+    "all": {
+     "HGLOBAL": 20
+    },
+    "kind": {
+     "load": 10,
+     "addr": 10
+    }
+   },
+   "24": {
+    "type": "longlong",
+    "count": 8,
+    "all": {
+     "__uint64": 2,
+     "longlong": 8,
+     "int": 2,
+     "_struct_22": 2
+    },
+    "kind": {
+     "load": 7,
+     "addr": 7
+    }
+   },
+   "32": {
+    "type": "ulonglong",
+    "count": 16,
+    "all": {
+     "ulonglong": 16,
+     "longlong": 16,
+     "_struct_19": 6
+    },
+    "kind": {
+     "load": 19,
+     "addr": 19
+    }
+   }
+  }
+ },
+ "CBrushTool": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 160,
+  "fields": {
+   "16": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1,
+     "void *": 1
+    },
+    "kind": {
+     "load": 2
+    }
+   },
+   "24": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1,
+     "void *": 1
+    },
+    "kind": {
+     "load": 2
+    }
+   },
+   "80": {
+    "type": "longlong",
+    "count": 24,
+    "all": {
+     "longlong": 24
+    },
+    "kind": {
+     "load": 12,
+     "addr": 12
+    }
+   },
+   "88": {
+    "type": "undefined4 *",
+    "count": 9,
+    "all": {
+     "undefined4 *": 9
+    },
+    "kind": {
+     "load": 9
+    }
+   },
+   "96": {
+    "type": "longlong",
+    "count": 8,
+    "all": {
+     "longlong": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "128": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "136": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "152": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CCaligraphicBrushTool": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 160,
+  "fields": {
+   "16": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1,
+     "void *": 1
+    },
+    "kind": {
+     "load": 2
+    }
+   },
+   "24": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1,
+     "void *": 1
+    },
+    "kind": {
+     "load": 2
+    }
+   },
+   "80": {
+    "type": "longlong",
+    "count": 24,
+    "all": {
+     "longlong": 24
+    },
+    "kind": {
+     "load": 12,
+     "addr": 12
+    }
+   },
+   "88": {
+    "type": "undefined4 *",
+    "count": 9,
+    "all": {
+     "undefined4 *": 9
+    },
+    "kind": {
+     "load": 9
+    }
+   },
+   "96": {
+    "type": "longlong",
+    "count": 8,
+    "all": {
+     "longlong": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "128": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "136": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "152": {
+    "type": "BRUSH_CROSSSECTION",
+    "count": 2,
+    "all": {
+     "BRUSH_CROSSSECTION": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CCanvas": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 56,
+  "fields": {
+   "40": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "48": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CColorGallerySite": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 48,
+  "fields": {
+   "16": {
+    "type": "longlong *",
+    "count": 5,
+    "all": {
+     "longlong *": 5,
+     "undefined8 *": 1,
+     "longlong": 2,
+     "list<unsigned_long,std::allocator<unsigned_long>> *": 2
+    },
+    "kind": {
+     "load": 9,
+     "addr": 1
+    }
+   },
+   "24": {
+    "type": "longlong",
+    "count": 22,
+    "all": {
+     "longlong": 22,
+     "ulonglong": 2
+    },
+    "kind": {
+     "load": 12,
+     "addr": 12
+    }
+   },
+   "44": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "CColors": {
+  "size": 32,
+  "own_fields_at": 8,
+  "inferred_size": 32,
+  "fields": {
+   "16": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "void *": 2,
+     "undefined8": 2,
+     "longlong": 2,
+     "undefined8 *": 1
+    },
+    "kind": {
+     "load": 5,
+     "addr": 2
+    }
+   },
+   "28": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "CComObject<CRTSPacketHandler>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 136,
+  "fields": {
+   "16": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "24": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "32": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "40": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "48": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "64": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "72": {
+    "type": "undefined4",
+    "count": 4,
+    "all": {
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "80": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "88": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "96": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "112": {
+    "type": "_Node *",
+    "count": 1,
+    "all": {
+     "_Node *": 1,
+     "longlong": 8,
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 7,
+     "addr": 6
+    }
+   },
+   "120": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "128": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined4": 2,
+     "int": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "132": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined4": 2,
+     "int": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "CDataCallback": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 40,
+  "fields": {
+   "16": {
+    "type": "HGLOBAL",
+    "count": 6,
+    "all": {
+     "HGLOBAL": 6
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "24": {
+    "type": "ulong",
+    "count": 2,
+    "all": {
+     "ulong": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "32": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "longlong": 4,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "CDefaultFontHelper": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "16": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "24": {
+    "type": "int",
+    "count": 8,
+    "all": {
+     "int": 8,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "28": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CDocument": {
+  "size": 160,
+  "own_fields_at": 64,
+  "inferred_size": 148,
+  "fields": {
+   "144": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CDragger": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 40,
+  "fields": {
+   "16": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "24": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined4": 4,
+     "int": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "32": {
+    "type": "CWnd *",
+    "count": 1,
+    "all": {
+     "CWnd *": 1,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CDrawAutoShapeOperation": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 240,
+  "fields": {
+   "96": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "104": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "184": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "192": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "204": {
+    "type": "float",
+    "count": 2,
+    "all": {
+     "float": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "208": {
+    "type": "float",
+    "count": 4,
+    "all": {
+     "float": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "212": {
+    "type": "float",
+    "count": 4,
+    "all": {
+     "float": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "232": {
+    "type": "CPaintShape *",
+    "count": 1,
+    "all": {
+     "CPaintShape *": 1,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "CDrawBezierOperation": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 300,
+  "fields": {
+   "96": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "104": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "108": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "152": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "160": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "168": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "176": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "184": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "192": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "232": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2,
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "236": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "240": {
+    "type": "undefined8",
+    "count": 6,
+    "all": {
+     "undefined8": 6
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "248": {
+    "type": "undefined8",
+    "count": 8,
+    "all": {
+     "undefined8": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "256": {
+    "type": "undefined8",
+    "count": 6,
+    "all": {
+     "undefined8": 6
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "264": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "268": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "296": {
+    "type": "int",
+    "count": 12,
+    "all": {
+     "int": 12,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 7,
+     "addr": 7
+    }
+   }
+  }
+ },
+ "CDrawLineOperation": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 268,
+  "fields": {
+   "56": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "60": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "64": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "96": {
+    "type": "int",
+    "count": 8,
+    "all": {
+     "int": 8,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "104": {
+    "type": "int",
+    "count": 12,
+    "all": {
+     "int": 12,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 7,
+     "addr": 7
+    }
+   },
+   "108": {
+    "type": "int",
+    "count": 12,
+    "all": {
+     "int": 12
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "204": {
+    "type": "float",
+    "count": 8,
+    "all": {
+     "undefined4": 2,
+     "float": 8
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "216": {
+    "type": "float",
+    "count": 2,
+    "all": {
+     "float": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "220": {
+    "type": "float",
+    "count": 2,
+    "all": {
+     "float": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "232": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "236": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "248": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2,
+     "undefined8": 2,
+     "PGSPoint": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 4
+    }
+   },
+   "252": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "256": {
+    "type": "PGSPoint",
+    "count": 1,
+    "all": {
+     "undefined8": 2,
+     "PGSPoint": 1
+    },
+    "kind": {
+     "load": 1,
+     "addr": 2
+    }
+   },
+   "264": {
+    "type": "int",
+    "count": 18,
+    "all": {
+     "int": 18,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 10,
+     "addr": 10
+    }
+   }
+  }
+ },
+ "CDrawPolygonOperation": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 296,
+  "fields": {
+   "240": {
+    "type": "longlong",
+    "count": 12,
+    "all": {
+     "void *": 2,
+     "undefined8": 4,
+     "longlong": 12
+    },
+    "kind": {
+     "load": 10,
+     "addr": 8
+    }
+   },
+   "248": {
+    "type": "longlong",
+    "count": 12,
+    "all": {
+     "undefined8": 4,
+     "longlong": 12
+    },
+    "kind": {
+     "load": 8,
+     "addr": 8
+    }
+   },
+   "256": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "undefined8": 4,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "272": {
+    "type": "int *",
+    "count": 1,
+    "all": {
+     "void *": 2,
+     "undefined8": 4,
+     "longlong": 8,
+     "int *": 1
+    },
+    "kind": {
+     "load": 9,
+     "addr": 6
+    }
+   },
+   "280": {
+    "type": "longlong",
+    "count": 12,
+    "all": {
+     "undefined8": 4,
+     "longlong": 12
+    },
+    "kind": {
+     "load": 8,
+     "addr": 8
+    }
+   },
+   "288": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "undefined8": 4,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "CDrawShapeOperation": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 224,
+  "fields": {
+   "16": {
+    "type": "_Node *",
+    "count": 1,
+    "all": {
+     "_Node *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "24": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "36": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "40": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "44": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "48": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "56": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "undefined4": 4,
+     "int": 4
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "60": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "undefined4": 4,
+     "int": 6
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "64": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "72": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "undefined8": 4,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "80": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "undefined8": 2,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "88": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "undefined8": 6,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "96": {
+    "type": "int",
+    "count": 14,
+    "all": {
+     "undefined4": 2,
+     "undefined8": 6,
+     "int": 14
+    },
+    "kind": {
+     "load": 11,
+     "addr": 11
+    }
+   },
+   "104": {
+    "type": "int",
+    "count": 8,
+    "all": {
+     "undefined4": 2,
+     "undefined8": 6,
+     "int": 8
+    },
+    "kind": {
+     "load": 8,
+     "addr": 8
+    }
+   },
+   "108": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "undefined4": 2,
+     "int": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "120": {
+    "type": "PGSColor",
+    "count": 2,
+    "all": {
+     "undefined8": 4,
+     "PGSColor": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 4
+    }
+   },
+   "128": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "136": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "144": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "152": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "160": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "168": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "176": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "184": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined4": 2,
+     "int": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "188": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined4": 2,
+     "int": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "192": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined4": 2,
+     "int": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "196": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined4": 2,
+     "int": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "204": {
+    "type": "float",
+    "count": 10,
+    "all": {
+     "undefined4": 2,
+     "float": 10
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "208": {
+    "type": "float",
+    "count": 8,
+    "all": {
+     "undefined4": 2,
+     "float": 8
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "212": {
+    "type": "float",
+    "count": 8,
+    "all": {
+     "undefined4": 2,
+     "float": 8
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "216": {
+    "type": "float",
+    "count": 6,
+    "all": {
+     "undefined4": 2,
+     "float": 6
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "220": {
+    "type": "float",
+    "count": 6,
+    "all": {
+     "undefined4": 2,
+     "float": 6
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   }
+  }
+ },
+ "CDrawStrokeOperation": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 172,
+  "fields": {
+   "16": {
+    "type": "_Node *",
+    "count": 1,
+    "all": {
+     "_Node *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "24": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "36": {
+    "type": "RECT",
+    "count": 1,
+    "all": {
+     "undefined8": 4,
+     "undefined4": 2,
+     "RECT": 1
+    },
+    "kind": {
+     "load": 3,
+     "addr": 4
+    }
+   },
+   "40": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "44": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "48": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "56": {
+    "type": "PGSBrush *",
+    "count": 1,
+    "all": {
+     "undefined8": 8,
+     "PGSBrush *": 1
+    },
+    "kind": {
+     "load": 5,
+     "addr": 4
+    }
+   },
+   "64": {
+    "type": "PGSBitmap *",
+    "count": 2,
+    "all": {
+     "undefined8": 4,
+     "PGSBitmap *": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 2
+    }
+   },
+   "72": {
+    "type": "PGSGraphics *",
+    "count": 8,
+    "all": {
+     "undefined8": 2,
+     "PGSGraphics *": 8,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 11,
+     "addr": 3
+    }
+   },
+   "80": {
+    "type": "IBitmapResourceManager *",
+    "count": 1,
+    "all": {
+     "IBitmapResourceManager *": 1,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 1
+    }
+   },
+   "88": {
+    "type": "int",
+    "count": 10,
+    "all": {
+     "int": 10
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "104": {
+    "type": "longlong",
+    "count": 24,
+    "all": {
+     "undefined8": 4,
+     "void *": 2,
+     "longlong": 24
+    },
+    "kind": {
+     "load": 16,
+     "addr": 14
+    }
+   },
+   "112": {
+    "type": "longlong",
+    "count": 22,
+    "all": {
+     "undefined8": 4,
+     "longlong": 22
+    },
+    "kind": {
+     "load": 13,
+     "addr": 13
+    }
+   },
+   "120": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "undefined8": 4,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "136": {
+    "type": "longlong",
+    "count": 8,
+    "all": {
+     "undefined8": 6,
+     "void *": 2,
+     "longlong": 8
+    },
+    "kind": {
+     "load": 9,
+     "addr": 7
+    }
+   },
+   "144": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "undefined8": 4,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "152": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "undefined8": 4,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "160": {
+    "type": "undefined2",
+    "count": 2,
+    "all": {
+     "undefined2": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "164": {
+    "type": "ulong",
+    "count": 2,
+    "all": {
+     "ulong": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "168": {
+    "type": "uint",
+    "count": 2,
+    "all": {
+     "undefined4": 6,
+     "uint": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   }
+  }
+ },
+ "CDummyCmdUI": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 128,
+  "fields": {
+   "64": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "68": {
+    "type": "uint",
+    "count": 2,
+    "all": {
+     "uint": 2,
+     "int": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "72": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "80": {
+    "type": "CString",
+    "count": 1,
+    "all": {
+     "CString": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   },
+   "112": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "120": {
+    "type": "HBITMAP__ *",
+    "count": 1,
+    "all": {
+     "HBITMAP__ *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   }
+  }
+ },
+ "CEraserTool": {
+  "size": 112,
+  "own_fields_at": 80,
+  "inferred_size": 112,
+  "fields": {
+   "16": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "56": {
+    "type": "uint",
+    "count": 4,
+    "all": {
+     "uint": 4,
+     "int": 4
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "88": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "void *": 2,
+     "undefined8": 2,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 2
+    }
+   },
+   "96": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "undefined8": 2,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "104": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CEventCallback": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 16,
+  "fields": {
+   "12": {
+    "type": "ulong",
+    "count": 2,
+    "all": {
+     "ulong": 2
+    },
+    "kind": {
+     "addr": 2
+    }
+   }
+  }
+ },
+ "CEventPublisher": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "16": {
+    "type": "longlong *",
+    "count": 2,
+    "all": {
+     "_Node *": 1,
+     "longlong *": 2,
+     "undefined8 *": 1
+    },
+    "kind": {
+     "load": 4
+    }
+   },
+   "24": {
+    "type": "longlong",
+    "count": 10,
+    "all": {
+     "longlong": 10
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   }
+  }
+ },
+ "CFileException": {
+  "size": 32,
+  "own_fields_at": 16,
+  "inferred_size": 32,
+  "fields": {
+   "16": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "20": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "24": {
+    "type": "CString",
+    "count": 3,
+    "all": {
+     "CString": 3
+    },
+    "kind": {
+     "addr": 3
+    }
+   }
+  }
+ },
+ "CFloatThumbNailView": {
+  "size": 360,
+  "own_fields_at": 336,
+  "inferred_size": 344,
+  "fields": {
+   "64": {
+    "type": "HWND",
+    "count": 8,
+    "all": {
+     "HWND": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "336": {
+    "type": "CWnd *",
+    "count": 2,
+    "all": {
+     "CWnd *": 2,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 4,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "CFloodTool": {
+  "size": 80,
+  "own_fields_at": 80,
+  "inferred_size": 72,
+  "fields": {
+   "16": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "68": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CFontTableReader": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 28,
+  "fields": {
+   "16": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "24": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CFreehandSelectTool": {
+  "size": 224,
+  "own_fields_at": 80,
+  "inferred_size": 220,
+  "fields": {
+   "36": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined4": 6,
+     "int": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "56": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "68": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "96": {
+    "type": "CGdiObject *",
+    "count": 3,
+    "all": {
+     "CGdiObject *": 3,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 1
+    }
+   },
+   "104": {
+    "type": "CGdiObject *",
+    "count": 2,
+    "all": {
+     "CGdiObject *": 2,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 1
+    }
+   },
+   "112": {
+    "type": "CObArray",
+    "count": 3,
+    "all": {
+     "CObArray": 3
+    },
+    "kind": {
+     "addr": 3
+    }
+   },
+   "120": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "128": {
+    "type": "__int64",
+    "count": 4,
+    "all": {
+     "__int64": 4,
+     "int": 4,
+     "undefined8": 2,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "168": {
+    "type": "int",
+    "count": 8,
+    "all": {
+     "int": 8,
+     "undefined8": 6,
+     "RECT": 2,
+     "CRect": 1
+    },
+    "kind": {
+     "load": 7,
+     "addr": 10
+    }
+   },
+   "172": {
+    "type": "int",
+    "count": 8,
+    "all": {
+     "int": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "176": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined8": 6,
+     "int": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "180": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "184": {
+    "type": "CRect",
+    "count": 1,
+    "all": {
+     "undefined8": 2,
+     "CRect": 1
+    },
+    "kind": {
+     "load": 1,
+     "addr": 2
+    }
+   },
+   "188": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "192": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined8": 4,
+     "int": 2,
+     "ulonglong": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "196": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "216": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "CFreehandTool": {
+  "size": 80,
+  "own_fields_at": 80,
+  "inferred_size": 60,
+  "fields": {
+   "16": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "56": {
+    "type": "uint",
+    "count": 4,
+    "all": {
+     "uint": 4,
+     "int": 4
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   }
+  }
+ },
+ "CFullScreenThumbNailView": {
+  "size": 360,
+  "own_fields_at": 336,
+  "inferred_size": 360,
+  "fields": {
+   "64": {
+    "type": "HWND",
+    "count": 8,
+    "all": {
+     "HWND": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "336": {
+    "type": "LONG_PTR",
+    "count": 4,
+    "all": {
+     "LONG_PTR": 4,
+     "ULONG_PTR": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "344": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "352": {
+    "type": "CWnd *",
+    "count": 2,
+    "all": {
+     "longlong": 8,
+     "CWnd *": 2
+    },
+    "kind": {
+     "load": 6,
+     "addr": 4
+    }
+   }
+  }
+ },
+ "CGenericCommandSite": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 120,
+  "fields": {
+   "64": {
+    "type": "undefined **",
+    "count": 1,
+    "all": {
+     "undefined **": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "80": {
+    "type": "longlong *",
+    "count": 2,
+    "all": {
+     "_Node *": 1,
+     "longlong": 10,
+     "undefined8": 4,
+     "longlong *": 2
+    },
+    "kind": {
+     "load": 10,
+     "addr": 7
+    }
+   },
+   "88": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "96": {
+    "type": "IAppRibbonService *",
+    "count": 1,
+    "all": {
+     "IAppRibbonService *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "104": {
+    "type": "IUIRibbonService *",
+    "count": 1,
+    "all": {
+     "IUIRibbonService *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "112": {
+    "type": "IUIImageFromBitmap *",
+    "count": 1,
+    "all": {
+     "IUIImageFromBitmap *": 1,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CGenericGallerySite": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 112,
+  "fields": {
+   "64": {
+    "type": "undefined **",
+    "count": 1,
+    "all": {
+     "undefined **": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "80": {
+    "type": "longlong *",
+    "count": 2,
+    "all": {
+     "_Node *": 1,
+     "longlong": 10,
+     "undefined8": 4,
+     "longlong *": 2
+    },
+    "kind": {
+     "load": 10,
+     "addr": 7
+    }
+   },
+   "88": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "96": {
+    "type": "IUIRibbonService *",
+    "count": 1,
+    "all": {
+     "IUIRibbonService *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "104": {
+    "type": "IUIImageFromBitmap *",
+    "count": 1,
+    "all": {
+     "IUIImageFromBitmap *": 1,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CHARFORMAT2W": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 34,
+  "fields": {
+   "12": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "16": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "26": {
+    "type": "wchar_t",
+    "count": 1,
+    "all": {
+     "wchar_t": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CImageAttr": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 244,
+  "fields": {
+   "64": {
+    "type": "HWND",
+    "count": 4,
+    "all": {
+     "HWND": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "192": {
+    "type": "CString",
+    "count": 3,
+    "all": {
+     "CString": 3
+    },
+    "kind": {
+     "addr": 3
+    }
+   },
+   "212": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "int": 6,
+     "eUNITS": 4
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "216": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "220": {
+    "type": "ulong",
+    "count": 2,
+    "all": {
+     "ulong": 2,
+     "int": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "224": {
+    "type": "ulong",
+    "count": 2,
+    "all": {
+     "ulong": 2,
+     "undefined4": 2,
+     "int": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "228": {
+    "type": "ulong",
+    "count": 4,
+    "all": {
+     "ulong": 4,
+     "int": 4
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "232": {
+    "type": "ulong",
+    "count": 4,
+    "all": {
+     "ulong": 4,
+     "int": 4,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "236": {
+    "type": "int",
+    "count": 14,
+    "all": {
+     "int": 14,
+     "ulong": 2
+    },
+    "kind": {
+     "load": 8,
+     "addr": 8
+    }
+   },
+   "240": {
+    "type": "int",
+    "count": 14,
+    "all": {
+     "int": 14,
+     "ulong": 2
+    },
+    "kind": {
+     "load": 8,
+     "addr": 8
+    }
+   }
+  }
+ },
+ "CImgBrush": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 288,
+  "fields": {
+   "24": {
+    "type": "CGdiObject",
+    "count": 1,
+    "all": {
+     "CGdiObject": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   },
+   "32": {
+    "type": "longlong",
+    "count": 6,
+    "all": {
+     "longlong": 6,
+     "HRGN": 4
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "40": {
+    "type": "CDC",
+    "count": 9,
+    "all": {
+     "CDC": 9
+    },
+    "kind": {
+     "addr": 9
+    }
+   },
+   "48": {
+    "type": "HDC__ *",
+    "count": 2,
+    "all": {
+     "longlong": 4,
+     "HDC": 28,
+     "HDC__ *": 2
+    },
+    "kind": {
+     "load": 18,
+     "addr": 16
+    }
+   },
+   "72": {
+    "type": "CGdiObject",
+    "count": 2,
+    "all": {
+     "CGdiObject": 2
+    },
+    "kind": {
+     "addr": 2
+    }
+   },
+   "88": {
+    "type": "int",
+    "count": 34,
+    "all": {
+     "int": 34,
+     "undefined8": 2,
+     "uint": 4
+    },
+    "kind": {
+     "load": 20,
+     "addr": 20
+    }
+   },
+   "92": {
+    "type": "int",
+    "count": 34,
+    "all": {
+     "int": 34,
+     "uint": 4
+    },
+    "kind": {
+     "load": 19,
+     "addr": 19
+    }
+   },
+   "96": {
+    "type": "CDC",
+    "count": 3,
+    "all": {
+     "CDC": 3
+    },
+    "kind": {
+     "addr": 3
+    }
+   },
+   "104": {
+    "type": "CImgBrush *",
+    "count": 2,
+    "all": {
+     "longlong": 2,
+     "HDC": 12,
+     "HDC__ *": 1,
+     "CImgBrush *": 2
+    },
+    "kind": {
+     "load": 10,
+     "addr": 7
+    }
+   },
+   "128": {
+    "type": "CGdiObject",
+    "count": 2,
+    "all": {
+     "CGdiObject": 2
+    },
+    "kind": {
+     "addr": 2
+    }
+   },
+   "144": {
+    "type": "void *",
+    "count": 2,
+    "all": {
+     "void *": 2,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 1
+    }
+   },
+   "152": {
+    "type": "void *",
+    "count": 2,
+    "all": {
+     "void *": 2,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 1
+    }
+   },
+   "160": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "164": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "168": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "176": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "180": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "184": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "188": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined4": 2,
+     "int": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "192": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "196": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "204": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "224": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "232": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "240": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "248": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "264": {
+    "type": "HGDIOBJ",
+    "count": 6,
+    "all": {
+     "HGDIOBJ": 6,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "272": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "276": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "280": {
+    "type": "COLORREF",
+    "count": 2,
+    "all": {
+     "COLORREF": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CImgTool": {
+  "size": 80,
+  "own_fields_at": 8,
+  "inferred_size": 60,
+  "fields": {
+   "12": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "28": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "32": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "int": 6
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "36": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "40": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "44": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "48": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "52": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "56": {
+    "type": "uint",
+    "count": 4,
+    "all": {
+     "uint": 4,
+     "int": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "CImgWnd": {
+  "size": 416,
+  "own_fields_at": 128,
+  "inferred_size": 412,
+  "fields": {
+   "64": {
+    "type": "HWND",
+    "count": 62,
+    "all": {
+     "longlong": 4,
+     "HWND": 62
+    },
+    "kind": {
+     "load": 33,
+     "addr": 33
+    }
+   },
+   "128": {
+    "type": "undefined **",
+    "count": 1,
+    "all": {
+     "undefined **": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "136": {
+    "type": "undefined **",
+    "count": 1,
+    "all": {
+     "undefined **": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "144": {
+    "type": "IMG *",
+    "count": 28,
+    "all": {
+     "longlong": 134,
+     "IMG *": 28,
+     "undefined8 *": 1,
+     "undefined8": 8
+    },
+    "kind": {
+     "load": 100,
+     "addr": 71
+    }
+   },
+   "152": {
+    "type": "CGdiObject *",
+    "count": 3,
+    "all": {
+     "undefined8": 4,
+     "longlong": 16,
+     "CGdiObject *": 3,
+     "tagPOINT": 2
+    },
+    "kind": {
+     "load": 14,
+     "addr": 11
+    }
+   },
+   "160": {
+    "type": "VirtualCursor",
+    "count": 2,
+    "all": {
+     "undefined8": 4,
+     "VirtualCursor": 2,
+     "ulonglong": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 5
+    }
+   },
+   "168": {
+    "type": "CImgWnd *",
+    "count": 1,
+    "all": {
+     "undefined8": 2,
+     "double": 88,
+     "VirtualCursor": 1,
+     "longlong": 2,
+     "CImgWnd *": 1
+    },
+    "kind": {
+     "load": 47,
+     "addr": 47
+    }
+   },
+   "176": {
+    "type": "int",
+    "count": 20,
+    "all": {
+     "int": 20,
+     "undefined8": 2,
+     "uint": 6
+    },
+    "kind": {
+     "load": 14,
+     "addr": 14
+    }
+   },
+   "180": {
+    "type": "int",
+    "count": 26,
+    "all": {
+     "int": 26,
+     "uint": 6
+    },
+    "kind": {
+     "load": 16,
+     "addr": 16
+    }
+   },
+   "184": {
+    "type": "CPoint",
+    "count": 1,
+    "all": {
+     "undefined4": 2,
+     "undefined8": 2,
+     "CPoint": 1
+    },
+    "kind": {
+     "load": 2,
+     "addr": 3
+    }
+   },
+   "188": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "192": {
+    "type": "undefined2",
+    "count": 2,
+    "all": {
+     "undefined2": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "208": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "undefined8": 2,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "216": {
+    "type": "CRulerBar *",
+    "count": 7,
+    "all": {
+     "undefined8": 2,
+     "CRulerBar *": 7
+    },
+    "kind": {
+     "load": 8,
+     "addr": 1
+    }
+   },
+   "224": {
+    "type": "CRulerBar *",
+    "count": 7,
+    "all": {
+     "undefined8": 2,
+     "CRulerBar *": 7
+    },
+    "kind": {
+     "load": 8,
+     "addr": 1
+    }
+   },
+   "232": {
+    "type": "short",
+    "count": 10,
+    "all": {
+     "undefined2": 2,
+     "short": 10
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "236": {
+    "type": "int",
+    "count": 16,
+    "all": {
+     "int": 16
+    },
+    "kind": {
+     "load": 8,
+     "addr": 8
+    }
+   },
+   "240": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "int": 6,
+     "undefined4": 2,
+     "LONG": 2
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "244": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "int": 6,
+     "undefined4": 2,
+     "LONG": 2
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "256": {
+    "type": "InputProcessor",
+    "count": 2,
+    "all": {
+     "InputProcessor": 2
+    },
+    "kind": {
+     "addr": 2
+    }
+   },
+   "260": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "264": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "268": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "272": {
+    "type": "CImgWnd *",
+    "count": 1,
+    "all": {
+     "CImgWnd *": 1,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 1
+    }
+   },
+   "280": {
+    "type": "__uint64",
+    "count": 10,
+    "all": {
+     "__uint64": 10,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "288": {
+    "type": "DWORD",
+    "count": 2,
+    "all": {
+     "DWORD": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "296": {
+    "type": "VirtualCursor",
+    "count": 1,
+    "all": {
+     "VirtualCursor": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   },
+   "304": {
+    "type": "CImgWnd *",
+    "count": 1,
+    "all": {
+     "CImgWnd *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "328": {
+    "type": "undefined2",
+    "count": 2,
+    "all": {
+     "undefined2": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "344": {
+    "type": "longlong *",
+    "count": 3,
+    "all": {
+     "_Node *": 1,
+     "longlong": 8,
+     "undefined8": 4,
+     "undefined8 *": 5,
+     "longlong *": 3
+    },
+    "kind": {
+     "load": 15,
+     "addr": 6
+    }
+   },
+   "352": {
+    "type": "longlong",
+    "count": 6,
+    "all": {
+     "undefined8": 2,
+     "longlong": 6
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "368": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "undefined8": 2,
+     "longlong": 4,
+     "PTOUCHINPUT": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "376": {
+    "type": "longlong",
+    "count": 14,
+    "all": {
+     "undefined8": 2,
+     "longlong": 14
+    },
+    "kind": {
+     "load": 8,
+     "addr": 8
+    }
+   },
+   "384": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "392": {
+    "type": "LPVOID",
+    "count": 1,
+    "all": {
+     "LPVOID": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   },
+   "408": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CLineTool": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 40,
+  "fields": {
+   "16": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1,
+     "void *": 1
+    },
+    "kind": {
+     "load": 2
+    }
+   },
+   "24": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1,
+     "void *": 1
+    },
+    "kind": {
+     "load": 2
+    }
+   },
+   "32": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CLineToolCreatingState": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 48,
+  "fields": {
+   "40": {
+    "type": "longlong",
+    "count": 16,
+    "all": {
+     "longlong": 16
+    },
+    "kind": {
+     "load": 8,
+     "addr": 8
+    }
+   }
+  }
+ },
+ "CLineToolModifyingState": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 60,
+  "fields": {
+   "16": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined8": 2,
+     "int": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "20": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "28": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "int": 6,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "36": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "int": 6
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "40": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "48": {
+    "type": "longlong",
+    "count": 16,
+    "all": {
+     "longlong": 16
+    },
+    "kind": {
+     "load": 8,
+     "addr": 8
+    }
+   },
+   "56": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "undefined4": 4,
+     "int": 4,
+     "uint": 2
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   }
+  }
+ },
+ "CMarshalStream": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 48,
+  "fields": {
+   "12": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "16": {
+    "type": "longlong",
+    "count": 8,
+    "all": {
+     "longlong": 8,
+     "undefined8": 8,
+     "LPSTREAM": 3
+    },
+    "kind": {
+     "load": 9,
+     "addr": 10
+    }
+   },
+   "24": {
+    "type": "MARSHAL_KIND",
+    "count": 2,
+    "all": {
+     "MARSHAL_KIND": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "32": {
+    "type": "longlong",
+    "count": 6,
+    "all": {
+     "longlong": 6,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "40": {
+    "type": "DWORD",
+    "count": 4,
+    "all": {
+     "DWORD": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "CMiniFrmWnd": {
+  "size": 336,
+  "own_fields_at": 336,
+  "inferred_size": 84,
+  "fields": {
+   "64": {
+    "type": "HWND",
+    "count": 12,
+    "all": {
+     "HWND": 12
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "80": {
+    "type": "uint",
+    "count": 2,
+    "all": {
+     "uint": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CNarratorBridge": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 144,
+  "fields": {
+   "136": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2,
+     "HWND": 2,
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   }
+  }
+ },
+ "CPBApp": {
+  "size": null,
+  "own_fields_at": 360,
+  "inferred_size": 2360,
+  "fields": {
+   "16": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "longlong": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "24": {
+    "type": "uint",
+    "count": 4,
+    "all": {
+     "int": 2,
+     "undefined4": 4,
+     "uint": 4
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "64": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "216": {
+    "type": "short *",
+    "count": 3,
+    "all": {
+     "short *": 3
+    },
+    "kind": {
+     "load": 3
+    }
+   },
+   "240": {
+    "type": "LPCWSTR",
+    "count": 2,
+    "all": {
+     "LPCWSTR": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "248": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "280": {
+    "type": "LPCWSTR",
+    "count": 2,
+    "all": {
+     "LPCWSTR": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "368": {
+    "type": "longlong *",
+    "count": 1,
+    "all": {
+     "longlong *": 1,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 1
+    }
+   },
+   "384": {
+    "type": "uint",
+    "count": 8,
+    "all": {
+     "uint": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "388": {
+    "type": "uint",
+    "count": 4,
+    "all": {
+     "uint": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "504": {
+    "type": "CPaintToolManager",
+    "count": 2,
+    "all": {
+     "CPaintToolManager": 2
+    },
+    "kind": {
+     "addr": 2
+    }
+   },
+   "628": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "744": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2,
+     "undefined8": 8
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "752": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "776": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "longlong": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "784": {
+    "type": "short",
+    "count": 4,
+    "all": {
+     "short": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "796": {
+    "type": "short",
+    "count": 4,
+    "all": {
+     "short": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "964": {
+    "type": "short",
+    "count": 2,
+    "all": {
+     "short": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "996": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "1004": {
+    "type": "uint",
+    "count": 2,
+    "all": {
+     "uint": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "1008": {
+    "type": "uint",
+    "count": 2,
+    "all": {
+     "uint": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "1012": {
+    "type": "uint",
+    "count": 2,
+    "all": {
+     "uint": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "1096": {
+    "type": "CGdiObject",
+    "count": 2,
+    "all": {
+     "CGdiObject": 2
+    },
+    "kind": {
+     "addr": 2
+    }
+   },
+   "1104": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "1300": {
+    "type": "int",
+    "count": 10,
+    "all": {
+     "int": 10
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "1304": {
+    "type": "int",
+    "count": 10,
+    "all": {
+     "int": 10
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "1308": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "1312": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "1316": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "1320": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "1324": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "1328": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "1332": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "1336": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "1340": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "1344": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "1348": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "1648": {
+    "type": "EdpAppMode",
+    "count": 6,
+    "all": {
+     "undefined4": 6,
+     "EdpAppMode": 6
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "1652": {
+    "type": "ushort",
+    "count": 1,
+    "all": {
+     "undefined2": 4,
+     "ushort": 1,
+     "wchar_t": 1
+    },
+    "kind": {
+     "load": 2,
+     "addr": 4
+    }
+   },
+   "2176": {
+    "type": "undefined8 *",
+    "count": 2,
+    "all": {
+     "undefined8 *": 2
+    },
+    "kind": {
+     "load": 2
+    }
+   },
+   "2200": {
+    "type": "undefined8 *",
+    "count": 2,
+    "all": {
+     "undefined8 *": 2
+    },
+    "kind": {
+     "load": 2
+    }
+   },
+   "2288": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "2320": {
+    "type": "CString",
+    "count": 1,
+    "all": {
+     "CString": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   },
+   "2328": {
+    "type": "uint",
+    "count": 2,
+    "all": {
+     "uint": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "2352": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "undefined8": 10,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   }
+  }
+ },
+ "CPBDoc": {
+  "size": 504,
+  "own_fields_at": 432,
+  "inferred_size": 492,
+  "fields": {
+   "64": {
+    "type": "CString",
+    "count": 1,
+    "all": {
+     "CString": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   },
+   "72": {
+    "type": "LPCWSTR",
+    "count": 8,
+    "all": {
+     "LPCWSTR": 8,
+     "undefined8": 2,
+     "CString": 1
+    },
+    "kind": {
+     "load": 5,
+     "addr": 6
+    }
+   },
+   "80": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "232": {
+    "type": "IStorage *",
+    "count": 2,
+    "all": {
+     "IStorage *": 2,
+     "LPSTORAGE": 4,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 5,
+     "addr": 3
+    }
+   },
+   "244": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "432": {
+    "type": "CBitmapObj *",
+    "count": 7,
+    "all": {
+     "CBitmapObj *": 7,
+     "longlong": 18,
+     "TypeDescriptor *": 1
+    },
+    "kind": {
+     "load": 17,
+     "addr": 9
+    }
+   },
+   "440": {
+    "type": "CBitmapObj *",
+    "count": 2,
+    "all": {
+     "longlong": 2,
+     "CBitmapObj *": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 1
+    }
+   },
+   "448": {
+    "type": "CString",
+    "count": 2,
+    "all": {
+     "CString": 2
+    },
+    "kind": {
+     "addr": 2
+    }
+   },
+   "456": {
+    "type": "undefined4",
+    "count": 4,
+    "all": {
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "460": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "undefined4": 2,
+     "int": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "464": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "468": {
+    "type": "uint",
+    "count": 2,
+    "all": {
+     "uint": 2,
+     "int": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "472": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2,
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "476": {
+    "type": "LONG",
+    "count": 4,
+    "all": {
+     "undefined4": 6,
+     "LONG": 4
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "480": {
+    "type": "FILE_EXT",
+    "count": 2,
+    "all": {
+     "FILE_EXT": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "488": {
+    "type": "int",
+    "count": 3,
+    "all": {
+     "undefined4": 4,
+     "int": 3
+    },
+    "kind": {
+     "load": 3,
+     "addr": 4
+    }
+   }
+  }
+ },
+ "CPBFrame": {
+  "size": 2400,
+  "own_fields_at": 336,
+  "inferred_size": 2376,
+  "fields": {
+   "64": {
+    "type": "HWND",
+    "count": 12,
+    "all": {
+     "HWND": 12,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 7,
+     "addr": 7
+    }
+   },
+   "264": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "272": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "344": {
+    "type": "LONG",
+    "count": 2,
+    "all": {
+     "LONG": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "348": {
+    "type": "LONG",
+    "count": 2,
+    "all": {
+     "LONG": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "352": {
+    "type": "ulonglong",
+    "count": 2,
+    "all": {
+     "ulonglong": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "360": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "364": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "368": {
+    "type": "CStatBar",
+    "count": 2,
+    "all": {
+     "CStatBar": 2
+    },
+    "kind": {
+     "addr": 2
+    }
+   },
+   "432": {
+    "type": "HWND",
+    "count": 4,
+    "all": {
+     "HWND": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "2032": {
+    "type": "uint",
+    "count": 4,
+    "all": {
+     "uint": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "2056": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "2232": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "longlong": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "2248": {
+    "type": "CColorGallerySite",
+    "count": 1,
+    "all": {
+     "CColorGallerySite": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   },
+   "2372": {
+    "type": "ulong",
+    "count": 4,
+    "all": {
+     "ulong": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "CPBSrvrItem": {
+  "size": 232,
+  "own_fields_at": 224,
+  "inferred_size": 232,
+  "fields": {
+   "64": {
+    "type": "CPBDoc *",
+    "count": 1,
+    "all": {
+     "CPBDoc *": 1,
+     "longlong": 8
+    },
+    "kind": {
+     "load": 5,
+     "addr": 4
+    }
+   },
+   "112": {
+    "type": "COleDataSource",
+    "count": 1,
+    "all": {
+     "COleDataSource": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   },
+   "224": {
+    "type": "CBitmapObj *",
+    "count": 3,
+    "all": {
+     "CBitmapObj *": 3,
+     "longlong": 10
+    },
+    "kind": {
+     "load": 8,
+     "addr": 5
+    }
+   }
+  }
+ },
+ "CPBView": {
+  "size": 216,
+  "own_fields_at": 136,
+  "inferred_size": 216,
+  "fields": {
+   "64": {
+    "type": "HWND",
+    "count": 10,
+    "all": {
+     "HWND": 10
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "128": {
+    "type": "CPBDoc *",
+    "count": 1,
+    "all": {
+     "CPBDoc *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "144": {
+    "type": "CImgWnd *",
+    "count": 5,
+    "all": {
+     "longlong": 46,
+     "CImgWnd *": 5,
+     "CWnd *": 1
+    },
+    "kind": {
+     "load": 29,
+     "addr": 23
+    }
+   },
+   "152": {
+    "type": "longlong",
+    "count": 6,
+    "all": {
+     "longlong": 6
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "168": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "176": {
+    "type": "CWnd *",
+    "count": 3,
+    "all": {
+     "CWnd *": 3,
+     "longlong": 10
+    },
+    "kind": {
+     "load": 8,
+     "addr": 5
+    }
+   },
+   "184": {
+    "type": "CWnd *",
+    "count": 6,
+    "all": {
+     "CWnd *": 6,
+     "longlong": 8
+    },
+    "kind": {
+     "load": 10,
+     "addr": 4
+    }
+   },
+   "192": {
+    "type": "CWnd *",
+    "count": 6,
+    "all": {
+     "CWnd *": 6
+    },
+    "kind": {
+     "load": 6
+    }
+   },
+   "208": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "CPageSetupData": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 40,
+  "fields": {
+   "12": {
+    "type": "uint",
+    "count": 4,
+    "all": {
+     "uint": 4,
+     "UINT": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "16": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4,
+     "UINT": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "20": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4,
+     "UINT": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "24": {
+    "type": "double",
+    "count": 6,
+    "all": {
+     "double": 6
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "32": {
+    "type": "double",
+    "count": 6,
+    "all": {
+     "double": 6
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "CPaintPolygonTool": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 40,
+  "fields": {
+   "16": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1,
+     "void *": 1
+    },
+    "kind": {
+     "load": 2
+    }
+   },
+   "24": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1,
+     "void *": 1
+    },
+    "kind": {
+     "load": 2
+    }
+   },
+   "32": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CPaintPolygonToolCreatingState": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 64,
+  "fields": {
+   "16": {
+    "type": "tagPOINT",
+    "count": 2,
+    "all": {
+     "tagPOINT": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "40": {
+    "type": "CDrawShapeOperation *",
+    "count": 1,
+    "all": {
+     "CDrawShapeOperation *": 1,
+     "tagPOINT": 2,
+     "LONG": 2,
+     "int": 2,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 5,
+     "addr": 4
+    }
+   },
+   "44": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "LONG": 2,
+     "int": 4,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "56": {
+    "type": "longlong",
+    "count": 32,
+    "all": {
+     "longlong": 32,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 17,
+     "addr": 17
+    }
+   }
+  }
+ },
+ "CPaintPreviewView": {
+  "size": 424,
+  "own_fields_at": 408,
+  "inferred_size": 424,
+  "fields": {
+   "64": {
+    "type": "HWND",
+    "count": 4,
+    "all": {
+     "HWND": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "248": {
+    "type": "CWnd *",
+    "count": 2,
+    "all": {
+     "CWnd *": 2
+    },
+    "kind": {
+     "load": 2
+    }
+   },
+   "348": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "352": {
+    "type": "int",
+    "count": 10,
+    "all": {
+     "int": 10
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "356": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "364": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4,
+     "uint": 4
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "408": {
+    "type": "HCURSOR",
+    "count": 2,
+    "all": {
+     "HCURSOR": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "416": {
+    "type": "HCURSOR",
+    "count": 2,
+    "all": {
+     "HCURSOR": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CPaintShape": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "16": {
+    "type": "longlong *",
+    "count": 2,
+    "all": {
+     "_Node *": 1,
+     "longlong *": 2,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 1
+    }
+   },
+   "24": {
+    "type": "longlong",
+    "count": 6,
+    "all": {
+     "longlong": 6
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "CPaintTool": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 56,
+  "fields": {
+   "32": {
+    "type": "longlong *",
+    "count": 2,
+    "all": {
+     "longlong": 28,
+     "longlong *": 2,
+     "undefined8": 2,
+     "IToolState *": 1
+    },
+    "kind": {
+     "load": 18,
+     "addr": 15
+    }
+   },
+   "40": {
+    "type": "IPaintAppServices *",
+    "count": 1,
+    "all": {
+     "IPaintAppServices *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "48": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "52": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CPaintToolGallerySite": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 20,
+  "fields": {
+   "16": {
+    "type": "int",
+    "count": 8,
+    "all": {
+     "int": 8,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   }
+  }
+ },
+ "CPaintToolManager": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 232,
+  "fields": {
+   "40": {
+    "type": "longlong",
+    "count": 12,
+    "all": {
+     "longlong": 12,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 7,
+     "addr": 7
+    }
+   },
+   "56": {
+    "type": "longlong *",
+    "count": 3,
+    "all": {
+     "_Node *": 1,
+     "longlong *": 3
+    },
+    "kind": {
+     "load": 4
+    }
+   },
+   "64": {
+    "type": "longlong *",
+    "count": 2,
+    "all": {
+     "undefined8": 2,
+     "longlong": 12,
+     "undefined8 *": 2,
+     "longlong *": 2
+    },
+    "kind": {
+     "load": 11,
+     "addr": 7
+    }
+   },
+   "72": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "longlong": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "176": {
+    "type": "_Node *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 2,
+     "_Node *": 1,
+     "longlong *": 1
+    },
+    "kind": {
+     "load": 4
+    }
+   },
+   "184": {
+    "type": "longlong",
+    "count": 10,
+    "all": {
+     "longlong": 10
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "220": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "224": {
+    "type": "RECT",
+    "count": 1,
+    "all": {
+     "RECT": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CPaintToolProxy": {
+  "size": 80,
+  "own_fields_at": 80,
+  "inferred_size": 72,
+  "fields": {
+   "56": {
+    "type": "uint",
+    "count": 2,
+    "all": {
+     "uint": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "68": {
+    "type": "uint",
+    "count": 2,
+    "all": {
+     "undefined4": 2,
+     "uint": 2,
+     "int": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "CPencilTool": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 160,
+  "fields": {
+   "16": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1,
+     "void *": 1
+    },
+    "kind": {
+     "load": 2
+    }
+   },
+   "24": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1,
+     "void *": 1
+    },
+    "kind": {
+     "load": 2
+    }
+   },
+   "80": {
+    "type": "longlong",
+    "count": 24,
+    "all": {
+     "longlong": 24
+    },
+    "kind": {
+     "load": 12,
+     "addr": 12
+    }
+   },
+   "88": {
+    "type": "undefined4 *",
+    "count": 9,
+    "all": {
+     "undefined4 *": 9
+    },
+    "kind": {
+     "load": 9
+    }
+   },
+   "96": {
+    "type": "longlong",
+    "count": 8,
+    "all": {
+     "longlong": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "128": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "136": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "156": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "CPencilToolCreatingState": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 40,
+  "fields": {
+   "24": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "longlong": 4,
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "32": {
+    "type": "tagPOINT",
+    "count": 4,
+    "all": {
+     "undefined8": 2,
+     "tagPOINT": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "CPickColorTool": {
+  "size": 88,
+  "own_fields_at": 80,
+  "inferred_size": 88,
+  "fields": {
+   "16": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "80": {
+    "type": "DWORD",
+    "count": 4,
+    "all": {
+     "DWORD": 4,
+     "COLORREF": 2,
+     "ulong": 4
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   }
+  }
+ },
+ "CPrimitiveArc": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "12": {
+    "type": "int",
+    "count": 10,
+    "all": {
+     "int": 10,
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 7,
+     "addr": 7
+    }
+   },
+   "16": {
+    "type": "int",
+    "count": 10,
+    "all": {
+     "int": 10,
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 7,
+     "addr": 7
+    }
+   },
+   "20": {
+    "type": "int",
+    "count": 8,
+    "all": {
+     "int": 8,
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "24": {
+    "type": "float",
+    "count": 8,
+    "all": {
+     "float": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "28": {
+    "type": "float",
+    "count": 10,
+    "all": {
+     "float": 10
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   }
+  }
+ },
+ "CPrimitiveBezier": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 40,
+  "fields": {
+   "16": {
+    "type": "PGSPoint",
+    "count": 1,
+    "all": {
+     "PGSPoint": 1,
+     "undefined8": 4
+    },
+    "kind": {
+     "addr": 3,
+     "load": 2
+    }
+   },
+   "24": {
+    "type": "PGSPoint",
+    "count": 1,
+    "all": {
+     "PGSPoint": 1,
+     "undefined8": 4
+    },
+    "kind": {
+     "addr": 3,
+     "load": 2
+    }
+   },
+   "32": {
+    "type": "PGSPoint",
+    "count": 1,
+    "all": {
+     "PGSPoint": 1,
+     "undefined8": 4
+    },
+    "kind": {
+     "addr": 3,
+     "load": 2
+    }
+   }
+  }
+ },
+ "CPrimitiveEllipse": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 24,
+  "fields": {
+   "12": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "undefined4": 6,
+     "int": 6
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "16": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "undefined4": 6,
+     "int": 4
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "20": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "undefined4": 6,
+     "int": 4
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   }
+  }
+ },
+ "CPrimitiveLine": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 24,
+  "fields": {
+   "16": {
+    "type": "PGSPoint",
+    "count": 1,
+    "all": {
+     "PGSPoint": 1,
+     "undefined8": 6
+    },
+    "kind": {
+     "addr": 4,
+     "load": 3
+    }
+   }
+  }
+ },
+ "CPrimitiveRoundedRect": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 24,
+  "fields": {
+   "12": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2,
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "16": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2,
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "20": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2,
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "CPrintResObj": {
+  "size": 112,
+  "own_fields_at": 8,
+  "inferred_size": 108,
+  "fields": {
+   "16": {
+    "type": "int *",
+    "count": 1,
+    "all": {
+     "undefined8": 2,
+     "char *": 1,
+     "int *": 1,
+     "longlong": 2,
+     "BITMAPINFO *": 1
+    },
+    "kind": {
+     "load": 5,
+     "addr": 2
+    }
+   },
+   "24": {
+    "type": "ulonglong",
+    "count": 2,
+    "all": {
+     "ulonglong": 2,
+     "void *": 1
+    },
+    "kind": {
+     "load": 2,
+     "addr": 1
+    }
+   },
+   "32": {
+    "type": "double",
+    "count": 2,
+    "all": {
+     "undefined8": 2,
+     "double": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "40": {
+    "type": "CPalette *",
+    "count": 3,
+    "all": {
+     "undefined8": 2,
+     "CPalette *": 3,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 6,
+     "addr": 3
+    }
+   },
+   "48": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined8": 2,
+     "int": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "52": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "56": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "undefined4": 2,
+     "int": 6
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "60": {
+    "type": "int",
+    "count": 8,
+    "all": {
+     "undefined4": 2,
+     "int": 8
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "64": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "int": 6,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "68": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "int": 6,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "72": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "76": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "80": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "CPoint": 1,
+     "int": 2
+    },
+    "kind": {
+     "addr": 2,
+     "load": 1
+    }
+   },
+   "84": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "88": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "CSize": 1,
+     "int": 6
+    },
+    "kind": {
+     "addr": 4,
+     "load": 3
+    }
+   },
+   "92": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "int": 6
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "96": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4,
+     "CSize": 1
+    },
+    "kind": {
+     "load": 2,
+     "addr": 3
+    }
+   },
+   "104": {
+    "type": "uint",
+    "count": 4,
+    "all": {
+     "int": 3,
+     "uint": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 4
+    }
+   }
+  }
+ },
+ "CProgressDialog": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 88,
+  "fields": {
+   "16": {
+    "type": "CProgressCtrl",
+    "count": 1,
+    "all": {
+     "CProgressCtrl": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   },
+   "80": {
+    "type": "HWND",
+    "count": 4,
+    "all": {
+     "HWND": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "CRTSPacketFilter": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 24,
+  "fields": {
+   "16": {
+    "type": "pair<int_const_,STYLUSRECORD> *",
+    "count": 1,
+    "all": {
+     "pair<int_const_,STYLUSRECORD> *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   }
+  }
+ },
+ "CRTSPacketHandler": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 136,
+  "fields": {
+   "88": {
+    "type": "longlong",
+    "count": 18,
+    "all": {
+     "longlong": 18,
+     "undefined8": 6
+    },
+    "kind": {
+     "load": 12,
+     "addr": 12
+    }
+   },
+   "96": {
+    "type": "CRTSPacketFilter",
+    "count": 1,
+    "all": {
+     "CRTSPacketFilter": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   },
+   "128": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "132": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "CRTSPacketHandler>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 88,
+  "fields": {
+   "72": {
+    "type": "RealTimeStylusDataInterest",
+    "count": 4,
+    "all": {
+     "RealTimeStylusDataInterest": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "80": {
+    "type": "longlong",
+    "count": 22,
+    "all": {
+     "longlong": 22
+    },
+    "kind": {
+     "load": 11,
+     "addr": 11
+    }
+   }
+  }
+ },
+ "CRectTool": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 280,
+  "fields": {
+   "16": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "24": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "32": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "272": {
+    "type": "CPaintShape *",
+    "count": 1,
+    "all": {
+     "CPaintShape *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   }
+  }
+ },
+ "CRulerBar": {
+  "size": 272,
+  "own_fields_at": 128,
+  "inferred_size": 264,
+  "fields": {
+   "64": {
+    "type": "HWND",
+    "count": 10,
+    "all": {
+     "HWND": 10
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "128": {
+    "type": "int",
+    "count": 14,
+    "all": {
+     "RulerStyle": 2,
+     "int": 14
+    },
+    "kind": {
+     "load": 8,
+     "addr": 8
+    }
+   },
+   "136": {
+    "type": "CGdiObject",
+    "count": 1,
+    "all": {
+     "undefined **": 1,
+     "CGdiObject": 1
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "144": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "152": {
+    "type": "CGdiObject",
+    "count": 1,
+    "all": {
+     "undefined **": 1,
+     "CGdiObject": 1
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "160": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "168": {
+    "type": "CGdiObject",
+    "count": 1,
+    "all": {
+     "undefined **": 1,
+     "CGdiObject": 1
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "176": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "184": {
+    "type": "CGdiObject",
+    "count": 1,
+    "all": {
+     "undefined **": 1,
+     "CGdiObject": 1
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "192": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "208": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "216": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "224": {
+    "type": "undefined8",
+    "count": 10,
+    "all": {
+     "undefined8": 10
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "232": {
+    "type": "undefined8",
+    "count": 10,
+    "all": {
+     "undefined8": 10
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "240": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "248": {
+    "type": "int",
+    "count": 8,
+    "all": {
+     "undefined8": 2,
+     "int": 8
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "252": {
+    "type": "int",
+    "count": 8,
+    "all": {
+     "int": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "256": {
+    "type": "double",
+    "count": 10,
+    "all": {
+     "undefined8": 2,
+     "double": 10
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   }
+  }
+ },
+ "CSelectTool": {
+  "size": 96,
+  "own_fields_at": 80,
+  "inferred_size": 20,
+  "fields": {
+   "16": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CShapeTool": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 272,
+  "fields": {
+   "16": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "24": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "32": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "40": {
+    "type": "undefined8",
+    "count": 20,
+    "all": {
+     "undefined8": 20
+    },
+    "kind": {
+     "load": 10,
+     "addr": 10
+    }
+   },
+   "48": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "52": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "56": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "undefined8": 16,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 9,
+     "addr": 9
+    }
+   },
+   "64": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "72": {
+    "type": "longlong",
+    "count": 10,
+    "all": {
+     "undefined8": 2,
+     "longlong": 10
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "80": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "undefined8": 2,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "88": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "undefined8": 2,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "96": {
+    "type": "CAttribute *",
+    "count": 1,
+    "all": {
+     "undefined8": 2,
+     "longlong": 4,
+     "CAttribute *": 1
+    },
+    "kind": {
+     "load": 4,
+     "addr": 3
+    }
+   },
+   "104": {
+    "type": "CAttribute *",
+    "count": 1,
+    "all": {
+     "undefined8": 2,
+     "longlong": 4,
+     "CAttribute *": 1
+    },
+    "kind": {
+     "load": 4,
+     "addr": 3
+    }
+   },
+   "112": {
+    "type": "longlong",
+    "count": 6,
+    "all": {
+     "undefined8": 2,
+     "longlong": 6
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "120": {
+    "type": "longlong",
+    "count": 10,
+    "all": {
+     "undefined8": 2,
+     "longlong": 10
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "128": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "undefined8": 2,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "136": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "undefined8": 2,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "144": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "undefined8": 2,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "152": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "undefined8": 2,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "160": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "undefined8": 2,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "168": {
+    "type": "longlong",
+    "count": 6,
+    "all": {
+     "undefined8": 2,
+     "longlong": 6
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "176": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "184": {
+    "type": "double",
+    "count": 2,
+    "all": {
+     "double": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "192": {
+    "type": "undefined **",
+    "count": 1,
+    "all": {
+     "undefined **": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "208": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined4": 2,
+     "int": 2,
+     "uint": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "216": {
+    "type": "undefined **",
+    "count": 1,
+    "all": {
+     "undefined **": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "224": {
+    "type": "undefined4",
+    "count": 4,
+    "all": {
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "232": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined4": 2,
+     "int": 2,
+     "uint": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "248": {
+    "type": "longlong",
+    "count": 20,
+    "all": {
+     "longlong": 20,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 11,
+     "addr": 11
+    }
+   },
+   "256": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2,
+     "undefined8": 2,
+     "undefined4 *": 6
+    },
+    "kind": {
+     "load": 8,
+     "addr": 2
+    }
+   },
+   "264": {
+    "type": "longlong",
+    "count": 6,
+    "all": {
+     "undefined8": 2,
+     "longlong": 6
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   }
+  }
+ },
+ "CShapeToolCreatingState": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 40,
+  "fields": {
+   "16": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "20": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "24": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "32": {
+    "type": "CShapeTool *",
+    "count": 3,
+    "all": {
+     "CShapeTool *": 3,
+     "longlong": 38
+    },
+    "kind": {
+     "load": 22,
+     "addr": 19
+    }
+   }
+  }
+ },
+ "CShapeToolInitState": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 24,
+  "fields": {
+   "16": {
+    "type": "longlong",
+    "count": 6,
+    "all": {
+     "longlong": 6
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "CShapeToolModifyingState": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 48,
+  "fields": {
+   "16": {
+    "type": "tagPOINT",
+    "count": 4,
+    "all": {
+     "undefined4": 4,
+     "tagPOINT": 4,
+     "int": 2,
+     "ulonglong": 2,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 7,
+     "addr": 7
+    }
+   },
+   "20": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined4": 4,
+     "int": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "28": {
+    "type": "int",
+    "count": 8,
+    "all": {
+     "undefined4": 16,
+     "int": 8
+    },
+    "kind": {
+     "load": 12,
+     "addr": 12
+    }
+   },
+   "36": {
+    "type": "int",
+    "count": 8,
+    "all": {
+     "undefined4": 2,
+     "int": 8
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "40": {
+    "type": "CShapeTool *",
+    "count": 2,
+    "all": {
+     "longlong": 50,
+     "CShapeTool *": 2,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 28,
+     "addr": 26
+    }
+   }
+  }
+ },
+ "CSkeletalStrokeTool": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 160,
+  "fields": {
+   "16": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1,
+     "void *": 1
+    },
+    "kind": {
+     "load": 2
+    }
+   },
+   "24": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1,
+     "void *": 1
+    },
+    "kind": {
+     "load": 2
+    }
+   },
+   "32": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "40": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "60": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "64": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "80": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "88": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "longlong": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "128": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "undefined8 *": 1,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 1
+    }
+   },
+   "152": {
+    "type": "undefined4",
+    "count": 4,
+    "all": {
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "156": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined4": 4,
+     "int": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "CStatBar": {
+  "size": 1648,
+  "own_fields_at": 280,
+  "inferred_size": 1616,
+  "fields": {
+   "64": {
+    "type": "HWND",
+    "count": 4,
+    "all": {
+     "HWND": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "304": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "312": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "320": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "328": {
+    "type": "CWnd",
+    "count": 1,
+    "all": {
+     "CWnd": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   },
+   "392": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "HWND": 2,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "1584": {
+    "type": "LPARAM",
+    "count": 2,
+    "all": {
+     "LPARAM": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "1592": {
+    "type": "LPARAM",
+    "count": 2,
+    "all": {
+     "LPARAM": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "1600": {
+    "type": "LPARAM",
+    "count": 2,
+    "all": {
+     "LPARAM": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "1608": {
+    "type": "LPARAM",
+    "count": 2,
+    "all": {
+     "LPARAM": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CStretchSkewDlg": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 208,
+  "fields": {
+   "192": {
+    "type": "longlong",
+    "count": 8,
+    "all": {
+     "longlong": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "204": {
+    "type": "int",
+    "count": 3,
+    "all": {
+     "int": 3
+    },
+    "kind": {
+     "load": 1,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "CStrokeTool": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 148,
+  "fields": {
+   "16": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "24": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "32": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "undefined8": 2,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "40": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "48": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "52": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2,
+     "uint": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "56": {
+    "type": "undefined4",
+    "count": 4,
+    "all": {
+     "undefined8": 2,
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "64": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined4": 2,
+     "int": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "80": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "88": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "96": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "112": {
+    "type": "longlong *",
+    "count": 6,
+    "all": {
+     "_Node *": 2,
+     "longlong *": 6,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 9,
+     "addr": 1
+    }
+   },
+   "120": {
+    "type": "longlong",
+    "count": 12,
+    "all": {
+     "undefined8": 2,
+     "longlong": 12,
+     "ulonglong": 2
+    },
+    "kind": {
+     "load": 8,
+     "addr": 8
+    }
+   },
+   "128": {
+    "type": "longlong",
+    "count": 6,
+    "all": {
+     "longlong": 6
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "136": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "undefined8": 2,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "144": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CStrokeToolCreatingState": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 24,
+  "fields": {
+   "16": {
+    "type": "CStrokeTool *",
+    "count": 9,
+    "all": {
+     "CStrokeTool *": 9,
+     "longlong": 12
+    },
+    "kind": {
+     "load": 15,
+     "addr": 6
+    }
+   }
+  }
+ },
+ "CStrokeToolInitState": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 24,
+  "fields": {
+   "16": {
+    "type": "CStrokeTool *",
+    "count": 1,
+    "all": {
+     "CStrokeTool *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   }
+  }
+ },
+ "CStrokeToolModifyingState": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 24,
+  "fields": {
+   "16": {
+    "type": "CStrokeTool *",
+    "count": 3,
+    "all": {
+     "CStrokeTool *": 3
+    },
+    "kind": {
+     "load": 3
+    }
+   }
+  }
+ },
+ "CStylusHandler": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 24,
+  "fields": {
+   "16": {
+    "type": "CCanvas *",
+    "count": 1,
+    "all": {
+     "CCanvas *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   }
+  }
+ },
+ "CTedit": {
+  "size": 504,
+  "own_fields_at": 128,
+  "inferred_size": 496,
+  "fields": {
+   "64": {
+    "type": "HWND",
+    "count": 48,
+    "all": {
+     "HWND": 48
+    },
+    "kind": {
+     "load": 24,
+     "addr": 24
+    }
+   },
+   "128": {
+    "type": "CWnd",
+    "count": 6,
+    "all": {
+     "CWnd": 6
+    },
+    "kind": {
+     "addr": 6
+    }
+   },
+   "192": {
+    "type": "HWND__ *",
+    "count": 1,
+    "all": {
+     "HWND": 54,
+     "HWND__ *": 1,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 30,
+     "addr": 29
+    }
+   },
+   "256": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "280": {
+    "type": "CTedit *",
+    "count": 1,
+    "all": {
+     "CTedit *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "312": {
+    "type": "undefined4",
+    "count": 4,
+    "all": {
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "316": {
+    "type": "int",
+    "count": 14,
+    "all": {
+     "ulong": 2,
+     "int": 14,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 9,
+     "addr": 9
+    }
+   },
+   "320": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2,
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "324": {
+    "type": "int",
+    "count": 12,
+    "all": {
+     "undefined4": 2,
+     "int": 12
+    },
+    "kind": {
+     "load": 7,
+     "addr": 7
+    }
+   },
+   "340": {
+    "type": "uint",
+    "count": 4,
+    "all": {
+     "uint": 4,
+     "int": 2,
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "344": {
+    "type": "ulong",
+    "count": 6,
+    "all": {
+     "ulong": 6,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "348": {
+    "type": "ulong",
+    "count": 4,
+    "all": {
+     "ulong": 4,
+     "uint": 2,
+     "COLORREF": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "352": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined8": 6,
+     "int": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "356": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "360": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined8": 6,
+     "int": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "364": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "368": {
+    "type": "ulonglong",
+    "count": 2,
+    "all": {
+     "ulonglong": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "372": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "376": {
+    "type": "ulonglong",
+    "count": 2,
+    "all": {
+     "ulonglong": 2,
+     "undefined8": 6,
+     "int": 2
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "380": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "384": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "388": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "392": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "396": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "404": {
+    "type": "LONG",
+    "count": 4,
+    "all": {
+     "LONG": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "472": {
+    "type": "CImgWnd *",
+    "count": 14,
+    "all": {
+     "CImgWnd *": 14,
+     "CWnd *": 8,
+     "longlong": 16
+    },
+    "kind": {
+     "load": 30,
+     "addr": 8
+    }
+   },
+   "480": {
+    "type": "CGdiObject",
+    "count": 2,
+    "all": {
+     "CGdiObject": 2
+    },
+    "kind": {
+     "addr": 2
+    }
+   },
+   "488": {
+    "type": "HBRUSH",
+    "count": 2,
+    "all": {
+     "HBRUSH": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CTextTool": {
+  "size": 104,
+  "own_fields_at": 96,
+  "inferred_size": 104,
+  "fields": {
+   "16": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "68": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "80": {
+    "type": "int",
+    "count": 12,
+    "all": {
+     "int": 12
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "96": {
+    "type": "CTedit *",
+    "count": 9,
+    "all": {
+     "longlong": 26,
+     "CTedit *": 9,
+     "CWnd *": 2
+    },
+    "kind": {
+     "load": 24,
+     "addr": 13
+    }
+   }
+  }
+ },
+ "CThumbNailView": {
+  "size": 144,
+  "own_fields_at": 128,
+  "inferred_size": 136,
+  "fields": {
+   "64": {
+    "type": "HWND",
+    "count": 10,
+    "all": {
+     "HWND": 10
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "128": {
+    "type": "CImgWnd *",
+    "count": 3,
+    "all": {
+     "CImgWnd *": 3,
+     "longlong": 20
+    },
+    "kind": {
+     "load": 13,
+     "addr": 10
+    }
+   }
+  }
+ },
+ "CToolSizeGallerySite": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 36,
+  "fields": {
+   "24": {
+    "type": "CAttribute *",
+    "count": 1,
+    "all": {
+     "longlong": 8,
+     "CAttribute *": 1,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 6,
+     "addr": 5
+    }
+   },
+   "32": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "CUndoBmObj": {
+  "size": 2664,
+  "own_fields_at": 2552,
+  "inferred_size": 2640,
+  "fields": {
+   "2584": {
+    "type": "CObList",
+    "count": 1,
+    "all": {
+     "CObList": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   }
+  }
+ },
+ "CWIAMgr": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 44,
+  "fields": {
+   "32": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "40": {
+    "type": "undefined4",
+    "count": 4,
+    "all": {
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "CZoomTool": {
+  "size": 80,
+  "own_fields_at": 80,
+  "inferred_size": 20,
+  "fields": {
+   "16": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "FailureInfo": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 120,
+  "fields": {
+   "64": {
+    "type": "char *",
+    "count": 1,
+    "all": {
+     "char *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "72": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "80": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "88": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "96": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "104": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "108": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "112": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "FtmBase": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "24": {
+    "type": "longlong *",
+    "count": 4,
+    "all": {
+     "longlong": 14,
+     "longlong *": 4
+    },
+    "kind": {
+     "load": 11,
+     "addr": 7
+    }
+   }
+  }
+ },
+ "FtmBase>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 48,
+  "fields": {
+   "32": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "44": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "Graphics": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 196,
+  "fields": {
+   "56": {
+    "type": "double",
+    "count": 4,
+    "all": {
+     "double": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "64": {
+    "type": "double",
+    "count": 4,
+    "all": {
+     "double": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "72": {
+    "type": "double",
+    "count": 4,
+    "all": {
+     "double": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "192": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "HBITMAP__": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 92,
+  "fields": {
+   "72": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "76": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "80": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "84": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "88": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "HStringReference": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "24": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "IMG": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 168,
+  "fields": {
+   "24": {
+    "type": "HDC",
+    "count": 16,
+    "all": {
+     "HDC": 16,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 9,
+     "addr": 9
+    }
+   },
+   "40": {
+    "type": "HGDIOBJ",
+    "count": 2,
+    "all": {
+     "HGDIOBJ": 2,
+     "HBITMAP": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "64": {
+    "type": "HWND",
+    "count": 4,
+    "all": {
+     "HWND": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "72": {
+    "type": "longlong",
+    "count": 16,
+    "all": {
+     "longlong": 16
+    },
+    "kind": {
+     "load": 8,
+     "addr": 8
+    }
+   },
+   "80": {
+    "type": "HPALETTE",
+    "count": 2,
+    "all": {
+     "HPALETTE": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "88": {
+    "type": "int",
+    "count": 8,
+    "all": {
+     "int": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "92": {
+    "type": "int",
+    "count": 8,
+    "all": {
+     "int": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "116": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "int": 6,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "160": {
+    "type": "CImgWnd *",
+    "count": 2,
+    "all": {
+     "CImgWnd *": 2
+    },
+    "kind": {
+     "load": 2
+    }
+   }
+  }
+ },
+ "InputProcessor": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 36,
+  "fields": {
+   "12": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "16": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "32": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "PANELPROPERTIES": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 64,
+  "fields": {
+   "16": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "24": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "40": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "48": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "56": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "PGSBitmap": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 72,
+  "fields": {
+   "16": {
+    "type": "ulonglong",
+    "count": 2,
+    "all": {
+     "undefined8": 8,
+     "ulonglong": 2
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "24": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "undefined4": 6,
+     "int": 6
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "32": {
+    "type": "HDC__ *",
+    "count": 1,
+    "all": {
+     "undefined8": 4,
+     "HDC__ *": 1
+    },
+    "kind": {
+     "load": 3,
+     "addr": 2
+    }
+   },
+   "40": {
+    "type": "int",
+    "count": 8,
+    "all": {
+     "int": 8,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "44": {
+    "type": "int",
+    "count": 10,
+    "all": {
+     "int": 10
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "48": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "int": 6
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "52": {
+    "type": "PGS_PIXELFORMAT",
+    "count": 4,
+    "all": {
+     "PGS_PIXELFORMAT": 4,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "56": {
+    "type": "HANDLE",
+    "count": 2,
+    "all": {
+     "undefined8": 6,
+     "HANDLE": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "64": {
+    "type": "undefined8",
+    "count": 6,
+    "all": {
+     "undefined8": 6
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "PGSBrush": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 20,
+  "fields": {
+   "12": {
+    "type": "PGS_BRUSHCROSSSECTION",
+    "count": 2,
+    "all": {
+     "PGS_BRUSHCROSSSECTION": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "PGSColor": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "16": {
+    "type": "double",
+    "count": 2,
+    "all": {
+     "double": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "24": {
+    "type": "double",
+    "count": 2,
+    "all": {
+     "double": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "PGSGraphics": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 72,
+  "fields": {
+   "16": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "24": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "32": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "40": {
+    "type": "Graphics",
+    "count": 1,
+    "all": {
+     "undefined8": 18,
+     "Graphics": 1
+    },
+    "kind": {
+     "load": 9,
+     "addr": 10
+    }
+   },
+   "48": {
+    "type": "int",
+    "count": 38,
+    "all": {
+     "undefined4": 2,
+     "int": 38
+    },
+    "kind": {
+     "load": 20,
+     "addr": 20
+    }
+   },
+   "56": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "undefined8": 2,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "64": {
+    "type": "HDC__ *",
+    "count": 1,
+    "all": {
+     "HDC__ *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   }
+  }
+ },
+ "PGSPoint": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 16,
+  "fields": {
+   "12": {
+    "type": "int",
+    "count": 4,
+    "all": {
+     "int": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "PGSPoint2>>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "16": {
+    "type": "PointF *",
+    "count": 1,
+    "all": {
+     "longlong": 16,
+     "undefined8": 2,
+     "void *": 1,
+     "undefined8 *": 2,
+     "PointF *": 1
+    },
+    "kind": {
+     "load": 13,
+     "addr": 9
+    }
+   },
+   "24": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2,
+     "void *": 1
+    },
+    "kind": {
+     "load": 2,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "PGSPoint>>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "16": {
+    "type": "PGSPoint *",
+    "count": 2,
+    "all": {
+     "undefined8": 6,
+     "void *": 3,
+     "double *": 1,
+     "longlong": 32,
+     "undefined8 *": 2,
+     "PGSPoint *": 2,
+     "ulonglong": 2
+    },
+    "kind": {
+     "load": 28,
+     "addr": 20
+    }
+   },
+   "24": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "undefined8": 2,
+     "void *": 3,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 6,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "PGSPointAttribute>>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "16": {
+    "type": "GALLERYITEMINFO *",
+    "count": 1,
+    "all": {
+     "longlong": 28,
+     "undefined8": 2,
+     "void *": 1,
+     "undefined8 *": 2,
+     "GALLERYITEMINFO *": 1
+    },
+    "kind": {
+     "load": 19,
+     "addr": 15
+    }
+   },
+   "24": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "longlong": 4,
+     "void *": 1
+    },
+    "kind": {
+     "load": 3,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "PGSSkeletalStrokeBitmap": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 224,
+  "fields": {
+   "16": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "56": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "64": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "72": {
+    "type": "undefined4",
+    "count": 4,
+    "all": {
+     "undefined8": 2,
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "76": {
+    "type": "undefined4",
+    "count": 4,
+    "all": {
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "80": {
+    "type": "undefined4",
+    "count": 4,
+    "all": {
+     "undefined8": 2,
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "84": {
+    "type": "undefined4",
+    "count": 4,
+    "all": {
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "88": {
+    "type": "undefined4",
+    "count": 4,
+    "all": {
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "92": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "96": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "104": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "108": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "112": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "120": {
+    "type": "PGSSkeletalStrokeBitmap",
+    "count": 1,
+    "all": {
+     "PGSSkeletalStrokeBitmap": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   },
+   "216": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "PGSSolidBrush": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 84,
+  "fields": {
+   "12": {
+    "type": "PGS_BRUSHCROSSSECTION",
+    "count": 8,
+    "all": {
+     "PGS_BRUSHCROSSSECTION": 8,
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "16": {
+    "type": "double",
+    "count": 6,
+    "all": {
+     "undefined8": 6,
+     "double": 6
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "24": {
+    "type": "double",
+    "count": 6,
+    "all": {
+     "undefined8": 6,
+     "double": 6
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "32": {
+    "type": "double",
+    "count": 6,
+    "all": {
+     "undefined8": 6,
+     "double": 6
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "40": {
+    "type": "double",
+    "count": 6,
+    "all": {
+     "undefined8": 6,
+     "double": 6
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "48": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "56": {
+    "type": "int",
+    "count": 14,
+    "all": {
+     "undefined4": 6,
+     "int": 14
+    },
+    "kind": {
+     "load": 10,
+     "addr": 10
+    }
+   },
+   "64": {
+    "type": "Brush",
+    "count": 3,
+    "all": {
+     "undefined **": 4,
+     "Brush": 3
+    },
+    "kind": {
+     "load": 4,
+     "addr": 3
+    }
+   },
+   "72": {
+    "type": "undefined8",
+    "count": 22,
+    "all": {
+     "undefined8": 22
+    },
+    "kind": {
+     "load": 11,
+     "addr": 11
+    }
+   },
+   "80": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "undefined4": 12,
+     "int": 6
+    },
+    "kind": {
+     "load": 9,
+     "addr": 9
+    }
+   }
+  }
+ },
+ "PGSTextureBrush": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 52,
+  "fields": {
+   "12": {
+    "type": "PGS_BRUSHCROSSSECTION",
+    "count": 8,
+    "all": {
+     "undefined4": 2,
+     "PGS_BRUSHCROSSSECTION": 8
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "16": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "24": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "undefined4": 4,
+     "int": 6
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "32": {
+    "type": "Brush",
+    "count": 3,
+    "all": {
+     "undefined **": 3,
+     "Brush": 3
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "40": {
+    "type": "undefined8",
+    "count": 10,
+    "all": {
+     "undefined8": 10
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   },
+   "48": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "undefined4": 8,
+     "int": 2
+    },
+    "kind": {
+     "load": 5,
+     "addr": 5
+    }
+   }
+  }
+ },
+ "PGSTextureSkeletalStrokeBrush": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 224,
+  "fields": {
+   "16": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "32": {
+    "type": "undefined **",
+    "count": 1,
+    "all": {
+     "undefined **": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "40": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "56": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "64": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "72": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "80": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "92": {
+    "type": "float",
+    "count": 6,
+    "all": {
+     "undefined4": 2,
+     "float": 6
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "96": {
+    "type": "float",
+    "count": 6,
+    "all": {
+     "undefined4": 2,
+     "float": 6
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "104": {
+    "type": "float",
+    "count": 6,
+    "all": {
+     "undefined4": 2,
+     "float": 6
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "108": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "112": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "120": {
+    "type": "PGSBitmap",
+    "count": 1,
+    "all": {
+     "undefined **": 1,
+     "PGSBitmap": 1,
+     "PGSSkeletalStrokeBitmap": 1
+    },
+    "kind": {
+     "load": 1,
+     "addr": 2
+    }
+   },
+   "128": {
+    "type": "Image",
+    "count": 1,
+    "all": {
+     "Image": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   },
+   "136": {
+    "type": "undefined8",
+    "count": 8,
+    "all": {
+     "undefined8": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "144": {
+    "type": "int",
+    "count": 8,
+    "all": {
+     "int": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "192": {
+    "type": "int",
+    "count": 6,
+    "all": {
+     "int": 6
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "196": {
+    "type": "int",
+    "count": 14,
+    "all": {
+     "int": 14
+    },
+    "kind": {
+     "load": 7,
+     "addr": 7
+    }
+   },
+   "204": {
+    "type": "int",
+    "count": 12,
+    "all": {
+     "int": 12
+    },
+    "kind": {
+     "load": 6,
+     "addr": 6
+    }
+   },
+   "208": {
+    "type": "int",
+    "count": 8,
+    "all": {
+     "int": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "216": {
+    "type": "longlong",
+    "count": 20,
+    "all": {
+     "longlong": 20,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 11,
+     "addr": 11
+    }
+   }
+  }
+ },
+ "POLYGON2D": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 16,
+  "fields": {
+   "12": {
+    "type": "undefined4",
+    "count": 4,
+    "all": {
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "POLYGON2D_VERTEX": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 20,
+  "fields": {
+   "12": {
+    "type": "float",
+    "count": 6,
+    "all": {
+     "undefined4": 2,
+     "float": 6
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "16": {
+    "type": "float",
+    "count": 8,
+    "all": {
+     "float": 8
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   }
+  }
+ },
+ "PaintRecoveryCallback": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 96,
+  "fields": {
+   "16": {
+    "type": "undefined8 *",
+    "count": 2,
+    "all": {
+     "undefined8 *": 2
+    },
+    "kind": {
+     "load": 2
+    }
+   },
+   "32": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "40": {
+    "type": "CString *",
+    "count": 1,
+    "all": {
+     "CString *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "48": {
+    "type": "CString *",
+    "count": 3,
+    "all": {
+     "CString *": 3
+    },
+    "kind": {
+     "load": 3
+    }
+   },
+   "64": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "80": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "88": {
+    "type": "CString",
+    "count": 1,
+    "all": {
+     "CString": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   }
+  }
+ },
+ "PointF": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 16,
+  "fields": {
+   "12": {
+    "type": "float",
+    "count": 4,
+    "all": {
+     "float": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "PointF>>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "16": {
+    "type": "PointF *",
+    "count": 1,
+    "all": {
+     "longlong": 26,
+     "undefined8": 2,
+     "void *": 1,
+     "undefined8 *": 3,
+     "PointF *": 1
+    },
+    "kind": {
+     "load": 19,
+     "addr": 14
+    }
+   },
+   "24": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2,
+     "void *": 1
+    },
+    "kind": {
+     "load": 2,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "RecoveryData": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 144,
+  "fields": {
+   "24": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "32": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "48": {
+    "type": "undefined2",
+    "count": 2,
+    "all": {
+     "undefined2": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "64": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "72": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "104": {
+    "type": "_Node *",
+    "count": 1,
+    "all": {
+     "_Node *": 1,
+     "longlong": 8,
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 7,
+     "addr": 6
+    }
+   },
+   "112": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "128": {
+    "type": "_Node *",
+    "count": 1,
+    "all": {
+     "_Node *": 1,
+     "longlong": 8,
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 7,
+     "addr": 6
+    }
+   },
+   "136": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "RecoveryHandler": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 76,
+  "fields": {
+   "16": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "72": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "RestartHandler": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 80,
+  "fields": {
+   "16": {
+    "type": "basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>> *",
+    "count": 2,
+    "all": {
+     "basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>> *": 2,
+     "longlong": 4
+    },
+    "kind": {
+     "load": 4,
+     "addr": 2
+    }
+   },
+   "76": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "ResultException": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 200,
+  "fields": {
+   "24": {
+    "type": "StoredFailureInfo",
+    "count": 1,
+    "all": {
+     "StoredFailureInfo": 1,
+     "undefined8": 2
+    },
+    "kind": {
+     "addr": 2,
+     "load": 1
+    }
+   },
+   "32": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "40": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "48": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "56": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "64": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "72": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "80": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "88": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "96": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "104": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "112": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "120": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "128": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "136": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "144": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "152": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "160": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "168": {
+    "type": "int *",
+    "count": 1,
+    "all": {
+     "undefined8": 4,
+     "int *": 1
+    },
+    "kind": {
+     "load": 3,
+     "addr": 2
+    }
+   },
+   "176": {
+    "type": "undefined8",
+    "count": 6,
+    "all": {
+     "undefined8": 6
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "184": {
+    "type": "int *",
+    "count": 1,
+    "all": {
+     "undefined8": 4,
+     "int *": 1
+    },
+    "kind": {
+     "load": 3,
+     "addr": 2
+    }
+   },
+   "192": {
+    "type": "undefined8",
+    "count": 6,
+    "all": {
+     "undefined8": 6
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "StoredFailureInfo": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 160,
+  "fields": {
+   "16": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "24": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "32": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "40": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "48": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "56": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "64": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "72": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "80": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "88": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "96": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "104": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "112": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "116": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "120": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "124": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "128": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "132": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "136": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "140": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "144": {
+    "type": "shared_buffer",
+    "count": 1,
+    "all": {
+     "shared_buffer": 1
+    },
+    "kind": {
+     "addr": 1
+    }
+   },
+   "152": {
+    "type": "ulonglong",
+    "count": 2,
+    "all": {
+     "ulonglong": 2,
+     "undefined8": 2,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "ThreadLocalData": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 36,
+  "fields": {
+   "16": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2,
+     "uint": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "24": {
+    "type": "int *",
+    "count": 3,
+    "all": {
+     "int *": 3,
+     "longlong": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 1
+    }
+   },
+   "32": {
+    "type": "ushort",
+    "count": 6,
+    "all": {
+     "undefined4": 2,
+     "ushort": 6
+    },
+    "kind": {
+     "load": 4,
+     "addr": 4
+    }
+   },
+   "34": {
+    "type": "ushort",
+    "count": 4,
+    "all": {
+     "short": 2,
+     "ushort": 4
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "VirtualCursor": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "16": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "RECT": 1,
+     "int": 2
+    },
+    "kind": {
+     "addr": 2,
+     "load": 1
+    }
+   },
+   "20": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "24": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "28": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "XGenericCommandSiteCommandHandler": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 24,
+  "fields": {
+   "16": {
+    "type": "undefined8 *",
+    "count": 2,
+    "all": {
+     "undefined8 *": 2
+    },
+    "kind": {
+     "load": 2
+    }
+   }
+  }
+ },
+ "XGenericGallerySiteCommandHandler": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 24,
+  "fields": {
+   "16": {
+    "type": "undefined8 *",
+    "count": 1,
+    "all": {
+     "undefined8 *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   }
+  }
+ },
+ "XRibbonApplication": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 48,
+  "fields": {
+   "16": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "24": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "32": {
+    "type": "undefined8",
+    "count": 6,
+    "all": {
+     "undefined8": 6
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "40": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "_Locimp": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 80,
+  "fields": {
+   "48": {
+    "type": "void *",
+    "count": 1,
+    "all": {
+     "void *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "64": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "72": {
+    "type": "ulonglong",
+    "count": 2,
+    "all": {
+     "ulonglong": 2,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "_Locinfo": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 168,
+  "fields": {
+   "32": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "40": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "72": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "80": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "112": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "120": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "152": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "160": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "_Node": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 24,
+  "fields": {
+   "16": {
+    "type": "longlong",
+    "count": 40,
+    "all": {
+     "ulonglong": 20,
+     "longlong": 40
+    },
+    "kind": {
+     "load": 30,
+     "addr": 30
+    }
+   }
+  }
+ },
+ "allocator<CString>>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "16": {
+    "type": "CString *",
+    "count": 4,
+    "all": {
+     "longlong": 14,
+     "undefined8": 2,
+     "CString *": 4,
+     "void *": 1
+    },
+    "kind": {
+     "load": 13,
+     "addr": 8
+    }
+   },
+   "24": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2,
+     "void *": 1
+    },
+    "kind": {
+     "load": 2,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "allocator<GALLERYITEMINFO>>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "16": {
+    "type": "GALLERYITEMINFO *",
+    "count": 1,
+    "all": {
+     "longlong": 22,
+     "undefined8": 2,
+     "void *": 1,
+     "undefined8 *": 2,
+     "GALLERYITEMINFO *": 1
+    },
+    "kind": {
+     "load": 16,
+     "addr": 12
+    }
+   },
+   "24": {
+    "type": "longlong",
+    "count": 6,
+    "all": {
+     "longlong": 6,
+     "void *": 1
+    },
+    "kind": {
+     "load": 4,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "allocator<PANELPROPERTIES>>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "16": {
+    "type": "PANELPROPERTIES *",
+    "count": 3,
+    "all": {
+     "undefined8": 4,
+     "PANELPROPERTIES *": 3,
+     "void *": 2,
+     "longlong": 14,
+     "vector<CWnd**,std::allocator<CWnd**>> *": 2
+    },
+    "kind": {
+     "load": 16,
+     "addr": 9
+    }
+   },
+   "24": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "longlong": 4,
+     "void *": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "allocator<_COMDLG_FILTERSPEC>>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "16": {
+    "type": "_COMDLG_FILTERSPEC *",
+    "count": 1,
+    "all": {
+     "longlong": 14,
+     "undefined8": 2,
+     "void *": 1,
+     "undefined8 *": 3,
+     "_COMDLG_FILTERSPEC *": 1
+    },
+    "kind": {
+     "load": 13,
+     "addr": 8
+    }
+   },
+   "24": {
+    "type": "longlong",
+    "count": 2,
+    "all": {
+     "longlong": 2,
+     "void *": 1
+    },
+    "kind": {
+     "load": 2,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "allocator<char>>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 40,
+  "fields": {
+   "24": {
+    "type": "longlong",
+    "count": 28,
+    "all": {
+     "longlong": 28,
+     "__uint64": 24,
+     "undefined8": 18,
+     "ulonglong": 24
+    },
+    "kind": {
+     "load": 47,
+     "addr": 47
+    }
+   },
+   "32": {
+    "type": "ulonglong",
+    "count": 96,
+    "all": {
+     "ulonglong": 96,
+     "undefined8": 6
+    },
+    "kind": {
+     "load": 51,
+     "addr": 51
+    }
+   }
+  }
+ },
+ "allocator<double>>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "16": {
+    "type": "longlong",
+    "count": 26,
+    "all": {
+     "longlong": 26,
+     "void *": 5,
+     "undefined8 *": 4,
+     "rsize_t": 2
+    },
+    "kind": {
+     "load": 23,
+     "addr": 14
+    }
+   },
+   "24": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "longlong": 4,
+     "void *": 2
+    },
+    "kind": {
+     "load": 4,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "allocator<int>>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "16": {
+    "type": "longlong",
+    "count": 22,
+    "all": {
+     "longlong": 22,
+     "void *": 7,
+     "undefined8": 4,
+     "undefined4 *": 4
+    },
+    "kind": {
+     "load": 24,
+     "addr": 13
+    }
+   },
+   "24": {
+    "type": "longlong",
+    "count": 6,
+    "all": {
+     "longlong": 6,
+     "undefined8": 2,
+     "void *": 3
+    },
+    "kind": {
+     "load": 7,
+     "addr": 4
+    }
+   }
+  }
+ },
+ "allocator<tagTOUCHINPUT>>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "16": {
+    "type": "tagTOUCHINPUT *",
+    "count": 1,
+    "all": {
+     "longlong": 14,
+     "undefined8": 2,
+     "void *": 1,
+     "undefined8 *": 3,
+     "tagTOUCHINPUT *": 1
+    },
+    "kind": {
+     "load": 13,
+     "addr": 8
+    }
+   },
+   "24": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "longlong": 4,
+     "void *": 1
+    },
+    "kind": {
+     "load": 3,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "allocator<unsigned_int>>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "16": {
+    "type": "uint *",
+    "count": 1,
+    "all": {
+     "longlong": 26,
+     "void *": 6,
+     "undefined4 *": 4,
+     "undefined8": 2,
+     "uint *": 1,
+     "rsize_t": 2
+    },
+    "kind": {
+     "load": 26,
+     "addr": 15
+    }
+   },
+   "24": {
+    "type": "longlong",
+    "count": 4,
+    "all": {
+     "longlong": 4,
+     "void *": 3,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 6,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "allocator<unsigned_short>>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 124,
+  "fields": {
+   "24": {
+    "type": "ulonglong",
+    "count": 36,
+    "all": {
+     "longlong": 20,
+     "__uint64": 22,
+     "undefined8": 16,
+     "ulonglong": 36
+    },
+    "kind": {
+     "load": 47,
+     "addr": 47
+    }
+   },
+   "32": {
+    "type": "longlong *",
+    "count": 17,
+    "all": {
+     "longlong *": 17,
+     "ulonglong *": 1,
+     "undefined8 *": 6,
+     "ulonglong": 94,
+     "undefined8": 4,
+     "__uint64": 2
+    },
+    "kind": {
+     "load": 74,
+     "addr": 50
+    }
+   },
+   "40": {
+    "type": "longlong *",
+    "count": 2,
+    "all": {
+     "undefined8 *": 2,
+     "longlong *": 2
+    },
+    "kind": {
+     "load": 4
+    }
+   },
+   "64": {
+    "type": "longlong *",
+    "count": 14,
+    "all": {
+     "longlong *": 14,
+     "ulonglong *": 1,
+     "undefined8 *": 5
+    },
+    "kind": {
+     "load": 20
+    }
+   },
+   "72": {
+    "type": "longlong *",
+    "count": 13,
+    "all": {
+     "ulonglong *": 5,
+     "longlong *": 13,
+     "undefined8 *": 2
+    },
+    "kind": {
+     "load": 20
+    }
+   },
+   "88": {
+    "type": "int *",
+    "count": 6,
+    "all": {
+     "int *": 6,
+     "undefined4 *": 5
+    },
+    "kind": {
+     "load": 11
+    }
+   },
+   "96": {
+    "type": "int *",
+    "count": 12,
+    "all": {
+     "int *": 12,
+     "undefined4 *": 6
+    },
+    "kind": {
+     "load": 18
+    }
+   },
+   "112": {
+    "type": "ulonglong",
+    "count": 12,
+    "all": {
+     "ulonglong": 12,
+     "longlong": 12,
+     "void *": 3,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 16,
+     "addr": 13
+    }
+   },
+   "120": {
+    "type": "uint",
+    "count": 18,
+    "all": {
+     "uint": 18,
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 10,
+     "addr": 10
+    }
+   }
+  }
+ },
+ "allocator<unsigned_short>>>>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 32,
+  "fields": {
+   "16": {
+    "type": "basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>> *",
+    "count": 4,
+    "all": {
+     "longlong": 18,
+     "undefined8": 2,
+     "basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>> *": 4,
+     "vector<std::basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>>,std::allocator<std::basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>>>> *": 1
+    },
+    "kind": {
+     "load": 15,
+     "addr": 10
+    }
+   },
+   "24": {
+    "type": "vector<std::basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>>,std::allocator<std::basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>>>> *",
+    "count": 1,
+    "all": {
+     "longlong": 4,
+     "vector<std::basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>>,std::allocator<std::basic_string<unsigned_short,std::char_traits<unsigned_short>,std::allocator<unsigned_short>>>> *": 1
+    },
+    "kind": {
+     "load": 3,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "byte": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 13,
+  "fields": {
+   "11": {
+    "type": "ushort",
+    "count": 2,
+    "all": {
+     "ushort": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "char": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 36,
+  "fields": {
+   "14": {
+    "type": "short",
+    "count": 2,
+    "all": {
+     "short": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "16": {
+    "type": "undefined4",
+    "count": 4,
+    "all": {
+     "undefined4": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "32": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "char_traits<unsigned_short>>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 112,
+  "fields": {
+   "16": {
+    "type": "uint",
+    "count": 6,
+    "all": {
+     "uint": 6
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   },
+   "20": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "24": {
+    "type": "undefined4",
+    "count": 2,
+    "all": {
+     "undefined4": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "32": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "40": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "48": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "56": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "64": {
+    "type": "longlong *",
+    "count": 3,
+    "all": {
+     "undefined8": 2,
+     "longlong *": 3,
+     "undefined8 *": 2
+    },
+    "kind": {
+     "load": 6,
+     "addr": 1
+    }
+   },
+   "72": {
+    "type": "longlong *",
+    "count": 2,
+    "all": {
+     "basic_streambuf<unsigned_short,std::char_traits<unsigned_short>> *": 1,
+     "longlong": 4,
+     "undefined8 *": 2,
+     "longlong *": 2
+    },
+    "kind": {
+     "load": 7,
+     "addr": 2
+    }
+   },
+   "80": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "88": {
+    "type": "int *",
+    "count": 3,
+    "all": {
+     "undefined2": 2,
+     "int *": 3
+    },
+    "kind": {
+     "load": 4,
+     "addr": 1
+    }
+   },
+   "96": {
+    "type": "int *",
+    "count": 3,
+    "all": {
+     "int *": 3
+    },
+    "kind": {
+     "load": 3
+    }
+   },
+   "104": {
+    "type": "locale *",
+    "count": 1,
+    "all": {
+     "locale *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   }
+  }
+ },
+ "char_traits<unsigned_short>>>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 24,
+  "fields": {
+   "16": {
+    "type": "_Cvtvec",
+    "count": 5,
+    "all": {
+     "_Cvtvec": 5
+    },
+    "kind": {
+     "addr": 5
+    }
+   }
+  }
+ },
+ "class__STL70>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 40,
+  "fields": {
+   "24": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "32": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "ctype<unsigned_short>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 48,
+  "fields": {
+   "16": {
+    "type": "_Ctypevec",
+    "count": 6,
+    "all": {
+     "_Ctypevec": 6
+    },
+    "kind": {
+     "addr": 6
+    }
+   },
+   "24": {
+    "type": "void *",
+    "count": 1,
+    "all": {
+     "void *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "32": {
+    "type": "int",
+    "count": 2,
+    "all": {
+     "int": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "40": {
+    "type": "_Cvtvec",
+    "count": 4,
+    "all": {
+     "_Cvtvec": 4
+    },
+    "kind": {
+     "addr": 4
+    }
+   }
+  }
+ },
+ "failure": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 64,
+  "fields": {
+   "32": {
+    "type": "void *",
+    "count": 1,
+    "all": {
+     "void *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "48": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "56": {
+    "type": "ulonglong",
+    "count": 2,
+    "all": {
+     "undefined8": 4,
+     "ulonglong": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 3
+    }
+   }
+  }
+ },
+ "ios_base": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 24,
+  "fields": {
+   "16": {
+    "type": "uint",
+    "count": 2,
+    "all": {
+     "uint": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "20": {
+    "type": "uint",
+    "count": 2,
+    "all": {
+     "uint": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "logic_error": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 64,
+  "fields": {
+   "48": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   },
+   "56": {
+    "type": "undefined8",
+    "count": 4,
+    "all": {
+     "undefined8": 4
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "numpunct<unsigned_short>": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 48,
+  "fields": {
+   "16": {
+    "type": "void *",
+    "count": 2,
+    "all": {
+     "void *": 2,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 3,
+     "addr": 1
+    }
+   },
+   "24": {
+    "type": "undefined2",
+    "count": 2,
+    "all": {
+     "undefined2": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "26": {
+    "type": "undefined2",
+    "count": 2,
+    "all": {
+     "undefined2": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "32": {
+    "type": "ushort *",
+    "count": 1,
+    "all": {
+     "void *": 1,
+     "undefined8": 2,
+     "ushort *": 1
+    },
+    "kind": {
+     "load": 3,
+     "addr": 1
+    }
+   },
+   "40": {
+    "type": "ushort *",
+    "count": 1,
+    "all": {
+     "void *": 1,
+     "undefined8": 2,
+     "ushort *": 1
+    },
+    "kind": {
+     "load": 3,
+     "addr": 1
+    }
+   }
+  }
+ },
+ "out_of_range": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 64,
+  "fields": {
+   "32": {
+    "type": "void *",
+    "count": 1,
+    "all": {
+     "void *": 1
+    },
+    "kind": {
+     "load": 1
+    }
+   },
+   "48": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "56": {
+    "type": "ulonglong",
+    "count": 2,
+    "all": {
+     "ulonglong": 2,
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 2,
+     "addr": 2
+    }
+   }
+  }
+ },
+ "runtime_error": {
+  "size": null,
+  "own_fields_at": 0,
+  "inferred_size": 64,
+  "fields": {
+   "48": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   },
+   "56": {
+    "type": "undefined8",
+    "count": 2,
+    "all": {
+     "undefined8": 2
+    },
+    "kind": {
+     "load": 1,
+     "addr": 1
+    }
+   }
+  }
+ }
+}
