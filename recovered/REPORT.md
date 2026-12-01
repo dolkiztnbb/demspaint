@@ -541,6 +541,31 @@ exe `19041.5553`, MUI `19041.4597`. Панель палитры — команд
 `CPBFrame::InitRibbonUI` ставит `UI_PKEY_ItemsSource`, поэтому у неё нет строки-подписи,
 а цвета приходят из `CColors`.
 
+**Где лента лежит в настоящей программе.** Ресурс называется `MSPAINT_RIBBON` и имеет тип
+**`UIFILE`** — это скомпилированная утилитой `uicc.exe` разметка (`.bml`), и лежит она **в самом
+`mspaint.exe`**, а не в MUI: MUI — только переводимые ресурсы (строки, диалоги, меню). Цепочка
+вызовов видна в `CPBFrame::InitRibbonUI` (`0x14003b198`): `CoCreateInstance` объекта ленты →
+`Initialize(hwnd, handler)` → `LoadUI(hInstance, L"MSPAINT_RIBBON")` → `SetUICommandProperty(0x54c5,
+UI_PKEY_ItemsSource)` (это и есть команда палитры `21701`). `hInstance` берётся из глобальной
+переменной в неинициализированной части `.data` (RVA `0xde868`), то есть это свой модуль;
+строковый литерал `MSPAINT_RIBBON` лежит в `.rdata` по `0xae210`. Лента грузится не напрямую через
+`uiribbon.dll`, а через общую библиотеку **APRIBBON** — в `.rdata` сохранился путь её исходника
+`shell\osshell\accesory\common\apribbon\ribbonutil.cpp` (это и есть тот самый `apribbon.lib`
+из списка блокеров); в `.data` — RTTI-имена `IUIRibbonService`, `UIUICommandHandler`,
+`CGenericSite`.
+
+**В нашем экземпляре `mspaint.exe` ленты нет.** `.rsrc` — 3 584 байта с пятью ресурсами
+(манифест, версия, MUI, две EDP-метки), а в таблице имён этого же `.rsrc` остались строки
+`IMAGE`, `UIFILE`, `WEVT_TEMPLATE` — типы, записи которых из файла вырезаны. Значит, файл
+урезан: в нём были ресурсы типа `UIFILE` (лента), `IMAGE` (картинки ленты для
+`IUIImageFromBitmap`) и манифест трассировки. Следов самой разметки нет нигде: строк-свойств
+`Keytip`, `TooltipTitle`, `ItemsSource`, `LargeImage` в файле нет ни в ASCII, ни в UTF-16.
+Чтобы получить настоящую разметку, нужен чистый `mspaint.exe` той же ветки (10.0.19041.x):
+из `install.wim` ISO 19041 или с winbindex, дальше
+`python3 tools/pe_resources.py list mspaint.exe` → `dump`. Скомпилированный `.bml` можно
+положить в `.rc` как `MSPAINT_RIBBON UIFILE "…bml"` — это точнее нашей реконструкции и заодно
+даёт иконки ленты.
+
 **Что мешает запустить ленту по-настоящему.** Сам ресурс `MSPAINT_RIBBON` (точные
 `SizeDefinition`, состав галерей, привязка команд), 219 `IUICommandHandler` (в оригинале их
 делает `CGenericCommandSite` поверх MFC-команд, тела — псевдокод), иконки
