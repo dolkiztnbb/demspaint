@@ -5,7 +5,7 @@
      is not part of the supplied binaries.
 
      Build (Windows, Windows SDK):
-       uicc.exe ribbon.xml ribbon.bin /header:ribbon.h /res:ribbon.rc
+       uicc.exe ribbon.xml ribbon.bin /header:ribbon.h /res:ribbon.rc /name:MSPAINT_RIBBON
        rc.exe /fo mspaint.res ribbon.rc
      then at runtime:
        IUIFramework::LoadUI(hInstance, L"MSPAINT_RIBBON", app)

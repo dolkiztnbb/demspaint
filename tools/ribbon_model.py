@@ -4,7 +4,8 @@ the supplied files.
 
 The ribbon *layout resource* itself is not in the archive: `mspaint_x64.exe`
 carries 5 resources (manifest, version, MUI pointer, two EDP labels) and
-`mspaint.exe.mui` carries 111 — none of them is `MSPAINT_RIBBON` (RT_RIBBON).
+`mspaint.exe.mui` carries 111 — none of them is `MSPAINT_RIBBON` (resource type
+`UIFILE`, which is what uicc.exe emits for compiled markup).
 What *is* in the MUI is the complete STRINGTABLE of the ribbon: every tab,
 group, button, gallery item, stroke size, brush/fill style and tooltip lives in
 a contiguous block of ids (21000..24401, 31001/31002, 40601..40640,
@@ -311,7 +312,7 @@ def emit_xml(model):
            '     is not part of the supplied binaries.',
            '',
            '     Build (Windows, Windows SDK):',
-           '       uicc.exe ribbon.xml ribbon.bin /header:ribbon.h /res:ribbon.rc',
+           '       uicc.exe ribbon.xml ribbon.bin /header:ribbon.h /res:ribbon.rc /name:MSPAINT_RIBBON',
            '       rc.exe /fo mspaint.res ribbon.rc',
            '     then at runtime:',
            '       IUIFramework::LoadUI(hInstance, L"MSPAINT_RIBBON", app)',

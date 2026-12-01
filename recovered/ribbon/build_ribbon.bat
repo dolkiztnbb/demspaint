@@ -6,7 +6,7 @@ setlocal
 set OUT=%~dp0build
 if not exist "%OUT%" mkdir "%OUT%"
 
-uicc.exe ribbon.xml "%OUT%\ribbon.bin" /header:"%OUT%\ribbon.h" /res:"%OUT%\ribbon.rc"
+uicc.exe ribbon.xml "%OUT%\ribbon.bin" /header:"%OUT%\ribbon.h" /res:"%OUT%\ribbon.rc" /name:MSPAINT_RIBBON
 if errorlevel 1 goto :fail
 
 rc.exe /nologo /fo "%OUT%\mspaint.res" "%OUT%\ribbon.rc"

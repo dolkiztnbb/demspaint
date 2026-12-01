@@ -3,7 +3,9 @@
 Ресурса с разметкой ленты в комплекте **нет**: `mspaint_x64.exe` содержит 5 ресурсов
 (manifest, version, указатель на MUI, две EDP-метки), `mspaint.exe.mui` — 111
 (диалоги, меню, строки, акселераторы, 2 битмапа, таблица сообщений, VERSIONINFO).
-Ресурса `MSPAINT_RIBBON` (`RT_RIBBON`) ни в одном из них нет, иконок ленты тоже нет.
+Ресурса `MSPAINT_RIBBON` (тип `UIFILE` — так `uicc.exe` пишет скомпилированную
+разметку) ни в одном из них нет, иконок ленты тоже нет:
+`.rsrc` самого exe — всего 3 584 байта (5 ресурсов).
 Поэтому пиксель-в-пиксель исходную ленту собрать нельзя.
 
 Зато в `STRINGTABLE` MUI лежит **вся содержательная часть ленты** — идентификаторы
@@ -70,8 +72,12 @@ well-formed XML (133 объявления `Command` + 86 ссылок на ни�
 
 ```bat
 :: из каталога recovered\ribbon, в окружении Windows SDK
-uicc.exe ribbon.xml ribbon.bin /header:ribbon.h /res:ribbon.rc
+:: /name: обязателен: IUIFramework::LoadUI ищет ресурс по имени, а по умолчанию
+:: uicc пишет APPLICATION_RIBBON
+uicc.exe ribbon.xml ribbon.bin /header:ribbon.h /res:ribbon.rc /name:MSPAINT_RIBBON
 rc.exe /fo mspaint.res ribbon.rc
+:: в сгенерированном ribbon.rc появится строка:
+::     MSPAINT_RIBBON UIFILE "ribbon.bin"
 ```
 
 Дальше — как это делает оригинал: `CoCreateInstance(CLSID_UIRibbonFramework)` →
@@ -81,6 +87,33 @@ rc.exe /fo mspaint.res ribbon.rc
 (77 функций с «Ribbon» в имени — см. `recovered/mspaint/functions.csv`),
 а `CPBFrame::OnCreateUICommand` (адрес `0x14003bb30`) отдаёт обработчик для
 команды `0x5a3d = 23101`.
+
+## Где взять оригинальный `.bml` (скомпилированную разметку)
+
+В присланной копии его нет, но он есть в **любой полной сборке Paint 10.0.19041**:
+
+| Источник | Что взять |
+|---|---|
+| живая Windows 10 19041 (ru-RU) | `C:\Windows\System32\mspaint.exe` и `C:\Windows\System32\ru-RU\mspaint.exe.mui` — смотреть **оба** |
+| ISO/ESD 19041 | смонтировать `install.wim` (`dism /Mount-Image`) и взять те же два файла из `Windows\System32\` |
+| winbindex (публичный индекс бинарников Windows, ссылки на серверы Microsoft) | `mspaint.exe`, FileVersion **10.0.19041.5553** |
+
+Проверка, что нашли именно его:
+
+```bash
+python3 tools/pe_resources.py list mspaint.exe        # ищем тип UIFILE (имя MSPAINT_RIBBON)
+python3 tools/pe_resources.py dump mspaint.exe out/   # вытащит .bml как есть
+```
+
+Ожидаемая картина у полной сборки: `.rsrc` в сотни килобайт, тип `UIFILE` с именем
+`MSPAINT_RIBBON`, плюс `BITMAP`/`PNG`-ресурсы под иконки (в нашей копии `.rsrc` —
+3 584 байта, а в MUI всего 2 битмапа, поэтому ни разметки, ни иконок).
+
+Дальше пересобирать ничего не нужно: `LoadUI` грузит `.bml` **по имени**, так что
+оригинальный файл можно подсунуть хосту как есть — раскладка и `command id` будут
+ровно оригинальными, а карта «id команды → строка MUI» у нас уже есть (`ribbon.json`).
+Обратный путь (`.bml` → XML) официально не поддерживается: `uicc.exe` односторонний,
+поэтому для *правок* разметки остаётся реконструкция из этого каталога.
 
 ## Чего не хватает, чтобы лента заработала по-настоящему
 
