@@ -19,8 +19,3 @@ IMPLEMENT_DYNAMIC(CPageSetupDlg, CDialog)
 BEGIN_MESSAGE_MAP(CPageSetupDlg, CDialog)
 END_MESSAGE_MAP()
 CPageSetupDlg::CPageSetupDlg(CWnd* pParent) : CDialog(IDD_PAGESETUP, pParent) {}
-
-IMPLEMENT_DYNAMIC(CWgaDlg, CDialog)
-BEGIN_MESSAGE_MAP(CWgaDlg, CDialog)
-END_MESSAGE_MAP()
-CWgaDlg::CWgaDlg(CWnd* pParent) : CDialog(IDD_WGA, pParent) {}

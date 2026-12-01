@@ -1,6 +1,12 @@
 # GUI Paint, восстановленный из `mspaint.exe.mui`
 
-Источник: `symbols/mspaint.exe.mui` (77 312 байт, **111 ресурсов**, язык 1049 = ru-RU).
+Источник: **`symbols/mspaint.exe.19041.4597.mui`** (61 696 байт, **113 ресурсов**, язык 1049 = ru-RU,
+`VERSION` = 10.0.19041.4597) — таблица строк и диалоги этой сборки.
+
+Второй файл, `symbols/mspaint.exe.mui` (77 312 байт, 111 ресурсов) — **из Windows 7**
+(`VERSION` = 6.1.7600.16385): в нём есть диалог лицензирования 51200 с WGA-битмапом,
+97 таблиц и 545 строк. Он оставлен в репозитории для сравнения сборок, но GUI собран
+не из него: `tools/mui_strings.py diff` показывает разницу (`+57 / −6 / ~26` строк).
 Инструменты: `tools/pe_resources.py` (разбор PE/RSRC), `tools/gui_extract.py` (декодеры
 DLGTEMPLATEEX, RT_MENU, STRINGTABLE, ACCELERATORS), `tools/gui_emit.py` (генерация `.rc` и превью).
 
@@ -8,11 +14,11 @@ DLGTEMPLATEEX, RT_MENU, STRINGTABLE, ACCELERATORS), `tools/gui_emit.py` (ген�
 
 | Ресурс | Кол-во | Что это |
 |---|---|---|
-| `DIALOG` | 5 | Свойства изображения (105), Размер/наклон (113), Параметры страницы (133), панель уведомления (134), WGA-диалог (51200) — геометрия в DLU, стили `WS_*`/`DS_*`/`BS_*`/`SS_*`, ID контролов, шрифт, подписи |
+| `DIALOG` | 4 | Свойства изображения (105), Размер/наклон (113), Параметры страницы (133), панель уведомления (134) — геометрия в DLU, стили `WS_*`/`DS_*`/`BS_*`/`SS_*`, ID контролов, шрифт, подписи. Диалога 51200 (WGA) в 19041 нет |
 | `MENU` | 2 | контекстное меню холста (113: Отменить/Вернуть/Вырезать/Копировать/Вставить/Очистить выделение/Выделить все, ID команд `0xE120–0xE12C`) и меню «&Справка» (2) |
-| `STRING` | 97 таблиц | **545 локализованных строк** — вся лексика интерфейса, включая названия инструментов, кистей и фигур |
-| `ACCELERATOR` | 34 | Ctrl+N/O/S/P/V/C/X/A, Ctrl+E, Ctrl+G, Ctrl+R, Ctrl+Shift+N, F-клавиши |
-| `BITMAP` | 2 | `102` — палитра 186×15 (4 бит/пиксель), `51209` — картинка 100×55 для WGA-диалога |
+| `STRING` | 102 таблицы | **596 локализованных строк** — вся лексика интерфейса, включая названия инструментов, кистей и фигур |
+| `ACCELERATOR` | 38 | Ctrl+N/O/S/P/V/C/X/A, Ctrl+E, Ctrl+G, Ctrl+R, Ctrl+Shift+N, F-клавиши |
+| `BITMAP` | 0 | в 19041-сборке растров в MUI нет вообще; `102` (186×15, 4 бит/пиксель) и `51209` (100×55) были только в Win7-файле |
 | `HTML` | 1 | XML-таблица шрифтов Ribbon Framework (язык → шрифт) |
 | `MESSAGETABLE`, `VERSION`, `MUI` | 3 | служебные |
 
@@ -37,10 +43,22 @@ DLGTEMPLATEEX, RT_MENU, STRINGTABLE, ACCELERATORS), `tools/gui_emit.py` (ген�
 |---|---|
 | `model.json` | машинное представление: строки, меню, диалоги (стили/координаты/ID), акселераторы |
 | `raw/` | 111 сырых ресурсов как есть + `manifest.tsv` |
-| `mspaint.rc`, `resource.h` | восстановленный resource script (47 КБ) |
-| `bitmaps/*.bmp` | растры с корректным BITMAPFILEHEADER |
-| `preview/index.html` | самодостаточное превью: окно Paint, лента, холст, все 5 диалогов, браузер 545 строк |
+| `mspaint.rc`, `resource.h` | восстановленный resource script |
+| `bitmaps/*.bmp` | растры с корректным BITMAPFILEHEADER (появляются, только если в MUI есть `BITMAP`) |
+| `preview/index.html` | самодостаточное превью: окно Paint, лента, холст, все 4 диалога, браузер 596 строк |
 | `host/winhost.cpp`, `host/build.bat` | Win32-хост, который показывает эти же диалоги из `.res` |
+
+## Как пересобрать из MUI
+
+```bash
+python3 tools/pe_resources.py dump symbols/mspaint.exe.19041.4597.mui recovered/gui/raw
+python3 tools/gui_extract.py symbols/mspaint.exe.19041.4597.mui recovered/gui
+python3 tools/gui_emit.py recovered/gui recovered/mfc_host/res
+```
+
+Третий аргумент `gui_emit.py` — каталог ресурсов MFC-хоста: туда пишется тот же `.rc`,
+но с `#include <windows.h>` и в UTF-16LE (иначе `rc.exe` не знает `WS_*`/`DS_*`,
+а кириллица едет). `raw/` — 113 сырых ресурсов, выгруженных `pe_resources.py dump`.
 
 ## Как посмотреть
 

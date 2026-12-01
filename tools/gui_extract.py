@@ -289,7 +289,12 @@ def main():
             c['text'] = resolve_ids(c['text'], strtab_raw)
 
     model.update({'menus': menus, 'dialogs': dialogs, 'bitmaps': bitmaps,
-                  'accelerators': accel, 'version': ver})
+                  'accelerators': accel, 'version': ver,
+                  # имя источника — чтобы gui_emit писал в комментариях правильную
+                  # сборку (в symbols/ лежат MUI и от Win7, и от 19041)
+                  'source': os.path.basename(mui),
+                  'source_size': os.path.getsize(mui),
+                  'res_count': sum(1 for _ in pe.resources())})
     json.dump(model, open(os.path.join(outdir, 'model.json'), 'w'),
               ensure_ascii=False, indent=1)
 

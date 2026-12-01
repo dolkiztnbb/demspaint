@@ -54,7 +54,6 @@ void CMainFrame::AddHostMenu()
     m_dlgMenu.AppendMenu(MF_STRING, IDM_HOST_ATTR,      _T("Свойства изображения…"));
     m_dlgMenu.AppendMenu(MF_STRING, IDM_HOST_RESIZE,    _T("Изменение размеров и наклона…"));
     m_dlgMenu.AppendMenu(MF_STRING, IDM_HOST_PAGESETUP, _T("Параметры страницы…"));
-    m_dlgMenu.AppendMenu(MF_STRING, IDM_HOST_WGA,       _T("Лицензирование…"));
     m_dlgMenu.AppendMenu(MF_SEPARATOR);
     m_dlgMenu.AppendMenu(MF_STRING, IDM_HOST_ABOUT,     _T("О программе…"));
 
@@ -116,12 +115,6 @@ void CMainFrame::OnHostDialog(UINT nID)
     case IDM_HOST_PAGESETUP:
     {
         CPageSetupDlg dlg(this);
-        dlg.DoModal();
-        break;
-    }
-    case IDM_HOST_WGA:
-    {
-        CWgaDlg dlg(this);
         dlg.DoModal();
         break;
     }

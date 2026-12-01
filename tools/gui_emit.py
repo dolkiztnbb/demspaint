@@ -14,7 +14,6 @@ import os
 import struct
 import sys
 
-from PIL import Image
 
 # ------------------------------------------------------------------ styles
 DLG_STYLE = [(0x80000000, 'WS_POPUP'), (0x40000000, 'WS_CHILD'),
@@ -194,6 +193,10 @@ def rc_accel(model, out):
 
 
 def rc_bitmaps(model, outdir, out):
+    if not model['bitmaps']:
+        # 10.0.19041: в MUI нет ни одного RT_BITMAP — не создаём и пустой каталог
+        out.append('\n// ------------------------------------------------- bitmaps: none')
+        return
     os.makedirs(os.path.join(outdir, 'bitmaps'), exist_ok=True)
     out.append('\n// ------------------------------------------------- bitmaps')
     for name in sorted(model['bitmaps'], key=int):
@@ -220,9 +223,10 @@ def rc_version(model, out):
         return
 
 
-def write_rc(model, outdir):
+def write_rc(model, outdir, hostdir=None):
+    src = model.get('source') or 'mspaint.exe.mui'
     out = ['// Paint (mspaint.exe) - restored resource script',
-           '// rebuilt from mspaint.exe.mui by tools/gui_emit.py',
+           '// rebuilt from %s by tools/gui_emit.py' % src,
            '#include "resource.h"',
            '',
            'LANGUAGE LANG_RUSSIAN, SUBLANG_RUSSIAN_RUSSIA']
@@ -233,12 +237,26 @@ def write_rc(model, outdir):
     rc_accel(model, out)
     open(os.path.join(outdir, 'mspaint.rc'), 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 
-    hdr = ['// resource IDs recovered from mspaint.exe.mui',
+    hdr = ['// resource IDs recovered from %s' % src,
            '#pragma once']
-    ids = {'IDD_ATTR': 105, 'IDD_RESIZE': 113, 'IDD_PAGESETUP': 133,
-           'IDD_NOTIFYBAR': 134, 'IDD_WGA': 51200,
-           'IDM_CONTEXT_EDIT': 113, 'IDM_HELP': 2,
-           'IDB_PALETTE': 102, 'IDB_WGA': 51209, 'IDR_ACCEL': 2}
+    # ids are data-driven: a MUI from another build may have fewer dialogs or
+    # no bitmaps at all (10.0.19041 has neither 51200 nor any RT_BITMAP)
+    names = {105: 'IDD_ATTR', 113: 'IDD_RESIZE', 133: 'IDD_PAGESETUP',
+             134: 'IDD_NOTIFYBAR', 51200: 'IDD_WGA'}
+    ids = {}
+    for key in model['dialogs']:
+        if int(key) in names:
+            ids[names[int(key)]] = int(key)
+    if '113' in model['menus']:
+        ids['IDM_CONTEXT_EDIT'] = 113
+    if '2' in model['menus']:
+        ids['IDM_HELP'] = 2
+    if '102' in model['bitmaps']:
+        ids['IDB_PALETTE'] = 102
+    if '51209' in model['bitmaps']:
+        ids['IDB_WGA'] = 51209
+    if model.get('accelerators'):
+        ids['IDR_ACCEL'] = 2
     for k, v in sorted(ids.items(), key=lambda kv: kv[1]):
         hdr.append('#define %-16s %d' % (k, v))
     hdr.append('')
@@ -254,6 +272,19 @@ def write_rc(model, outdir):
     for c in sorted(cmds):
         hdr.append('#define %-16s 0x%04X' % ('ID_%04X' % c, c))
     open(os.path.join(outdir, 'resource.h'), 'w', encoding='utf-8').write('\n'.join(hdr) + '\n')
+
+    if hostdir:
+        # The MFC host compiles this .rc with rc.exe, which needs <windows.h> for
+        # the WS_*/DS_* constants, and a Cyrillic-safe encoding: UTF-16LE + CRLF.
+        rc = open(os.path.join(outdir, 'mspaint.rc'), encoding='utf-8').read()
+        rc = rc.replace('#include "resource.h"',
+                        '#include <windows.h>\r\n#include "resource.h"', 1)
+        rc = rc.replace('\r\n', '\n').replace('\n', '\r\n')
+        os.makedirs(hostdir, exist_ok=True)
+        open(os.path.join(hostdir, 'mspaint.rc'), 'w', encoding='utf-16').write(rc)
+        open(os.path.join(hostdir, 'resource.h'), 'w',
+             encoding='utf-8').write('\n'.join(hdr) + '\n')
+        print(f'host resources: {hostdir}/mspaint.rc (UTF-16LE), resource.h')
 
 
 # ------------------------------------------------------------- ribbon model
@@ -411,6 +442,10 @@ def build_preview(model, outdir):
     for name in model['bitmaps']:
         raw = open(os.path.join(outdir, 'raw', 'BITMAP_%s_1049.bin' % name), 'rb').read()
         bmp = os.path.join(outdir, 'bitmaps', '%s.bmp' % name)
+        try:
+            from PIL import Image          # only needed for the preview thumbnails
+        except ImportError:
+            continue
         im = Image.open(bmp).convert('RGB')
         buf = io.BytesIO()
         im.save(buf, 'PNG')
@@ -425,15 +460,20 @@ def build_preview(model, outdir):
         'icons': ICONS,
         'accel': model['accelerators'],
         'version': model.get('version', {}),
+        'source': model.get('source') or 'mspaint.exe.mui',
+        'sourceSize': model.get('source_size') or 0,
+        'resCount': model.get('res_count') or 0,
     }
-    html = HTML_TEMPLATE.replace('__DATA__', json.dumps(data, ensure_ascii=False))
+    html = (HTML_TEMPLATE
+            .replace('__DATA__', json.dumps(data, ensure_ascii=False))
+            .replace('__SRC__', data['source']))
     os.makedirs(os.path.join(outdir, 'preview'), exist_ok=True)
     open(os.path.join(outdir, 'preview', 'index.html'), 'w', encoding='utf-8').write(html)
 
 
 HTML_TEMPLATE = r'''<!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<title>Paint — GUI, восстановленный из mspaint.exe.mui</title>
+<title>Paint — GUI, восстановленный из __SRC__</title>
 <style>
 :root{--accent:#0078d7;--line:#c8c8c8;--bg:#f0f0f0;--win:#fff}
 *{box-sizing:border-box}
@@ -510,7 +550,7 @@ label.rd,label.ck{position:absolute;font-size:12px;white-space:nowrap}
 .ctx .sep{height:1px;background:#e3e6ea;margin:3px 2px;padding:0}
 .legend{font-size:11px;color:#5a6570}
 </style></head>
-<body>
+<body data-caption="mspaint.exe — GUI из __SRC__">
 <div class="wrap">
   <div class="stage">
     <div class="win" id="win">
@@ -538,7 +578,7 @@ label.rd,label.ck{position:absolute;font-size:12px;white-space:nowrap}
     </div>
     <div class="hint">
       <b>Что здесь точно, а что восстановлено.</b>
-      Диалоги, контекстное меню и все подписи взяты <b>побайтово</b> из <code>mspaint.exe.mui</code>
+      Диалоги, контекстное меню и все подписи взяты <b>побайтово</b> из <code>__SRC__</code>
       (DLGTEMPLATEEX, RT_MENU, STRINGTABLE). Состав вкладок, групп и кнопок ленты восстановлен
       по таблице строк MUI (идентификаторы 0x4E20–0x5F51 идут в порядке объявления в markup).
       Сама разметка ленты (<code>MSPAINT_RIBBON</code>) в этот комплект файлов не попала —
@@ -554,7 +594,7 @@ label.rd,label.ck{position:absolute;font-size:12px;white-space:nowrap}
       <button data-pane="pane-res">Ресурсы</button>
     </div>
     <div class="pane" id="pane-str">
-      <input type="search" id="q" placeholder="поиск по 545 строкам…" oninput="renderStrings()">
+      <input type="search" id="q" placeholder="поиск по строкам…" oninput="renderStrings()">
       <div id="strlist"></div>
     </div>
     <div class="pane" id="pane-dlg" style="display:none">
@@ -630,7 +670,7 @@ function paint() {
   cx.fillStyle = '#3f9d4a';
   cx.beginPath(); cx.moveTo(60, 300); cx.lineTo(130, 200); cx.lineTo(200, 300); cx.closePath(); cx.fill();
   cx.fillStyle = '#6b7684'; cx.font = '13px "Segoe UI"';
-  cx.fillText('mspaint.exe — GUI из mspaint.exe.mui', 24, 30);
+  cx.fillText(document.body.dataset.caption, 24, 30);
 }
 
 /* ---------------- dialogs (exact DLU geometry) ---------------- */
@@ -710,18 +750,22 @@ function renderDlgList() {
       <span>${esc(d.title || '(без заголовка)')}</span><span style="color:#8a94a0">#${k}</span></div>`).join('');
 }
 function renderRes() {
+  // всё считается из модели: сборки отличаются (в 19041 нет ни диалога 51200, ни растров)
+  const nStr = Object.keys(D.strings || {}).length;
+  const dlgIds = Object.keys(D.dialogs || {}).join(', ');
+  const bmpIds = Object.keys(D.bitmaps || {});
   const rows = [
-    ['DIALOG', 5, 'Свойства изображения, Размер и наклон, Параметры страницы, панель уведомлений, WGA'],
-    ['MENU', 2, 'контекстное меню холста (#113), меню справки (#2)'],
-    ['STRING', 97, '545 локализованных строк — вся лексика ленты'],
-    ['ACCELERATOR', 1, '34 комбинации клавиш'],
-    ['BITMAP', 2, '102 — палитра 186×15 (4 бита/пикс), 51209 — 100×55 (WGA)'],
+    ['DIALOG', Object.keys(D.dialogs || {}).length, dlgIds ? '#' + dlgIds : 'нет'],
+    ['MENU', Object.keys(D.menus || {}).length, Object.keys(D.menus || {}).map(k => '#' + k).join(', ')],
+    ['STRING', '—', nStr + ' локализованных строк — вся лексика ленты'],
+    ['ACCELERATOR', (D.accel || []).length, 'сочетания клавиш'],
+    ['BITMAP', bmpIds.length, bmpIds.length ? '#' + bmpIds.join(', ') : 'растров в этой сборке нет'],
     ['HTML', 1, 'таблица шрифтов Ribbon Framework (XML)'],
     ['MESSAGETABLE / VERSION / MUI', 3, 'служебные'],
   ];
   document.getElementById('reslist').innerHTML =
     `<div style="font-size:11px;color:#5a6570;line-height:1.5;margin-bottom:8px">
-       mspaint.exe.mui — 111 ресурсов, 77 312 байт. Разметки ленты (MSPAINT_RIBBON) в файле нет.</div>` +
+       ${D.source} — ${D.resCount} ресурсов${D.sourceSize ? ', ' + D.sourceSize.toLocaleString('ru-RU') + ' байт' : ''}. Разметки ленты (MSPAINT_RIBBON) в файле нет.</div>` +
     rows.map(r => `<div class="str" style="display:block"><b>${r[0]}</b> ${r[1]}<br><span style="color:#5a6570">${r[2]}</span></div>`).join('');
 }
 [...document.querySelectorAll('.side .tabs button')].forEach(b => b.onclick = () => {
@@ -744,10 +788,12 @@ setTimeout(() => { document.getElementById('win').scrollIntoView(); }, 50);
 
 def main():
     outdir = sys.argv[1] if len(sys.argv) > 1 else 'recovered/gui'
+    hostdir = sys.argv[2] if len(sys.argv) > 2 else None
     model = json.load(open(os.path.join(outdir, 'model.json')))
-    write_rc(model, outdir)
+    write_rc(model, outdir, hostdir)
     build_preview(model, outdir)
-    print('wrote mspaint.rc, resource.h, bitmaps/, preview/index.html')
+    print('wrote mspaint.rc, resource.h, preview/index.html'
+          + (', bitmaps/' if model['bitmaps'] else ''))
 
 
 if __name__ == '__main__':

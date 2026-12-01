@@ -107,8 +107,6 @@
     <ResourceCompile Include="res\host.rc" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="res\bitmaps\102.bmp" />
-    <Image Include="res\bitmaps\51209.bmp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>
