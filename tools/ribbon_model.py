@@ -109,8 +109,20 @@ TABS = [
             {
                 "id": 21700, "label": 21700, "name": "Colors",
                 "items": [
-                    {"kind": "colorpickers", "size": "large", "id": 21700,
-                     "labels": [21702, 21703], "menu": [21704]},
+                    # 21701 is the palette itself: CPBFrame::InitRibbonUI sets
+                    # UI_PKEY_ItemsSource on command 0x54c5 = 21701.
+                    {"kind": "colorpickers", "size": "large", "id": 21701,
+                     "label": None, "labels": [21702, 21703], "menu": [21704]},
+                ],
+            },
+            {
+                "id": None, "label": None, "name": "Paint3D", "optional": True,
+                "items": [
+                    # present in 10.0.19041.4597 (label 21705, tooltips 36062/36162,
+                    # keytip 36274 "P3"); removed from later builds. Placement and the
+                    # (invisible) group caption are a reconstruction.
+                    {"kind": "button", "size": "large", "id": 21705, "icon": "paint3d",
+                     "keytip": 36274},
                 ],
             },
         ],
@@ -207,9 +219,11 @@ PALETTE = [
 # ---------------------------------------------------------------------------
 
 def load_strings(path):
+    """Accepts recovered/gui/model.json or a bare {id: text} table such as
+    recovered/ribbon/variants/mui_19041.4597.json."""
     with open(path, encoding="utf-8") as fh:
         model = json.load(fh)
-    return model["strings"]
+    return model["strings"] if "strings" in model else model
 
 
 def label_of(strings, sid, problems):
@@ -234,14 +248,23 @@ def first_line(strings, sid):
 
 def build(strings):
     problems = []
+    skipped = []
 
     def item(spec):
+        uncaptioned = "label" in spec and spec["label"] is None
+        if not uncaptioned and str(spec["id"]) not in strings:
+            skipped.append(spec["id"])
+            return None
         out = {"kind": spec["kind"], "size": spec.get("size", "small"),
-               "id": spec["id"], "label": label_of(strings, spec["id"], problems),
-               "icon": spec.get("icon", "blank")}
+               "id": spec["id"], "icon": spec.get("icon", "blank"),
+               "label": ("" if uncaptioned
+                         else label_of(strings, spec["id"], problems))}
         tip_id = spec.get("tip")
         if tip_id and str(tip_id) in strings:
             out["tooltip"] = first_line(strings, tip_id).replace("&", "")
+        keytip = spec.get("keytip")
+        if keytip and str(keytip) in strings:
+            out["keytip"] = first_line(strings, keytip).strip()
         if spec.get("menu"):
             out["items"] = [{"id": i, "label": label_of(strings, i, problems),
                              "tooltip": first_line(strings, i).replace("&", ""),
@@ -249,20 +272,27 @@ def build(strings):
                             for i in spec["menu"]]
         if spec.get("labels"):
             out["labels"] = [label_of(strings, i, problems) for i in spec["labels"]]
+        if out.get("tooltip") == out["label"]:
+            del out["tooltip"]      # the tooltip is the label again; nothing to hover
         return out
 
+    def group(spec):
+        items = [x for x in (item(i) for i in spec["items"]) if x]
+        if not items:
+            return None
+        labelled = spec["label"] is not None and str(spec["label"]) in strings
+        return {"id": spec["id"], "name": spec["name"],
+                "label": label_of(strings, spec["label"], []) if labelled else "",
+                "caption": bool(labelled), "items": items}
+
     def tab(spec):
+        groups = [g for g in (group(g) for g in spec["groups"]) if g]
         return {
             "id": spec["id"],
             "name": spec["name"],
             "label": label_of(strings, spec["label"], problems),
             "contextual": spec.get("contextual", False),
-            "groups": [
-                {"id": g["id"], "name": g["name"],
-                 "label": label_of(strings, g["label"], problems),
-                 "items": [item(i) for i in g["items"]]}
-                for g in spec["groups"]
-            ],
+            "groups": groups,
         }
 
     model = {
@@ -285,6 +315,7 @@ def build(strings):
                      if str(i) in strings},
         "orphan_tooltips": {k: v for k, v in strings.items()
                             if k.isdigit() and 36000 <= int(k) < 36400},
+        "skipped_ids": sorted(set(skipped)),
     }
     return model, problems
 
@@ -322,16 +353,35 @@ def emit_xml(model):
            '<Application xmlns="http://schemas.microsoft.com/windows/2009/Ribbon">',
            '  <Application.Commands>']
 
-    seen = set()
+    seen, used_id, synth = set(), {}, []
+    spare = [0x7000]
+
+    def alloc(name, sid):
+        """uicc rejects duplicate Ids; two elements genuinely share a String id in
+        Paint (a group and the gallery inside it), so the later one gets a
+        synthetic id from a free range and a comment saying so."""
+        if sid is not None and sid not in used_id:
+            used_id[sid] = name
+            return sid
+        while spare[0] in used_id:
+            spare[0] += 1
+        sid_new = spare[0]
+        used_id[sid_new] = name
+        synth.append((name, sid))
+        return sid_new
 
     def command(name, sid, label, tooltip=None):
         if name in seen:
             return
         seen.add(name)
+        real = alloc(name, sid)
+        if real != sid:
+            out.append(f'    <!-- {name}: synthetic Id, the real one shares string id '
+                       f'{sid} with another element -->')
         tip = f' TooltipTitle="{esc(label)}"'
         if tooltip:
             tip += f' TooltipDescription="{esc(tooltip)}"'
-        out.append(f'    <Command Name="{name}" Id="{sid}" Label="{esc(label)}"{tip}/>')
+        out.append(f'    <Command Name="{name}" Id="{real}" Label="{esc(label)}"{tip}/>')
 
     command("appmenu_File", 20000, "Файл")       # caption reconstructed, see below
 
@@ -498,6 +548,7 @@ ICONS = {
     "home": "M4 14L16 4l12 10v14H4z",
     "view": "M4 16s5-8 12-8 12 8 12 8-5 8-12 8S4 16 4 16z M16 12a4 4 0 100 8 4 4 0 000-8",
     "menu": "M6 10h20 M6 16h20 M6 22h20",
+    "paint3d": "M16 4l10 6v12l-10 6-10-6V10z M6 10l10 6 10-6 M16 16v12",
     "blank": "M8 8h16v16H8z",
 }
 
@@ -594,8 +645,10 @@ def emit_html(model):
         return "".join(out)
 
     def group_html(g):
+        label = (f'<div class="group-label">{esc(g["label"])}</div>'
+                 if g.get("caption", True) else '<div class="group-label">&nbsp;</div>')
         return (f'<div class="group"><div class="group-body">{group_body(g["items"])}</div>'
-                f'<div class="group-label">{esc(g["label"])}</div></div>')
+                f'{label}</div>')
 
     tabs_html, tab_buttons = [], []
     for idx, tab in enumerate(model["tabs"]):
@@ -621,7 +674,7 @@ def emit_html(model):
   * {{ box-sizing:border-box; }}
   body {{ margin:0; background:#5a6b7d; font:13px "Segoe UI",system-ui,sans-serif;
          color:#1f1f1f; display:flex; align-items:center; justify-content:center; min-height:100vh; }}
-  .window {{ width:1180px; background:#fff; border:1px solid #93a3b3; box-shadow:0 12px 40px #0007; }}
+  .window {{ width:1280px; background:#fff; border:1px solid #93a3b3; box-shadow:0 12px 40px #0007; }}
   .titlebar {{ display:flex; align-items:center; gap:8px; padding:4px 8px; border-bottom:1px solid var(--line); }}
   .titlebar .name {{ font-size:12px; color:#333; flex:1; }}
   .qat {{ display:flex; gap:2px; color:#3c3c3c; }}
@@ -710,11 +763,11 @@ def emit_html(model):
   </div>
   <div class="canvas-wrap">
     <div class="rulers"></div>
-    <div class="canvas-area"><canvas id="cv" width="1000" height="380"></canvas></div>
+    <div class="canvas-area"><canvas id="cv" width="1080" height="380"></canvas></div>
   </div>
   <div class="statusbar">
     <span id="pos">0, 0 пкс</span>
-    <span>Размер: 1000 × 380 пкс</span>
+    <span>Размер: 1080 × 380 пкс</span>
     <span class="sp"></span>
     <div class="zoom"><span>−</span><input type="range" min="25" max="400" value="100" id="zoomv2"><span id="zoomv">100%</span></div>
   </div>
@@ -788,7 +841,7 @@ document.querySelectorAll('.sw').forEach(s => {{
 }});
 document.getElementById('zoomv2').oninput = e => {{
   document.getElementById('zoomv').textContent = e.target.value + '%';
-  cv.style.width = (1000 * e.target.value / 100) + 'px';
+  cv.style.width = (1080 * e.target.value / 100) + 'px';
   cv.style.height = (380 * e.target.value / 100) + 'px';
 }};
 </script>

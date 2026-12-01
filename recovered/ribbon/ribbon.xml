@@ -32,9 +32,9 @@
     <Command Name="cmd_21211" Id="21211" Label="Обрезать" TooltipTitle="Обрезать"/>
     <Command Name="cmd_21212" Id="21212" Label="Изменить размер" TooltipTitle="Изменить размер"/>
     <Command Name="cmd_21213" Id="21213" Label="Повернуть" TooltipTitle="Повернуть"/>
-    <Command Name="cmd_21214" Id="21214" Label="Повернуть на 90 градусов вправо" TooltipTitle="Повернуть на 90 градусов вправо" TooltipDescription="Повернуть на 90 градусов вправо"/>
-    <Command Name="cmd_21215" Id="21215" Label="Повернуть на 90 градусов влево" TooltipTitle="Повернуть на 90 градусов влево" TooltipDescription="Повернуть на 90 градусов влево"/>
-    <Command Name="cmd_21216" Id="21216" Label="Повернуть на 180 градусов" TooltipTitle="Повернуть на 180 градусов" TooltipDescription="Повернуть на 180 градусов"/>
+    <Command Name="cmd_21214" Id="21214" Label="Повернуть на 90° вправо" TooltipTitle="Повернуть на 90° вправо" TooltipDescription="Повернуть на 90° вправо"/>
+    <Command Name="cmd_21215" Id="21215" Label="Повернуть на 90° влево" TooltipTitle="Повернуть на 90° влево" TooltipDescription="Повернуть на 90° влево"/>
+    <Command Name="cmd_21216" Id="21216" Label="Повернуть на 180°" TooltipTitle="Повернуть на 180°" TooltipDescription="Повернуть на 180°"/>
     <Command Name="cmd_21217" Id="21217" Label="Отразить по вертикали" TooltipTitle="Отразить по вертикали" TooltipDescription="Отразить по вертикали"/>
     <Command Name="cmd_21218" Id="21218" Label="Отразить по горизонтали" TooltipTitle="Отразить по горизонтали" TooltipDescription="Отразить по горизонтали"/>
     <Command Name="grp_Tools" Id="21300" Label="Инструменты" TooltipTitle="Инструменты"/>
@@ -45,7 +45,8 @@
     <Command Name="cmd_21305" Id="21305" Label="Палитра" TooltipTitle="Палитра" TooltipDescription="Выбор цвета рисования из имеющихся на изображении."/>
     <Command Name="cmd_21306" Id="21306" Label="Масштаб" TooltipTitle="Масштаб" TooltipDescription="Изменение масштаба."/>
     <Command Name="grp_Brushes" Id="21401" Label="Кисти" TooltipTitle="Кисти"/>
-    <Command Name="cmd_21401" Id="21401" Label="Кисти" TooltipTitle="Кисти"/>
+    <!-- cmd_21401: synthetic Id, the real one shares string id 21401 with another element -->
+    <Command Name="cmd_21401" Id="28672" Label="Кисти" TooltipTitle="Кисти"/>
     <Command Name="cmd_651" Id="651" Label="Кисть" TooltipTitle="Кисть" TooltipDescription="Рисование с помощью кисти выбранной формы и размера."/>
     <Command Name="cmd_652" Id="652" Label="Каллиграфическая кисть 1" TooltipTitle="Каллиграфическая кисть 1" TooltipDescription="Рисование с помощью каллиграфической кисти выбранной формы и размера с наклоном 45 градусов."/>
     <Command Name="cmd_653" Id="653" Label="Каллиграфическая кисть 2" TooltipTitle="Каллиграфическая кисть 2" TooltipDescription="Рисование с помощью каллиграфической кисти выбранной формы и размера с наклоном 135 градусов."/>
@@ -56,7 +57,8 @@
     <Command Name="cmd_658" Id="658" Label="Текстурный карандаш" TooltipTitle="Текстурный карандаш" TooltipDescription="Рисование с использованием текстурного карандаша выбранного размера."/>
     <Command Name="cmd_659" Id="659" Label="Кисть для акварели" TooltipTitle="Кисть для акварели" TooltipDescription="Рисование с помощью кисти для акварели."/>
     <Command Name="grp_Shapes" Id="21500" Label="Фигуры" TooltipTitle="Фигуры"/>
-    <Command Name="cmd_21500" Id="21500" Label="Фигуры" TooltipTitle="Фигуры"/>
+    <!-- cmd_21500: synthetic Id, the real one shares string id 21500 with another element -->
+    <Command Name="cmd_21500" Id="28673" Label="Фигуры" TooltipTitle="Фигуры"/>
     <Command Name="cmd_701" Id="701" Label="Линия" TooltipTitle="Линия" TooltipDescription="Проведение прямой линии выбранной толщины."/>
     <Command Name="cmd_702" Id="702" Label="Кривая" TooltipTitle="Кривая" TooltipDescription="Проведение кривой линии выбранной толщины."/>
     <Command Name="cmd_703" Id="703" Label="Овал" TooltipTitle="Овал" TooltipDescription="Рисование овала с заданным стилем заливки."/>
@@ -97,7 +99,8 @@
     <Command Name="cmd_50356" Id="50356" Label="Текстурный карандаш" TooltipTitle="Текстурный карандаш" TooltipDescription="Текстурный карандаш"/>
     <Command Name="cmd_50357" Id="50357" Label="Акварель" TooltipTitle="Акварель" TooltipDescription="Акварель"/>
     <Command Name="grp_Size" Id="21601" Label="Толщина" TooltipTitle="Толщина"/>
-    <Command Name="cmd_21601" Id="21601" Label="Толщина" TooltipTitle="Толщина"/>
+    <!-- cmd_21601: synthetic Id, the real one shares string id 21601 with another element -->
+    <Command Name="cmd_21601" Id="28674" Label="Толщина" TooltipTitle="Толщина"/>
     <Command Name="cmd_40601" Id="40601" Label="1 пкс" TooltipTitle="1 пкс" TooltipDescription="1 пкс"/>
     <Command Name="cmd_40602" Id="40602" Label="2 пкс" TooltipTitle="2 пкс" TooltipDescription="2 пкс"/>
     <Command Name="cmd_40603" Id="40603" Label="3 пкс" TooltipTitle="3 пкс" TooltipDescription="3 пкс"/>
@@ -111,8 +114,11 @@
     <Command Name="cmd_40630" Id="40630" Label="30 пкс" TooltipTitle="30 пкс" TooltipDescription="30 пкс"/>
     <Command Name="cmd_40640" Id="40640" Label="40 пкс" TooltipTitle="40 пкс" TooltipDescription="40 пкс"/>
     <Command Name="grp_Colors" Id="21700" Label="Цвета" TooltipTitle="Цвета"/>
-    <Command Name="cmd_21700" Id="21700" Label="Цвета" TooltipTitle="Цвета"/>
+    <Command Name="cmd_21701" Id="21701" Label="" TooltipTitle=""/>
     <Command Name="cmd_21704" Id="21704" Label="Изменение цветов" TooltipTitle="Изменение цветов" TooltipDescription="Изменение цветов"/>
+    <!-- grp_Paint3D: synthetic Id, the real one shares string id None with another element -->
+    <Command Name="grp_Paint3D" Id="28675" Label="" TooltipTitle=""/>
+    <Command Name="cmd_21705" Id="21705" Label="Изменить с помощью Paint 3D" TooltipTitle="Изменить с помощью Paint 3D"/>
     <Command Name="tab_View" Id="22000" Label="Вид" TooltipTitle="Вид"/>
     <Command Name="grp_Zoom" Id="22100" Label="Масштаб" TooltipTitle="Масштаб"/>
     <Command Name="cmd_22101" Id="22101" Label="Увеличить" TooltipTitle="Увеличить"/>
@@ -125,7 +131,7 @@
     <Command Name="grp_Display" Id="22300" Label="Показать" TooltipTitle="Показать"/>
     <Command Name="cmd_22303" Id="22303" Label="Эскиз" TooltipTitle="Эскиз"/>
     <Command Name="cmd_22304" Id="22304" Label="Во весь экран" TooltipTitle="Во весь экран"/>
-    <Command Name="tab_TextTools" Id="23000" Label="Инструменты ввода текста" TooltipTitle="Инструменты ввода текста"/>
+    <Command Name="tab_TextTools" Id="23000" Label="Инструменты работы с текстом" TooltipTitle="Инструменты работы с текстом"/>
     <Command Name="grp_Font" Id="23100" Label="Шрифт" TooltipTitle="Шрифт"/>
     <Command Name="cmd_50004" Id="50004" Label="Выбор шрифта для текста." TooltipTitle="Выбор шрифта для текста."/>
     <Command Name="cmd_50005" Id="50005" Label="Выбор размера знаков текста." TooltipTitle="Выбор размера знаков текста."/>
@@ -137,7 +143,8 @@
     <Command Name="cmd_23202" Id="23202" Label="Прозрачный" TooltipTitle="Прозрачный"/>
     <Command Name="tab_PrintPreview" Id="24000" Label="Предварительный просмотр" TooltipTitle="Предварительный просмотр"/>
     <Command Name="grp_Print" Id="24100" Label="Печать" TooltipTitle="Печать"/>
-    <Command Name="cmd_24100" Id="24100" Label="Печать" TooltipTitle="Печать"/>
+    <!-- cmd_24100: synthetic Id, the real one shares string id 24100 with another element -->
+    <Command Name="cmd_24100" Id="28676" Label="Печать" TooltipTitle="Печать"/>
     <Command Name="grp_PreviewZoom" Id="24200" Label="Масштаб" TooltipTitle="Масштаб"/>
     <Command Name="cmd_24201" Id="24201" Label="Увеличить" TooltipTitle="Увеличить"/>
     <Command Name="cmd_24202" Id="24202" Label="Уменьшить" TooltipTitle="Уменьшить"/>
@@ -343,7 +350,10 @@
             </DropDownButton>
           </Group>
           <Group CommandName="grp_Colors" SizeDefinition="LargeButton">
-            <!-- colorpickers: host-side element (CommandName=cmd_21700) -->
+            <!-- colorpickers: host-side element (CommandName=cmd_21701) -->
+          </Group>
+          <Group CommandName="grp_Paint3D" SizeDefinition="LargeButton">
+            <Button CommandName="cmd_21705"/>
           </Group>
         </Tab>
         <Tab CommandName="tab_View">
