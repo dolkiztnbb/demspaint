@@ -1812,7 +1812,10 @@ void CPaintView::BeginDraw(CPoint point, BOOL right)
     if (tool == TOOL_TEXT)
     {
         // Свой редактор поверх холста: рамка, каретка, ввод с клавиатуры.
-        TextOnLButtonDown(point);
+        // Правая кнопка надписи не ставит — она открывает контекстное меню,
+        // как в Paint (его показывает EndDraw).
+        if (!right)
+            TextOnLButtonDown(point);
         return;
     }
 
