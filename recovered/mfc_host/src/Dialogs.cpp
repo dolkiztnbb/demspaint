@@ -319,24 +319,31 @@ void CResizeDlg::SyncFromHeight()
 void CResizeDlg::OnOK()
 {
     const CSize size = (m_view != NULL) ? m_view->ImageSize() : CSize(640, 480);
-    const double width = ReadValue(IDC_RSZ_WIDTH);
-    const double height = ReadValue(IDC_RSZ_HEIGHT);
 
-    double cx = 0.0;
-    double cy = 0.0;
+    // Пустое поле в Paint значит «не менять»: GetDlgItemInt в этом случае
+    // возвращает 0, а перевод числа не подтверждён, и значение остаётся прежним.
+    CString widthText, heightText;
+    GetDlgItemText(IDC_RSZ_WIDTH, widthText);
+    GetDlgItemText(IDC_RSZ_HEIGHT, heightText);
+    widthText.Trim();
+    heightText.Trim();
+
+    int pixelsX = 0;
+    int pixelsY = 0;
     if (PercentMode())
     {
-        cx = size.cx * width / 100.0;
-        cy = size.cy * height / 100.0;
+        // Прирост считается целочисленно, как в оригинале (0x14004cff8):
+        // W + W * (проценты - 100) / 100, без плавающей точки.
+        const int percentX = widthText.IsEmpty() ? 100 : _ttoi(widthText);
+        const int percentY = heightText.IsEmpty() ? 100 : _ttoi(heightText);
+        pixelsX = size.cx + size.cx * (percentX - 100) / 100;
+        pixelsY = size.cy + size.cy * (percentY - 100) / 100;
     }
     else
     {
-        cx = width;
-        cy = height;
+        pixelsX = widthText.IsEmpty() ? size.cx : _ttoi(widthText);
+        pixelsY = heightText.IsEmpty() ? size.cy : _ttoi(heightText);
     }
-
-    int pixelsX = static_cast<int>(floor(cx + 0.5));
-    int pixelsY = static_cast<int>(floor(cy + 0.5));
     if (pixelsX < 1 || pixelsY < 1)
     {
         // Строка 2299 — то же сообщение, что и в свойствах изображения.

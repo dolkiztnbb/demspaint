@@ -130,6 +130,8 @@ CPaintView::CPaintView()
     , m_textItalic(FALSE)
     , m_textUnderline(FALSE)
     , m_textStrike(FALSE)
+    , m_printCols(1)
+    , m_printRows(1)
     , m_rng(0x2545F491u)
 {
     // Новое изображение в Paint — 640 × 480 точек.
@@ -2193,57 +2195,114 @@ void CPaintView::FlipImage(BOOL vertical)
     HostLogf(L"холст: отражение по %s", vertical ? L"вертикали" : L"горизонтали");
 }
 
-// Наклон: угол в градусах, как в диалоге 113. Пиксель результата берётся из
-// источника обратным преобразованием, поэтому дырок в картинке не остаётся;
-// что вышло за полотно — заливается цветом 2 (Paint делает так же).
-void CPaintView::SkewImage(double horizDegrees, double vertDegrees)
+// Таблица тангенсов оригинала: DAT_1400aeb90 в mspaint.exe, 88 значений,
+// T[angle] = round(1e5 / tan(angle)) для 1..88 градусов. Значения сняты прямо
+// из symbols/mspaint.19041.746.x64.exe (файловое смещение 750180), а не
+// посчитаны приблизительно: все 88 совпадают с формулой 1e5/tg с точностью до
+// округления. По ней Paint считает и прирост полотна, и сдвиг каждого столбца —
+// целочисленно, без интерполяции.
+static const int kSkewTangent[89] =
+{
+          0,   // 0° — наклона нет
+        5728996,   2863625,   1908114,   1430067,   1143005,    951436,    814436,    711537,
+         631375,    567128,    514455,    470463,    433148,    401078,    373205,    348741,
+         327085,    307768,    290421,    274748,    260509,    247509,    235585,    224604,
+         214451,    205030,    196261,    188073,    180405,    173205,    166428,    160034,
+         153987,    148256,    142815,    137638,    132705,    127994,    123490,    119175,
+         115037,    111061,    107237,    103553,    100000,     96569,     93252,     90040,
+          86929,     83910,     80978,     78129,     75355,     72654,     70021,     67451,
+          64941,     62487,     60086,     57735,     55431,     53171,     50953,     48773,
+          46631,     44523,     42448,     40403,     38386,     36397,     34433,     32492,
+          30573,     28675,     26795,     24933,     23087,     21256,     19438,     17633,
+          15838,     14054,     12279,     10510,      8749,      6993,      5241,      3492,
+};
+
+// Один проход наклона — ровно как CImgWnd::CmdSkewBrush(int angle, int vertical)
+// (0x14005838c): полотно УВЕЛИЧИВАЕТСЯ на величину сдвига, столбцы (или строки)
+// переносятся целиком, без сглаживания, открывшаяся площадь заливается цветом 2.
+void CPaintView::SkewOnce(double degrees, BOOL horizontal)
 {
     if (m_bits == NULL)
         return;
-    if (fabs(horizDegrees) < 0.001 && fabs(vertDegrees) < 0.001)
+
+    const int angle = static_cast<int>(fabs(degrees) + 0.5);
+    if (angle < 1 || angle > 88)
+        return;                      // в оригинале диапазон 1..88, иначе return
+    const int tangent = kSkewTangent[angle];
+    const BOOL positive = degrees >= 0.0;
+
+    const int cx = m_size.cx;
+    const int cy = m_size.cy;
+
+    // growth = ((длина * 1000000) / T + 5) / 10 — целочисленно, как в оригинале.
+    const _int64 scaled = (static_cast<_int64>(horizontal ? cx : cy) * 1000000) / tangent;
+    const int growth = static_cast<int>((scaled + 5) / 10);
+    if (growth <= 0)
+        return;
+
+    const int newCx = horizontal ? cx : cx + growth;
+    const int newCy = horizontal ? cy + growth : cy;
+    if (newCx > kMaxDocSide || newCy > kMaxDocSide)
         return;
 
     RememberState();
-
-    const int w = m_size.cx;
-    const int h = m_size.cy;
-    const double tanH = tan(horizDegrees * 3.14159265358979 / 180.0);
-    const double tanV = tan(vertDegrees * 3.14159265358979 / 180.0);
-
     std::vector<BYTE> src(m_bits, m_bits + CanvasBytes());
-    const COLORREF back = Color2();
-    const BYTE bB = GetBValue(back);
-    const BYTE bG = GetGValue(back);
-    const BYTE bR = GetRValue(back);
 
-    for (int y = 0; y < h; ++y)
+    if (m_mem != NULL)
+        ::DeleteDC(m_mem);
+    if (m_dib != NULL)
+        ::DeleteObject(m_dib);
+    m_mem = NULL;
+    m_dib = NULL;
+    m_bits = NULL;
+    m_size = CSize(newCx, newCy);
+
+    CClientDC dc(this);
+    if (!AllocCanvas(dc.GetSafeHdc()))
+        return;
+    FillWith(Color2());
+
+    if (horizontal)
     {
-        BYTE* dst = Row(y);
-        for (int x = 0; x < w; ++x)
+        for (int x = 0; x < cx; ++x)
         {
-            // Ось наклона — левый нижний угол, как у Paint: верх уезжает вбок.
-            const double sx = x - (h - 1 - y) * tanH;
-            const double sy = y - (w - 1 - x) * tanV;
-            const int ix = static_cast<int>(floor(sx + 0.5));
-            const int iy = static_cast<int>(floor(sy + 0.5));
-
-            BYTE* d = dst + x * 4;
-            if (ix >= 0 && ix < w && iy >= 0 && iy < h)
-                memcpy(d, &src[(static_cast<size_t>(iy) * w + ix) * 4], 4);
-            else
-            {
-                d[0] = bB;
-                d[1] = bG;
-                d[2] = bR;
-                d[3] = 0xFF;
-            }
+            const _int64 shift64 = (static_cast<_int64>(cx - x) * 1000000) / tangent;
+            const int shift = static_cast<int>((shift64 + 5) / 10);
+            const int dy = positive ? shift : growth - shift;
+            for (int y = 0; y < cy; ++y)
+                memcpy(Row(y + dy) + x * 4, &src[(static_cast<size_t>(y) * cx + x) * 4], 4);
+        }
+    }
+    else
+    {
+        for (int y = 0; y < cy; ++y)
+        {
+            const _int64 shift64 = (static_cast<_int64>(cy - y) * 1000000) / tangent;
+            const int shift = static_cast<int>((shift64 + 5) / 10);
+            const int dx = positive ? shift : growth - shift;
+            for (int x = 0; x < cx; ++x)
+                memcpy(Row(y) + (x + dx) * 4, &src[(static_cast<size_t>(y) * cx + x) * 4], 4);
         }
     }
 
+    SelectNone();
+    m_scroll = CPoint(0, 0);
+    UpdateScrollBars();
     RememberState();
     Invalidate(FALSE);
     NotifyStatus();
-    HostLogf(L"холст: наклон %.1f° / %.1f°", horizDegrees, vertDegrees);
+    HostLogf(L"холст: наклон %.0f градусов (%s), полотно %d x %d",
+             degrees, horizontal ? L"по горизонтали" : L"по вертикали",
+             m_size.cx, m_size.cy);
+}
+
+// Диалог 113 отдаёт два угла; Paint применяет их по очереди и всегда в одном
+// порядке — сначала вертикальный, потом горизонтальный (0x14004d076:
+// CmdSkewBrush(angle, 1), затем CmdSkewBrush(angle, 0)).
+void CPaintView::SkewImage(double horizDegrees, double vertDegrees)
+{
+    SkewOnce(vertDegrees, FALSE);
+    SkewOnce(horizDegrees, TRUE);
 }
 
 // --------------------------------------------------------------------- история

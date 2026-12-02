@@ -50,6 +50,7 @@ public:
     void   Rotate180();
     void   FlipImage(BOOL vertical);          // TRUE — по вертикали
     void   SkewImage(double horizDegrees, double vertDegrees);
+    void   SkewOnce(double degrees, BOOL horizontal);   // один проход, как CmdSkewBrush
 
     // Масштаб. В Paint шаги — 12.5, 25, 50, 100, 200, 400, 800 %.
     double Zoom() const { return m_zoom; }
@@ -156,6 +157,8 @@ protected:
     BOOL     m_dirty;
     BOOL     m_monochrome;         // «черно-белое» из диалога 105
     HOST_PAGE_SETUP m_pageSetup;   // диалог 133 «Параметры страницы»
+    int      m_printCols;          // раскладка страниц при печати: как PrintPage
+    int      m_printRows;
 
     // текст (21303)
     BOOL     m_textEditing;
