@@ -8,6 +8,8 @@
 // где перечислены id элементов 651…659, 701…723, 50301…50357, палитра и т.д.).
 #pragma once
 
+#include <vector>
+
 #include "pch.h"
 
 // Те же DEFINE_GUID/DEFINE_PROPERTYKEY, что и в RibbonHost.h. uiribbon.h

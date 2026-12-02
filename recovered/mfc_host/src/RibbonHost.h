@@ -34,6 +34,21 @@
 #include "ResourceStore.h"    // откуда брать UIFILE/IMAGE/строки
 #include "RibbonGallery.h"    // IUICollection/IUISimplePropertySet для галерей
 
+// Виды инструментов Paint, которые различает лента. Значения идут в том же
+// порядке, что и подписи в CRibbonHost::StateText().
+enum RIBBON_TOOL
+{
+    TOOL_NONE = 0,
+    TOOL_PENCIL,
+    TOOL_FILL,
+    TOOL_TEXT,
+    TOOL_ERASER,
+    TOOL_PICKER,
+    TOOL_ZOOM,
+    TOOL_BRUSH,
+    TOOL_SHAPE
+};
+
 // Уведомления окну от ленты.
 #define WM_RIBBON_COMMAND  (WM_APP + 21)   // WPARAM = id команды
 #define WM_RIBBON_RESIZE   (WM_APP + 22)   // высота ленты изменилась
@@ -60,6 +75,22 @@ public:
     COLORREF FillColor() const { return m_fillColor; }
     int      WidthValue() const { return m_widthValue; }
     int      ToolKind() const { return m_toolKind; }
+    bool     FillActive() const { return m_fillActive; }
+    UINT     BrushIndex() const { return m_brushIndex; }
+    UINT     ShapeIndex() const { return m_shapeIndex; }
+
+    // Поставить цвет для активного образца (цвет 1 или цвет 2). Нужно диалогу
+    // «Изменение цветов»: сам он живёт в главном окне.
+    void     SetActiveColor(COLORREF color) { SelectColorValue(color); }
+
+    // «Кисть, 4 пкс, цвет 1 #000000» — одна строка для строки состояния,
+    // чтобы было видно, что выбор в ленте дошёл до хоста.
+    CString  StateText() const;
+
+    // Какие галереи framework реально попросил, в порядке запроса. Если лента
+    // спросит id, которого нет в таблицах ниже, это окажется здесь, а не
+    // в виде «галерея почему-то пустая».
+    CString  GalleryRequestLog() const { return m_galleryLog; }
 
     // Что именно ответила система на каждом шаге: HRESULT-ы, модуль, из
     // которого взяли UIFILE, его размер. Идёт в host.log и в диалог
@@ -88,20 +119,6 @@ public:
                                   PROPVARIANT* pPropvarNewValue);
 
 private:
-    // Виды инструментов: какие из них умеют рисовать и какую таблицу толщин
-    // показывает галерея 21601.
-    enum ToolKind
-    {
-        TOOL_NONE = 0,
-        TOOL_PENCIL,
-        TOOL_FILL,
-        TOOL_TEXT,
-        TOOL_ERASER,
-        TOOL_PICKER,
-        TOOL_ZOOM,
-        TOOL_BRUSH
-    };
-
     const RIBBON_COMMAND* Find(UINT commandId) const;
     HBITMAP LoadImageFromResource(UINT imageId);
     IUIImage* GetImage(UINT imageId);
@@ -123,6 +140,12 @@ private:
     void    InvalidateValue(UINT commandId, const PROPERTYKEY& key);
     void    InvalidateItems(UINT commandId);
     void    NotifyFrame(UINT commandId);
+    void    InvalidateSelection(UINT commandId);
+
+    // Строка из STRINGTABLE без первой строки подсказки: в MUI одна запись
+    // хранит «подсказка\nподпись», а ленте нужна вторая половина.
+    CString LabelOf(UINT stringId) const;
+    void    LogGalleryRequest(UINT commandId);
 
     LONG                m_refs;
     HWND                m_hwnd;
@@ -133,11 +156,13 @@ private:
     IWICImagingFactory* m_pWic;
     std::map<UINT, IUIImage*> m_images;    // id IMAGE -> картинка для ленты
     std::map<UINT, HBITMAP>   m_bitmaps;   // чтобы было что удалять в Destroy()
+    std::map<UINT, IUICollection*> m_collections;  // ItemsSource по id галереи
+    CString                   m_galleryLog;        // какие галереи попросили
 
     // Текущее состояние Paint, которое показывает лента.
     int      m_toolKind;         // ToolKind
     UINT     m_brushIndex;       // 0..8 — элемент галереи 21401 (id 651…659)
-    UINT     m_shapeIndex;       // 0..22 — элемент галереи 21501 (id 701…723)
+    UINT     m_shapeIndex;       // 0..22 — элемент галереи 21500 (id 701…723)
     UINT     m_outlineIndex;     // 0..6  — элемент галереи 21502 (id 50301…)
     UINT     m_fillIndex;        // 0..6  — элемент галереи 21503 (id 50351…)
     int      m_widthValue;       // толщина в пикселях

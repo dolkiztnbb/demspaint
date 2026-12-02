@@ -313,13 +313,30 @@ void CMainFrame::LayoutView()
 LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
 {
     const UINT commandId = static_cast<UINT>(wParam);
+
+    // «Изменение цветов» из палитры: диалог показывает сама рамка, потому что
+    // лента не должна открывать модальные окна внутри своего вызова.
+    if (commandId == 21704 && m_pRibbon != NULL)
+    {
+        const COLORREF current = m_pRibbon->FillActive()
+            ? m_pRibbon->FillColor() : m_pRibbon->StrokeColor();
+        CColorDialog dialog(current, CC_FULLOPEN | CC_ANYCOLOR, this);
+        if (dialog.DoModal() == IDOK)
+            m_pRibbon->SetActiveColor(dialog.GetColor());
+    }
+
+    // В строке состояния — состояние, которое лента сейчас показывает.
+    // Раньше здесь было «логики нет»; теперь видно, что выбор дошёл до хоста.
     CString text;
-    text.Format(_T("Команда ленты 0x%04X (%u) — логики Paint в хосте нет."),
-                commandId, commandId);
+    if (m_pRibbon != NULL)
+        text = m_pRibbon->StateText();
+    else
+        text.Format(_T("Команда ленты 0x%04X (%u) — лента не создана"),
+                    commandId, commandId);
     m_cmdText = text;
     if (m_status.GetSafeHwnd())
         m_status.Invalidate();
-    HostLogf(L"host: %s", static_cast<LPCWSTR>(text));
+    HostLogf(L"host: команда %u -> %s", commandId, static_cast<LPCWSTR>(text));
     return 0;
 }
 

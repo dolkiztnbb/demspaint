@@ -18,6 +18,8 @@
 
 // INITGUID и <uiribbon.h> — в RibbonHost.h (GUID/PKEY определяются на месте).
 #include <wincodec.h>
+#include <algorithm>
+#include <vector>
 
 #pragma comment(lib, "ole32.lib")
 #pragma comment(lib, "windowscodecs.lib")
@@ -27,6 +29,13 @@ namespace {
 inline bool IsKey(REFPROPERTYKEY key, REFPROPERTYKEY want)
 {
     return InlineIsEqualGUID(key.fmtid, want.fmtid) && key.pid == want.pid;
+}
+
+HRESULT InitUIntProp(UINT value, PROPVARIANT* ppropvar)
+{
+    ppropvar->vt = VT_UI4;
+    ppropvar->ulVal = value;
+    return S_OK;
 }
 
 HRESULT InitBoolProp(BOOL value, PROPVARIANT* ppropvar)
@@ -52,6 +61,115 @@ HRESULT InitStringProp(LPCWSTR text, PROPVARIANT* ppropvar)
     }
     wmemcpy(ppropvar->pwszVal, text, len + 1);
     return S_OK;
+}
+
+// ---------------------------------------------------------------------------
+// Таблицы галерей. Стоят здесь, а не рядом с методами, потому что нужны
+// в Execute/UpdateProperty — они в файле выше.
+// ---------------------------------------------------------------------------
+
+// Классическая палитра Paint: два ряда по десять цветов.
+const COLORREF kPalette[] =
+{
+    RGB(0x00, 0x00, 0x00), RGB(0x7F, 0x7F, 0x7F), RGB(0x88, 0x00, 0x15),
+    RGB(0xED, 0x1C, 0x24), RGB(0xFF, 0x7F, 0x27), RGB(0xFF, 0xF2, 0x00),
+    RGB(0x22, 0xB1, 0x4C), RGB(0x00, 0xA2, 0xE8), RGB(0x3F, 0x48, 0xCC),
+    RGB(0xA3, 0x49, 0xA4), RGB(0xFF, 0xFF, 0xFF), RGB(0xC3, 0xC3, 0xC3),
+    RGB(0xB9, 0x7A, 0x57), RGB(0xFF, 0xAE, 0xC9), RGB(0xFF, 0xC9, 0x0E),
+    RGB(0xEF, 0xE4, 0xB0), RGB(0xB5, 0xE6, 0x1D), RGB(0x99, 0xD9, 0xEA),
+    RGB(0x70, 0x92, 0xBE), RGB(0xC8, 0xBF, 0xE7),
+};
+const UINT kPaletteCount = _countof(kPalette);
+
+struct WIDTH_ITEM
+{
+    UINT id;
+    int  pixels;
+};
+
+const WIDTH_ITEM kWidths[] =
+{
+    { 40601, 1 }, { 40602, 2 }, { 40603, 3 }, { 40604, 4 },
+    { 40605, 5 }, { 40606, 6 }, { 40608, 8 }, { 40610, 10 },
+    { 40616, 16 }, { 40624, 24 }, { 40630, 30 }, { 40640, 40 },
+};
+const UINT kWidthCount = _countof(kWidths);
+
+const UINT kBrushIds[] =
+{
+    651, 652, 653, 654, 655, 656, 657, 658, 659
+};
+
+const UINT kShapeIds[] =
+{
+    701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712,
+    713, 714, 715, 716, 717, 718, 719, 720, 721, 722, 723
+};
+
+const UINT kOutlineIds[] = { 50301, 50302, 50303, 50304, 50305, 50306, 50307 };
+const UINT kFillIds[]    = { 50351, 50352, 50353, 50354, 50355, 50356, 50357 };
+
+struct TOOL_BUTTON
+{
+    UINT id;
+    int  tool;
+};
+
+const TOOL_BUTTON kToolButtons[] =
+{
+    { 21301, TOOL_PENCIL },
+    { 21302, TOOL_FILL   },
+    { 21303, TOOL_TEXT   },
+    { 21304, TOOL_ERASER },
+    { 21305, TOOL_PICKER },
+    { 21306, TOOL_ZOOM   },
+};
+const UINT kToolButtonCount = _countof(kToolButtons);
+
+// Команды «Изменение цветов» рядом с палитрой.
+const UINT kCmdEditColors = 21704;
+
+int IndexOfWidth(int pixels)
+{
+    for (UINT i = 0; i < kWidthCount; ++i)
+    {
+        if (kWidths[i].pixels == pixels)
+            return static_cast<int>(i);
+    }
+    return 0;
+}
+
+int IndexOfPalette(COLORREF color)
+{
+    for (UINT i = 0; i < kPaletteCount; ++i)
+    {
+        if (kPalette[i] == color)
+            return static_cast<int>(i);
+    }
+    return -1;      // цвет не из палитры — тогда «Изменение цветов»
+}
+
+int CALLBACK CollectFontProc(const LOGFONTW* logfont, const TEXTMETRICW*,
+                             DWORD, LPARAM param)
+{
+    std::vector<CString>* out = reinterpret_cast<std::vector<CString>*>(param);
+    if (out != NULL && logfont != NULL && logfont->lfFaceName[0] != L'@')
+    {
+        // Имена, начинающиеся с «@», — вертикальные варианты тех же шрифтов.
+        CString name(logfont->lfFaceName);
+        bool seen = false;
+        for (size_t i = 0; i < out->size(); ++i)
+        {
+            if ((*out)[i].CompareNoCase(name) == 0)
+            {
+                seen = true;
+                break;
+            }
+        }
+        if (!seen)
+            out->push_back(name);
+    }
+    return 1;       // продолжаем перечисление
 }
 
 } // namespace
@@ -152,6 +270,11 @@ HRESULT CRibbonHost::Init(HWND hwnd, CResourceStore* store)
     m_hrGetView = hr;
     HostLogf(L"ribbon: GetView -> 0x%08X, высота %u пикс.", static_cast<unsigned>(hr),
              m_pRibbon ? Height() : 0u);
+
+    // Список шрифтов нужен панели «Шрифт» (контекстная вкладка «Текст»).
+    // Сам FontControl (23101) пока не поддержан — ему нужен IPropertyStore,
+    // но список готов и его размер виден в логе.
+    EnsureFontFamilies();
     return hr;
 }
 
@@ -167,6 +290,14 @@ void CRibbonHost::Destroy()
             it->second->Release();
     }
     m_images.clear();
+    for (std::map<UINT, IUICollection*>::iterator it = m_collections.begin();
+         it != m_collections.end(); ++it)
+    {
+        if (it->second)
+            it->second->Release();
+    }
+    m_collections.clear();
+
     for (std::map<UINT, HBITMAP>::iterator it = m_bitmaps.begin(); it != m_bitmaps.end(); ++it)
     {
         if (it->second)
@@ -207,6 +338,11 @@ CString CRibbonHost::Diagnostic() const
                 static_cast<unsigned long>(m_uifileSize));
     s += line;
     line.Format(L"  Высота ленты: %u пикс.\r\n", m_pRibbon ? Height() : 0u);
+    s += line;
+    line.Format(L"  Галереи запрошены: %s\r\n",
+                m_galleryLog.IsEmpty() ? L"(пока ни одной)" : static_cast<LPCWSTR>(m_galleryLog));
+    s += line;
+    line.Format(L"  Состояние: %s\r\n", static_cast<LPCWSTR>(StateText()));
     s += line;
     return s;
 }
@@ -288,16 +424,137 @@ IFACEMETHODIMP CRibbonHost::OnDestroyUICommand(UINT /*commandId*/, UI_COMMANDTYP
 
 // -------------------------------------------------------- IUICommandHandler
 IFACEMETHODIMP CRibbonHost::Execute(UINT commandId, UI_EXECUTIONVERB verb,
-                                    const PROPERTYKEY* /*key*/,
-                                    const PROPVARIANT* /*pPropvarValue*/,
-                                    IUISimplePropertySet* /*pCommandExecutionProperties*/)
+                                    const PROPERTYKEY* key,
+                                    const PROPVARIANT* pPropvarValue,
+                                    IUISimplePropertySet* pCommandExecutionProperties)
 {
     if (verb != UI_EXECUTIONVERB_EXECUTE)
+        return S_OK;        // PREVIEW для галерей игнорируем: состояние меняем
+                            // только по окончательному выбору
+
+    if (key != NULL && IsKey(*key, UI_PKEY_SelectedItem))
+    {
+        // Галерея сообщает индекс выбранного элемента.
+        const UINT index = (pPropvarValue != NULL && pPropvarValue->vt == VT_UI4)
+            ? pPropvarValue->ulVal
+            : SelectedIndex(commandId);
+        SelectGalleryItem(commandId, index);
+    }
+    else if (commandId == 21701)
+    {
+        // Цвет: значение приходит либо в PROPVARIANT, либо в наборе свойств
+        // элемента (UI_PKEY_Color).
+        COLORREF color = 0;
+        bool have = false;
+        if (pPropvarValue != NULL && pPropvarValue->vt == VT_UI4)
+        {
+            color = static_cast<COLORREF>(pPropvarValue->ulVal);
+            have = true;
+        }
+        if (!have && pCommandExecutionProperties != NULL)
+        {
+            PROPVARIANT value;
+            ::PropVariantInit(&value);
+            if (SUCCEEDED(pCommandExecutionProperties->GetValue(UI_PKEY_Color, &value)) &&
+                value.vt == VT_UI4)
+            {
+                color = static_cast<COLORREF>(value.ulVal);
+                have = true;
+            }
+            ::PropVariantClear(&value);
+        }
+        if (have)
+            SelectColorValue(color);
+    }
+    else if (commandId == kCmdEditColors)
+    {
+        NotifyFrame(kCmdEditColors);         // диалог откроет главное окно
         return S_OK;
-    // У Paint здесь вызывается обработчик команды (их 219). Логики у хоста нет,
-    // поэтому команда уходит в главное окно — там она попадает в строку статуса.
-    if (m_hwnd)
-        ::PostMessage(m_hwnd, WM_RIBBON_COMMAND, static_cast<WPARAM>(commandId), 0);
+    }
+    else
+    {
+        // Кнопки инструментов и элементы списков, которые приходят как команды.
+        bool handled = false;
+        for (UINT i = 0; i < kToolButtonCount; ++i)
+        {
+            if (kToolButtons[i].id == commandId)
+            {
+                SetTool(kToolButtons[i].tool);
+                handled = true;
+                break;
+            }
+        }
+        if (!handled)
+        {
+            for (UINT i = 0; i < _countof(kOutlineIds); ++i)
+            {
+                if (kOutlineIds[i] == commandId)
+                {
+                    SelectGalleryItem(21502, i);
+                    handled = true;
+                    break;
+                }
+            }
+        }
+        if (!handled)
+        {
+            for (UINT i = 0; i < _countof(kFillIds); ++i)
+            {
+                if (kFillIds[i] == commandId)
+                {
+                    SelectGalleryItem(21503, i);
+                    handled = true;
+                    break;
+                }
+            }
+        }
+        if (!handled)
+        {
+            for (UINT i = 0; i < kWidthCount; ++i)
+            {
+                if (kWidths[i].id == commandId)
+                {
+                    SelectGalleryItem(21601, i);
+                    handled = true;
+                    break;
+                }
+            }
+        }
+        if (!handled)
+        {
+            for (UINT i = 0; i < _countof(kBrushIds); ++i)
+            {
+                if (kBrushIds[i] == commandId)
+                {
+                    SelectGalleryItem(21401, i);
+                    handled = true;
+                    break;
+                }
+            }
+        }
+        if (!handled)
+        {
+            for (UINT i = 0; i < _countof(kShapeIds); ++i)
+            {
+                if (kShapeIds[i] == commandId)
+                {
+                    SelectGalleryItem(21500, i);
+                    handled = true;
+                    break;
+                }
+            }
+        }
+        // Тумблеры текста: состояние держим своим, лента его переспросит.
+        if (commandId == 50002)
+            m_textBold = !m_textBold;
+        else if (commandId == 50003)
+            m_textItalic = !m_textItalic;
+        else if (commandId == 50006)
+            m_textUnderline = !m_textUnderline;
+    }
+
+    // Команда всё равно уходит в главное окно: там строка состояния и лог.
+    NotifyFrame(commandId);
     return S_OK;
 }
 
@@ -312,9 +569,64 @@ IFACEMETHODIMP CRibbonHost::UpdateProperty(UINT commandId, REFPROPERTYKEY key,
     if (IsKey(key, UI_PKEY_Enabled))
         return InitBoolProp(TRUE, pPropvarNewValue);
 
+    // Содержимое галерей и палитры. Именно этого не хватало: без ItemsSource
+    // uiribbon не рисует галерею вообще, сколько бы команд мы ни описывали.
+    if (IsKey(key, UI_PKEY_ItemsSource))
+    {
+        IUICollection* collection = NULL;
+        const HRESULT hr = CreateCollection(commandId, &collection);
+        if (SUCCEEDED(hr) && collection != NULL)
+        {
+            // Ссылку передаём framework: PROPVARIANT с VT_UNKNOWN принадлежит
+            // получателю, он её отпустит сам. Своя копия остаётся в кэше.
+            pPropvarNewValue->vt = VT_UNKNOWN;
+            pPropvarNewValue->punkVal = collection;
+            return S_OK;
+        }
+        return hr;
+    }
+
+    // Выбранный элемент: по нему лента рисует рамку и подсветку.
+    if (IsKey(key, UI_PKEY_SelectedItem))
+        return InitUIntProp(SelectedIndex(commandId), pPropvarNewValue);
+
+    // Цвет: ColorPicker 21701 показывает текущий цвет и отдаёт выбранный.
+    if (commandId == 21701)
+    {
+        if (IsKey(key, UI_PKEY_ColorType))
+            return InitUIntProp(UI_SWATCHCOLORTYPE_RGB, pPropvarNewValue);
+        if (IsKey(key, UI_PKEY_Color))
+            return InitUIntProp((m_fillActive ? m_fillColor : m_strokeColor),
+                                pPropvarNewValue);
+        if (IsKey(key, UI_PKEY_Label))
+        {
+            CString label(m_fillActive ? L"Цвет 2" : L"Цвет 1");
+            return InitStringProp(label, pPropvarNewValue);
+        }
+    }
+
     const RIBBON_COMMAND* cmd = Find(commandId);
     if (!cmd)
+    {
+        // Элемент галереи или списка — тоже команда: framework спрашивает
+        // подпись по её id, а в таблице команд её нет.
+        if (IsKey(key, UI_PKEY_Label))
+        {
+            const CString label = LabelOf(commandId);
+            if (!label.IsEmpty())
+                return InitStringProp(label, pPropvarNewValue);
+        }
+        if (IsKey(key, UI_PKEY_BooleanValue))
+        {
+            if (commandId == 50002)
+                return InitBoolProp(m_textBold, pPropvarNewValue);
+            if (commandId == 50003)
+                return InitBoolProp(m_textItalic, pPropvarNewValue);
+            if (commandId == 50006)
+                return InitBoolProp(m_textUnderline, pPropvarNewValue);
+        }
         return E_NOTIMPL;
+    }
 
     if (IsKey(key, UI_PKEY_Label))
         return InitText(cmd->label, pPropvarNewValue);
@@ -331,8 +643,8 @@ IFACEMETHODIMP CRibbonHost::UpdateProperty(UINT commandId, REFPROPERTYKEY key,
     if (IsKey(key, UI_PKEY_BooleanValue))
         return InitBoolProp(FALSE, pPropvarNewValue);
 
-    // UI_PKEY_ItemsSource (содержимое галерей) и остальное Paint отдаёт из кода,
-    // которого у нас нет: галереи останутся пустыми.
+    // Остальные свойства этой команды лента не спрашивает; если спросит —
+    // пусть попробует без нас, а не покажет мусор.
     return E_NOTIMPL;
 }
 
@@ -494,4 +806,369 @@ HBITMAP CRibbonHost::LoadImageFromResource(UINT imageId)
     if (decoder)   decoder->Release();
     if (stream)    stream->Release();
     return hbm;
+}
+
+// ===========================================================================
+// Галереи и состояние инструментов
+//
+// id не придуманы: 651…659 (кисти), 701…723 (фигуры), 40601…40640 (толщина),
+// 50301…50307 (контур), 50351…50357 (заливка) — это номера записей STRINGTABLE
+// из mspaint.exe.mui 19041, и именно их просит настоящая разметка
+// MSPAINT_RIBBON (см. recovered/ribbon/real/structure.json: Gallery
+// cmdBrushesGallery 21401, cmdShapeOutlineFlyout 21502, cmdShapeFillFlyout 21503).
+// Подписи берутся из той же таблицы, поэтому «Кисть», «4 пкс», «Без заливки» —
+// настоящие строки Paint, а не наши.
+// ===========================================================================
+
+// ------------------------------------------------------------- элементы ленты
+
+CGalleryItem* CRibbonHost::MakeItem(const GALLERY_ENTRY& entry)
+{
+    return new CGalleryItem(entry);
+}
+
+bool CRibbonHost::BuildGallery(UINT commandId, std::vector<GALLERY_ENTRY>& items)
+{
+    items.clear();
+
+    if (commandId == 21401)                     // Кисти
+    {
+        for (UINT i = 0; i < _countof(kBrushIds); ++i)
+        {
+            GALLERY_ENTRY entry;
+            entry.labelId = kBrushIds[i];
+            entry.label = LabelOf(kBrushIds[i]);
+            entry.value = i;
+            items.push_back(entry);
+        }
+        return true;
+    }
+
+    if (commandId == 21500)                     // Фигуры
+    {
+        for (UINT i = 0; i < _countof(kShapeIds); ++i)
+        {
+            GALLERY_ENTRY entry;
+            entry.labelId = kShapeIds[i];
+            entry.label = LabelOf(kShapeIds[i]);
+            entry.value = i;
+            items.push_back(entry);
+        }
+        return true;
+    }
+
+    if (commandId == 21502 || commandId == 21503)   // Контур и Заливка
+    {
+        const UINT* ids = (commandId == 21502) ? kOutlineIds : kFillIds;
+        const UINT count = _countof(kOutlineIds);
+        for (UINT i = 0; i < count; ++i)
+        {
+            GALLERY_ENTRY entry;
+            entry.labelId = ids[i];
+            entry.label = LabelOf(ids[i]);
+            entry.value = i;
+            items.push_back(entry);
+        }
+        return true;
+    }
+
+    if (commandId == 21601)                     // Толщина
+    {
+        for (UINT i = 0; i < kWidthCount; ++i)
+        {
+            GALLERY_ENTRY entry;
+            entry.labelId = kWidths[i].id;
+            entry.label = LabelOf(kWidths[i].id);
+            entry.value = static_cast<UINT>(kWidths[i].pixels);
+            items.push_back(entry);
+        }
+        return true;
+    }
+
+    if (commandId == 21701)                     // Палитра (ColorPicker)
+    {
+        for (UINT i = 0; i < kPaletteCount; ++i)
+        {
+            GALLERY_ENTRY entry;
+            entry.colorType = UI_SWATCHCOLORTYPE_RGB;
+            entry.color = kPalette[i];
+            entry.value = i;
+            entry.label.Format(L"#%02X%02X%02X",
+                               GetRValue(kPalette[i]), GetGValue(kPalette[i]),
+                               GetBValue(kPalette[i]));
+            items.push_back(entry);
+        }
+        // Последний пункт — «Изменение цветов»: это уже команда, не цвет.
+        GALLERY_ENTRY edit;
+        edit.commandId = kCmdEditColors;
+        edit.commandType = UI_COMMANDTYPE_ACTION;
+        edit.labelId = kCmdEditColors;
+        edit.label = LabelOf(kCmdEditColors);
+        if (edit.label.IsEmpty())
+            edit.label = L"Изменение цветов";
+        items.push_back(edit);
+        return true;
+    }
+
+    return false;
+}
+
+HRESULT CRibbonHost::CreateCollection(UINT commandId, IUICollection** ppCollection)
+{
+    if (ppCollection == NULL)
+        return E_POINTER;
+    *ppCollection = NULL;
+
+    std::map<UINT, IUICollection*>::iterator cached = m_collections.find(commandId);
+    if (cached != m_collections.end() && cached->second != NULL)
+    {
+        cached->second->AddRef();
+        *ppCollection = cached->second;
+        return S_OK;
+    }
+
+    LogGalleryRequest(commandId);
+
+    std::vector<GALLERY_ENTRY> entries;
+    if (!BuildGallery(commandId, entries))
+    {
+        // Не наша галерея — пусть лента покажет пустую, но в логе останется id.
+        HostLogf(L"ribbon: галерея %u не описана — содержимое пустое", commandId);
+        return E_NOTIMPL;
+    }
+
+    CGalleryCollection* collection = new CGalleryCollection();
+    for (size_t i = 0; i < entries.size(); ++i)
+    {
+        CGalleryItem* item = MakeItem(entries[i]);
+        collection->Append(item);
+        item->Release();            // владеет коллекция
+    }
+
+    m_collections[commandId] = collection;    // наша ссылка, живёт до Destroy()
+    collection->AddRef();
+    *ppCollection = collection;               // вторая — тому, кто спросил
+    HostLogf(L"ribbon: галерея %u — %u элементов", commandId,
+             static_cast<unsigned>(entries.size()));
+    return S_OK;
+}
+
+UINT CRibbonHost::SelectedIndex(UINT commandId) const
+{
+    if (commandId == 21401)
+        return m_brushIndex;
+    if (commandId == 21500)
+        return m_shapeIndex;
+    if (commandId == 21502)
+        return m_outlineIndex;
+    if (commandId == 21503)
+        return m_fillIndex;
+    if (commandId == 21601)
+        return static_cast<UINT>(IndexOfWidth(m_widthValue));
+    if (commandId == 21701)
+    {
+        const int index = IndexOfPalette(m_fillActive ? m_fillColor : m_strokeColor);
+        return (index < 0) ? kPaletteCount : static_cast<UINT>(index);
+    }
+    return 0;
+}
+
+void CRibbonHost::SelectGalleryItem(UINT commandId, UINT index)
+{
+    if (commandId == 21401 && index < _countof(kBrushIds))
+    {
+        SetTool(TOOL_BRUSH, index);             // внутри выставит m_brushIndex
+        InvalidateSelection(21401);
+        return;
+    }
+    if (commandId == 21500 && index < _countof(kShapeIds))
+    {
+        m_shapeIndex = index;
+        SetTool(TOOL_SHAPE);
+        InvalidateSelection(21500);
+        return;
+    }
+    if (commandId == 21502 && index < _countof(kOutlineIds))
+    {
+        m_outlineIndex = index;
+        InvalidateSelection(21502);
+        return;
+    }
+    if (commandId == 21503 && index < _countof(kFillIds))
+    {
+        m_fillIndex = index;
+        InvalidateSelection(21503);
+        return;
+    }
+    if (commandId == 21601 && index < kWidthCount)
+    {
+        m_widthValue = kWidths[index].pixels;
+        InvalidateSelection(21601);
+        return;
+    }
+    if (commandId == 21701)
+    {
+        SelectColorIndex(index);
+        return;
+    }
+    HostLogf(L"ribbon: выбор в галерее %u, индекс %u — не обработан", commandId, index);
+}
+
+void CRibbonHost::SelectColorIndex(UINT index)
+{
+    if (index >= kPaletteCount)
+    {
+        // Элемент «Изменение цветов» — диалог открывает главное окно.
+        NotifyFrame(kCmdEditColors);
+        return;
+    }
+    SelectColorValue(kPalette[index]);
+}
+
+void CRibbonHost::SelectColorValue(COLORREF color)
+{
+    if (m_fillActive)
+        m_fillColor = color;
+    else
+        m_strokeColor = color;
+    InvalidateValue(21701, UI_PKEY_Color);
+    InvalidateSelection(21701);
+    HostLogf(L"ribbon: цвет %s = #%02X%02X%02X",
+             m_fillActive ? L"2" : L"1",
+             GetRValue(color), GetGValue(color), GetBValue(color));
+}
+
+void CRibbonHost::SetTool(int tool, UINT brushIndex)
+{
+    m_toolKind = tool;
+    if (tool == TOOL_BRUSH)
+        m_brushIndex = brushIndex;
+    UpdateWidthForTool();
+    InvalidateSelection(21401);
+    InvalidateSelection(21500);
+    InvalidateSelection(21601);
+    HostLogf(L"ribbon: инструмент %d, кисть %u, толщина %d",
+             m_toolKind, m_brushIndex, m_widthValue);
+}
+
+void CRibbonHost::UpdateWidthForTool()
+{
+    // Значения по умолчанию как в Paint: карандаш тонкий, ластик и заливка —
+    // толще, фигура — 2 пкс. Ноль в таблице означает «не менять».
+    static const int kDefaults[] = { 0, 1, 1, 12, 8, 1, 1, 6, 2 };
+    if (m_toolKind >= 0 && m_toolKind < static_cast<int>(_countof(kDefaults)))
+    {
+        const int value = kDefaults[m_toolKind];
+        if (value > 0)
+            m_widthValue = value;
+    }
+}
+
+const std::vector<UINT>& CRibbonHost::WidthValues() const
+{
+    static std::vector<UINT> values;
+    if (values.empty())
+    {
+        for (UINT i = 0; i < kWidthCount; ++i)
+            values.push_back(kWidths[i].id);
+    }
+    return values;
+}
+
+void CRibbonHost::EnsureFontFamilies()
+{
+    if (!m_fontFamilies.empty())
+        return;
+
+    HDC hdc = ::GetDC(NULL);
+    if (hdc == NULL)
+        return;
+    LOGFONTW logfont;
+    ZeroMemory(&logfont, sizeof(logfont));
+    logfont.lfCharSet = DEFAULT_CHARSET;
+    ::EnumFontFamiliesExW(hdc, &logfont, CollectFontProc,
+                          reinterpret_cast<LPARAM>(&m_fontFamilies), 0);
+    ::ReleaseDC(NULL, hdc);
+
+    HostLogf(L"ribbon: шрифтов в системе %u", static_cast<unsigned>(m_fontFamilies.size()));
+}
+
+void CRibbonHost::InvalidateValue(UINT commandId, const PROPERTYKEY& key)
+{
+    if (m_pFramework != NULL)
+        m_pFramework->InvalidateUICommand(commandId, UI_INVALIDATIONS_VALUE, &key);
+}
+
+void CRibbonHost::InvalidateItems(UINT commandId)
+{
+    if (m_pFramework != NULL)
+        m_pFramework->InvalidateUICommand(commandId, UI_INVALIDATIONS_PROPERTY,
+                                         &UI_PKEY_ItemsSource);
+}
+
+void CRibbonHost::InvalidateSelection(UINT commandId)
+{
+    if (m_pFramework != NULL)
+        m_pFramework->InvalidateUICommand(commandId, UI_INVALIDATIONS_VALUE,
+                                         &UI_PKEY_SelectedItem);
+}
+
+void CRibbonHost::NotifyFrame(UINT commandId)
+{
+    if (m_hwnd != NULL)
+        ::PostMessageW(m_hwnd, WM_RIBBON_COMMAND, static_cast<WPARAM>(commandId), 0);
+}
+
+void CRibbonHost::LogGalleryRequest(UINT commandId)
+{
+    CString piece;
+    piece.Format(L"%u ", commandId);
+    if (m_galleryLog.GetLength() + piece.GetLength() < 200)
+        m_galleryLog += piece;
+    HostLogf(L"ribbon: ItemsSource для %u", commandId);
+}
+
+CString CRibbonHost::LabelOf(UINT stringId) const
+{
+    CString text;
+    if (!stringId)
+        return text;
+
+    bool loaded = false;
+    if (m_store != NULL)
+        loaded = m_store->LoadString(stringId, text);
+    if (!loaded)
+    {
+        WCHAR buf[1024] = { 0 };
+        if (::LoadStringW(AfxGetInstanceHandle(), stringId, buf, _countof(buf)) > 0)
+            text = buf;
+    }
+
+    // В MUI одна запись хранит «подсказка\nподпись» (так же, как для команд
+    // ленты). Ленте нужна вторая половина.
+    const int newline = text.ReverseFind(L'\n');
+    if (newline >= 0)
+        text = text.Mid(newline + 1);
+    text.Trim();
+    return text;
+}
+
+CString CRibbonHost::StateText() const
+{
+    static const WCHAR* kTools[] =
+    {
+        L"нет", L"Карандаш", L"Заливка", L"Текст", L"Ластик",
+        L"Палитра", L"Масштаб", L"Кисть", L"Фигура"
+    };
+    const WCHAR* tool = L"?";
+    if (m_toolKind >= 0 && m_toolKind < static_cast<int>(_countof(kTools)))
+        tool = kTools[m_toolKind];
+
+    CString text;
+    text.Format(L"%s, %d пкс, цвет 1 #%02X%02X%02X, цвет 2 #%02X%02X%02X (%s)",
+                tool, m_widthValue,
+                GetRValue(m_strokeColor), GetGValue(m_strokeColor), GetBValue(m_strokeColor),
+                GetRValue(m_fillColor), GetGValue(m_fillColor), GetBValue(m_fillColor),
+                m_fillActive ? L"активен цвет 2" : L"активен цвет 1");
+    return text;
 }

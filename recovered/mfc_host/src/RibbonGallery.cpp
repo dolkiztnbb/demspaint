@@ -35,7 +35,7 @@ HRESULT InitUInt(ULONG value, PROPVARIANT* ppropvar)
 // ------------------------------------------------------------ CGalleryItem
 
 CGalleryItem::CGalleryItem(const GALLERY_ENTRY& entry)
-    : m_refs(1), m_entry(entry), m_label(entry.label), m_image(entry.imageId ? NULL : NULL)
+    : m_refs(1), m_entry(entry), m_label(entry.label), m_image(NULL)
 {
 }
 
