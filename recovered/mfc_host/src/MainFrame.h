@@ -2,6 +2,7 @@
 
 #include "PaintView.h"
 #include "RibbonHost.h"
+#include "AppletStatusBar.h"
 
 class CMainFrame : public CFrameWnd
 {
@@ -35,11 +36,10 @@ protected:
     CPaintView  m_view;
     CRibbonHost* m_pRibbon;  // настоящая лента: UIFILE MSPAINT_RIBBON из .mun
                              // (COM-объект: живёт по счётчику ссылок, см. Release)
-    CStatusBar  m_status;
+    CAppletStatusBar m_status;   // как CStatBar в Paint: 6 панелей и ползунок
 
-    CString m_storeText;     // панель 0: откуда взяты .mun/.mui
-    CString m_ribbonText;    // панель 1: состояние ленты
-    CString m_cmdText;       // панель 2: последняя команда
+    CString m_storeText;     // откуда взяты .mun/.mui (для диалога диагностики)
+    CString m_ribbonText;    // состояние ленты
     BOOL    m_ribbonOk;      // лента загрузилась (для иконки в диалоге)
     CRect   m_lastLayout;    // последний прямоугольник холста (чтобы не
                              // писать в лог на каждый WM_SIZE при перетаскивании)
@@ -51,6 +51,8 @@ protected:
     void ShowRibbonDiagnostics();    // «Справка -> Диагностика ленты…»
     CString RibbonDiagnosticsText() const;
     void ShowContextMenu(CPoint point);
+    void ShowImageProperties();      // диалог 105 «Свойства изображения»
+    void ShowStatusBar(BOOL show);
 
     afx_msg int  OnCreate(LPCREATESTRUCT lpCreateStruct);
     afx_msg void OnSize(UINT nType, int cx, int cy);
@@ -58,6 +60,8 @@ protected:
     afx_msg void OnContextMenu(CWnd* pWnd, CPoint point);
     afx_msg LRESULT OnRibbonCommand(WPARAM wParam, LPARAM lParam);
     afx_msg LRESULT OnRibbonResize(WPARAM wParam, LPARAM lParam);
+    afx_msg LRESULT OnPaintViewStatus(WPARAM wParam, LPARAM lParam);
+    afx_msg LRESULT OnPaintViewSetZoom(WPARAM wParam, LPARAM lParam);
     afx_msg void OnPaintCommand(UINT nID);
     afx_msg void OnHostDialog(UINT nID);
     afx_msg void OnHostAbout();
@@ -68,11 +72,13 @@ protected:
     afx_msg void OnHostExit();
     afx_msg void OnHostContextMenuCommand();
     afx_msg void OnHostRibbonInfo();
-
-    // Панели строки состояния.
-    afx_msg void OnUpdatePaneStore(CCmdUI* pCmdUI);
-    afx_msg void OnUpdatePaneRibbon(CCmdUI* pCmdUI);
-    afx_msg void OnUpdatePaneLastCmd(CCmdUI* pCmdUI);
+    afx_msg void OnHostZoomIn();
+    afx_msg void OnHostZoomOut();
+    afx_msg void OnHostZoom100();
+    afx_msg void OnHostToggleStatus();
+    afx_msg void OnUpdateZoomIn(CCmdUI* pCmdUI);
+    afx_msg void OnUpdateZoomOut(CCmdUI* pCmdUI);
+    afx_msg void OnUpdateStatusBar(CCmdUI* pCmdUI);
 
     DECLARE_MESSAGE_MAP()
 };

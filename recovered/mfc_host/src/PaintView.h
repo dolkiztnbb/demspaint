@@ -4,17 +4,27 @@
 
 class CRibbonHost;
 
+// Холст сообщает главному окну, что показывать в строке состояния.
+// WPARAM — что обновилось (PVSTATUS_*), LPARAM — упакованное значение.
+#define WM_PAINTVIEW_STATUS  (WM_APP + 41)
+#define PVSTATUS_CURSOR      0   // MAKELONG(x, y) в пикселях изображения
+#define PVSTATUS_SELECTION   1   // MAKELONG(cx, cy)
+#define PVSTATUS_IMAGE       2   // MAKELONG(cx, cy)
+#define PVSTATUS_ZOOM        3   // (int)(масштаб * 1000)
+
+// Строка состояния двигает ползунок — холсту надо поставить масштаб.
+#define WM_PAINTVIEW_SETZOOM (WM_APP + 42)
+
+#define PV_EMPTY 0x7FFF          // «значения нет» (курсор вне холста, выделения нет)
+
 // Холст хоста.
 //
-// Раньше это был «карандаш на два пикселя»: цвет и толщина лежали в самом виде,
-// менять их было некому, и выбор в ленте ни на что не влиял — цвет выбирался, а
-// линия оставалась чёрной.
-//
-// Теперь растр — 32-битный DIB: пиксели видны напрямую, поэтому работают
-// заливка и пипетка, а инструмент, цвет, толщина и стиль берутся из
-// CRibbonHost на каждое нажатие. Стили (пастель, маркер, масло, акварель)
-// рисуются программно: GDI умеет только сплошное перо, а у Paint это
-// полупрозрачность и зерно.
+// В Paint холст — это изображение фиксированного размера, которое показывается
+// с масштабом 12.5…800 % и прокручивается, если не влезает в окно. Раньше здесь
+// растр был размером с клиентскую область, масштаба не было вовсе, а выделение
+// не существовало. Теперь растр — это документ (m_size), экран только рисует
+// его с масштабом: так же, как CImgWnd в оригинале (SetZoom/ZoomIn/ZoomOut,
+// presetZooms 12.5…800).
 class CPaintView : public CView
 {
     DECLARE_DYNAMIC(CPaintView)
@@ -25,51 +35,100 @@ public:
 
     void SetRibbon(CRibbonHost* ribbon) { m_ribbon = ribbon; }
 
-    void SelectAll();       // «Выделить все» из меню Paint — просто перерисовать
-    void Clear();           // «Очистить» — залить цветом 2 (как в Paint)
-    void Undo();
-    void Redo();
-    BOOL CanUndo() const;
-    BOOL CanRedo() const;
+    // Документ: размер изображения в пикселях, а не окна.
+    CSize  ImageSize() const { return m_size; }
+    void   ResizeImage(int cx, int cy, bool keepContent);
+
+    // Масштаб. В Paint шаги — 12.5, 25, 50, 100, 200, 400, 800 %.
+    double Zoom() const { return m_zoom; }
+    void   SetZoom(double zoom, bool keepCenter);
+    void   ZoomIn();
+    void   ZoomOut();
+    void   ZoomTo100();
+
+    // Выделение. Как в Paint, это маска размером с изображение: так одинаково
+    // работают прямоугольник, произволька, «обратить» и «обрезать».
+    bool   HasSelection() const { return m_selActive; }
+    CSize  SelectionSize() const;
+    void   SelectAll();
+    void   SelectNone();
+    void   InvertSelection();
+    void   DeleteSelection();      // залить выделение цветом 2
+    void   CropToSelection();      // оставить только выделение
+
+    void   Clear();                // «Очистить»: залить всё цветом 2
+    void   InvertColors();         // «Обратить цвета»
+
+    void   Undo();
+    void   Redo();
+    BOOL   CanUndo() const;
+    BOOL   CanRedo() const;
+
+    void   UpdateScrollBars();
+    void   NotifyStatus();         // отправить в окно значения всех панелей
 
 protected:
-    CRibbonHost* m_ribbon;      // состояние инструмента/цвета/толщины
-    COLORREF     m_color;       // цвет 1, если ленты нет
-    int          m_width;       // толщина, если ленты нет
+    CRibbonHost* m_ribbon;         // состояние инструмента/цвета/толщины
+    COLORREF     m_color;          // цвет 1, если ленты нет
+    int          m_width;          // толщина, если ленты нет
 
-    // растр: 32 бита, строки сверху вниз — так пиксель считается по индексу
+    // растр документа: 32 бита, строки сверху вниз
     HBITMAP  m_dib;
     BYTE*    m_bits;
-    CSize    m_size;
+    CSize    m_size;               // размер изображения (документа)
     HDC      m_mem;
 
-    // копия растра на время перетаскивания фигуры: рамка рисуется «поверх»
-    // и отменяется восстановлением из копии
+    double   m_zoom;               // 1.0 = 100 %
+    CPoint   m_scroll;             // прокрутка в пикселях экрана
+    bool     m_inScrollBars;       // защита от повторного входа UpdateScrollBars
+
+    // выделение: байт на пиксель, 0 — вне выделения
+    std::vector<BYTE> m_sel;
+    CRect    m_selBox;
+    bool     m_selActive;
+    bool     m_selIsRect;          // прямоугольник: рамку рисуем линией
+    bool     m_selDrag;
+    CPoint   m_selStart;
+    std::vector<CPoint> m_selPts;  // точки «произвольной области»
+
+    // ручки изменения размера холста (как у CImgWnd в Paint)
+    int      m_handle;             // какой ручкой тянем
+    bool     m_resizeDrag;
+    CSize    m_resizeStartDoc;
+
+    // копия растра на время перетаскивания фигуры
     std::vector<BYTE> m_preview;
 
-    // история «Отменить»/«Вернуть» — снимки всего растра
+    // история «Отменить»/«Вернуть» — снимки всего изображения
     std::vector<std::vector<BYTE> > m_history;
     size_t   m_historyPos;
 
-    BOOL     m_drawing;         // кнопка зажата
-    BOOL     m_drawRight;       // рисуем цветом 2 (правая кнопка)
-    BOOL     m_started;         // рисование уже началось (для правой — после сдвига)
-    BOOL     m_shapeDrag;       // текущее перетаскивание — фигура
-    BOOL     m_dirty;           // с начала нажатия что-то нарисовано
+    BOOL     m_drawing;
+    BOOL     m_drawRight;          // рисуем цветом 2 (правая кнопка)
+    BOOL     m_started;            // рисование началось (для правой — после сдвига)
+    BOOL     m_shapeDrag;
+    BOOL     m_dirty;
     CPoint   m_start;
     CPoint   m_last;
-    CRect    m_dirtyRect;       // что перерисовать после текущего движения
-    UINT     m_rng;             // свой генератор: rand() в Paint не трогаем
+    CRect    m_dirtyRect;
+    UINT     m_rng;
 
-    // растр
+    // документ
+    void EnsureDoc(HDC hdc);
     void DestroyCanvas();
-    void EnsureCanvas(HDC hdc, int cx, int cy);
     void FillWith(COLORREF c);
     BYTE* Row(int y) const { return m_bits + static_cast<size_t>(y) * m_size.cx * 4; }
     void Blend(int x, int y, COLORREF c, int alpha);
     void SetPixelOpaque(int x, int y, COLORREF c);
     COLORREF PixelAt(int x, int y) const;
     UINT NextRandom();
+
+    // экран и координаты
+    CSize   ScaledSize() const;    // размер изображения на экране
+    CPoint  ContentOrigin() const; // где картинка, если она меньше окна
+    CPoint  ClientToImage(CPoint p) const;
+    CPoint  ImageToClient(CPoint p) const;
+    bool    InImage(CPoint p) const;
 
     // состояние ленты
     int      Tool() const;
@@ -94,6 +153,19 @@ protected:
     void OutlineEllipse(const CRect& rc, COLORREF c, int width, int style);
     void OutlinePolygon(const std::vector<CPoint>& pts, COLORREF c, int width, int style);
 
+    // выделение
+    void SelectionFromRect(const CRect& rc);
+    void SelectionFromPolygon(const std::vector<CPoint>& pts);
+    void RecalcSelectionBox();
+    void ClearSelectionMask();
+    void DrawMarquee(CDC* pDC);
+    void DrawPixelGrid(CDC* pDC, const CRect& dst);
+
+    // ручки
+    int  HitHandle(CPoint client) const;
+    void DrawHandles(CDC* pDC);
+    CRect ImageRectOnScreen() const;
+
     // мышь
     void BeginDraw(CPoint point, BOOL right);
     void ContinueDraw(CPoint point);
@@ -116,6 +188,11 @@ protected:
     afx_msg void OnRButtonDown(UINT nFlags, CPoint point);
     afx_msg void OnRButtonUp(UINT nFlags, CPoint point);
     afx_msg void OnMouseMove(UINT nFlags, CPoint point);
+    afx_msg void OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags);
+    afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
+    afx_msg void OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
+    afx_msg BOOL OnMouseWheel(UINT nFlags, short zDelta, CPoint pt);
+    afx_msg BOOL OnSetCursor(CWnd* pWnd, UINT nHitTest, UINT message);
 
     DECLARE_MESSAGE_MAP()
 };

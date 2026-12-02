@@ -46,7 +46,9 @@ enum RIBBON_TOOL
     TOOL_PICKER,
     TOOL_ZOOM,
     TOOL_BRUSH,
-    TOOL_SHAPE
+    TOOL_SHAPE,
+    TOOL_SELECT,        // 21203 «Прямоугольная область»
+    TOOL_SELECT_FREE    // 21204 «Произвольная область»
 };
 
 // Уведомления окну от ленты.

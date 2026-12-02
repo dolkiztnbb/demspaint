@@ -135,6 +135,8 @@ const UINT kFillCount    = _countof(kFillIds);
 const UINT kCmdEditColors = 21704;
 
 // Какой инструмент включает кнопка. -1 — это не кнопка инструмента.
+// Кроме шести кнопок группы «Инструменты» инструмент включает и «Выделить»
+// из группы «Изображение» (21201/21202/21203/21204) — в Paint это тоже режим.
 int ToolOfCommand(UINT commandId)
 {
     for (UINT i = 0; i < kToolButtonCount; ++i)
@@ -142,6 +144,10 @@ int ToolOfCommand(UINT commandId)
         if (kToolButtons[i].id == commandId)
             return kToolButtons[i].tool;
     }
+    if (commandId == 21201 || commandId == 21202 || commandId == 21203)
+        return TOOL_SELECT;
+    if (commandId == 21204)
+        return TOOL_SELECT_FREE;
     return -1;
 }
 
@@ -516,6 +522,21 @@ IFACEMETHODIMP CRibbonHost::Execute(UINT commandId, UI_EXECUTIONVERB verb,
     }
     else
     {
+        // «Выделить» (21202) и его пункты: в Paint это режим, а не одноразовая
+        // команда, поэтому переключаем инструмент так же, как кнопки 213xx.
+        if (commandId == 21201 || commandId == 21202 || commandId == 21203)
+        {
+            SetTool(TOOL_SELECT);
+            NotifyFrame(commandId);
+            return S_OK;
+        }
+        if (commandId == 21204)
+        {
+            SetTool(TOOL_SELECT_FREE);
+            NotifyFrame(commandId);
+            return S_OK;
+        }
+
         // Кнопки инструментов и элементы списков, которые приходят как команды.
         bool handled = false;
         for (UINT i = 0; i < kToolButtonCount; ++i)
@@ -1241,7 +1262,8 @@ CString CRibbonHost::StateText() const
     static const WCHAR* kTools[] =
     {
         L"нет", L"Карандаш", L"Заливка", L"Текст", L"Ластик",
-        L"Палитра", L"Масштаб", L"Кисть", L"Фигура"
+        L"Палитра", L"Масштаб", L"Кисть", L"Фигура",
+        L"Выделение", L"Выделение (произвольное)"
     };
     const WCHAR* tool = L"?";
     if (m_toolKind >= 0 && m_toolKind < static_cast<int>(_countof(kTools)))

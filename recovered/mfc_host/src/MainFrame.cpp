@@ -10,15 +10,6 @@
 
 IMPLEMENT_DYNAMIC(CMainFrame, CFrameWnd)
 
-// Три панели со своими id (ID_INDICATOR_*): что нашли, что с лентой, что нажали.
-// ID_SEPARATOR здесь использовать нельзя — это панель сообщений MFC, её текст
-// затирается на каждом простое (см. комментарий в hostres.h).
-static UINT g_statusIndicators[] = {
-    ID_INDICATOR_RES_STORE,
-    ID_INDICATOR_RIBBON,
-    ID_INDICATOR_LASTCMD
-};
-
 BEGIN_MESSAGE_MAP(CMainFrame, CFrameWnd)
     ON_WM_CREATE()
     ON_WM_SIZE()
@@ -26,6 +17,8 @@ BEGIN_MESSAGE_MAP(CMainFrame, CFrameWnd)
     ON_WM_CONTEXTMENU()
     ON_MESSAGE(WM_RIBBON_COMMAND, &CMainFrame::OnRibbonCommand)
     ON_MESSAGE(WM_RIBBON_RESIZE, &CMainFrame::OnRibbonResize)
+    ON_MESSAGE(WM_PAINTVIEW_STATUS, &CMainFrame::OnPaintViewStatus)
+    ON_MESSAGE(WM_PAINTVIEW_SETZOOM, &CMainFrame::OnPaintViewSetZoom)
     ON_COMMAND_RANGE(ID_E120, ID_E12C, &CMainFrame::OnPaintCommand)
     ON_COMMAND_RANGE(IDM_HOST_ATTR, IDM_HOST_ABOUT, &CMainFrame::OnHostDialog)
     ON_COMMAND(IDM_HOST_SELECTALL, &CMainFrame::OnHostSelectAll)
@@ -35,9 +28,13 @@ BEGIN_MESSAGE_MAP(CMainFrame, CFrameWnd)
     ON_COMMAND(IDM_HOST_EXIT, &CMainFrame::OnHostExit)
     ON_COMMAND(IDM_HOST_CONTEXTMENU, &CMainFrame::OnHostContextMenuCommand)
     ON_COMMAND(IDM_HOST_RIBBON_INFO, &CMainFrame::OnHostRibbonInfo)
-    ON_UPDATE_COMMAND_UI(ID_INDICATOR_RES_STORE, &CMainFrame::OnUpdatePaneStore)
-    ON_UPDATE_COMMAND_UI(ID_INDICATOR_RIBBON, &CMainFrame::OnUpdatePaneRibbon)
-    ON_UPDATE_COMMAND_UI(ID_INDICATOR_LASTCMD, &CMainFrame::OnUpdatePaneLastCmd)
+    ON_COMMAND(IDM_HOST_ZOOMIN, &CMainFrame::OnHostZoomIn)
+    ON_COMMAND(IDM_HOST_ZOOMOUT, &CMainFrame::OnHostZoomOut)
+    ON_COMMAND(IDM_HOST_ZOOM100, &CMainFrame::OnHostZoom100)
+    ON_COMMAND(IDM_HOST_STATUS, &CMainFrame::OnHostToggleStatus)
+    ON_UPDATE_COMMAND_UI(IDM_HOST_ZOOMIN, &CMainFrame::OnUpdateZoomIn)
+    ON_UPDATE_COMMAND_UI(IDM_HOST_ZOOMOUT, &CMainFrame::OnUpdateZoomOut)
+    ON_UPDATE_COMMAND_UI(IDM_HOST_STATUS, &CMainFrame::OnUpdateStatusBar)
 END_MESSAGE_MAP()
 
 CMainFrame::CMainFrame()
@@ -110,6 +107,17 @@ void CMainFrame::BuildMenuBar()
         m_bar.AppendMenu(MF_POPUP, reinterpret_cast<UINT_PTR>(edit.Detach()), _T("&Правка"));
     }
 
+    CMenu view;
+    if (view.CreatePopupMenu())
+    {
+        view.AppendMenu(MF_STRING, IDM_HOST_ZOOMIN, _T("Увеличить"));
+        view.AppendMenu(MF_STRING, IDM_HOST_ZOOMOUT, _T("Уменьшить"));
+        view.AppendMenu(MF_STRING, IDM_HOST_ZOOM100, _T("100%"));
+        view.AppendMenu(MF_SEPARATOR);
+        view.AppendMenu(MF_STRING, IDM_HOST_STATUS, _T("Строка состояния"));
+        m_bar.AppendMenu(MF_POPUP, reinterpret_cast<UINT_PTR>(view.Detach()), _T("&Вид"));
+    }
+
     CMenu dlg;
     if (dlg.CreatePopupMenu())
     {
@@ -163,6 +171,31 @@ BOOL CMainFrame::PreTranslateMessage(MSG* pMsg)
             m_view.Redo();
             return TRUE;
         }
+        if (pMsg->wParam == 'A')
+        {
+            m_view.SelectAll();                 // Ctrl+A, как в Paint
+            return TRUE;
+        }
+        if (pMsg->wParam == 'E')
+        {
+            ShowImageProperties();              // Ctrl+E — свойства изображения
+            return TRUE;
+        }
+    }
+
+    // Ctrl+«+»/«-» и Ctrl+колесо — масштаб.
+    if (pMsg->message == WM_KEYDOWN && ::GetKeyState(VK_CONTROL) < 0)
+    {
+        if (pMsg->wParam == VK_ADD || pMsg->wParam == VK_OEM_PLUS)
+        {
+            m_view.ZoomIn();
+            return TRUE;
+        }
+        if (pMsg->wParam == VK_SUBTRACT || pMsg->wParam == VK_OEM_MINUS)
+        {
+            m_view.ZoomOut();
+            return TRUE;
+        }
     }
 
     if (m_hAccel && ::TranslateAccelerator(m_hWnd, m_hAccel, pMsg))
@@ -184,28 +217,19 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
     // Строка состояния — не повод не открыть окно. Раньше сбой здесь
     // превращался в return -1: Create() не удавался, InitInstance возвращал
     // FALSE, и процесс молча закрывался без окна и без сообщения.
-    if (!m_status.Create(this))
+    CResourceStore& storeForBar = theApp.Store();
+    if (!m_status.CreateStatus(this, &storeForBar))
     {
-        HostLogf(L"host: CStatusBar::Create не удался, GetLastError=%lu",
+        HostLogf(L"host: строка состояния не создалась, GetLastError=%lu",
                  static_cast<unsigned long>(::GetLastError()));
-    }
-    else if (!m_status.SetIndicators(g_statusIndicators,
-                                     static_cast<int>(_countof(g_statusIndicators))))
-    {
-        HostLogf(L"host: CStatusBar::SetIndicators не удался");
     }
     else
     {
-        m_status.SetPaneInfo(0, ID_INDICATOR_RES_STORE, SBPS_NORMAL, 430);
-        m_status.SetPaneInfo(1, ID_INDICATOR_RIBBON, SBPS_NORMAL, 400);
-        m_status.SetPaneInfo(2, ID_INDICATOR_LASTCMD, SBPS_STRETCH, 0);
-        m_status.Invalidate();
-        HostLogf(L"host: строка состояния создана");
+        HostLogf(L"host: строка состояния создана (6 панелей, как CStatBar)");
     }
 
     CResourceStore& store = theApp.Store();
     m_storeText = store.Summary();
-    m_cmdText.Empty();
 
     m_ribbonText = _T("Лента ещё не создана");
 
@@ -238,8 +262,6 @@ void CMainFrame::StartRibbon()
         line.Format(_T("Лента не загрузилась: HRESULT 0x%08X"), static_cast<unsigned>(hr));
     }
     m_ribbonText = line;
-    if (m_status.GetSafeHwnd())
-        m_status.Invalidate();
 
     // С этого момента холст берёт инструмент, цвет и толщину из ленты.
     // Без этой строки выбор в ленте существовал сам по себе: он запоминался,
@@ -247,9 +269,9 @@ void CMainFrame::StartRibbon()
     // карандашом на два пикселя.
     m_view.SetRibbon(m_ribbonOk ? m_pRibbon : NULL);
 
-    // Сразу показать, чем будем рисовать: «Карандаш, 1 пкс, цвет 1 #000000».
-    if (m_ribbonOk && m_pRibbon != NULL)
-        m_cmdText = m_pRibbon->StateText();
+    // Сразу заполнить панели строки состояния: размер изображения, масштаб,
+    // пустые выделение и координаты — как в Paint при запуске.
+    m_view.NotifyStatus();
     HostLogf(L"host: статус — %s", static_cast<LPCWSTR>(line));
 
     LayoutView();
@@ -369,6 +391,33 @@ LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
     case 21205:                 // «Выделить все»
         m_view.SelectAll();
         break;
+    case 21206:                 // «Обратить выделение»
+        m_view.InvertSelection();
+        break;
+    case 21207:                 // «Удалить» — залить выделение цветом 2
+        m_view.DeleteSelection();
+        break;
+    case 21211:                 // «Обрезать»
+        m_view.CropToSelection();
+        break;
+    case 22101:                 // «Увеличить»
+        m_view.ZoomIn();
+        break;
+    case 22102:                 // «Уменьшить»
+        m_view.ZoomOut();
+        break;
+    case 22103:                 // «100%»
+        m_view.ZoomTo100();
+        break;
+    case 22203:                 // «Строка состояния» — показать/скрыть
+        ShowStatusBar(m_status.IsWindowVisible() ? FALSE : TRUE);
+        break;
+    case 32012:                 // «Обратить цвета»
+        m_view.InvertColors();
+        break;
+    case 20026:                 // «Свойства» в меню приложения
+        ShowImageProperties();
+        break;
     default:
         break;
     }
@@ -388,9 +437,6 @@ LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
         text.Format(_T("Команда ленты 0x%04X (%u) — лента не создана"),
                     commandId, commandId);
     }
-    m_cmdText = text;
-    if (m_status.GetSafeHwnd())
-        m_status.Invalidate();
     HostLogf(L"host: команда %u -> %s", commandId, static_cast<LPCWSTR>(text));
     return 0;
 }
@@ -422,9 +468,7 @@ void CMainFrame::OnPaintCommand(UINT nID)
         break;
     }
     text.Format(_T("Меню Paint 0x%04X (%u)"), nID, nID);
-    m_cmdText = text;
-    if (m_status.GetSafeHwnd())
-        m_status.Invalidate();
+    HostLogf(L"host: %s", static_cast<LPCWSTR>(text));
 }
 
 // Настоящее контекстное меню Paint — ресурс 113 из mspaint.exe.mui
@@ -524,11 +568,8 @@ void CMainFrame::OnHostDialog(UINT nID)
     switch (nID)
     {
     case IDM_HOST_ATTR:
-    {
-        CAttrDlg dlg(this);
-        dlg.DoModal();
+        ShowImageProperties();
         break;
-    }
     case IDM_HOST_RESIZE:
     {
         CResizeDlg dlg(this);
@@ -565,18 +606,102 @@ void CMainFrame::OnHostAbout()
 }
 
 // ------------------------------------------------------------ строка состояния
+//
+// Панели заполняет холст: он присылает WM_PAINTVIEW_STATUS, а раскладка
+// (координаты, выделение, размер изображения, масштаб) — та же, что у CStatBar.
 
-void CMainFrame::OnUpdatePaneStore(CCmdUI* pCmdUI)
+LRESULT CMainFrame::OnPaintViewStatus(WPARAM wParam, LPARAM lParam)
 {
-    pCmdUI->SetText(m_storeText);
+    // Холст создаётся раньше строки состояния (CFrameWnd::OnCreate сначала
+    // зовёт OnCreateClient), поэтому сообщения могут прийти до SetIndicators —
+    // у панели ещё нет окна, и SetPaneText в отладке ругается ASSERT'ом.
+    if (!m_status.GetSafeHwnd())
+        return 0;
+
+    const int value = static_cast<int>(lParam);
+    const int x = LOWORD(lParam);
+    const int y = HIWORD(lParam);
+
+    switch (wParam)
+    {
+    case PVSTATUS_CURSOR:
+        m_status.SetCursorPos(x, y, x != PV_EMPTY && y != PV_EMPTY);
+        break;
+    case PVSTATUS_SELECTION:
+        m_status.SetSelectionSize(CSize(x, y), x != PV_EMPTY && y != PV_EMPTY);
+        break;
+    case PVSTATUS_IMAGE:
+        m_status.SetImageSize(CSize(x, y));
+        break;
+    case PVSTATUS_ZOOM:
+        m_status.SetZoom(value / 1000.0);
+        break;
+    default:
+        break;
+    }
+    return 0;
 }
 
-void CMainFrame::OnUpdatePaneRibbon(CCmdUI* pCmdUI)
+LRESULT CMainFrame::OnPaintViewSetZoom(WPARAM /*wParam*/, LPARAM lParam)
 {
-    pCmdUI->SetText(m_ribbonText);
+    m_view.SetZoom(static_cast<int>(lParam) / 1000.0, true);
+    return 0;
 }
 
-void CMainFrame::OnUpdatePaneLastCmd(CCmdUI* pCmdUI)
+void CMainFrame::ShowStatusBar(BOOL show)
 {
-    pCmdUI->SetText(m_cmdText.IsEmpty() ? CString(_T("—")) : m_cmdText);
+    m_status.ShowWindow(show ? SW_SHOW : SW_HIDE);
+    LayoutView();
+    DrawMenuBar();
+}
+
+void CMainFrame::OnHostToggleStatus()
+{
+    ShowStatusBar(m_status.IsWindowVisible() ? FALSE : TRUE);
+}
+
+void CMainFrame::OnUpdateStatusBar(CCmdUI* pCmdUI)
+{
+    pCmdUI->SetCheck(m_status.IsWindowVisible());
+}
+
+void CMainFrame::OnHostZoomIn()
+{
+    m_view.ZoomIn();
+}
+
+void CMainFrame::OnHostZoomOut()
+{
+    m_view.ZoomOut();
+}
+
+void CMainFrame::OnHostZoom100()
+{
+    m_view.ZoomTo100();
+}
+
+void CMainFrame::OnUpdateZoomIn(CCmdUI* pCmdUI)
+{
+    pCmdUI->Enable(m_view.Zoom() < 8.0);
+}
+
+void CMainFrame::OnUpdateZoomOut(CCmdUI* pCmdUI)
+{
+    pCmdUI->Enable(m_view.Zoom() > 0.125);
+}
+
+// Диалог 105 «Свойства изображения» — здесь меняется размер холста (Ctrl+E).
+void CMainFrame::ShowImageProperties()
+{
+    CAttrDlg dialog(&m_view, this);
+    if (dialog.DoModal() != IDOK)
+        return;
+
+    const CSize size = dialog.Result();
+    const CSize before = m_view.ImageSize();
+    if (size.cx == before.cx && size.cy == before.cy)
+        return;
+
+    m_view.ResizeImage(size.cx, size.cy, true);
+    HostLogf(L"host: холст %d x %d -> %d x %d", before.cx, before.cy, size.cx, size.cy);
 }

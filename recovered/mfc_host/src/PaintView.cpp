@@ -2,6 +2,7 @@
 #include "PaintView.h"
 #include "RibbonHost.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <vector>
@@ -28,6 +29,17 @@ enum STROKE_STYLE
 };
 
 const int kHistoryLimit = 12;       // сколько шагов помнит «Отменить»
+
+// CImgWnd::presetZooms оригинала: 12.5, 25, 50, 100, 200, 400, 800 %.
+// Диапазон у CStatBar — от 0.125 до 8.0 (константы в его Create).
+const double kZoomPresets[] =
+{
+    0.125, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0
+};
+const int kZoomCount = static_cast<int>(_countof(kZoomPresets));
+
+const int kMinDocSide = 1;          // строка 2299: «не менее 1 точки»
+const int kMaxDocSide = 32767;
 
 // «Облако» (721) — пять кругов, как у настоящей выноски. Координаты
 // в долях прямоугольника, который растянули мышью.
@@ -76,6 +88,11 @@ BEGIN_MESSAGE_MAP(CPaintView, CView)
     ON_WM_RBUTTONDOWN()
     ON_WM_RBUTTONUP()
     ON_WM_MOUSEMOVE()
+    ON_WM_KEYDOWN()
+    ON_WM_HSCROLL()
+    ON_WM_VSCROLL()
+    ON_WM_MOUSEWHEEL()
+    ON_WM_SETCURSOR()
 END_MESSAGE_MAP()
 
 CPaintView::CPaintView()
@@ -85,6 +102,13 @@ CPaintView::CPaintView()
     , m_dib(NULL)
     , m_bits(NULL)
     , m_mem(NULL)
+    , m_zoom(1.0)
+    , m_scroll(0, 0)
+    , m_inScrollBars(false)
+    , m_selActive(false)
+    , m_selDrag(false)
+    , m_handle(0)
+    , m_resizeDrag(false)
     , m_historyPos(0)
     , m_drawing(FALSE)
     , m_drawRight(FALSE)
@@ -93,6 +117,10 @@ CPaintView::CPaintView()
     , m_dirty(FALSE)
     , m_rng(0x2545F491u)
 {
+    // Новое изображение в Paint — 640 × 480 точек.
+    m_size = CSize(640, 480);
+    m_selBox.SetRectEmpty();
+    m_resizeStartDoc = m_size;
 }
 
 CPaintView::~CPaintView()
@@ -113,8 +141,8 @@ void CPaintView::DestroyCanvas()
         m_dib = NULL;
     }
     m_bits = NULL;
-    m_size = CSize(0, 0);
     m_preview.clear();
+    m_sel.clear();
     m_history.clear();
     m_historyPos = 0;
 }
@@ -126,72 +154,54 @@ size_t CPaintView::CanvasBytes() const
 
 BOOL CPaintView::PreCreateWindow(CREATESTRUCT& cs)
 {
-    cs.lpszClass = AfxRegisterWndClass(CS_HREDRAW | CS_VREDRAW,
+    cs.lpszClass = AfxRegisterWndClass(CS_HREDRAW | CS_VREDRAW | CS_DBLCLKS,
                                        ::LoadCursor(NULL, IDC_CROSS),
                                        (HBRUSH)::GetStockObject(WHITE_BRUSH),
                                        NULL);
     return CView::PreCreateWindow(cs);
 }
 
-// 32 бита, строки сверху вниз: пиксель лежит по индексу (y * ширина + x) * 4,
-// поэтому заливка и пипетка читают растр без GDI.
-void CPaintView::EnsureCanvas(HDC hdc, int cx, int cy)
+// Растр размером с изображение. Строки сверху вниз, 32 бита: пиксель лежит по
+// индексу (y * ширина + x) * 4, поэтому заливка, пипетка и выделение читают
+// его напрямую.
+void CPaintView::EnsureDoc(HDC hdc)
 {
-    if (cx <= 0 || cy <= 0)
+    if (m_size.cx <= 0 || m_size.cy <= 0)
         return;
-    if (m_bits != NULL && m_size.cx == cx && m_size.cy == cy)
+    if (m_bits != NULL)
         return;
-
-    HDC      oldMem = m_mem;
-    HBITMAP  oldDib = m_dib;
-    const CSize oldSize = m_size;
-
-    m_mem = NULL;
-    m_dib = NULL;
-    m_bits = NULL;
-    m_size = CSize(0, 0);
 
     BITMAPINFO bmi;
     ZeroMemory(&bmi, sizeof(bmi));
     bmi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
-    bmi.bmiHeader.biWidth = cx;
-    bmi.bmiHeader.biHeight = -cy;              // минус — строки сверху вниз
+    bmi.bmiHeader.biWidth = m_size.cx;
+    bmi.bmiHeader.biHeight = -m_size.cy;          // минус — строки сверху вниз
     bmi.bmiHeader.biPlanes = 1;
     bmi.bmiHeader.biBitCount = 32;
     bmi.bmiHeader.biCompression = BI_RGB;
 
     void* bits = NULL;
-    m_dib = ::CreateDIBSection(hdc, &bmi, DIB_RGB_COLORS, &bits, NULL, 0);
+    HDC ref = hdc ? hdc : ::GetDC(NULL);
+    m_dib = ::CreateDIBSection(ref, &bmi, DIB_RGB_COLORS, &bits, NULL, 0);
+    if (hdc == NULL)
+        ::ReleaseDC(NULL, ref);
+
     if (m_dib == NULL || bits == NULL)
     {
-        if (oldMem != NULL)
-            ::DeleteDC(oldMem);
-        if (oldDib != NULL)
-            ::DeleteObject(oldDib);
+        m_bits = NULL;
         return;
     }
 
     m_bits = static_cast<BYTE*>(bits);
-    m_size = CSize(cx, cy);
-    m_mem = ::CreateCompatibleDC(hdc);
+    HDC ref2 = hdc ? hdc : ::GetDC(NULL);
+    m_mem = ::CreateCompatibleDC(ref2);
+    if (hdc == NULL)
+        ::ReleaseDC(NULL, ref2);
     if (m_mem != NULL)
         ::SelectObject(m_mem, m_dib);
 
-    // 0xFF во всех четырёх байтах — белый с непрозрачной альфой.
-    memset(m_bits, 0xFF, CanvasBytes());
-
-    if (oldMem != NULL && oldDib != NULL && oldSize.cx > 0 && oldSize.cy > 0)
-    {
-        // Размер окна поменялся — прежний рисунок остаётся в левом верхнем углу.
-        ::BitBlt(m_mem, 0, 0, min(oldSize.cx, cx), min(oldSize.cy, cy),
-                 oldMem, 0, 0, SRCCOPY);
-    }
-    if (oldMem != NULL)
-        ::DeleteDC(oldMem);
-    if (oldDib != NULL)
-        ::DeleteObject(oldDib);
-
-    m_preview.clear();
+    memset(m_bits, 0xFF, CanvasBytes());          // белое полотно
+    m_sel.assign(CanvasBytes() / 4, 0);
     m_history.clear();
     m_historyPos = 0;
     RememberState();
@@ -201,27 +211,343 @@ void CPaintView::FillWith(COLORREF c)
 {
     if (m_bits == NULL)
         return;
-    memset(m_bits, 0xFF, CanvasBytes());
-    if (c != RGB(255, 255, 255))
+    for (int y = 0; y < m_size.cy; ++y)
     {
-        for (int y = 0; y < m_size.cy; ++y)
+        BYTE* row = Row(y);
+        for (int x = 0; x < m_size.cx; ++x)
         {
-            BYTE* row = Row(y);
-            for (int x = 0; x < m_size.cx; ++x)
-            {
-                row[x * 4 + 0] = GetBValue(c);
-                row[x * 4 + 1] = GetGValue(c);
-                row[x * 4 + 2] = GetRValue(c);
-                row[x * 4 + 3] = 255;
-            }
+            row[x * 4 + 0] = GetBValue(c);
+            row[x * 4 + 1] = GetGValue(c);
+            row[x * 4 + 2] = GetRValue(c);
+            row[x * 4 + 3] = 255;
         }
     }
 }
 
-UINT CPaintView::NextRandom()
+// ---------------------------------------------------------------- документ
+
+// Смена размера изображения — то же, что делает Paint: содержимое остаётся
+// в левом верхнем углу, новая площадь заливается цветом 2, лишнее обрезается.
+void CPaintView::ResizeImage(int cx, int cy, bool keepContent)
 {
-    m_rng = m_rng * 1664525u + 1013904223u;
-    return m_rng >> 8;
+    if (cx < kMinDocSide) cx = kMinDocSide;
+    if (cy < kMinDocSide) cy = kMinDocSide;
+    if (cx > kMaxDocSide) cx = kMaxDocSide;
+    if (cy > kMaxDocSide) cy = kMaxDocSide;
+    if (cx == m_size.cx && cy == m_size.cy)
+        return;
+
+    HBITMAP  oldDib = m_dib;
+    HDC      oldMem = m_mem;
+    BYTE*    oldBits = m_bits;
+    const CSize oldSize = m_size;
+
+    m_dib = NULL;
+    m_mem = NULL;
+    m_bits = NULL;
+    m_size = CSize(cx, cy);
+
+    CClientDC dc(this);
+    EnsureDoc(dc.GetSafeHdc());
+    if (m_bits == NULL)
+    {
+        // не хватило памяти — откатываемся на прежний размер
+        m_size = oldSize;
+        m_dib = oldDib;
+        m_mem = oldMem;
+        m_bits = oldBits;
+        return;
+    }
+
+    FillWith(Color2());
+    if (keepContent && oldMem != NULL)
+    {
+        const int w = min(oldSize.cx, cx);
+        const int h = min(oldSize.cy, cy);
+        ::BitBlt(m_mem, 0, 0, w, h, oldMem, 0, 0, SRCCOPY);
+    }
+
+    if (oldMem != NULL)
+        ::DeleteDC(oldMem);
+    if (oldDib != NULL)
+        ::DeleteObject(oldDib);
+
+    SelectNone();
+    m_scroll = CPoint(0, 0);
+    UpdateScrollBars();
+    RememberState();
+    Invalidate(FALSE);
+    NotifyStatus();
+}
+
+CSize CPaintView::SelectionSize() const
+{
+    if (!m_selActive)
+        return CSize(0, 0);
+    return CSize(m_selBox.Width(), m_selBox.Height());
+}
+
+// ----------------------------------------------------------------- масштаб
+
+CSize CPaintView::ScaledSize() const
+{
+    return CSize(static_cast<int>(m_size.cx * m_zoom + 0.5),
+                 static_cast<int>(m_size.cy * m_zoom + 0.5));
+}
+
+CPoint CPaintView::ContentOrigin() const
+{
+    CRect rc;
+    GetClientRect(&rc);
+    const CSize scaled = ScaledSize();
+    const int x = scaled.cx < rc.Width() ? (rc.Width() - scaled.cx) / 2 : 0;
+    const int y = scaled.cy < rc.Height() ? (rc.Height() - scaled.cy) / 2 : 0;
+    return CPoint(x, y);
+}
+
+CPoint CPaintView::ClientToImage(CPoint p) const
+{
+    const CPoint origin = ContentOrigin();
+    const double x = (p.x - origin.x + m_scroll.x) / m_zoom;
+    const double y = (p.y - origin.y + m_scroll.y) / m_zoom;
+    return CPoint(static_cast<int>(floor(x)), static_cast<int>(floor(y)));
+}
+
+CPoint CPaintView::ImageToClient(CPoint p) const
+{
+    const CPoint origin = ContentOrigin();
+    return CPoint(origin.x - m_scroll.x + static_cast<int>(floor(p.x * m_zoom)),
+                  origin.y - m_scroll.y + static_cast<int>(floor(p.y * m_zoom)));
+}
+
+bool CPaintView::InImage(CPoint p) const
+{
+    return p.x >= 0 && p.y >= 0 && p.x < m_size.cx && p.y < m_size.cy;
+}
+
+void CPaintView::SetZoom(double zoom, bool keepCenter)
+{
+    if (zoom < kZoomPresets[0]) zoom = kZoomPresets[0];
+    if (zoom > kZoomPresets[kZoomCount - 1]) zoom = kZoomPresets[kZoomCount - 1];
+    if (m_zoom == zoom)
+        return;
+
+    // Центр изображения остаётся на месте: иначе при смене масштаба рисунок
+    // «уезжает» и его приходится искать прокруткой.
+    CRect rc;
+    GetClientRect(&rc);
+    const CSize before = ScaledSize();
+    const CPoint origin = ContentOrigin();
+    const CPoint center((rc.Width() / 2) - origin.x + m_scroll.x,
+                        (rc.Height() / 2) - origin.y + m_scroll.y);
+
+    m_zoom = zoom;
+    const CSize after = ScaledSize();
+
+    if (keepCenter && after.cx > 0 && after.cy > 0)
+    {
+        const int px = static_cast<int>(center.x * after.cx / (before.cx ? before.cx : 1));
+        const int py = static_cast<int>(center.y * after.cy / (before.cy ? before.cy : 1));
+        const CPoint newOrigin = ContentOrigin();
+        m_scroll.x = px - (rc.Width() / 2 - newOrigin.x);
+        m_scroll.y = py - (rc.Height() / 2 - newOrigin.y);
+    }
+    else
+    {
+        m_scroll = CPoint(0, 0);
+    }
+
+    UpdateScrollBars();
+    Invalidate(FALSE);
+    NotifyStatus();
+}
+
+void CPaintView::ZoomIn()
+{
+    for (int i = 0; i < kZoomCount; ++i)
+    {
+        if (kZoomPresets[i] > m_zoom + 1e-9)
+        {
+            SetZoom(kZoomPresets[i], true);
+            return;
+        }
+    }
+}
+
+void CPaintView::ZoomOut()
+{
+    for (int i = kZoomCount - 1; i >= 0; --i)
+    {
+        if (kZoomPresets[i] < m_zoom - 1e-9)
+        {
+            SetZoom(kZoomPresets[i], true);
+            return;
+        }
+    }
+}
+
+void CPaintView::ZoomTo100()
+{
+    SetZoom(1.0, true);
+}
+
+void CPaintView::UpdateScrollBars()
+{
+    // Показ/скрытие полосы меняет клиентскую область и присылает WM_SIZE.
+    // Без этой защиты UpdateScrollBars зовёт сам себя по кругу.
+    if (m_inScrollBars)
+        return;
+    m_inScrollBars = true;
+
+    CRect rc;
+    GetClientRect(&rc);
+    const CSize scaled = ScaledSize();
+
+    SCROLLINFO si;
+    ZeroMemory(&si, sizeof(si));
+    si.cbSize = sizeof(si);
+    si.fMask = SIF_RANGE | SIF_PAGE | SIF_POS;
+
+    const bool needH = scaled.cx > rc.Width();
+    const bool needV = scaled.cy > rc.Height();
+
+    ShowScrollBar(SB_HORZ, needH ? TRUE : FALSE);
+    ShowScrollBar(SB_VERT, needV ? TRUE : FALSE);
+
+    si.nMin = 0;
+    si.nMax = needH ? scaled.cx - 1 : 0;
+    si.nPage = needH ? static_cast<UINT>(rc.Width()) : 0;
+    if (m_scroll.x > scaled.cx - rc.Width())
+        m_scroll.x = max(0, scaled.cx - rc.Width());
+    if (m_scroll.x < 0)
+        m_scroll.x = 0;
+    si.nPos = m_scroll.x;
+    SetScrollInfo(SB_HORZ, &si, TRUE);
+
+    si.nMin = 0;
+    si.nMax = needV ? scaled.cy - 1 : 0;
+    si.nPage = needV ? static_cast<UINT>(rc.Height()) : 0;
+    if (m_scroll.y > scaled.cy - rc.Height())
+        m_scroll.y = max(0, scaled.cy - rc.Height());
+    if (m_scroll.y < 0)
+        m_scroll.y = 0;
+    si.nPos = m_scroll.y;
+    SetScrollInfo(SB_VERT, &si, TRUE);
+
+    m_inScrollBars = false;
+}
+
+void CPaintView::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
+{
+    SCROLLINFO si;
+    ZeroMemory(&si, sizeof(si));
+    si.cbSize = sizeof(si);
+    si.fMask = SIF_ALL;
+    GetScrollInfo(SB_HORZ, &si);
+
+    int pos = si.nPos;
+    switch (nSBCode)
+    {
+    case SB_LINELEFT:  pos -= 16; break;
+    case SB_LINERIGHT: pos += 16; break;
+    case SB_PAGELEFT:  pos -= static_cast<int>(si.nPage); break;
+    case SB_PAGERIGHT: pos += static_cast<int>(si.nPage); break;
+    case SB_THUMBTRACK:
+    case SB_THUMBPOSITION: pos = static_cast<int>(nPos ? nPos : si.nTrackPos); break;
+    default: break;
+    }
+
+    int maxPos = static_cast<int>(si.nMax) - static_cast<int>(si.nPage) + 1;
+    if (maxPos < 0) maxPos = 0;
+    if (pos > maxPos) pos = maxPos;
+    if (pos < 0) pos = 0;
+
+    if (pos != m_scroll.x)
+    {
+        m_scroll.x = pos;
+        SetScrollPos(SB_HORZ, pos, TRUE);
+        Invalidate(FALSE);
+    }
+    CView::OnHScroll(nSBCode, nPos, pScrollBar);
+}
+
+void CPaintView::OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
+{
+    SCROLLINFO si;
+    ZeroMemory(&si, sizeof(si));
+    si.cbSize = sizeof(si);
+    si.fMask = SIF_ALL;
+    GetScrollInfo(SB_VERT, &si);
+
+    int pos = si.nPos;
+    switch (nSBCode)
+    {
+    case SB_LINEUP:    pos -= 16; break;
+    case SB_LINEDOWN:  pos += 16; break;
+    case SB_PAGEUP:    pos -= static_cast<int>(si.nPage); break;
+    case SB_PAGEDOWN:  pos += static_cast<int>(si.nPage); break;
+    case SB_THUMBTRACK:
+    case SB_THUMBPOSITION: pos = static_cast<int>(nPos ? nPos : si.nTrackPos); break;
+    default: break;
+    }
+
+    int maxPos = static_cast<int>(si.nMax) - static_cast<int>(si.nPage) + 1;
+    if (maxPos < 0) maxPos = 0;
+    if (pos > maxPos) pos = maxPos;
+    if (pos < 0) pos = 0;
+
+    if (pos != m_scroll.y)
+    {
+        m_scroll.y = pos;
+        SetScrollPos(SB_VERT, pos, TRUE);
+        Invalidate(FALSE);
+    }
+    CView::OnVScroll(nSBCode, nPos, pScrollBar);
+}
+
+BOOL CPaintView::OnMouseWheel(UINT nFlags, short zDelta, CPoint pt)
+{
+    if (nFlags & MK_CONTROL)
+    {
+        // Ctrl+колесо — масштаб, как в Paint.
+        if (zDelta > 0)
+            ZoomIn();
+        else
+            ZoomOut();
+        return TRUE;
+    }
+    m_scroll.y -= zDelta / 2;
+    if (m_scroll.y < 0)
+        m_scroll.y = 0;
+    UpdateScrollBars();
+    Invalidate(FALSE);
+    return TRUE;
+}
+
+// ------------------------------------------------------------ строка состояния
+
+void CPaintView::NotifyStatus()
+{
+    CWnd* parent = GetParent();
+    if (parent == NULL)
+        return;
+
+    parent->SendMessage(WM_PAINTVIEW_STATUS, PVSTATUS_IMAGE,
+                        MAKELONG(static_cast<WORD>(m_size.cx), static_cast<WORD>(m_size.cy)));
+    parent->SendMessage(WM_PAINTVIEW_STATUS, PVSTATUS_ZOOM,
+                        static_cast<LPARAM>(m_zoom * 1000.0));
+
+    if (m_selActive)
+    {
+        parent->SendMessage(WM_PAINTVIEW_STATUS, PVSTATUS_SELECTION,
+                            MAKELONG(static_cast<WORD>(m_selBox.Width()),
+                                     static_cast<WORD>(m_selBox.Height())));
+    }
+    else
+    {
+        parent->SendMessage(WM_PAINTVIEW_STATUS, PVSTATUS_SELECTION,
+                            MAKELONG(PV_EMPTY, PV_EMPTY));
+    }
 }
 
 void CPaintView::Blend(int x, int y, COLORREF c, int alpha)
@@ -264,6 +590,12 @@ COLORREF CPaintView::PixelAt(int x, int y) const
 
 // --------------------------------------------------------------- состояние ленты
 
+UINT CPaintView::NextRandom()
+{
+    m_rng = m_rng * 1664525u + 1013904223u;
+    return m_rng >> 8;
+}
+
 int CPaintView::Tool() const
 {
     return m_ribbon != NULL ? m_ribbon->ToolKind() : TOOL_PENCIL;
@@ -288,6 +620,7 @@ int CPaintView::StrokeWidth() const
 }
 
 // Ластик в Paint крупнее линии той же толщины: он стирает пятном.
+
 int CPaintView::EraserWidth() const
 {
     int w = StrokeWidth() * 3;
@@ -334,6 +667,7 @@ int   CPaintView::FillStyle() const
 // Толстая линия с полупрозрачностью: считаем расстояние до отрезка, край
 // сглаживаем. GDI так не умеет, а без этого «пастель» и «акварель» были бы
 // просто другим цветом.
+
 void CPaintView::StrokeLine(const CPoint& a, const CPoint& b, COLORREF c,
                             int width, int style)
 {
@@ -413,6 +747,7 @@ void CPaintView::StrokeLine(const CPoint& a, const CPoint& b, COLORREF c,
 }
 
 // Распылитель: точки вокруг оси отрезка, плотность зависит от длины и толщины.
+
 void CPaintView::SpraySegment(const CPoint& a, const CPoint& b, COLORREF c, int width)
 {
     if (m_bits == NULL)
@@ -449,6 +784,7 @@ void CPaintView::SpraySegment(const CPoint& a, const CPoint& b, COLORREF c, int 
 
 // Заливка: цвет сравнивается точно, как в Paint. Стек — по отрезкам, чтобы
 // на большом однотонном поле не забивать память пикселями.
+
 void CPaintView::FloodFill(const CPoint& p, COLORREF c)
 {
     if (m_bits == NULL)
@@ -633,6 +969,7 @@ void CPaintView::OutlinePolygon(const std::vector<CPoint>& pts, COLORREF c,
 //   3 — овал (эллипс в прямоугольнике a..b),
 //   4 — овальная выноска: эллипс + хвост из pts,
 //   6 — облако: набор кругов.
+
 void CPaintView::BuildShape(int shape, const CPoint& a, const CPoint& b,
                             std::vector<CPoint>& pts, std::vector<CPoint>& tail,
                             int& kind)
@@ -869,6 +1206,7 @@ void CPaintView::BuildShape(int shape, const CPoint& a, const CPoint& b,
 }
 
 // Цвет фигуры как в Paint: контур — цвет 1, заливка — цвет 2.
+
 void CPaintView::RenderShape(const CPoint& a, const CPoint& b)
 {
     if (m_bits == NULL)
@@ -944,6 +1282,341 @@ void CPaintView::RenderShape(const CPoint& a, const CPoint& b)
 
 // ------------------------------------------------------------------------ мышь
 
+// ------------------------------------------------------------------ выделение
+
+void CPaintView::ClearSelectionMask()
+{
+    if (!m_sel.empty())
+        std::fill(m_sel.begin(), m_sel.end(), 0);
+    m_selActive = false;
+    m_selIsRect = false;
+    m_selBox.SetRectEmpty();
+    m_selPts.clear();
+}
+
+// Маска — то же, что делает Paint: бит на точку изображения. Поэтому и
+// «обратить», и произвольная область, и «обрезать» работают одним механизмом.
+void CPaintView::SelectionFromRect(const CRect& rcIn)
+{
+    if (m_bits == NULL)
+        return;
+
+    CRect rc = rcIn;
+    rc.NormalizeRect();
+    rc.IntersectRect(rc, CRect(0, 0, m_size.cx, m_size.cy));
+
+    ClearSelectionMask();
+    if (rc.IsRectEmpty())
+    {
+        NotifyStatus();
+        Invalidate(FALSE);
+        return;
+    }
+
+    m_sel.assign(static_cast<size_t>(m_size.cx) * m_size.cy, 0);
+    for (int y = rc.top; y < rc.bottom; ++y)
+        memset(&m_sel[static_cast<size_t>(y) * m_size.cx + rc.left], 1, rc.Width());
+
+    m_selActive = true;
+    m_selIsRect = true;
+    m_selBox = rc;
+    NotifyStatus();
+    Invalidate(FALSE);
+}
+
+void CPaintView::SelectionFromPolygon(const std::vector<CPoint>& pts)
+{
+    if (m_bits == NULL || pts.size() < 3)
+        return;
+
+    ClearSelectionMask();
+    m_sel.assign(static_cast<size_t>(m_size.cx) * m_size.cy, 0);
+
+    int ymin = pts[0].y, ymax = pts[0].y;
+    for (size_t i = 1; i < pts.size(); ++i)
+    {
+        ymin = min(ymin, pts[i].y);
+        ymax = max(ymax, pts[i].y);
+    }
+    ymin = max(ymin, 0);
+    ymax = min(ymax, m_size.cy - 1);
+
+    std::vector<int> xs;
+    for (int y = ymin; y <= ymax; ++y)
+    {
+        xs.clear();
+        for (size_t i = 0; i < pts.size(); ++i)
+        {
+            const CPoint& p1 = pts[i];
+            const CPoint& p2 = pts[(i + 1) % pts.size()];
+            if ((p1.y <= y && p2.y > y) || (p2.y <= y && p1.y > y))
+            {
+                const double t = static_cast<double>(y - p1.y) / (p2.y - p1.y);
+                xs.push_back(static_cast<int>(p1.x + t * (p2.x - p1.x) + 0.5));
+            }
+        }
+        if (xs.size() < 2)
+            continue;
+        for (size_t i = 1; i < xs.size(); ++i)
+        {
+            const int v = xs[i];
+            size_t j = i;
+            while (j > 0 && xs[j - 1] > v)
+            {
+                xs[j] = xs[j - 1];
+                --j;
+            }
+            xs[j] = v;
+        }
+        for (size_t k = 0; k + 1 < xs.size(); k += 2)
+        {
+            const int xa = max(xs[k], 0);
+            const int xb = min(xs[k + 1], m_size.cx - 1);
+            for (int x = xa; x <= xb; ++x)
+                m_sel[static_cast<size_t>(y) * m_size.cx + x] = 1;
+        }
+    }
+
+    RecalcSelectionBox();
+    NotifyStatus();
+    Invalidate(FALSE);
+}
+
+void CPaintView::RecalcSelectionBox()
+{
+    if (m_sel.size() < static_cast<size_t>(m_size.cx) * m_size.cy)
+        return;
+
+    int left = m_size.cx, top = m_size.cy, right = -1, bottom = -1;
+    bool any = false;
+    for (int y = 0; y < m_size.cy; ++y)
+    {
+        const BYTE* row = &m_sel[static_cast<size_t>(y) * m_size.cx];
+        for (int x = 0; x < m_size.cx; ++x)
+        {
+            if (row[x])
+            {
+                any = true;
+                left = min(left, x);
+                right = max(right, x);
+                top = min(top, y);
+                bottom = max(bottom, y);
+            }
+        }
+    }
+    if (!any)
+    {
+        ClearSelectionMask();
+        return;
+    }
+    m_selActive = true;
+    m_selBox = CRect(left, top, right + 1, bottom + 1);
+}
+
+void CPaintView::SelectAll()
+{
+    if (m_bits == NULL)
+        return;
+    SelectionFromRect(CRect(0, 0, m_size.cx, m_size.cy));
+}
+
+void CPaintView::SelectNone()
+{
+    if (!m_selActive && m_sel.empty())
+        return;
+    ClearSelectionMask();
+    NotifyStatus();
+    Invalidate(FALSE);
+}
+
+void CPaintView::InvertSelection()
+{
+    if (m_bits == NULL)
+        return;
+    if (!m_selActive)
+    {
+        SelectAll();        // обратить «ничего» — значит выделить всё
+        return;
+    }
+    for (size_t i = 0; i < m_sel.size(); ++i)
+        m_sel[i] = m_sel[i] ? 0 : 1;
+    m_selIsRect = false;
+    RecalcSelectionBox();
+    NotifyStatus();
+    Invalidate(FALSE);
+}
+
+void CPaintView::DeleteSelection()
+{
+    if (!m_selActive || m_bits == NULL)
+        return;
+
+    const COLORREF c = Color2();
+    for (int y = m_selBox.top; y < m_selBox.bottom; ++y)
+    {
+        for (int x = m_selBox.left; x < m_selBox.right; ++x)
+        {
+            if (m_sel[static_cast<size_t>(y) * m_size.cx + x])
+                SetPixelOpaque(x, y, c);
+        }
+    }
+    RememberState();
+    Invalidate(FALSE);
+}
+
+void CPaintView::CropToSelection()
+{
+    if (!m_selActive || m_bits == NULL)
+        return;
+
+    const CRect box = m_selBox;
+    const CSize oldSize = m_size;
+    const size_t bytes = CanvasBytes();
+    std::vector<BYTE> pixels(bytes);
+    memcpy(&pixels[0], m_bits, bytes);
+
+    SelectNone();
+    ResizeImage(box.Width(), box.Height(), false);
+    if (m_bits == NULL)
+        return;
+
+    for (int y = 0; y < m_size.cy; ++y)
+    {
+        const size_t src = (static_cast<size_t>(box.top + y) * oldSize.cx + box.left) * 4;
+        memcpy(Row(y), &pixels[src], static_cast<size_t>(m_size.cx) * 4);
+    }
+    RememberState();
+    Invalidate(FALSE);
+    NotifyStatus();
+}
+
+void CPaintView::DrawMarquee(CDC* pDC)
+{
+    if (!m_selActive || m_bits == NULL)
+        return;
+
+    CPen black(PS_SOLID, 1, RGB(0, 0, 0));
+    CPen white(PS_SOLID, 1, RGB(255, 255, 255));
+    CPen* pOldPen = pDC->SelectObject(&black);
+    int oldMode = pDC->SetBkMode(TRANSPARENT);
+
+    if (m_selIsRect)
+    {
+        // Прямоугольник: рамка по краю выделения (белая + чёрная, чтобы
+        // читалась и на тёмном, и на светлом).
+        const CPoint tl = ImageToClient(CPoint(m_selBox.left, m_selBox.top));
+        const CPoint br = ImageToClient(CPoint(m_selBox.right, m_selBox.bottom));
+        pDC->SelectObject(&white);
+        pDC->MoveTo(tl.x, tl.y); pDC->LineTo(br.x - 1, tl.y);
+        pDC->LineTo(br.x - 1, br.y - 1); pDC->LineTo(tl.x, br.y - 1);
+        pDC->LineTo(tl.x, tl.y);
+        pDC->SelectObject(&black);
+        pDC->MoveTo(tl.x, tl.y); pDC->LineTo(br.x - 1, tl.y);
+        pDC->LineTo(br.x - 1, br.y - 1); pDC->LineTo(tl.x, br.y - 1);
+        pDC->LineTo(tl.x, tl.y);
+    }
+    else
+    {
+        // Произвольная область: пунктир по границе маски — «муравьиная дорожка».
+        for (int y = m_selBox.top; y < m_selBox.bottom; ++y)
+        {
+            for (int x = m_selBox.left; x < m_selBox.right; ++x)
+            {
+                if (!m_sel[static_cast<size_t>(y) * m_size.cx + x])
+                    continue;
+                const bool edge =
+                    x == 0 || y == 0 || x + 1 >= m_size.cx || y + 1 >= m_size.cy ||
+                    !m_sel[static_cast<size_t>(y) * m_size.cx + x - 1] ||
+                    !m_sel[static_cast<size_t>(y) * m_size.cx + x + 1] ||
+                    !m_sel[static_cast<size_t>(y - 1) * m_size.cx + x] ||
+                    !m_sel[static_cast<size_t>(y + 1) * m_size.cx + x];
+                if (!edge)
+                    continue;
+                if (((x + y) / 4) % 2 != 0)
+                    continue;
+                const CPoint tl = ImageToClient(CPoint(x, y));
+                pDC->SelectObject(&black);
+                pDC->MoveTo(tl.x, tl.y);
+                pDC->LineTo(tl.x + max(1, static_cast<int>(m_zoom)), tl.y);
+            }
+        }
+    }
+
+    pDC->SetBkMode(oldMode);
+    pDC->SelectObject(pOldPen);
+}
+
+// -------------------------------------------------------- ручки изменения размера
+
+CRect CPaintView::ImageRectOnScreen() const
+{
+    const CPoint tl = ImageToClient(CPoint(0, 0));
+    const CSize scaled = ScaledSize();
+    return CRect(tl.x, tl.y, tl.x + scaled.cx, tl.y + scaled.cy);
+}
+
+// В Paint ручек три: справа, снизу и в правом нижнем углу. Тянем — холст
+// меняет размер, как при перетаскивании полотна.
+int CPaintView::HitHandle(CPoint p) const
+{
+    const CRect r = ImageRectOnScreen();
+    const int k = 4;
+    const CRect corner(r.right - k, r.bottom - k, r.right + k, r.bottom + k);
+    const CRect right(r.right - k, r.CenterPoint().y - k, r.right + k, r.CenterPoint().y + k);
+    const CRect bottom(r.CenterPoint().x - k, r.bottom - k, r.CenterPoint().x + k, r.bottom + k);
+
+    if (corner.PtInRect(p)) return 1;
+    if (right.PtInRect(p))  return 2;
+    if (bottom.PtInRect(p)) return 3;
+    return 0;
+}
+
+void CPaintView::DrawHandles(CDC* pDC)
+{
+    const CRect r = ImageRectOnScreen();
+    const CPoint pts[3] =
+    {
+        CPoint(r.right, r.CenterPoint().y),
+        CPoint(r.CenterPoint().x, r.bottom),
+        CPoint(r.right, r.bottom)
+    };
+
+    CBrush brush(RGB(255, 255, 255));
+    CPen pen(PS_SOLID, 1, RGB(120, 120, 120));
+    CBrush* pOldBrush = pDC->SelectObject(&brush);
+    CPen* pOldPen = pDC->SelectObject(&pen);
+    for (int i = 0; i < 3; ++i)
+        pDC->Rectangle(pts[i].x - 3, pts[i].y - 3, pts[i].x + 4, pts[i].y + 4);
+    pDC->SelectObject(pOldPen);
+    pDC->SelectObject(pOldBrush);
+}
+
+void CPaintView::DrawPixelGrid(CDC* pDC, const CRect& dst)
+{
+    if (m_zoom < 4.0)
+        return;
+    CPen pen(PS_SOLID, 1, RGB(200, 200, 200));
+    CPen* pOldPen = pDC->SelectObject(&pen);
+    const int step = max(1, static_cast<int>(m_zoom + 0.5));
+    for (int x = 0; x <= m_size.cx; ++x)
+    {
+        const int sx = dst.left + x * step;
+        if (sx > dst.right) break;
+        pDC->MoveTo(sx, dst.top);
+        pDC->LineTo(sx, dst.bottom);
+    }
+    for (int y = 0; y <= m_size.cy; ++y)
+    {
+        const int sy = dst.top + y * step;
+        if (sy > dst.bottom) break;
+        pDC->MoveTo(dst.left, sy);
+        pDC->LineTo(dst.right, sy);
+    }
+    pDC->SelectObject(pOldPen);
+}
+
+// ------------------------------------------------------------------------ мышь
+
 void CPaintView::ShowContextMenu(CPoint point)
 {
     ClientToScreen(&point);
@@ -958,10 +1631,13 @@ void CPaintView::ShowContextMenu(CPoint point)
     }
 }
 
-// Первое касание: заливка и пипетка срабатывают сразу, кисти ставят точку,
-// фигура запоминает растр для рамки.
+// Первое касание: заливка, пипетка и масштаб срабатывают сразу, кисти ставят
+// точку, фигура запоминает растр для рамки.
 void CPaintView::PaintAt(CPoint point, BOOL right)
 {
+    if (!InImage(point))
+        return;
+
     switch (Tool())
     {
     case TOOL_FILL:
@@ -990,6 +1666,14 @@ void CPaintView::PaintAt(CPoint point, BOOL right)
         break;
     }
 
+    case TOOL_ZOOM:
+        // Масштаб: левая кнопка — крупнее, правая — мельче (как CZoomTool).
+        if (right)
+            ZoomOut();
+        else
+            ZoomIn();
+        break;
+
     case TOOL_ERASER:
         StrokeLine(point, point, Color2(), EraserWidth(), STYLE_SOLID);
         m_dirty = TRUE;
@@ -1014,16 +1698,14 @@ void CPaintView::PaintAt(CPoint point, BOOL right)
     }
 
     default:
-        break;          // «Текст» и «Масштаб» пока без реализации
+        break;          // «Текст» пока без реализации
     }
 }
 
 void CPaintView::BeginDraw(CPoint point, BOOL right)
 {
-    CRect rcClient;
-    GetClientRect(&rcClient);
     CClientDC dc(this);
-    EnsureCanvas(dc.GetSafeHdc(), rcClient.Width(), rcClient.Height());
+    EnsureDoc(dc.GetSafeHdc());
     if (m_bits == NULL)
         return;
 
@@ -1033,9 +1715,40 @@ void CPaintView::BeginDraw(CPoint point, BOOL right)
     m_shapeDrag = FALSE;
     m_dirty = FALSE;
     m_started = FALSE;
+    m_selDrag = false;
+    m_resizeDrag = false;
+
+    // 1. Ручки изменения размера полотна — раньше любых инструментов.
+    if (!right)
+    {
+        const int handle = HitHandle(point);
+        if (handle != 0)
+        {
+            m_handle = handle;
+            m_resizeDrag = true;
+            m_resizeStartDoc = m_size;
+            SetCapture();
+            m_drawing = TRUE;
+            m_started = TRUE;
+            return;
+        }
+    }
 
     const int tool = Tool();
-    if (tool == TOOL_TEXT || tool == TOOL_ZOOM)
+
+    // 2. Выделение отдельным инструментом, как в Paint («Выделить» 21202).
+    if (!right && (tool == TOOL_SELECT || tool == TOOL_SELECT_FREE))
+    {
+        m_selStart = ClientToImage(point);
+        m_selPts.clear();
+        m_selDrag = true;
+        SetCapture();
+        m_drawing = TRUE;
+        m_started = TRUE;
+        return;
+    }
+
+    if (tool == TOOL_TEXT)
     {
         // Сказать об этом честно: иначе нажатие выглядит как поломка.
         CWnd* parent = GetParent();
@@ -1051,7 +1764,7 @@ void CPaintView::BeginDraw(CPoint point, BOOL right)
     // сдвига: одиночное нажатие правой остаётся вызовом контекстного меню.
     if (!right)
     {
-        PaintAt(point, right);
+        PaintAt(ClientToImage(point), right);
         m_started = TRUE;
     }
 }
@@ -1061,11 +1774,40 @@ void CPaintView::ContinueDraw(CPoint point)
     if (!m_drawing || m_bits == NULL)
         return;
 
+    // Растягиваем полотно ручкой.
+    if (m_resizeDrag)
+    {
+        const int dx = static_cast<int>((point.x - m_start.x) / m_zoom);
+        const int dy = static_cast<int>((point.y - m_start.y) / m_zoom);
+        int cx = m_resizeStartDoc.cx;
+        int cy = m_resizeStartDoc.cy;
+        if (m_handle == 1 || m_handle == 2)
+            cx = max(kMinDocSide, m_resizeStartDoc.cx + dx);
+        if (m_handle == 1 || m_handle == 3)
+            cy = max(kMinDocSide, m_resizeStartDoc.cy + dy);
+        if (cx != m_size.cx || cy != m_size.cy)
+            ResizeImage(cx, cy, true);
+        return;
+    }
+
+    // Тянем выделение.
+    if (m_selDrag)
+    {
+        const CPoint p = ClientToImage(point);
+        if (Tool() == TOOL_SELECT_FREE)
+            m_selPts.push_back(p);
+
+        CRect box(min(m_selStart.x, p.x), min(m_selStart.y, p.y),
+                  max(m_selStart.x, p.x) + 1, max(m_selStart.y, p.y) + 1);
+        SelectionFromRect(box);
+        return;
+    }
+
     if (!m_started)
     {
         if (point == m_last)
             return;
-        PaintAt(m_last, m_drawRight);
+        PaintAt(ClientToImage(m_last), m_drawRight);
         m_started = TRUE;
     }
 
@@ -1074,17 +1816,23 @@ void CPaintView::ContinueDraw(CPoint point)
         const size_t bytes = CanvasBytes();
         if (m_preview.size() == bytes)
             memcpy(m_bits, &m_preview[0], bytes);
-        if (point != m_start)
-            RenderShape(m_start, point);
+
+        const CPoint a = ClientToImage(m_start);
+        const CPoint b = ClientToImage(point);
+        if (a != b)
+            RenderShape(a, b);
         m_dirty = TRUE;
         m_last = point;
-        Invalidate(FALSE);          // рамку рисуем поверх всего растра
+        Invalidate(FALSE);          // фигуру рисуем поверх всего полотна
         return;
     }
 
     const int tool = Tool();
-    if (tool == TOOL_FILL || tool == TOOL_PICKER)
+    if (tool == TOOL_FILL || tool == TOOL_PICKER || tool == TOOL_ZOOM)
         return;                     // это нажатие, а не протяжка
+
+    const CPoint from = ClientToImage(m_last);
+    const CPoint to = ClientToImage(point);
 
     COLORREF c = m_drawRight ? Color2() : Color1();
     int w = StrokeWidth();
@@ -1103,10 +1851,10 @@ void CPaintView::ContinueDraw(CPoint point)
         style = BrushStyle();
     }
 
-    StrokeLine(m_last, point, c, w, style);
+    StrokeLine(from, to, c, w, style);
     m_dirty = TRUE;
     m_last = point;
-    InvalidateRect(&m_dirtyRect, FALSE);
+    Invalidate(FALSE);
 }
 
 void CPaintView::EndDraw(CPoint point, BOOL right)
@@ -1118,13 +1866,45 @@ void CPaintView::EndDraw(CPoint point, BOOL right)
         return;
     }
 
+    if (m_resizeDrag)
+    {
+        m_resizeDrag = false;
+        m_handle = 0;
+        if (GetCapture() == this)
+            ReleaseCapture();
+        m_drawing = FALSE;
+        m_started = FALSE;
+        RememberState();
+        NotifyStatus();
+        Invalidate(FALSE);
+        return;
+    }
+
+    if (m_selDrag)
+    {
+        m_selDrag = false;
+        if (GetCapture() == this)
+            ReleaseCapture();
+        m_drawing = FALSE;
+        m_started = FALSE;
+        if (Tool() == TOOL_SELECT_FREE && m_selPts.size() >= 3)
+            SelectionFromPolygon(m_selPts);
+        m_selPts.clear();
+        NotifyStatus();
+        Invalidate(FALSE);
+        return;
+    }
+
     if (m_shapeDrag)
     {
         const size_t bytes = CanvasBytes();
         if (m_preview.size() == bytes)
             memcpy(m_bits, &m_preview[0], bytes);
-        if (point != m_start)
-            RenderShape(m_start, point);
+
+        const CPoint a = ClientToImage(m_start);
+        const CPoint b = ClientToImage(point);
+        if (a != b)
+            RenderShape(a, b);
         m_shapeDrag = FALSE;
         m_preview.clear();
     }
@@ -1169,7 +1949,60 @@ void CPaintView::OnRButtonUp(UINT /*nFlags*/, CPoint point)
 
 void CPaintView::OnMouseMove(UINT /*nFlags*/, CPoint point)
 {
+    // Панель 0 строки состояния — координаты курсора в точках изображения,
+    // как CStatBar::SetXYPanelText(this, 0, x, y, ', ').
+    CWnd* parent = GetParent();
+    if (parent != NULL)
+    {
+        const CPoint p = ClientToImage(point);
+        if (InImage(p))
+            parent->SendMessage(WM_PAINTVIEW_STATUS, PVSTATUS_CURSOR,
+                                MAKELONG(static_cast<WORD>(p.x), static_cast<WORD>(p.y)));
+        else
+            parent->SendMessage(WM_PAINTVIEW_STATUS, PVSTATUS_CURSOR,
+                                MAKELONG(PV_EMPTY, PV_EMPTY));
+    }
+
     ContinueDraw(point);
+}
+
+void CPaintView::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
+{
+    if (nChar == VK_DELETE)
+    {
+        DeleteSelection();
+        return;
+    }
+    if (nChar == VK_ESCAPE)
+    {
+        SelectNone();
+        return;
+    }
+    CView::OnKeyDown(nChar, nRepCnt, nFlags);
+}
+
+BOOL CPaintView::OnSetCursor(CWnd* pWnd, UINT nHitTest, UINT message)
+{
+    CPoint pt;
+    ::GetCursorPos(&pt);
+    ScreenToClient(&pt);
+    const int handle = HitHandle(pt);
+    if (handle == 1)
+    {
+        ::SetCursor(::LoadCursor(NULL, IDC_SIZENWSE));
+        return TRUE;
+    }
+    if (handle == 2)
+    {
+        ::SetCursor(::LoadCursor(NULL, IDC_SIZEWE));
+        return TRUE;
+    }
+    if (handle == 3)
+    {
+        ::SetCursor(::LoadCursor(NULL, IDC_SIZENS));
+        return TRUE;
+    }
+    return CView::OnSetCursor(pWnd, nHitTest, message);
 }
 
 // --------------------------------------------------------------------- история
@@ -1238,46 +2071,76 @@ void CPaintView::Redo()
 
 void CPaintView::OnDraw(CDC* pDC)
 {
+    EnsureDoc(pDC->GetSafeHdc());
+
     CRect rc;
     GetClientRect(&rc);
-    EnsureCanvas(pDC->GetSafeHdc(), rc.Width(), rc.Height());
+    // Вокруг полотна — «рабочая область» окна, как COLOR_APPWORKSPACE в Paint.
+    pDC->FillSolidRect(&rc, ::GetSysColor(COLOR_APPWORKSPACE));
+
     if (m_bits == NULL || m_mem == NULL)
         return;
 
-    pDC->BitBlt(0, 0, rc.Width(), rc.Height(), CDC::FromHandle(m_mem), 0, 0, SRCCOPY);
+    const CRect dst = ImageRectOnScreen();
+    CDC* src = CDC::FromHandle(m_mem);
+    if (m_zoom == 1.0)
+    {
+        pDC->BitBlt(dst.left, dst.top, m_size.cx, m_size.cy, src, 0, 0, SRCCOPY);
+    }
+    else
+    {
+        pDC->SetStretchBltMode(COLORONCOLOR);
+        pDC->StretchBlt(dst.left, dst.top, dst.Width(), dst.Height(), src,
+                        0, 0, m_size.cx, m_size.cy, SRCCOPY);
+    }
+
+    DrawPixelGrid(pDC, dst);        // сетка при 400 % и больше, как в Paint
+
+    if (m_selActive)
+        DrawMarquee(pDC);
+
+    DrawHandles(pDC);
 }
 
 BOOL CPaintView::OnEraseBkgnd(CDC* /*pDC*/)
 {
-    return TRUE;        // фон целиком приходит из растра в OnDraw
+    return TRUE;        // фон целиком рисует OnDraw
 }
 
 void CPaintView::OnSize(UINT nType, int cx, int cy)
 {
     CView::OnSize(nType, cx, cy);
-    // EnsureCanvas при следующей отрисовке перенесёт рисунок в новый растр,
-    // поэтому содержимое при изменении размера не пропадает.
+    UpdateScrollBars();
     Invalidate(FALSE);
 }
 
-// «Выделить все» — в Paint это рамка выделения. Холст её пока не рисует,
-// поэтому команда только перерисовывает растр.
-void CPaintView::SelectAll()
-{
-    Invalidate(FALSE);
-}
-
-// «Очистить» в Paint заливает холст цветом 2 — так же и здесь.
+// «Очистить» в Paint заливает холст цветом 2.
 void CPaintView::Clear()
 {
-    CRect rc;
-    GetClientRect(&rc);
     CClientDC dc(this);
-    EnsureCanvas(dc.GetSafeHdc(), rc.Width(), rc.Height());
+    EnsureDoc(dc.GetSafeHdc());
     if (m_bits == NULL)
         return;
 
     FillWith(Color2());
+    RememberState();
+    Invalidate(FALSE);
+}
+
+// «Обратить цвета» (32012).
+void CPaintView::InvertColors()
+{
+    if (m_bits == NULL)
+        return;
+    const size_t pixels = static_cast<size_t>(m_size.cx) * m_size.cy;
+    for (size_t i = 0; i < pixels; ++i)
+    {
+        BYTE* p = m_bits + i * 4;
+        p[0] = 255 - p[0];
+        p[1] = 255 - p[1];
+        p[2] = 255 - p[2];
+        p[3] = 255;
+    }
     RememberState();
     Invalidate(FALSE);
 }

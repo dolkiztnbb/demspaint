@@ -1,0 +1,81 @@
+#pragma once
+
+// Строка состояния хоста — по образцу CStatBar/CAppletStatusBar из Paint.
+//
+// В оригинале панелей шесть (CStatBar::Create вызывает SetIndicators с шестью
+// id) и они означают:
+//
+//   0 — координаты курсора в точках изображения  (SetXYPanelText(…, 0, x, y, ", "))
+//   1 — размер выделения                        (SetXYPanelText(…, 1, cx, cy, " × "))
+//   2 — размер изображения                      (SetXYPanelText(…, 2, cx, cy, " × "))
+//   3 — размер файла на диске                   (RefreshFileSize)
+//   4 — растяжка
+//   5 — управление масштабом: проценты и ползунок (CAppletZoomControl)
+//
+// Текст собирается по строке 50130 «%1%2%3%4%5»: число, разделитель, число,
+// разделитель-пробел и единицы (50047 «пкс»). Разделители — 50043 « × » для
+// размеров и 50044 «, » для координат. Проценты — 50119 «%s%%».
+
+#include "ResourceStore.h"
+
+#define ID_INDICATOR_CURSOR   0x7F04
+#define ID_INDICATOR_SELECT   0x7F05
+#define ID_INDICATOR_IMAGE    0x7F06
+#define ID_INDICATOR_FILESIZE 0x7F07
+#define ID_INDICATOR_SPACER   0x7F08
+#define ID_INDICATOR_ZOOM     0x7F09
+
+#define IDC_ZOOM_SLIDER       0x7F0A
+#define IDC_ZOOM_LABEL        0x7F0B
+
+// Сколько панелей — столько и id: у Paint ровно шесть.
+#define APPLET_STATUSBAR_PANES 6
+
+class CAppletStatusBar : public CStatusBar
+{
+    DECLARE_DYNAMIC(CAppletStatusBar)
+
+public:
+    CAppletStatusBar();
+
+    BOOL CreateStatus(CWnd* parent, CResourceStore* store);
+
+    // Панель 0. valid == false — курсор вне холста, панель пустая.
+    void SetCursorPos(int x, int y, bool valid);
+    // Панель 1. valid == false — выделения нет.
+    void SetSelectionSize(CSize size, bool valid);
+    // Панель 2.
+    void SetImageSize(CSize size);
+    // Панель 3. У хоста нет файла, поэтому панель обычно пустая — как в Paint
+    // для несохранённого изображения.
+    void SetFileSizeText(const CString& text);
+    // Панель 5.
+    void SetZoom(double zoom);
+    double Zoom() const { return m_zoom; }
+
+    void ShowZoomControl(bool show);
+
+protected:
+    CResourceStore* m_store;
+    CSliderCtrl     m_slider;
+    CStatic         m_label;
+    bool            m_zoomVisible;
+    double          m_zoom;
+
+    CString m_fmtTimes;     // 50043 « × »
+    CString m_fmtComma;     // 50044 «, »
+    CString m_units;        // 50047 «пкс»
+    CString m_fmtSize;      // 50130 «%1%2%3%4%5»
+    CString m_fmtPercent;   // 50119 «%s%%»
+
+    void LoadStrings();
+    CString PanelText(int x, int y, const CString& sep) const;
+    CString PercentText(double zoom) const;
+    void LayoutZoomControl();
+    void PlacePanes();
+
+    afx_msg void OnSize(UINT nType, int cx, int cy);
+    afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
+
+    DECLARE_MESSAGE_MAP()
+};
