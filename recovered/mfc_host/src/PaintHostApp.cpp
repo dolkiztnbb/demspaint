@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "PaintHostApp.h"
 #include "MainFrame.h"
+#include "HostLog.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -19,17 +20,33 @@ CPaintHostApp::CPaintHostApp()
 
 BOOL CPaintHostApp::InitInstance()
 {
+    // Первая строка лога — до всего остального. Если в host.log её нет, значит
+    // процесс не дошёл даже сюда: не нашлась DLL, битый манифест, чужой
+    // vcruntime/mfc — то есть виноват не код хоста, а запуск exe.
+    HostLogf(L"app: InitInstance начался");
+
+    // Крах без окна не оставляет следов вообще: фильтр пишет код исключения
+    // в тот же host.log, чтобы «закрылось и всё» стало отлаживаемым.
+    ::SetUnhandledExceptionFilter(&HostCrashFilter);
+
     INITCOMMONCONTROLSEX icc = { sizeof(icc), ICC_WIN95_CLASSES | ICC_STANDARD_CLASSES };
     ::InitCommonControlsEx(&icc);
 
     if (!CWinApp::InitInstance())
+    {
+        HostLogf(L"app: CWinApp::InitInstance вернул FALSE");
         return FALSE;
+    }
 
     // Лента — это COM: CoCreateInstance(CLSID_UIRibbonFramework) без инициализации
     // квартиры вернёт CO_E_NOTINITIALIZED. Paint делает то же самое перед
     // CPBFrame::InitRibbonUI.
     if (!AfxOleInit())
+    {
+        HostLogf(L"app: AfxOleInit не удался");
         return FALSE;
+    }
+    HostLogf(L"app: OLE инициализирован");
 
     // Ресурсы Paint: сначала локальные каталоги (%MSPAINT_RES_DIR%, .\resources,
     // каталог exe), потом Windows\SystemResources и System32\<язык>, в конце —
@@ -38,24 +55,43 @@ BOOL CPaintHostApp::InitInstance()
     m_store.Init();
     if (m_store.MuiModule() != AfxGetInstanceHandle())
         AfxSetResourceHandle(m_store.MuiModule());
+    HostLogf(L"app: ресурсы — %s", static_cast<LPCWSTR>(m_store.Summary()));
 
     SetRegistryKey(_T("PaintHost"));
 
     CMainFrame* pFrame = new CMainFrame();
     if (!pFrame->CreateHost())
     {
+        // Раньше здесь был просто return FALSE: приложение закрывалось, не
+        // показав ни окна, ни причины. Теперь причина видна и на экране, и в логе.
+        const DWORD err = ::GetLastError();
+        CString why;
+        why.Format(_T("Окно не создалось (GetLastError = %lu).\n\n")
+                   _T("Подробности — в host.log рядом с exe."),
+                   static_cast<unsigned long>(err));
+        HostLogf(L"app: CreateHost не удался, GetLastError=%lu",
+                 static_cast<unsigned long>(err));
+        AfxMessageBox(why, MB_ICONERROR);
         delete pFrame;
         return FALSE;
     }
+    HostLogf(L"app: окно создано");
 
     m_pMainWnd = pFrame;
     pFrame->ShowWindow(SW_SHOW);
     pFrame->UpdateWindow();
+
+    // Разбор неудачи с лентой показываем только теперь: внутри WM_CREATE
+    // модальное окно открывать нельзя, а окна ещё нет.
+    pFrame->ShowStartupDiagnostics();
+
+    HostLogf(L"app: окно показано");
     return TRUE;
 }
 
 int CPaintHostApp::ExitInstance()
 {
+    HostLogf(L"app: ExitInstance (нормальное завершение)");
     m_store.Shutdown();
     return CWinApp::ExitInstance();
 }

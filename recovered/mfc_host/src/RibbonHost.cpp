@@ -60,7 +60,7 @@ CRibbonHost::CRibbonHost()
     : m_refs(1), m_hwnd(NULL), m_store(NULL), m_pFramework(NULL), m_pRibbon(NULL),
       m_pImageFactory(NULL), m_pWic(NULL),
       m_hrCreate(E_FAIL), m_hrInitialize(E_FAIL), m_hrLoadUI(E_FAIL),
-      m_hrLoadUISelf(S_FALSE), m_hrGetView(E_FAIL),
+      m_hrGetView(E_FAIL),
       m_hModUsed(NULL), m_uifileFound(false), m_uifileSize(0)
 {
 }
@@ -94,46 +94,49 @@ HRESULT CRibbonHost::Init(HWND hwnd, CResourceStore* store)
         return hr;
 
     // Ресурс: тип UIFILE, имя MSPAINT_RIBBON (21 724 Б из mspaint.exe.mun).
-    // Модуль берём у хранилища: если рядом с exe (или по MSPAINT_RES_DIR) лежит
-    // свой mspaint.exe.mun, разметка придёт из него, а не из встроенной копии.
-    m_hModUsed = m_store ? m_store->RibbonModule() : AfxGetInstanceHandle();
-
-    // Проверяем ресурс сами: если FindResource не нашёл UIFILE, LoadUI вернёт
-    // ошибку по причине «нет ресурса», а не «плохая разметка» — это разные вещи.
-    const HRSRC hUifile = ::FindResourceW(m_hModUsed, L"MSPAINT_RIBBON", L"UIFILE");
-    m_uifileFound = hUifile != NULL;
-    m_uifileSize = hUifile ? ::SizeofResource(m_hModUsed, hUifile) : 0;
+    //
+    // Модуль выбираем ДО создания ленты, по наличию ресурса, и LoadUI вызываем
+    // ровно один раз. Повторный LoadUI на том же объекте framework после
+    // неудачи — плохая идея: uiribbon не рассчитан на перезагрузку и может
+    // уронить процесс (внешний вид: «exe запускается и молча закрывается»).
+    HINSTANCE candidates[2] = {
+        m_store ? m_store->RibbonModule() : AfxGetInstanceHandle(),
+        AfxGetInstanceHandle()
+    };
+    m_hModUsed = NULL;
+    m_uifileFound = false;
+    m_uifileSize = 0;
+    for (int i = 0; i < 2 && !m_hModUsed; ++i)
+    {
+        if (i == 1 && candidates[1] == candidates[0])
+            break;                                  // тот же модуль, второй раз не смотрим
+        const HRSRC hUifile = ::FindResourceW(candidates[i], L"MSPAINT_RIBBON", L"UIFILE");
+        if (hUifile)
+        {
+            m_hModUsed = candidates[i];
+            m_uifileFound = true;
+            m_uifileSize = ::SizeofResource(m_hModUsed, hUifile);
+        }
+    }
+    if (!m_hModUsed)
+    {
+        // Ресурса нет ни в .mun, ни в exe: это уже не «плохая разметка»,
+        // а именно отсутствие ресурса — так и пишем.
+        m_hModUsed = candidates[0];
+        HostLogf(L"ribbon: UIFILE MSPAINT_RIBBON не найден ни в .mun, ни в exe");
+        return HRESULT_FROM_WIN32(ERROR_RESOURCE_NAME_NOT_FOUND);
+    }
 
     WCHAR modPath[MAX_PATH] = { 0 };
     ::GetModuleFileNameW(m_hModUsed, modPath, MAX_PATH);
-    HostLogf(L"ribbon: модуль \"%s\", UIFILE MSPAINT_RIBBON: %s, %lu байт",
-             modPath, m_uifileFound ? L"найден" : L"НЕ найден",
-             static_cast<unsigned long>(m_uifileSize));
+    HostLogf(L"ribbon: модуль \"%s\", UIFILE MSPAINT_RIBBON найден, %lu байт",
+             modPath, static_cast<unsigned long>(m_uifileSize));
 
-    hr = m_pFramework->LoadUI(m_hModUsed, L"MSPAINT_RIBBON");
-    m_hrLoadUI = hr;
-    HostLogf(L"ribbon: LoadUI(%s) -> 0x%08X", modPath, static_cast<unsigned>(hr));
-
-    // Откат: если разметку не приняли из внешнего .mun (он открыт как datafile,
-    // без DllMain и релокаций), пробуем свой exe — там та же разметка лежит
-    // вкомпилированной из res\mspaint.rc.
-    if (FAILED(hr) && m_hModUsed != AfxGetInstanceHandle())
-    {
-        m_hModUsed = AfxGetInstanceHandle();
-        ::GetModuleFileNameW(m_hModUsed, modPath, MAX_PATH);
-        const HRSRC hSelf = ::FindResourceW(m_hModUsed, L"MSPAINT_RIBBON", L"UIFILE");
-        m_uifileFound = hSelf != NULL;
-        m_uifileSize = hSelf ? ::SizeofResource(m_hModUsed, hSelf) : 0;
-        m_hrLoadUISelf = m_pFramework->LoadUI(m_hModUsed, L"MSPAINT_RIBBON");
-        HostLogf(L"ribbon: откат на свой exe \"%s\" (UIFILE: %s, %lu байт) -> 0x%08X",
-                 modPath, m_uifileFound ? L"найден" : L"НЕ найден",
-                 static_cast<unsigned long>(m_uifileSize),
-                 static_cast<unsigned>(m_hrLoadUISelf));
-        if (SUCCEEDED(m_hrLoadUISelf))
-            hr = m_hrLoadUISelf;
-    }
-    if (FAILED(hr))
-        return hr;
+    const HRESULT hrLoad = m_pFramework->LoadUI(m_hModUsed, L"MSPAINT_RIBBON");
+    m_hrLoadUI = hrLoad;
+    HostLogf(L"ribbon: LoadUI(%s) -> 0x%08X", modPath, static_cast<unsigned>(hrLoad));
+    if (FAILED(hrLoad))
+        return hrLoad;
 
     // Представление ленты: UI_VIEWTYPE_RIBBON = 1. В части примеров SDK
     // встречается GetView(0, ...), поэтому пробуем оба значения.
@@ -185,11 +188,6 @@ CString CRibbonHost::Diagnostic() const
     s += line;
     line.Format(L"  LoadUI:           0x%08X\r\n", static_cast<unsigned>(m_hrLoadUI));
     s += line;
-    if (m_hrLoadUISelf != S_FALSE)
-    {
-        line.Format(L"  LoadUI (свой exe): 0x%08X\r\n", static_cast<unsigned>(m_hrLoadUISelf));
-        s += line;
-    }
     line.Format(L"  GetView:          0x%08X\r\n", static_cast<unsigned>(m_hrGetView));
     s += line;
 
