@@ -113,6 +113,7 @@ BEGIN_MESSAGE_MAP(CPaintView, CView)
     ON_WM_VSCROLL()
     ON_WM_MOUSEWHEEL()
     ON_WM_SETCURSOR()
+    ON_WM_CTLCOLOR()
     // Id-ы стандартные MFC: в дампе CmdCopy/CmdCut/CmdPaste вызываются через
     // TextToolProcessed(0xe122/0xe123/0xe125) — это и есть ID_EDIT_COPY,
     // ID_EDIT_CUT, ID_EDIT_PASTE.
@@ -157,6 +158,7 @@ CPaintView::CPaintView()
     , m_shapeDrag(FALSE)
     , m_dirty(FALSE)
     , m_monochrome(FALSE)
+    , m_transparentSelection(false)
     , m_textEditing(FALSE)
     , m_caret(0)
     , m_caretOn(FALSE)
@@ -168,6 +170,8 @@ CPaintView::CPaintView()
     , m_textUnderline(FALSE)
     , m_textStrike(FALSE)
     , m_textTransparent(FALSE)      // как в оригинале: по умолчанию фон непрозрачный
+    , m_richEditInited(false)
+    , m_textBgBrush(NULL)
     , m_printCols(1)
     , m_printRows(1)
     , m_rng(0x2545F491u)
@@ -351,6 +355,71 @@ void CPaintView::ResizeImage(int cx, int cy, bool keepContent)
     RememberState();
     Invalidate(FALSE);
     NotifyStatus();
+}
+
+// Растяжение содержимого до нового размера — диалог «Изменить размер» (21212).
+// В отличие от ResizeImage, не обрезает и не добавляет поле цветом 2, а
+// масштабирует весь рисунок. Оригинал делает StretchCopy (StretchBlt) с
+// SetStretchBltMode(3)=COLORONCOLOR; для качества здесь HALFTONE — результат
+// ближе к Win10 Paint, который при изменении размера сглаживает.
+void CPaintView::StretchImage(int cx, int cy)
+{
+    if (cx < kMinDocSide) cx = kMinDocSide;
+    if (cy < kMinDocSide) cy = kMinDocSide;
+    if (cx > kMaxDocSide) cx = kMaxDocSide;
+    if (cy > kMaxDocSide) cy = kMaxDocSide;
+    if (m_bits == NULL || (cx == m_size.cx && cy == m_size.cy))
+        return;
+
+    RememberState();
+
+    const CSize oldSize = m_size;
+    const size_t oldBytes = static_cast<size_t>(oldSize.cx) * oldSize.cy * 4;
+    std::vector<BYTE> oldBits(m_bits, m_bits + oldBytes);
+
+    // Временный DIB + DC со старым растром — источник для StretchBlt.
+    BITMAPINFO bmi;
+    ZeroMemory(&bmi, sizeof(bmi));
+    bmi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+    bmi.bmiHeader.biWidth = oldSize.cx;
+    bmi.bmiHeader.biHeight = -oldSize.cy;
+    bmi.bmiHeader.biPlanes = 1;
+    bmi.bmiHeader.biBitCount = 32;
+    bmi.bmiHeader.biCompression = BI_RGB;
+    HDC screen = ::GetDC(NULL);
+    void* srcBits = NULL;
+    HBITMAP srcDib = ::CreateDIBSection(screen, &bmi, DIB_RGB_COLORS, &srcBits, NULL, 0);
+    if (srcDib != NULL && srcBits != NULL)
+        memcpy(srcBits, &oldBits[0], oldBytes);
+
+    // Новое полотно.
+    if (m_mem != NULL) ::DeleteDC(m_mem);
+    if (m_dib != NULL) ::DeleteObject(m_dib);
+    m_mem = NULL; m_dib = NULL; m_bits = NULL;
+    m_size = CSize(cx, cy);
+    AllocCanvas(screen);
+    FillWith(Color2());
+
+    if (srcDib != NULL && m_mem != NULL)
+    {
+        HDC srcDC = ::CreateCompatibleDC(screen);
+        HGDIOBJ oldSrc = ::SelectObject(srcDC, srcDib);
+        ::SetStretchBltMode(m_mem, HALFTONE);
+        ::StretchBlt(m_mem, 0, 0, cx, cy, srcDC, 0, 0, oldSize.cx, oldSize.cy, SRCCOPY);
+        ::SelectObject(srcDC, oldSrc);
+        ::DeleteDC(srcDC);
+    }
+    if (srcDib != NULL)
+        ::DeleteObject(srcDib);
+    ::ReleaseDC(NULL, screen);
+
+    SelectNone();
+    m_scroll = CPoint(0, 0);
+    UpdateScrollBars();
+    RememberState();
+    Invalidate(FALSE);
+    NotifyStatus();
+    HostLogf(L"холст: растяжение %d x %d -> %d x %d", oldSize.cx, oldSize.cy, cx, cy);
 }
 
 CSize CPaintView::SelectionSize() const
@@ -539,6 +608,8 @@ void CPaintView::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
     {
         m_scroll.x = pos;
         SetScrollPos(SB_HORZ, pos, TRUE);
+        if (m_textEditing && RichEditActive())
+            UpdateRichEditPos();
         Invalidate(FALSE);
     }
     CView::OnHScroll(nSBCode, nPos, pScrollBar);
@@ -573,6 +644,8 @@ void CPaintView::OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
     {
         m_scroll.y = pos;
         SetScrollPos(SB_VERT, pos, TRUE);
+        if (m_textEditing && RichEditActive())
+            UpdateRichEditPos();
         Invalidate(FALSE);
     }
     CView::OnVScroll(nSBCode, nPos, pScrollBar);
@@ -651,6 +724,18 @@ void CPaintView::SetMonochrome(BOOL on)
     Invalidate(FALSE);
     NotifyStatus();
     HostLogf(L"холст: изображение переведено в чёрно-белое");
+}
+
+// Прозрачное выделение (21208). В оригинале — toggle DAT_1400dd94c; когда он
+// включён, BltColor при переносе/вставке treats пиксели цвета 1 (crLeft) как
+// прозрачные (ROP-трюк с тремя BitBlt). Здесь растр прямой, поэтому проще:
+// при переносе поднятого выделения пиксели, совпадающие с Color1(), не пишутся.
+void CPaintView::SetTransparentSelection(bool on)
+{
+    if (m_transparentSelection == on)
+        return;
+    m_transparentSelection = on;
+    HostLogf(L"выделение: прозрачный режим %s", on ? L"вкл" : L"выкл");
 }
 
 void CPaintView::Blend(int x, int y, COLORREF c, int alpha)
@@ -1641,6 +1726,11 @@ void CPaintView::MoveSelectionDrag(CPoint imagePoint)
     memcpy(m_bits, &m_selMoveBase[0], CanvasBytes());
     memset(&m_sel[0], 0, m_sel.size());
 
+    // Прозрачное выделение (BltColor): пиксели цвета 1 не пишутся. Цвет
+    // прозрачности — Color1() (crLeft), как в оригинале. Сравниваем по RGB
+    // (альфа в растре всегда 0xFF, её не трогаем).
+    const COLORREF transColor = m_transparentSelection ? Color1() : 0xFFFFFFFF;
+
     for (int y = m_selMoveBox.top; y < m_selMoveBox.bottom; ++y)
     {
         for (int x = m_selMoveBox.left; x < m_selMoveBox.right; ++x)
@@ -1651,8 +1741,11 @@ void CPaintView::MoveSelectionDrag(CPoint imagePoint)
             const int ny = y + dy;
             if (nx < 0 || ny < 0 || nx >= m_size.cx || ny >= m_size.cy)
                 continue;
-            memcpy(Row(ny) + nx * 4,
-                   &m_selMoveLift[(static_cast<size_t>(y) * m_size.cx + x) * 4], 4);
+            const BYTE* src = &m_selMoveLift[(static_cast<size_t>(y) * m_size.cx + x) * 4];
+            const COLORREF srcRgb = RGB(src[2], src[1], src[0]);
+            if (srcRgb == transColor)
+                continue;                       // прозрачный — пропускаем
+            memcpy(Row(ny) + nx * 4, src, 4);
             m_sel[static_cast<size_t>(ny) * m_size.cx + nx] = 1;
         }
     }
@@ -2239,6 +2332,9 @@ bool CPaintView::PasteDibToCanvas(const BITMAPINFO* bmi, const void* bits, size_
     const int left = max(0, min(view.x, docW - cx));
     const int top  = max(0, min(view.y, docH - cy));
 
+    // Прозрачное выделение: при вставке пиксели цвета 1 не пишутся (BltColor).
+    const COLORREF transColor = m_transparentSelection ? Color1() : 0xFFFFFFFF;
+
     for (int y = 0; y < cy; ++y)
     {
         const BYTE* src = static_cast<const BYTE*>(dstBits) +
@@ -2246,6 +2342,9 @@ bool CPaintView::PasteDibToCanvas(const BITMAPINFO* bmi, const void* bits, size_
         BYTE* dst = Row(top + y) + static_cast<size_t>(left) * 4;
         for (int x = 0; x < cx; ++x)
         {
+            if (m_transparentSelection &&
+                RGB(src[x * 4 + 2], src[x * 4 + 1], src[x * 4 + 0]) == transColor)
+                continue;                       // прозрачный — не пишем
             dst[x * 4 + 0] = src[x * 4 + 0];
             dst[x * 4 + 1] = src[x * 4 + 1];
             dst[x * 4 + 2] = src[x * 4 + 2];
@@ -3747,10 +3846,25 @@ BOOL CPaintView::OnEraseBkgnd(CDC* /*pDC*/)
     return TRUE;        // фон целиком рисует OnDraw
 }
 
+// Esc в активном RichEdit отменяет ввод (как CTedit::PreTranslateMessage).
+// Прочие клавиши идут в RichEdit — он сам разбирает ввод, выделение и undo.
+BOOL CPaintView::PreTranslateMessage(MSG* pMsg)
+{
+    if (RichEditActive() && pMsg->message == WM_KEYDOWN &&
+        pMsg->wParam == VK_ESCAPE)
+    {
+        CancelText();
+        return TRUE;
+    }
+    return CView::PreTranslateMessage(pMsg);
+}
+
 void CPaintView::OnSize(UINT nType, int cx, int cy)
 {
     CView::OnSize(nType, cx, cy);
     UpdateScrollBars();
+    if (m_textEditing && RichEditActive())
+        UpdateRichEditPos();
     Invalidate(FALSE);
 }
 

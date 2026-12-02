@@ -56,15 +56,29 @@
 
 | | Paint | хост |
 |---|---|---|
-| движок текста | RichEdit 50W + ITextServices | свои обработчики клавиш |
-| перенос в растр | `EM_FORMATRANGE` в twips | `DrawTextW` в точках |
-| рамка и ручки | NC-область окна | рисуются и хит-тестятся вручную |
-| undo текста | отдельный (RichEdit) | общий с холстом |
-| «прозрачный фон» | переключатель 50004/50005 | всегда прозрачно |
-| шрифт | помнится между запусками | из ленты, по умолчанию системный |
-| IME/сложный ввод | полностью | только `WM_CHAR` |
+| движок текста | RichEdit 50W + ITextServices | **RichEdit 50W** (RICHEDIT50W) |
+| перенос в растр | `EM_FORMATRANGE` в twips | **`EM_FORMATRANGE`** в twips (px×15) |
+| рамка и ручки | NC-область окна | рисуются вручную (DrawTextFrameAndHandles) |
+| undo текста | отдельный (RichEdit) | **отдельный (RichEdit)** |
+| «прозрачный фон» | переключатель 50004/50005 | **переключатель** (WM_CTLCOLOREDIT) |
+| шрифт | помнится между запусками | из ленты (CHARFORMAT2W), по умолчанию системный |
+| IME/сложный ввод | полностью | **полностью (RichEdit)** |
 
-Чтобы догнать оригинал, нужен `CTedit`-подобный ребёнок: `RICHEDIT50W` +
+Build16: текст переведён на настоящий `RICHEDIT50W` (Msftedit.dll). Окно
+создаётся `::CreateWindowExW(L"RICHEDIT50W")` + `SubclassWindow` в объект
+`CRichEditCtrl`; рамка и восемь ручек рисует холст (`DrawTextOverlay` →
+`DrawTextFrameAndHandles`), ввод/выделение/IME/undo берёт RichEdit. Шрифт —
+через `CHARFORMAT2W` (`UpdateRichEditFont`, аналог `CharFormat2FromIPropStore`
+0x140069730): yHeight в твипах (points×20), crTextColor=цвет 1. Фиксация —
+`CommitRichEditToCanvas`: clip-регион, заливка фоном (непрозрачный), затем
+`EM_FORMATRANGE` в DC холста (как `PrintTheContents` 0x14005d9a4 +
+`GetBitmap` 0x14005dbbc). Прозрачность — `OnCtlColor`/WM_CTLCOLOREDIT:
+прозрачный → `HOLLOW_BRUSH`, непрозрачный → кисть цвета 2. Позиция окна
+учитывает масштаб и прокрутку (`UpdateRichEditPos` из `OnSize`/`OnHScroll`/
+`OnVScroll`/`DrawTextOverlay`). Если Msftedit.dll нет — откат к старому
+DrawText-редактору. Esc отменяет ввод (`PreTranslateMessage`).
+
+Раньше нужен был `CTedit`-подобный ребёнок: `RICHEDIT50W` +
 `EM_FORMATRANGE` для фиксации и NC-рамка для ручек. Это отдельная работа
 (порядка 500 строк), она не делалась.
 
@@ -99,6 +113,10 @@
 1100 — «Сохранить пропорции» (по умолчанию включён), 1021/1022 — углы.
 Прирост размера считается **целочисленно**: `W + W * (проценты - 100) / 100`
 (0x14004cff8). Хост делает так же.
+
+Build16: прежде хост звал `ResizeImage` (1:1 копия, контент не масштабировался) —
+теперь `StretchImage`: `StretchBlt` с `HALFTONE`, содержимое действительно
+растягивается/сжимается до нового размера, как в реальном Paint.
 
 Осталось расхождение в пересчёте при «Сохранить пропорции» в режиме
 процентов. В декомпиляции (`OnChangeStretchHorz`, 19718) стоит
@@ -164,6 +182,18 @@ DIB), а `UI_PKEY_ColorMode`, который нашёлся в `_no_compiland.cp
 `recovered/ribbon/real/structure.json` → `children[4]` (элемент `Qat`).
 Настоящий Paint строит этот список из каталога всех команд — у нас он
 ограничен восемью кнопками самой панели.
+
+## 8b. Прозрачное выделение (21208)
+
+В оригинале toggle `DAT_1400dd94c` + `BltColor` (0x14001c5e0): три `BitBlt` с
+ROP (SRCINVERT 0x660046, 0x220326, SRCINVERT) делают пиксели цвета 1 (crLeft)
+прозрачными при переносе/вставке выделения. Цвет прозрачности — всегда
+`crLeft` (цвет 1), `crTrans == 0x87654321` — режим выкл.
+
+Build16: хост реализует то же на прямом растре — при переносе (`MoveSelectionDrag`)
+и вставке (`PasteDibToCanvas`) пиксели, RGB которых совпадает с `Color1()`,
+пропускаются (не пишутся). Команда 21208 — тумблер в ленте
+(`UI_PKEY_BooleanValue`), состояние синхронизировано `RibbonHost`↔`CPaintView`.
 
 ## 9. Мелочи
 

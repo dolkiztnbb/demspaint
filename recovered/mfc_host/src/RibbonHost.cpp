@@ -286,6 +286,7 @@ const UINT kCmdColorsStroke  = 21702;   // «Цвет 1» — тумблер а�
 const UINT kCmdColorsFill    = 21703;   // «Цвет 2»
 const UINT kCmdTextBgSolid   = 23201;   // «Непрозрачный»
 const UINT kCmdTextBgClear   = 23202;   // «Прозрачный»
+const UINT kCmdTransparentSelection = 21208;   // «Прозрачное выделение»
 
 // Кегли в списке «Кегль»: те же, что Paint даёт по умолчанию.
 const int kFontSizes[] = { 8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72 };
@@ -361,7 +362,7 @@ CRibbonHost::CRibbonHost()
       m_strokeColor(RGB(0, 0, 0)), m_fillColor(RGB(255, 255, 255)),
       m_fillActive(false),
       m_textBold(false), m_textItalic(false), m_textUnderline(false),
-      m_textStrike(false), m_textTransparent(false), m_fontSize(12),
+      m_textStrike(false), m_textTransparent(false), m_transparentSelection(false), m_fontSize(12),
       m_gdiplusToken(0), m_gdiplusStarted(false), m_monochrome(false),
       m_canUndo(false), m_canRedo(false),
       m_hrCreate(E_FAIL), m_hrInitialize(E_FAIL), m_hrLoadUI(E_FAIL),
@@ -832,6 +833,16 @@ HRESULT CRibbonHost::ExecuteImpl(UINT commandId, UI_EXECUTIONVERB verb,
         InvalidateValue(kCmdTextBgClear, UI_PKEY_BooleanValue);
         NotifyFrame(commandId);
         HostLogf(L"ribbon: фон надписи %s", m_textTransparent ? L"прозрачный" : L"непрозрачный");
+        return S_OK;
+    }
+
+    // «Прозрачное выделение» (21208) — toggle DAT_1400dd94c в оригинале.
+    if (commandId == kCmdTransparentSelection)
+    {
+        m_transparentSelection = !m_transparentSelection;
+        InvalidateValue(kCmdTransparentSelection, UI_PKEY_BooleanValue);
+        NotifyFrame(commandId);
+        HostLogf(L"ribbon: прозрачное выделение %s", m_transparentSelection ? L"вкл" : L"выкл");
         return S_OK;
     }
 
@@ -1335,6 +1346,7 @@ HRESULT CRibbonHost::UpdatePropertyImpl(UINT commandId, REFPROPERTYKEY key,
         case kCmdColorsFill:        return InitBoolProp(m_fillActive ? TRUE : FALSE, pPropvarNewValue);
         case kCmdTextBgSolid:       return InitBoolProp(m_textTransparent ? FALSE : TRUE, pPropvarNewValue);
         case kCmdTextBgClear:       return InitBoolProp(m_textTransparent ? TRUE : FALSE, pPropvarNewValue);
+        case kCmdTransparentSelection: return InitBoolProp(m_transparentSelection ? TRUE : FALSE, pPropvarNewValue);
         default: break;
         }
     }

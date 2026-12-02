@@ -171,6 +171,7 @@ public:
     bool    TextUnderline() const { return m_textUnderline; }
     bool    TextStrike() const { return m_textStrike; }
     bool    TextTransparent() const { return m_textTransparent; }
+    bool    TransparentSelection() const { return m_transparentSelection; }
     CString TextFamily() const { return m_fontFamily; }
 
     // Выбрать инструмент из кода, а не из ленты. Нужно холсту: после вставки
@@ -280,6 +281,7 @@ private:
     bool     m_textUnderline;
     bool     m_textStrike;
     bool     m_textTransparent;  // 23202 «Прозрачный» против 23201 «Непрозрачный»
+    bool     m_transparentSelection; // 21208 «Прозрачное выделение»
     CString  m_fontFamily;
     int      m_fontSize;
     std::vector<CString> m_fontFamilies;

@@ -1101,6 +1101,10 @@ LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
             m_pRibbon->SetActiveColor(dialog.GetColor());
     }
 
+    // «Прозрачное выделение» (21208): лента уже переключила флаг, сообщаем холсту.
+    if (commandId == 21208 && m_pRibbon != NULL)
+        m_view.SetTransparentSelection(m_pRibbon->TransparentSelection());
+
     // Команды, которые делает сам холст.
     switch (commandId)
     {
@@ -1530,7 +1534,7 @@ void CMainFrame::ShowResizeSkew()
 
     const CSize before = m_view.ImageSize();
     if (size != before)
-        m_view.ResizeImage(size.cx, size.cy, true);
+        m_view.StretchImage(size.cx, size.cy);
     if (skewH != 0.0 || skewV != 0.0)
         m_view.SkewImage(skewH, skewV);
 

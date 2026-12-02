@@ -138,14 +138,17 @@
 | функция хоста | оригинал | что делает оригинал | статус |
 |---|---|---|---|
 | `CPaintView::CommitText` | `CTextTool::PlaceTextOnBitmap` | перенос надписи в растр при уходе с инструмента | приближено |
-| `CPaintView::CommitText` | `CTedit::GetBitmap` | растр надписи для вставки в изображение | приближено |
-| `CPaintView::DrawTextOverlay` | `CTedit::OnNcPaint` | рамка надписи с восемью ручками и каретка | приближено |
+| `CPaintView::CommitText` | `CTedit::GetBitmap` | растр надписи для вставки в изображение | портировано (EM_FORMATRANGE) |
+| `CPaintView::DrawTextOverlay` | `CTedit::OnNcPaint` | рамка надписи с восемью ручками и каретка | портировано (рамка) |
 | `CPaintView::SetTextFamily` | `CTedit::SetFontName` | гарнитура надписи | портировано |
-| `CPaintView::SetTextFont` | `CTedit::SetBold` | CHARFORMAT2W: начертание, кегль, гарнитура | приближено |
+| `CPaintView::UpdateRichEditFont` | `CTedit::SetBold`/`SetFontSize`/`SetFontName` | CHARFORMAT2W: начертание, кегль (твипы), гарнитура, цвет | портировано |
 | `CPaintView::SetTextFont` | `CTedit::SetFontSize` | кегль в твипах (пункты × 20) | портировано |
-| `CPaintView::SetTextTransparent` | `CTedit::SetTransparentMode` | 35 строк: режим в двух полях, кисть цвета 2 для непрозрачного фона, перерисовка | портировано |
+| `CPaintView::SetTextTransparent` / `OnCtlColor` | `CTedit::SetTransparentMode` / `OnCtlColor` | WM_CTLCOLOREDIT: HOLLOW_BRUSH (прозрачный) или кисть цвета 2 (непрозрачный) | портировано |
 | `CPaintView::StartText` | `CTextTool::CreateTextEditObject` | Create() RichEdit поверх полотна, рамка и каретка | приближено |
-| `CPaintView::TextOnKey` | `CTedit::PreTranslateMessage` | клавиши внутри надписи: стрелки, Home/End, Ctrl+Z | приближено |
+| `CPaintView::TextOnKey` / `PreTranslateMessage` | `CTedit::PreTranslateMessage` | клавиши внутри надписи (RichEdit обрабатывает сам, Esc — отмена) | портировано |
+| `CPaintView::EnsureRichEdit` / `CommitRichEditToCanvas` | `CTedit::Create` (0x14005c…) / `GetBitmap` + `PrintTheContents` | RICHEDIT50W окно + EM_FORMATRANGE в DC холста | портировано |
+| `CPaintView::StretchImage` | `StretchCopy` (0x140022204) + `SetStretchBltMode` | растяжение содержимого до нового размера (HALFTONE) | портировано |
+| `CPaintView::SetTransparentSelection` | toggle `DAT_1400dd94c` + `BltColor` (0x14001c5e0) | пиксели цвета 1 прозрачны при переносе/вставке выделения | портировано |
 
 ## 7. Печать и предпросмотр
 

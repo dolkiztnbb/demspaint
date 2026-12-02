@@ -59,7 +59,7 @@ struct HOST_PAGE_SETUP
 // Версия сборки хоста. Пишется в host.log первой строкой и показывается в
 // «О программе»: по одному host.log видно, какой именно код запущен (при
 // сборке старой ветки строка другая, и это сразу заметно).
-#define HOST_BUILD_TAG  L"2026-12-02 build15: образцы кнопок «Цвет 1/2» через GDI+ (порт GetBitmapForColorSwatch 0x140036074 + CreateMonoBitmap 0x140036380); таймеры чужих окон под SEH (WM_TIMER с lParam != 0 обходит подмену оконной процедуры)"
+#define HOST_BUILD_TAG  L"2026-12-02 build16: RichEdit (RICHEDIT50W) для текста, прозрачное выделение (21208), растяжение изображения (StretchImage); образцы кнопок через GDI+ (build15); таймеры чужих окон под SEH (build14)"
 
 // Иконка хоста: mspaint.ico в res/host.rc. В MUI её нет, поэтому id живёт здесь,
 // а не в сгенерированном resource.h (его перезаписывает tools/gui_emit.py).
