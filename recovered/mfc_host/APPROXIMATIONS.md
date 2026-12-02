@@ -264,3 +264,57 @@ DIB), а `UI_PKEY_ColorMode`, который нашёлся в `_no_compiland.cp
 `2` (активна) или `0` (недоступна). `CPBApp::RemoveRibbonContext` гасит бит и
 делает то же самое. Хост теперь отвечает так же и инвалидирует 23000 при
 смене инструмента.
+
+## 12. Шрифт: один `UI_PKEY_FontProperties` вместо отдельных ключей
+
+Самой заметной «упущенной» вещью на снимках были пустые поля «Шрифт» и
+«Кегль» и неработающие тумблеры Ж/К/Ч/abc. Причина — не в подписях и не в
+`ItemsSource`, а в том, что группа «Шрифт» в разметке MSPAINT_RIBBON есть
+**FontControl**:
+
+```
+Group 23100 cmdChunkFont
+  FontControl 23101 cmdFontControl          <- единственная команда с обработчиком
+    Gallery 62000 __MSRIBBONCMD_GENNAME_cmdFontControl62000   (гарнитура)
+    Gallery 62300 __MSRIBBONCMD_GENNAME_cmdFontControl62300   (кегль)
+    Toggle  62100/62200/62400/62600 ...                       (К, Ч, Ж, abc)
+    Button  63900 __MSRIBBONCMD_GENNAME_cmdFontControl63900
+```
+
+Id 62000/62100/… /63900 — не команды приложения, а **автоматически
+сгенерированные лентой имена** (`__MSRIBBONCMD_GENNAME_…`) для внутренних
+частей одного контрола. Framework их ни о чём не спрашивает: списки гарнитур
+и кеглей он строит сам, а состояние и изменения отдаёт единственной команде —
+`23101`. Поэтому прежние обработчики `ItemsSource`/`StringValue` для 62000 и
+62300 в хосте не вызывались ни разу (в логе их и не было), а поля оставались
+пустыми.
+
+Что делает Paint (декомпиляция):
+
+* `CFontSite::UpdateProperty` (0x140015e60): если `commandId == 0x5a3d` (23101)
+  и ключ — `UI_PKEY_FontProperties`, то во **входном** `pPropvarCurrentValue`
+  лежит пустой `IPropertyStore` (`vt == VT_UNKNOWN`, `QueryInterface` на
+  `IID_IPropertyStore`); Paint наполняет его через `IPropStoreFromCharFormat2`
+  (0x140016a20) значениями `FontProperties_Bold/Italic/Underline/
+  Strikethrough/VerticalPositioning` (`UI_FONTPROPERTIES`: 1 — включено,
+  2 — выключено), `Family` (строка) и `Size` (`VT_DECIMAL` в **пунктах**:
+  `CharFormat2FromIPropStore` умножает его на 20 и получает твипы).
+  Для `UI_PKEY_Enabled` отдаётся бит «текст активен» из `app + 0x184`.
+* `CFontSite::Execute` (0x140015c40): берёт из `IUISimplePropertySet` ключ
+  `FontProperties_ChangedProperties`, достаёт оттуда готовый `IPropertyStore`
+  и применяет его к RichEdit (`CharFormat2FromIPropStore` + `EM_SETCHARFORMAT`,
+  0x444).
+
+Хост теперь делает то же самое (`UpdateFontProperties` / `ApplyFontStore` в
+`RibbonHost.cpp`): отдаёт набор свойств, читает изменения и держит в нём же
+цвет шрифта и подложки. Что должно появиться в `host.log` при работе с
+полями:
+
+```
+ribbon: гарнитура «Segoe UI» (FontControl)
+ribbon: кегль 24 (FontControl)
+ribbon: начертание Ж=1 К=0 Ч=0 З=0
+```
+
+Старые ветки для 62000/62300 оставлены: они безвредны (framework их не
+вызывает) и объясняют, откуда взялись эти id.

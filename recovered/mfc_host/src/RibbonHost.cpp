@@ -19,7 +19,13 @@
 #include <stdlib.h>          // _wtoi для поля «Кегль»
 
 // INITGUID и <uiribbon.h> — в RibbonHost.h (GUID/PKEY определяются на месте).
+#include <propsys.h>        // IPropertyStore — состояние шрифта в FontControl
+#include <propvarutil.h>    // PropVariantToString
+#include <oleauto.h>        // VarDecFromI4/VarDecToR8: кегль хранится как VT_DECIMAL
 #include <wincodec.h>
+
+#pragma comment(lib, "propsys.lib")
+#pragma comment(lib, "oleaut32.lib")
 #include <algorithm>
 #include <vector>
 
@@ -38,6 +44,104 @@ HRESULT InitUIntProp(UINT value, PROPVARIANT* ppropvar)
     ppropvar->vt = VT_UI4;
     ppropvar->ulVal = value;
     return S_OK;
+}
+
+// --- набор свойств шрифта (UI_PKEY_FontProperties) ----------------------
+//
+// Paint держит состояние шрифта не отдельными ключами, а одним набором
+// свойств: CFontSite::UpdateProperty (0x140015e60) получает от ленты пустой
+// IPropertyStore в pPropvarCurrentValue и наполняет его ключами
+// FontProperties_Bold/Italic/Underline/Strikethrough/VerticalPositioning/
+// Family/Size, а CFontSite::Execute (0x140015c40) читает изменения из
+// IUISimplePropertySet по ключу FontProperties_ChangedProperties, где лежит
+// уже заполненный лентой store (IPropStoreFromCharFormat2/CharFormat2FromIPropStore,
+// 0x140016a20/0x140015f80).
+//
+// Значения тумблеров — UI_FONTPROPERTIES: 0 — недоступно, 1 — включено,
+// 2 — выключено (в CharFormat2FromIPropStore именно 2 поднимает биты «off»
+// у CHARFORMAT2W.dwEffects). Кегль — VT_DECIMAL в пунктах: тот же
+// CharFormat2FromIPropStore умножает его на 20 и кладёт в yHeight (твипы).
+void StoreSetUInt(IPropertyStore* store, REFPROPERTYKEY key, UINT value)
+{
+    PROPVARIANT pv;
+    ::PropVariantInit(&pv);
+    pv.vt = VT_UI4;
+    pv.ulVal = value;
+    store->SetValue(key, pv);   // store копирует значение, чистить нечего
+}
+
+void StoreSetString(IPropertyStore* store, REFPROPERTYKEY key, LPCWSTR text)
+{
+    PROPVARIANT pv;
+    ::PropVariantInit(&pv);
+    if (text != NULL && *text != L'\0')
+    {
+        pv.vt = VT_LPWSTR;
+        pv.pwszVal = const_cast<LPWSTR>(text);
+        store->SetValue(key, pv);
+    }
+}
+
+void StoreSetPoints(IPropertyStore* store, REFPROPERTYKEY key, int points)
+{
+    PROPVARIANT pv;
+    ::PropVariantInit(&pv);
+    pv.vt = VT_DECIMAL;
+    if (FAILED(::VarDecFromI4(points, &pv.decVal)))
+        return;
+    store->SetValue(key, pv);
+}
+
+UINT StoreGetUInt(IPropertyStore* store, REFPROPERTYKEY key, UINT fallback)
+{
+    PROPVARIANT pv;
+    ::PropVariantInit(&pv);
+    UINT value = fallback;
+    if (SUCCEEDED(store->GetValue(key, &pv)))
+    {
+        if (pv.vt == VT_UI4)      value = pv.ulVal;
+        else if (pv.vt == VT_I4)  value = static_cast<UINT>(pv.lVal);
+        else if (pv.vt == VT_UI2) value = pv.uiVal;
+        ::PropVariantClear(&pv);
+    }
+    return value;
+}
+
+CString StoreGetString(IPropertyStore* store, REFPROPERTYKEY key)
+{
+    CString text;
+    PROPVARIANT pv;
+    ::PropVariantInit(&pv);
+    if (SUCCEEDED(store->GetValue(key, &pv)))
+    {
+        WCHAR buffer[LF_FACESIZE * 4] = { 0 };
+        if (SUCCEEDED(::PropVariantToString(pv, buffer, _countof(buffer))))
+            text = buffer;
+        ::PropVariantClear(&pv);
+    }
+    return text;
+}
+
+int StoreGetPoints(IPropertyStore* store, REFPROPERTYKEY key, int fallback)
+{
+    int points = fallback;
+    PROPVARIANT pv;
+    ::PropVariantInit(&pv);
+    if (SUCCEEDED(store->GetValue(key, &pv)))
+    {
+        double dbl = 0.0;
+        if (pv.vt == VT_DECIMAL)
+        {
+            if (SUCCEEDED(::VarDecToR8(&pv.decVal, &dbl)) && dbl > 0.0)
+                points = static_cast<int>(dbl + 0.5);
+        }
+        else if (pv.vt == VT_UI4 && pv.ulVal > 0)
+            points = static_cast<int>(pv.ulVal);
+        else if (pv.vt == VT_I4 && pv.lVal > 0)
+            points = pv.lVal;
+        ::PropVariantClear(&pv);
+    }
+    return points;
 }
 
 HRESULT InitBoolProp(BOOL value, PROPVARIANT* ppropvar)
@@ -141,6 +245,11 @@ const UINT kCmdEditColors = 21704;
 // __MSRIBBONCMD_GENNAME_cmdFontControl<id>. Пара «гарнитура + кегль» — это
 // галереи с Control.Kind = 3 (ComboBox), остальное — тумблеры в том порядке,
 // в каком они стоят в группе «Шрифт»: Ж, К, Ч, abc.
+// ВАЖНО (см. APPROXIMATIONS.md, раздел 12): это внутренние части одного
+// контрола cmdFontControl (23101) с автоматически сгенерированными именами
+// __MSRIBBONCMD_GENNAME_cmdFontControl<id>. Framework их не спрашивает —
+// списки гарнитур и кеглей он строит сам, а состояние отдаёт 23101 одним
+// свойством UI_PKEY_FontProperties. Ветки ниже оставлены как страховка.
 const UINT kCmdFontName      = 62000;
 const UINT kCmdFontSize      = 62300;
 const UINT kCmdTextBold      = 62400;
@@ -541,6 +650,35 @@ IFACEMETHODIMP CRibbonHost::Execute(UINT commandId, UI_EXECUTIONVERB verb,
         }
     }
 
+    // FontControl (23101). В разметке поля «Шрифт» и «Кегль» и все тумблеры
+    // начертания — один контрол, поэтому лента присылает изменения не
+    // отдельными ключами, а набором: IUISimplePropertySet по ключу
+    // FontProperties_ChangedProperties, внутри которого лежит IPropertyStore
+    // с новыми Family/Size/Bold/Italic/Underline/Strikethrough/цветами.
+    // Ровно это читает CFontSite::Execute (0x140015c40) в оригинале.
+    if (commandId == 23101 && pCommandExecutionProperties != NULL)
+    {
+        PROPVARIANT changed;
+        ::PropVariantInit(&changed);
+        if (SUCCEEDED(pCommandExecutionProperties->GetValue(
+                          UI_PKEY_FontProperties_ChangedProperties, &changed)) &&
+            changed.vt == VT_UNKNOWN && changed.punkVal != NULL)
+        {
+            IPropertyStore* store = NULL;
+            if (SUCCEEDED(changed.punkVal->QueryInterface(
+                              __uuidof(IPropertyStore), reinterpret_cast<void**>(&store))) &&
+                store != NULL)
+            {
+                ApplyFontStore(store);
+                store->Release();
+            }
+            ::PropVariantClear(&changed);
+            return S_OK;
+        }
+        ::PropVariantClear(&changed);
+        return S_OK;   // изменение было по другому ключу контрола — не наше дело
+    }
+
     // Поле «Шрифт»/«Кегль»: пользователь выбрал пункт списка или ввёл строку.
     if (key != NULL && IsKey(*key, UI_PKEY_StringValue) && pPropvarValue != NULL &&
         pPropvarValue->vt == VT_LPWSTR && pPropvarValue->pwszVal != NULL)
@@ -781,12 +919,129 @@ IFACEMETHODIMP CRibbonHost::UpdateProperty(UINT commandId, REFPROPERTYKEY key,
     return hr;
 }
 
+// Ответ на UI_PKEY_FontProperties: Paint отдаёт ленте не отдельные ключи, а
+// готовый IPropertyStore, который framework передаёт в pPropvarCurrentValue
+// (в CFontSite::UpdateProperty это param_3 с vt == VT_UNKNOWN). Кегль внутри
+// store — VT_DECIMAL в пунктах, как того ждёт лента.
+HRESULT CRibbonHost::UpdateFontProperties(UINT /*commandId*/, REFPROPERTYKEY key,
+                                          const PROPVARIANT* pPropvarCurrentValue,
+                                          PROPVARIANT* pPropvarNewValue)
+{
+    if (IsKey(key, UI_PKEY_Enabled))
+        return InitBoolProp(m_toolKind == TOOL_TEXT ? TRUE : FALSE, pPropvarNewValue);
+
+    if (!IsKey(key, UI_PKEY_FontProperties))
+        return E_NOTIMPL;   // остальные ключи 23101 лента не спрашивает
+
+    if (pPropvarCurrentValue == NULL || pPropvarCurrentValue->vt != VT_UNKNOWN ||
+        pPropvarCurrentValue->punkVal == NULL)
+        return E_NOTIMPL;   // framework не дал store — отвечать некуда
+
+    IPropertyStore* store = NULL;
+    if (FAILED(pPropvarCurrentValue->punkVal->QueryInterface(
+                   __uuidof(IPropertyStore), reinterpret_cast<void**>(&store))) ||
+        store == NULL)
+        return E_NOINTERFACE;
+
+    // UI_FONTPROPERTIES: 1 — включено, 2 — выключено (0 — «недоступно»);
+    // CharFormat2FromIPropStore именно по 2-ке поднимает биты «off».
+    StoreSetUInt(store, UI_PKEY_FontProperties_Bold,    m_textBold ? 1u : 2u);
+    StoreSetUInt(store, UI_PKEY_FontProperties_Italic,  m_textItalic ? 1u : 2u);
+    StoreSetUInt(store, UI_PKEY_FontProperties_Underline, m_textUnderline ? 1u : 2u);
+    StoreSetUInt(store, UI_PKEY_FontProperties_Strikethrough, m_textStrike ? 1u : 2u);
+    StoreSetUInt(store, UI_PKEY_FontProperties_VerticalPositioning, 1u);   // обычный
+    StoreSetString(store, UI_PKEY_FontProperties_Family, m_fontFamily);
+    StoreSetPoints(store, UI_PKEY_FontProperties_Size, m_fontSize);
+
+    // Цвет шрифта и подложки — как в палитре: тип 2 (RGB) + сам COLORREF.
+    const COLORREF textColor = m_fillActive ? m_fillColor : m_strokeColor;
+    StoreSetUInt(store, UI_PKEY_FontProperties_ForegroundColorType, UI_SWATCHCOLORTYPE_RGB);
+    StoreSetUInt(store, UI_PKEY_FontProperties_ForegroundColor, textColor);
+    StoreSetUInt(store, UI_PKEY_FontProperties_BackgroundColorType,
+                 m_textTransparent ? UI_SWATCHCOLORTYPE_NOCOLOR : UI_SWATCHCOLORTYPE_RGB);
+    StoreSetUInt(store, UI_PKEY_FontProperties_BackgroundColor, m_fillColor);
+
+    store->Release();
+    return S_OK;   // pPropvarNewValue не трогаем: значения уже в store
+}
+
+// Применение присланного лентой набора к состоянию инструмента «Текст» —
+// то, что CFontSite::Execute делает через CharFormat2FromIPropStore и
+// EM_SETCHARFORMAT (0x444) в RichEdit.
+bool CRibbonHost::ApplyFontStore(IPropertyStore* store)
+{
+    if (store == NULL)
+        return false;
+
+    bool changed = false;
+
+    const CString family = StoreGetString(store, UI_PKEY_FontProperties_Family);
+    if (!family.IsEmpty() && family != m_fontFamily)
+    {
+        m_fontFamily = family;
+        changed = true;
+        HostLogf(L"ribbon: гарнитура «%s» (FontControl)", static_cast<LPCWSTR>(m_fontFamily));
+    }
+
+    const int points = StoreGetPoints(store, UI_PKEY_FontProperties_Size, m_fontSize);
+    if (points != m_fontSize)
+    {
+        m_fontSize = points;
+        changed = true;
+        HostLogf(L"ribbon: кегль %d (FontControl)", m_fontSize);
+    }
+
+    // 0 — свойство не прислали (или «недоступно»), 1 — включили, 2 — выключили.
+    const PROPERTYKEY* toggleKeys[] =
+    {
+        &UI_PKEY_FontProperties_Bold,
+        &UI_PKEY_FontProperties_Italic,
+        &UI_PKEY_FontProperties_Underline,
+        &UI_PKEY_FontProperties_Strikethrough
+    };
+    bool* toggleFlags[] = { &m_textBold, &m_textItalic, &m_textUnderline, &m_textStrike };
+    for (size_t i = 0; i < _countof(toggleKeys); ++i)
+    {
+        const UINT value = StoreGetUInt(store, *toggleKeys[i], 0);
+        if (value == 0 || value == 3)
+            continue;                       // не трогали
+        const bool on = (value == 1);
+        if (*toggleFlags[i] != on)
+        {
+            *toggleFlags[i] = on;
+            changed = true;
+        }
+    }
+
+    if (changed)
+    {
+        HostLogf(L"ribbon: начертание Ж=%d К=%d Ч=%d З=%d",
+                 m_textBold ? 1 : 0, m_textItalic ? 1 : 0,
+                 m_textUnderline ? 1 : 0, m_textStrike ? 1 : 0);
+        if (m_pFramework != NULL)
+            m_pFramework->InvalidateUICommand(23101, UI_INVALIDATIONS_PROPERTY,
+                                              &UI_PKEY_FontProperties);
+        NotifyFrame(23101);
+    }
+    return changed;
+}
+
 HRESULT CRibbonHost::UpdatePropertyImpl(UINT commandId, REFPROPERTYKEY key,
-                                        const PROPVARIANT* /*pPropvarCurrentValue*/,
+                                        const PROPVARIANT* pPropvarCurrentValue,
                                         PROPVARIANT* pPropvarNewValue)
 {
     if (!pPropvarNewValue)
         return E_POINTER;
+
+    // Контрол шрифта (23101): поля «Шрифт»/«Кегль» и тумблеры начертания
+    // спрашивают состояние одним свойством FontProperties.
+    if (commandId == 23101)
+    {
+        const HRESULT hrFont = UpdateFontProperties(commandId, key, pPropvarCurrentValue,
+                                                    pPropvarNewValue);
+        if (hrFont != E_NOTIMPL)
+            return hrFont;
+    }
 
     // Включённость: по умолчанию включено, но «Отменить»/«Вернуть» — по истории.
     if (IsKey(key, UI_PKEY_Enabled))
@@ -1344,14 +1599,13 @@ bool CRibbonHost::BuildGallery(UINT commandId, std::vector<GALLERY_ENTRY>& items
         // Разметка описывает элемент Qat (31000) с коллекцией кнопок: состав
         // взят из structure.json (children[4].children[0]) — это те же команды,
         // что Paint кладёт на панель по умолчанию.
+        // Paint показывает на панели четыре кнопки (снимок настоящего Paint:
+        // Открыть, Сохранить, Отменить, Вернуть) — остальные команды Qat из
+        // разметки там скрыты, пока пользователь не добавит их сам.
         static const UINT kQatCommands[] =
         {
-            20002,      // Создать
             20003,      // Открыть
             20004,      // Сохранить
-            20014,      // Печать
-            20017,      // Предварительный просмотр (тумблер)
-            20019,      // Отправить по электронной почте
             31001,      // Отменить
             31002       // Вернуть
         };
@@ -1362,8 +1616,7 @@ bool CRibbonHost::BuildGallery(UINT commandId, std::vector<GALLERY_ENTRY>& items
                 continue;
             GALLERY_ENTRY entry;
             entry.commandId = cmd->id;
-            entry.commandType = (cmd->id == 20017) ? UI_COMMANDTYPE_BOOLEAN
-                                                   : UI_COMMANDTYPE_ACTION;
+            entry.commandType = UI_COMMANDTYPE_ACTION;
             entry.labelId = cmd->label;
             entry.label = LabelOf(cmd->label);
             entry.imageId = cmd->imageLarge ? cmd->imageLarge : cmd->imageSmall;

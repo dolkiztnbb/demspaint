@@ -30,6 +30,10 @@
 #include <map>
 #include <vector>
 
+// Интерфейс набора свойств (propsys.h). Нужен только как указатель в
+// объявлениях: Paint отдаёт/принимает состояние шрифта именно им.
+struct IPropertyStore;
+
 #include "ribbon_cmds.h"      // таблица id команд (сгенерирована из разметки)
 #include "ResourceStore.h"    // откуда брать UIFILE/IMAGE/строки
 #include "RibbonGallery.h"    // IUICollection/IUISimplePropertySet для галерей
@@ -176,6 +180,17 @@ private:
     void    ApplyModes();
     IUIImage* SwatchImage(COLORREF color);   // образец палитры, нарисованный GDI
     IUIImage* WidthImage(int pixels);        // образец толщины (линия нужной толщины)
+
+    // «FontControl». В разметке оба поля («Шрифт» и «Кегль») и все тумблеры
+    // начертания привязаны к одному контролу 23101 (свойство FontControl).
+    // Paint отвечает на UI_PKEY_FontProperties набором свойств (IPropertyStore)
+    // и принимает изменения через UI_PKEY_FontProperties_ChangedProperties —
+    // см. CFontSite::UpdateProperty (0x140015e60) и CFontSite::Execute
+    // (0x140015c40). Списки шрифтов и кеглей лента строит сама.
+    HRESULT UpdateFontProperties(UINT commandId, REFPROPERTYKEY key,
+                                 const PROPVARIANT* pPropvarCurrentValue,
+                                 PROPVARIANT* pPropvarNewValue);
+    bool    ApplyFontStore(IPropertyStore* store);
     void    InvalidateValue(UINT commandId, const PROPERTYKEY& key);
     void    InvalidateItems(UINT commandId);
     void    NotifyFrame(UINT commandId);
