@@ -165,8 +165,16 @@ CURATED = [
      'масштаб → InflateRect(2,2) → right++/bottom++', 'портировано'),
     ('CImgWnd', 'EraseTracker', 'CPaintView::InvalidateDocRect', SEL,
      'стереть прежнюю рамку: инвалидация её прямоугольника', 'портировано'),
-    ('CTracker', 'HitTest', 'CPaintView::HitHandle', SEL,
-     'состояние 1..10 по восьми зонам рамки (у нас 3 зоны полотна)', 'приближено'),
+    ('CTracker', 'HitTest', 'CPaintView::HitTestSelection', SEL,
+     'зоны по 31 пикселю при 96 dpi; 2 — внутри, 3..10 — стороны и углы', 'портировано'),
+    ('CImgWnd', 'ModifySelectionArea', 'CPaintView::ModifySelectionArea', SEL,
+     '102 строки: тянем сторону/угол, прямоугольник поджимается так, чтобы не вывернуться', 'портировано'),
+    ('CImgWnd', 'ResizeMouseHandler', 'CPaintView::ContinueDraw', SEL,
+     '113 строк: ModifySelectionArea + перерисовка рамки; Shift — пропорции полотна (SetIntProp 0x20d)', 'приближено'),
+    ('CImgWnd', 'EndResizeOperation', 'CPaintView::EndDraw', SEL,
+     'завершение перетаскивания стороны выделения', 'портировано'),
+    ('CImgWnd', 'ZoomedInDP', 'CPaintView::OnLButtonDown', TOOLS,
+     '296 строк: главный диспетчер мыши — HitTest рамки, курсоры, SelectionDragHandler, привязка к сетке, вызовы инструмента по 0x200/0x201/0x202/0x400', 'приближено'),
     # ---- выделение: перенос ----
     ('CImgWnd', 'StartSelectionDrag', 'CPaintView::StartSelectionDrag', SEL,
      'CopyTo(&theImgBrush,&theBackupBrush), SetCapture, RecalcMask/PickupSelection, EraseTracker, Ctrl → CommitSelection', 'портировано'),
@@ -500,8 +508,8 @@ def main():
     add('|---|---:|---|')
     for cls, name, why in TODO_IMPORTANT:
         o = idx.get((cls, name))
-        if o is None:
-            continue
+        if o is None or (cls, name) in host_of:
+            continue        # уже перенесено — есть строка в таблицах выше
         add('| `%s::%s` (%s) | %d | %s |' % (cls, name, hex(o['addr']), o['lines'], why))
     add('')
 

@@ -153,6 +153,8 @@ protected:
     // Перенос содержимого выделения (в Paint: нажали внутри рамки и тащим).
     // m_selMoveBase — растр с уже стёртым выделением, m_selMoveLift — сам
     // поднятый кусок, m_selMask0 — маска до переноса.
+    int      m_selResizeState;     // 3..10 — какая сторона/угол тянется
+    CRect    m_selResizeBox;       // рамка на начало перетаскивания
     bool     m_selMove;
     CRect    m_selMoveBox;
     CPoint   m_selMoveFrom;
@@ -266,6 +268,11 @@ protected:
     // 0x14002aefc, MoveSelectionDrag 0x14002b25c, EndSelectionDrag 0x14002b1b0,
     // CancelSelectionDrag 0x14002b094.
     void StartSelectionDrag(CPoint imagePoint, bool leaveCopy);
+    // CTracker::HitTest (0x140062438): 0 — вне, 2 — внутри, 3/6 — верх/низ,
+    // 4/5 — лево/право (середины), 7/8/9/10 — углы ЛВ/ПВ/ЛН/ПН.
+    int  HitTestSelection(CPoint client) const;
+    // CImgWnd::ModifySelectionArea (0x14002aa7c): тянем одну из восьми сторон.
+    void ModifySelectionArea(int state, CPoint imagePoint, CRect& box) const;
     void MoveSelectionDrag(CPoint imagePoint);
     void EndSelectionDrag();
     void CancelSelectionDrag();

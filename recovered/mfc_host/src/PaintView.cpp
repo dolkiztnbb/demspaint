@@ -119,6 +119,7 @@ CPaintView::CPaintView()
     , m_inScrollBars(false)
     , m_selActive(false)
     , m_selDrag(false)
+    , m_selResizeState(0)
     , m_selMove(false)
     , m_selMoveCopy(false)
     , m_selMoveDX(0)
@@ -1421,6 +1422,139 @@ void CPaintView::SelectionFromRect(const CRect& rcIn, bool quiet)
 // CImgWnd::CancelSelectionDrag (0x14002b094): CopyTo(&theBackupBrush,&theImg-
 //   Brush) — вернуть буфер как было, сбросить режимы, CancelPainting,
 //   InvalImgRect(весь) — это Esc во время переноса.
+// CTracker::HitTest (0x140062438). Зоны шириной 31 пиксель при 96 dpi
+// ((int)(dpi / 96.0 * 31.0)), половина — 15. Прямоугольник в оригинале берут
+// так: InflateRect(+31) и сразу InflateRect(-5), то есть рамка выделения
+// плюс 26 (в ZoomedInDP 0x14002b5a4). У нас TrackerRect уже раздут на 2,
+// поэтому добавляем 24.
+int CPaintView::HitTestSelection(CPoint client) const
+{
+    if (!m_selActive)
+        return 0;
+
+    CClientDC dc(const_cast<CPaintView*>(this));
+    const int dpi = dc.GetDeviceCaps(LOGPIXELSY);
+    const int size = max(8, ::MulDiv(31, dpi, 96));
+    const int half = size / 2;
+
+    // CTracker::HitTest: внешний прямоугольник — рамка плюс 26 пикселей
+    // (в оригинале InflateRect(31), затем DeflateRect(5)), ширина полосы
+    // взятия — 31 пиксель при 96 dpi.
+    CRect rc = TrackerRect(m_selBox);
+    rc.InflateRect(26, 26);
+
+    CRect inner(rc);
+    inner.DeflateRect(half, half);
+    if (inner.PtInRect(client))
+        return 2;                       // внутри — перенос содержимого
+
+    const int midX = (rc.left + rc.right) / 2 - half;
+    const int midY = (rc.top + rc.bottom) / 2 - half;
+
+    if (client.x < rc.left + half && rc.left - half < client.x)
+    {
+        if (client.y <= rc.top + half && rc.top - half < client.y)
+            return 7;                   // левый верх
+        if (rc.bottom - half <= client.y && client.y <= rc.bottom + half)
+            return 9;                   // левый низ
+        if (midY <= client.y && client.y <= midY + size)
+            return 4;                   // левая середина
+    }
+    else if (client.x < rc.right - half || rc.right + half < client.x)
+    {
+        if (midX <= client.x && client.x <= midX + size)
+        {
+            if (client.y <= rc.top + half && rc.top - half <= client.y)
+                return 3;               // верхняя середина
+            if (rc.bottom - half <= client.y && client.y <= rc.bottom + size)
+                return 6;               // нижняя середина
+        }
+    }
+    else
+    {
+        if (client.y <= rc.top + half && rc.top - half <= client.y)
+            return 8;                   // правый верх
+        if (rc.bottom - half <= client.y && client.y <= rc.bottom + half)
+            return 10;                  // правый низ
+        if (midY <= client.y && client.y <= midY + size)
+            return 5;                   // правая середина
+    }
+
+    return rc.PtInRect(client) ? 2 : 0;
+}
+
+// CImgWnd::ModifySelectionArea (0x14002aa7c): двигаем одну сторону (или две,
+// если угол) под курсор. Всё, что делает оригинал, — присваивания с поджатием,
+// чтобы прямоугольник не вывернулся: top <= bottom-1, left <= right-1.
+void CPaintView::ModifySelectionArea(int state, CPoint imagePoint, CRect& box) const
+{
+    switch (state)
+    {
+    case 3:                             // верх
+        box.top = imagePoint.y;
+        if (box.bottom <= box.top)
+            box.top = box.bottom - 1;
+        break;
+
+    case 4:                             // лево
+        box.left = imagePoint.x;
+        if (box.left >= box.right)
+            box.left = box.right - 1;
+        break;
+
+    case 5:                             // право
+        box.right = imagePoint.x;
+        if (box.right <= box.left)
+            box.right = box.left + 1;
+        break;
+
+    case 6:                             // низ
+        box.bottom = imagePoint.y;
+        if (box.bottom <= box.top)
+            box.bottom = box.top + 1;
+        break;
+
+    case 7:                             // левый верх
+        box.left = imagePoint.x;
+        box.top = imagePoint.y;
+        if (box.bottom <= box.top)
+            box.top = box.bottom - 1;
+        if (box.left >= box.right)
+            box.left = box.right - 1;
+        break;
+
+    case 8:                             // правый верх
+        box.right = imagePoint.x;
+        box.top = imagePoint.y;
+        if (box.bottom <= box.top)
+            box.top = box.bottom - 1;
+        if (box.right <= box.left)
+            box.right = box.left + 1;
+        break;
+
+    case 9:                             // левый низ
+        box.left = imagePoint.x;
+        box.bottom = imagePoint.y;
+        if (box.left >= box.right)
+            box.left = box.right - 1;
+        if (box.bottom <= box.top)
+            box.bottom = box.top + 1;
+        break;
+
+    case 10:                            // правый низ
+        box.right = imagePoint.x;
+        box.bottom = imagePoint.y;
+        if (box.right <= box.left)
+            box.right = box.left + 1;
+        if (box.bottom <= box.top)
+            box.bottom = box.top + 1;
+        break;
+
+    default:
+        break;
+    }
+}
+
 void CPaintView::StartSelectionDrag(CPoint imagePoint, bool leaveCopy)
 {
     if (!m_selActive || m_bits == NULL || m_sel.empty())
@@ -2086,16 +2220,25 @@ void CPaintView::BeginDraw(CPoint point, BOOL right)
     {
         const CPoint img = ClientToImage(point);
 
-        // Клик внутри готового выделения — не новое выделение, а перенос
-        // содержимого: так ведёт себя Paint (CImgTool::HitTest возвращает
-        // CTracker::INSIDE — и начинается перетаскивание).
-        if (m_selActive && InImage(img) &&
-            m_sel[static_cast<size_t>(img.y) * m_size.cx + img.x] != 0)
+        // Как CImgWnd::ZoomedInDP (0x14002b5a4): сначала CTracker::HitTest,
+        // потом решение. 2 — внутри рамки: перенос содержимого; 3..10 — за
+        // стороной/углом: меняем размер выделения (ResizeMouseHandler).
+        const int hit = m_selActive ? HitTestSelection(point) : 0;
+        if (hit == 2)
         {
             // Ctrl в оригинале (StartSelectionDrag, GetKeyState(0x11))
             // оставляет содержимое на месте — тащится копия.
             const bool leaveCopy = (::GetKeyState(VK_CONTROL) & 0x8000) != 0;
             StartSelectionDrag(img, leaveCopy);
+            return;
+        }
+        if (hit >= 3)
+        {
+            m_selResizeState = hit;
+            m_selResizeBox = m_selBox;
+            SetCapture();
+            m_drawing = TRUE;
+            m_started = TRUE;
             return;
         }
 
@@ -2152,8 +2295,43 @@ void CPaintView::ContinueDraw(CPoint point)
             cx = max(kMinDocSide, m_resizeStartDoc.cx + dx);
         if (m_handle == 1 || m_handle == 3)
             cy = max(kMinDocSide, m_resizeStartDoc.cy + dy);
+
+        // Shift при тяге угла — сохранить пропорции. В ResizeMouseHandler
+        // (0x14002abcc) это GetKeyState(0x10) и SetIntProp(0x20d, 1) перед
+        // SetSizeProp: бит «пропорционально» для свойства размера.
+        if (m_handle == 1 && (::GetKeyState(VK_SHIFT) & 0x8000) != 0 &&
+            m_resizeStartDoc.cx > 0 && m_resizeStartDoc.cy > 0)
+        {
+            const double k = static_cast<double>(cx) / m_resizeStartDoc.cx;
+            cy = max(kMinDocSide, static_cast<int>(m_resizeStartDoc.cy * k + 0.5));
+        }
         if (cx != m_size.cx || cy != m_size.cy)
             ResizeImage(cx, cy, true);
+        return;
+    }
+
+    // Тянем сторону или угол выделения: ResizeMouseHandler (0x14002abcc)
+    // вызывает ModifySelectionArea и перерисовывает две рамки.
+    if (m_selResizeState != 0)
+    {
+        const CRect oldBox = m_selBox;
+        CRect box = m_selResizeBox;
+        ModifySelectionArea(m_selResizeState, ClientToImage(point), box);
+
+        // Рамка живёт внутри изображения: поджимаем, а не пересекаем, иначе
+        // уход курсора за полотно сбрасывал бы выделение целиком.
+        box.left   = max(0, box.left);
+        box.top    = max(0, box.top);
+        box.right  = min(m_size.cx, box.right);
+        box.bottom = min(m_size.cy, box.bottom);
+        if (box.right <= box.left || box.bottom <= box.top)
+            return;
+        SelectionFromRect(box, true);
+
+        CRect damage(m_selBox);
+        if (!oldBox.IsRectEmpty())
+            damage.UnionRect(damage, oldBox);
+        InvalidateDocRect(damage, 8);
         return;
     }
 
@@ -2272,6 +2450,21 @@ void CPaintView::EndDraw(CPoint point, BOOL right)
         m_drawing = FALSE;
         m_started = FALSE;
         RememberState();
+        NotifyStatus();
+        Invalidate(FALSE);
+        return;
+    }
+
+    if (m_selResizeState != 0)
+    {
+        // Показ ручек возвращается, пиксели не менялись — шага отмены нет
+        // (в оригинале EndResizeOperation, 0x14002aa2c, тоже ничего не пишет).
+        m_selResizeState = 0;
+        m_selResizeBox.SetRectEmpty();
+        if (GetCapture() == this)
+            ReleaseCapture();
+        m_drawing = FALSE;
+        m_started = FALSE;
         NotifyStatus();
         Invalidate(FALSE);
         return;
@@ -2424,19 +2617,24 @@ BOOL CPaintView::OnSetCursor(CWnd* pWnd, UINT nHitTest, UINT message)
         return TRUE;
     }
 
-    // Внутри готового выделения Paint показывает «перетаскивание»: курсор
-    // держит CImgTool::GetCursorID (0x140022cf0), а CImgWnd::SetToolCursor
-    // (0x14002a9c0) грузит его — системный (id >= 0x7f00) или из ресурсов
-    // mspaint.exe.mun. У нас системный IDC_SIZEALL.
+    // Курсор по зоне рамки выделения. В ZoomedInDP (0x14002b5a4) для этого
+    // есть таблица PTR_DAT_1400a8ae0[state] — восемь курсоров изменения
+    // размера и один «перенос»; у нас те же системные.
     const int tool = Tool();
     if (m_selActive && (tool == TOOL_SELECT || tool == TOOL_SELECT_FREE))
     {
-        const CPoint img = ClientToImage(pt);
-        if (InImage(img) &&
-            m_sel[static_cast<size_t>(img.y) * m_size.cx + img.x] != 0)
+        switch (HitTestSelection(pt))
         {
-            ::SetCursor(::LoadCursor(NULL, IDC_SIZEALL));
-            return TRUE;
+        case 2:  ::SetCursor(::LoadCursor(NULL, IDC_SIZEALL));  return TRUE;
+        case 3:
+        case 6:  ::SetCursor(::LoadCursor(NULL, IDC_SIZENS));    return TRUE;
+        case 4:
+        case 5:  ::SetCursor(::LoadCursor(NULL, IDC_SIZEWE));    return TRUE;
+        case 7:
+        case 10: ::SetCursor(::LoadCursor(NULL, IDC_SIZENWSE));  return TRUE;
+        case 8:
+        case 9:  ::SetCursor(::LoadCursor(NULL, IDC_SIZENESW));  return TRUE;
+        default: break;
         }
     }
 

@@ -18,7 +18,7 @@
 * **нет** — в хосте отсутствует, хотя в оригинале есть.
 
 Всего в дампе **3417** функций в 55 единицах трансляции; перепись покрывает
-95 записей вручную и 38 классов в приложении.
+99 записей вручную и 38 классов в приложении.
 
 ## 1. Соответствие классов
 
@@ -60,15 +60,18 @@
 | функция хоста | оригинал | что делает оригинал | статус |
 |---|---|---|---|
 | `CPaintView::CancelSelectionDrag` | `CImgWnd::CancelSelectionDrag` | вернуть буфер из theBackupBrush, CancelPainting, InvalImgRect | портировано |
+| `CPaintView::ContinueDraw` | `CImgWnd::ResizeMouseHandler` | 113 строк: ModifySelectionArea + перерисовка рамки; Shift — пропорции полотна (SetIntProp 0x20d) | приближено |
 | `CPaintView::ContinueDraw` | `CImgWnd::SelectionDragHandler` | маршрутизация сообщений 0x100/0x200/0x202 (движение/отпускание/двойной клик) | приближено |
 | `CPaintView::CropToSelection` | `CImgWnd::CmdCrop` | обрезать полотно по выделению, UNdo через BeginUndo | приближено |
 | `CPaintView::DrawMarquee` | `CImgWnd::DrawTracker` | рамка полотна (маска 0xc/0xf) + рамка текущего инструмента | приближено |
 | `CPaintView::DrawTrackerBorder` | `CTracker::DrawBorder` | четыре PatBlt узорной кистью 8x8, цвета COLOR_WINDOWTEXT/COLOR_HIGHLIGHT | портировано |
 | `CPaintView::DrawTrackerHandles` | `CTracker::DrawHandles` | квадратики 5x5 в восьми точках по маске EDGES (BITMAP 0x1f55/0x1f56) | портировано |
+| `CPaintView::EndDraw` | `CImgWnd::EndResizeOperation` | завершение перетаскивания стороны выделения | портировано |
 | `CPaintView::EndSelectionDrag` | `CImgWnd::EndSelectionDrag` | CommitSelection(0), FinishUndo, ReleaseCapture, InvalImgRect | портировано |
-| `CPaintView::HitHandle` | `CTracker::HitTest` | состояние 1..10 по восьми зонам рамки (у нас 3 зоны полотна) | приближено |
+| `CPaintView::HitTestSelection` | `CTracker::HitTest` | зоны по 31 пикселю при 96 dpi; 2 — внутри, 3..10 — стороны и углы | портировано |
 | `CPaintView::InvalidateDocRect` | `CImgWnd::EraseTracker` | стереть прежнюю рамку: инвалидация её прямоугольника | портировано |
 | `CPaintView::InvertSelection` | `CImgWnd::CmdInvertSelect` | инверсия маски выделения | портировано |
+| `CPaintView::ModifySelectionArea` | `CImgWnd::ModifySelectionArea` | 102 строки: тянем сторону/угол, прямоугольник поджимается так, чтобы не вывернуться | портировано |
 | `CPaintView::MoveSelectionDrag` | `CImgWnd::MoveSelectionDrag` | OffsetRect с поджатием к полотну, затем ShowBrush/DrawBrush | портировано |
 | `CPaintView::SelectionFromPolygon` | `CFreehandSelectTool::CreatePolyRegion` | полигон → регион → маска выделения | приближено |
 | `CPaintView::SelectionFromRect` | `CSelectTool::OnDrag` | прямоугольное выделение по перетаскиванию, EraseTracker+DrawTracker | приближено |
@@ -85,6 +88,7 @@
 | `CPaintView::EraserWidth` | `CImgWnd::MakeBrush` | 210 строк: сборка кисти по толщине/форме/цвету | приближено |
 | `CPaintView::FillPolygon` | `CDrawShapeOperation::Render` | GDI+ Graphics::FillPolygon/DrawPolygon с матрицей | приближено |
 | `CPaintView::OnKeyDown` | `CImgWnd::OnKeyDown` | Delete — очистить выделение, Esc — CancelSelectionDrag, стрелки — сдвиг | приближено |
+| `CPaintView::OnLButtonDown` | `CImgWnd::ZoomedInDP` | 296 строк: главный диспетчер мыши — HitTest рамки, курсоры, SelectionDragHandler, привязка к сетке, вызовы инструмента по 0x200/0x201/0x202/0x400 | приближено |
 | `CPaintView::OnMouseMove` | `CImgWnd::OnMouseMove` | координаты в панель 0, RefreshCursorVisual, передача в инструмент | приближено |
 | `CPaintView::OnSetCursor` | `CImgWnd::SetToolCursor` | курсор инструмента: id >= 0x7f00 — системный, иначе ресурс mspaint.exe.mun | приближено |
 | `CPaintView::OnSetCursor` | `CImgTool::GetCursorID` | id курсора из поля инструмента (+0x40) | приближено |
@@ -167,9 +171,6 @@
 
 | оригинал | строк | зачем |
 |---|---:|---|
-| `CImgWnd::ModifySelectionArea` (0x14002aa7c) | 102 | изменение размера выделения за рамку (сейчас только перенос) |
-| `CImgWnd::ResizeMouseHandler` (0x14002abcc) | 113 | тянем рамку выделения/полотна — единый обработчик оригинала |
-| `CImgWnd::ZoomedInDP` (0x14002b5a4) | 296 | поведение при масштабе > 100 %: сетка, курсор-клетка, пипетка |
 | `CImgWnd::CmdCopy` (0x14001c994) | 91 | «Копировать» через CBitmapObj и буфер обмена OLE |
 | `CImgWnd::CmdPaste` (0x14001cfac) | 71 | «Вставить»: PasteImageClip 383 строки, масштаб и положение |
 | `CImgWnd::CmdCut` (0x14001ce2c) | 26 | «Вырезать»: копия + очистка выделения |
@@ -177,10 +178,7 @@
 | `CImgWnd::PrepareForBrushChange` (0x1400291ec) | 38 | подготовка кисти при смене толщины/цвета |
 | `CImgWnd::ShowBrush` (0x14002e030) | 67 | показ кисти-курсора (в т.ч. для ластика) |
 | `CImgWnd::CommitCurrentTool` (0x14002b398) | 24 | фиксация незавершённого инструмента при смене |
-| `CColorGallerySite::StartPreview` (0x14000f44c) | 46 | предпросмотр цвета при наведении (PREVIEW-глагол) |
-| `CColorGallerySite::UpdatePreview` (0x14000f3d4) | 21 | движение по палитре без выбора |
 | `CPaintPreviewView::OnPreviewTwoPage` (0x140032a30) | 14 | две страницы в предпросмотре |
-| `CPrintResObj::PrintPage` (0x14004f698) | 80 | точная сетка страниц при печати больше листа |
 | `CTedit::SetTransparentMode` (0x14005d894) | 35 | прозрачный фон надписи (кнопки «Прозрачный/Непрозрачный») |
 | `CPBFrame::SetLastSelectTool` (0x14003bcf8) | 23 | какой инструмент выделения использовался последним |
 | `CUndoBmObj::DoUndo` (0x1400636f0) | 43 | отмена через образы CImgBrush, а не снимки всего растра |
@@ -192,7 +190,7 @@
 
 ### CImgWnd — 120 функций (холст: рисование, масштаб, прокрутка, выделение, буфер обмена)
 
-Перенесено по переписи: **34**. Остальное — ниже; столбец «зовёт» показывает, на что опирается функция.
+Перенесено по переписи: **38**. Остальное — ниже; столбец «зовёт» показывает, на что опирается функция.
 
 | адрес | функция | строк | зовёт | в хосте |
 |---|---|---:|---|---|
@@ -273,9 +271,9 @@
 | `0x14002a7e8` | InvalidateBackgroundforTracker | 28 |  | — |
 | `0x14002a8e0` | OnTimer | 48 |  | — |
 | `0x14002a9c0` | SetToolCursor | 19 |  | `CPaintView::OnSetCursor` |
-| `0x14002aa2c` | EndResizeOperation | 11 |  | — |
-| `0x14002aa7c` | ModifySelectionArea | 102 |  | — |
-| `0x14002abcc` | ResizeMouseHandler | 113 | SetIntProp, SetSizeProp, Move | — |
+| `0x14002aa2c` | EndResizeOperation | 11 |  | `CPaintView::EndDraw` |
+| `0x14002aa7c` | ModifySelectionArea | 102 |  | `CPaintView::ModifySelectionArea` |
+| `0x14002abcc` | ResizeMouseHandler | 113 | SetIntProp, SetSizeProp, Move | `CPaintView::ContinueDraw` |
 | `0x14002aefc` | StartSelectionDrag | 58 | CopyTo, RecalcMask, FromHandle | `CPaintView::StartSelectionDrag` |
 | `0x14002b094` | CancelSelectionDrag | 21 | CopyTo | `CPaintView::CancelSelectionDrag` |
 | `0x14002b150` | SelectionDragHandler | 24 |  | `CPaintView::ContinueDraw` |
@@ -283,7 +281,7 @@
 | `0x14002b25c` | MoveSelectionDrag | 33 |  | `CPaintView::MoveSelectionDrag` |
 | `0x14002b398` | CommitCurrentTool | 24 | Announce, GetCursorPos | — |
 | `0x14002b468` | ShowContextMenu | 35 | GetParentFrame, Announce | `CPaintView::ShowContextMenu` |
-| `0x14002b5a4` | ZoomedInDP | 296 | CanShowPanel, CDragger, SetPaneText | — |
+| `0x14002b5a4` | ZoomedInDP | 296 | CanShowPanel, CDragger, SetPaneText | `CPaintView::OnLButtonDown` |
 | `0x14002bea8` | FinishUndo | 12 | FinishUndo | — |
 | `0x14002bf00` | CancelPainting | 35 |  | — |
 | `0x14002c05c` | DrawGrid | 204 | SelectObject | `CPaintView::DrawPixelGrid` |
@@ -987,7 +985,7 @@
 
 | адрес | функция | строк | зовёт | в хосте |
 |---|---|---:|---|---|
-| `0x140062438` | HitTest | 73 | DeflateRect | `CPaintView::HitHandle` |
+| `0x140062438` | HitTest | 73 | DeflateRect | `CPaintView::HitTestSelection` |
 | `0x14006265c` | DrawBorder | 31 | SelectObject | `CPaintView::DrawTrackerBorder` |
 | `0x1400627f8` | DrawHandles | 86 | Attach, CDC, SelectGdiObject | `CPaintView::DrawTrackerHandles` |
 
