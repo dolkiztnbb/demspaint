@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "MainFrame.h"
 #include "Dialogs.h"
+#include "Paint3D.h"
 #include "PaintHostApp.h"
 #include "HostLog.h"
 
@@ -10,32 +11,33 @@
 
 IMPLEMENT_DYNAMIC(CMainFrame, CFrameWnd)
 
-// Три панели со своими id (ID_INDICATOR_*): что нашли, что с лентой, что нажали.
-// ID_SEPARATOR здесь использовать нельзя — это панель сообщений MFC, её текст
-// затирается на каждом простое (см. комментарий в hostres.h).
-static UINT g_statusIndicators[] = {
-    ID_INDICATOR_RES_STORE,
-    ID_INDICATOR_RIBBON,
-    ID_INDICATOR_LASTCMD
-};
-
 BEGIN_MESSAGE_MAP(CMainFrame, CFrameWnd)
     ON_WM_CREATE()
     ON_WM_SIZE()
+    ON_WM_TIMER()
     ON_WM_DESTROY()
     ON_WM_CONTEXTMENU()
     ON_MESSAGE(WM_RIBBON_COMMAND, &CMainFrame::OnRibbonCommand)
     ON_MESSAGE(WM_RIBBON_RESIZE, &CMainFrame::OnRibbonResize)
+    ON_MESSAGE(WM_PAINTVIEW_STATUS, &CMainFrame::OnPaintViewStatus)
+    ON_MESSAGE(WM_PAINTVIEW_SETZOOM, &CMainFrame::OnPaintViewSetZoom)
+    ON_MESSAGE(WM_PAINTVIEW_ZOOMSTEP, &CMainFrame::OnPaintViewZoomStep)
     ON_COMMAND_RANGE(ID_E120, ID_E12C, &CMainFrame::OnPaintCommand)
     ON_COMMAND_RANGE(IDM_HOST_ATTR, IDM_HOST_ABOUT, &CMainFrame::OnHostDialog)
     ON_COMMAND(IDM_HOST_SELECTALL, &CMainFrame::OnHostSelectAll)
+    ON_COMMAND(IDM_HOST_UNDO, &CMainFrame::OnHostUndo)
+    ON_COMMAND(IDM_HOST_REDO, &CMainFrame::OnHostRedo)
     ON_COMMAND(IDM_HOST_CLEAR, &CMainFrame::OnHostClear)
     ON_COMMAND(IDM_HOST_EXIT, &CMainFrame::OnHostExit)
     ON_COMMAND(IDM_HOST_CONTEXTMENU, &CMainFrame::OnHostContextMenuCommand)
     ON_COMMAND(IDM_HOST_RIBBON_INFO, &CMainFrame::OnHostRibbonInfo)
-    ON_UPDATE_COMMAND_UI(ID_INDICATOR_RES_STORE, &CMainFrame::OnUpdatePaneStore)
-    ON_UPDATE_COMMAND_UI(ID_INDICATOR_RIBBON, &CMainFrame::OnUpdatePaneRibbon)
-    ON_UPDATE_COMMAND_UI(ID_INDICATOR_LASTCMD, &CMainFrame::OnUpdatePaneLastCmd)
+    ON_COMMAND(IDM_HOST_ZOOMIN, &CMainFrame::OnHostZoomIn)
+    ON_COMMAND(IDM_HOST_ZOOMOUT, &CMainFrame::OnHostZoomOut)
+    ON_COMMAND(IDM_HOST_ZOOM100, &CMainFrame::OnHostZoom100)
+    ON_COMMAND(IDM_HOST_STATUS, &CMainFrame::OnHostToggleStatus)
+    ON_UPDATE_COMMAND_UI(IDM_HOST_ZOOMIN, &CMainFrame::OnUpdateZoomIn)
+    ON_UPDATE_COMMAND_UI(IDM_HOST_ZOOMOUT, &CMainFrame::OnUpdateZoomOut)
+    ON_UPDATE_COMMAND_UI(IDM_HOST_STATUS, &CMainFrame::OnUpdateStatusBar)
 END_MESSAGE_MAP()
 
 CMainFrame::CMainFrame()
@@ -97,12 +99,26 @@ void CMainFrame::BuildMenuBar()
     CMenu edit;
     if (edit.CreatePopupMenu())
     {
+        edit.AppendMenu(MF_STRING, IDM_HOST_UNDO, _T("Отменить\tCtrl+Z"));
+        edit.AppendMenu(MF_STRING, IDM_HOST_REDO, _T("Вернуть\tCtrl+Y"));
+        edit.AppendMenu(MF_SEPARATOR);
         edit.AppendMenu(MF_STRING, IDM_HOST_SELECTALL, _T("Выделить все"));
         edit.AppendMenu(MF_STRING, IDM_HOST_CLEAR, _T("Очистить"));
         edit.AppendMenu(MF_SEPARATOR);
         edit.AppendMenu(MF_STRING, IDM_HOST_CONTEXTMENU,
                         _T("Контекстное меню Paint (ресурс 113)…"));
         m_bar.AppendMenu(MF_POPUP, reinterpret_cast<UINT_PTR>(edit.Detach()), _T("&Правка"));
+    }
+
+    CMenu view;
+    if (view.CreatePopupMenu())
+    {
+        view.AppendMenu(MF_STRING, IDM_HOST_ZOOMIN, _T("Увеличить"));
+        view.AppendMenu(MF_STRING, IDM_HOST_ZOOMOUT, _T("Уменьшить"));
+        view.AppendMenu(MF_STRING, IDM_HOST_ZOOM100, _T("100%"));
+        view.AppendMenu(MF_SEPARATOR);
+        view.AppendMenu(MF_STRING, IDM_HOST_STATUS, _T("Строка состояния"));
+        m_bar.AppendMenu(MF_POPUP, reinterpret_cast<UINT_PTR>(view.Detach()), _T("&Вид"));
     }
 
     CMenu dlg;
@@ -143,9 +159,89 @@ void CMainFrame::BuildMenuBar()
 
 BOOL CMainFrame::PreTranslateMessage(MSG* pMsg)
 {
+    // Ctrl+Z / Ctrl+Y — раньше таблицы MUI: там эти клавиши висят на
+    // собственных id Paint (0xE12x), за которыми у нас нет логики, и
+    // TranslateAccelerator «съел» бы их молча.
+    if (pMsg->message == WM_KEYDOWN && ::GetKeyState(VK_CONTROL) < 0)
+    {
+        if (pMsg->wParam == 'Z')
+        {
+            m_view.Undo();
+            return TRUE;
+        }
+        if (pMsg->wParam == 'Y')
+        {
+            m_view.Redo();
+            return TRUE;
+        }
+        if (pMsg->wParam == 'A')
+        {
+            m_view.SelectAll();                 // Ctrl+A, как в Paint
+            return TRUE;
+        }
+        // Ctrl+C / Ctrl+X / Ctrl+V. Акселераторы MUI висят на id 0xE122…
+        // 0xE125, но надёжнее обработать здесь: в режиме правки надписи
+        // команду забирает сам инструмент «Текст» (TextToolProcessed).
+        if (pMsg->wParam == 'C')
+        {
+            m_view.CmdCopy();
+            return TRUE;
+        }
+        if (pMsg->wParam == 'X')
+        {
+            m_view.CmdCut();
+            return TRUE;
+        }
+        if (pMsg->wParam == 'V')
+        {
+            m_view.CmdPaste();
+            return TRUE;
+        }
+        if (pMsg->wParam == 'E')
+        {
+            ShowImageProperties();              // Ctrl+E — свойства изображения
+            return TRUE;
+        }
+        if (pMsg->wParam == 'W')
+        {
+            ShowResizeSkew();                   // Ctrl+W — размер и наклон
+            return TRUE;
+        }
+    }
+
+    // Ctrl+«+»/«-» и Ctrl+колесо — масштаб.
+    if (pMsg->message == WM_KEYDOWN && ::GetKeyState(VK_CONTROL) < 0)
+    {
+        if (pMsg->wParam == VK_ADD || pMsg->wParam == VK_OEM_PLUS)
+        {
+            m_view.ZoomIn();
+            return TRUE;
+        }
+        if (pMsg->wParam == VK_SUBTRACT || pMsg->wParam == VK_OEM_MINUS)
+        {
+            m_view.ZoomOut();
+            return TRUE;
+        }
+    }
+
     if (m_hAccel && ::TranslateAccelerator(m_hWnd, m_hAccel, pMsg))
         return TRUE;
     return CFrameWnd::PreTranslateMessage(pMsg);
+}
+
+// Фон рамки. У CFrameWnd класс окна регистрируется с кистью COLOR_APPWORKSPACE
+// (тёмно-серая «рабочая область» MDI), поэтому полосы вокруг ленты и меню
+// выглядели заметно темнее, чем у Paint. У Paint фон вокруг ленты — COLOR_3DFACE.
+BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& cs)
+{
+    if (!CFrameWnd::PreCreateWindow(cs))
+        return FALSE;
+
+    cs.lpszClass = AfxRegisterWndClass(CS_DBLCLKS,
+                                       ::LoadCursor(NULL, IDC_ARROW),
+                                       ::GetSysColorBrush(COLOR_3DFACE),
+                                       NULL);
+    return TRUE;
 }
 
 BOOL CMainFrame::OnCreateClient(LPCREATESTRUCT /*lpcs*/, CCreateContext* pContext)
@@ -162,28 +258,20 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
     // Строка состояния — не повод не открыть окно. Раньше сбой здесь
     // превращался в return -1: Create() не удавался, InitInstance возвращал
     // FALSE, и процесс молча закрывался без окна и без сообщения.
-    if (!m_status.Create(this))
+    CResourceStore& storeForBar = theApp.Store();
+    if (!m_status.CreateStatus(this, &storeForBar))
     {
-        HostLogf(L"host: CStatusBar::Create не удался, GetLastError=%lu",
+        HostLogf(L"host: строка состояния не создалась, GetLastError=%lu",
                  static_cast<unsigned long>(::GetLastError()));
-    }
-    else if (!m_status.SetIndicators(g_statusIndicators,
-                                     static_cast<int>(_countof(g_statusIndicators))))
-    {
-        HostLogf(L"host: CStatusBar::SetIndicators не удался");
     }
     else
     {
-        m_status.SetPaneInfo(0, ID_INDICATOR_RES_STORE, SBPS_NORMAL, 430);
-        m_status.SetPaneInfo(1, ID_INDICATOR_RIBBON, SBPS_NORMAL, 400);
-        m_status.SetPaneInfo(2, ID_INDICATOR_LASTCMD, SBPS_STRETCH, 0);
-        m_status.Invalidate();
-        HostLogf(L"host: строка состояния создана");
+        HostLogf(L"host: строка состояния создана (6 панелей, как CStatBar, "
+                 L"ползунок масштаба и «−»/«+»)");
     }
 
     CResourceStore& store = theApp.Store();
     m_storeText = store.Summary();
-    m_cmdText.Empty();
 
     m_ribbonText = _T("Лента ещё не создана");
 
@@ -197,13 +285,384 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 // Лента создаётся здесь, а не в OnCreate: к этому моменту окно уже с меню,
 // показано и имеет настоящий размер. uiribbon ставит своё окно по клиентской
 // области на момент Initialize, поэтому создавать ленту раньше меню нельзя.
+// Создание ленты под защитой SEH.
+//
+// uiribbon.dll — чужой код: если он падает внутри LoadUI или в ответ на наши
+// UpdateProperty, без этого приложения просто нет («MspaintHost.exe has
+// stopped working»). Здесь исключение ловится, пишется в host.log с адресом, а
+// приложение продолжает работать без ленты — с меню и холстом.
+//
+// Функция нарочно без объектов с деструкторами: при /EHsc компилятор запрещает
+// __try в функции, которой нужна раскрутка стека (C2712).
+static DWORD  g_ribbonCrashCode = 0;
+static void*  g_ribbonCrashAddr = NULL;
+
+static int RibbonSehFilter(EXCEPTION_POINTERS* info)
+{
+    if (info != NULL && info->ExceptionRecord != NULL)
+    {
+        g_ribbonCrashCode = info->ExceptionRecord->ExceptionCode;
+        g_ribbonCrashAddr = info->ExceptionRecord->ExceptionAddress;
+    }
+    return EXCEPTION_EXECUTE_HANDLER;
+}
+
+static HRESULT RibbonInitSeh(CRibbonHost* host, HWND hwnd, CResourceStore* store)
+{
+    __try
+    {
+        return host->Init(hwnd, store);
+    }
+    __except (RibbonSehFilter(GetExceptionInformation()))
+    {
+        return E_FAIL;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Защита чужих окон ленты.
+//
+// Оконная процедура uiribbon вызывается ЧЕРЕЗ ЯДРО (KiUserCallbackDispatcher):
+// USER32 не просто делает call, а заходит в win32u. Исключение, вышедшее из
+// такой процедуры, ядро превращает в STATUS_FATAL_USER_CALLBACK_EXCEPTION
+// (0xC000041D, «An unhandled exception was encountered during a user
+// callback») и убивает процесс. Ни __except в цикле сообщений, ни
+// SetUnhandledExceptionFilter этого не ловят — обработчик должен быть ВНУТРИ
+// процедуры.
+//
+// Поэтому окна uiribbon подменяются своей процедурой: она зовёт прежнюю через
+// CallWindowProcW под SEH. Раньше падало так: лента дорисовывалась, приходил
+// WM_TIMER её панели (класс NUIPane), внутри UIRibbon.dll чтение по нулю — и
+// весь редактор закрывался.
+// ---------------------------------------------------------------------------
+static const UINT_PTR kRibbonGuardTimerId = 0x50414754; // 'PAGT'
+static int g_guardFaults = 0;
+static volatile LONG g_ribbonPaints = 0;     // сколько раз чужие окна получили WM_PAINT
+
+// Таблица «окно → его прежняя процедура». Оконная процедура подменяется
+// через SetWindowLongPtr, а не comctl32-подклассом: uiribbon сам ставит свои
+// процедуры (ATL-thunk) уже после создания окна и подкласс бы слетел. Поэтому
+// обход повторяется по таймеру, а здесь хранится, кому передавать сообщение.
+//
+// Все окна принадлежат нашей нити, поэтому блокировка не нужна.
+struct HOST_GUARD_ENTRY
+{
+    HWND    hwnd;
+    WNDPROC previous;
+};
+
+static HOST_GUARD_ENTRY g_guard[128];
+static int g_guardCount = 0;
+
+static WNDPROC HostGuardPrevious(HWND hwnd)
+{
+    for (int i = 0; i < g_guardCount; ++i)
+    {
+        if (g_guard[i].hwnd == hwnd)
+            return g_guard[i].previous;
+    }
+    return NULL;
+}
+
+// Что защищаем: все окна нашей нити, КРОМЕ наших собственных (рамка, холст,
+// строка состояния) — их код под нашим контролем, и глотать там исключения
+// незачем. Опираться на модуль класса нельзя: у ATL-окон uiribbon
+// GCLP_HMODULE указывает на наш exe (ATL регистрирует класс «на процесс»),
+// и именно окна ленты выпадали из защиты — в стеке падения нашей процедуры не
+// было вовсе, хотя «под защитой» числилось 17 окон.
+static HWND g_ownWindows[4] = { NULL, NULL, NULL, NULL };
+
+static bool IsOwnWindow(HWND hwnd)
+{
+    for (int i = 0; i < static_cast<int>(_countof(g_ownWindows)); ++i)
+    {
+        if (g_ownWindows[i] != NULL && g_ownWindows[i] == hwnd)
+            return true;
+    }
+
+    // Наши же дети: ползунок и подпись масштаба в строке состояния, служебные
+    // окна холста. Их код под нашим контролем, и глотать там исключения
+    // незачем — а подменённая процедура мешала бы отлаживать свои ошибки.
+    // Окна ленты детьми холста и строки состояния не являются.
+    if (g_ownWindows[1] != NULL && ::IsChild(g_ownWindows[1], hwnd))
+        return true;
+    if (g_ownWindows[2] != NULL && ::IsChild(g_ownWindows[2], hwnd))
+        return true;
+    return false;
+}
+
+// Пары «окно + сообщение», которые уже валили процесс. Повторно отдавать их
+// оригинальной процедуре нельзя: WM_TIMER панели NUIPane падает одинаково при
+// каждом срабатывании (UIRibbon.dll+0x8F2CB, чтение по нулю), и без этого
+// списка мы бы ловили одно и то же исключение по 16 раз в секунду.
+struct HOST_GUARD_SKIP
+{
+    HWND hwnd;
+    UINT msg;
+};
+static HOST_GUARD_SKIP g_guardSkip[32];
+static int g_guardSkipCount = 0;
+
+static bool HostGuardShouldSkip(HWND hwnd, UINT msg)
+{
+    for (int i = 0; i < g_guardSkipCount; ++i)
+    {
+        if (g_guardSkip[i].hwnd == hwnd && g_guardSkip[i].msg == msg)
+            return true;
+    }
+    return false;
+}
+
+// Сюда попадаем, только когда чужое окно действительно рухнуло.
+static LRESULT HostGuardedFault(HWND hwnd, UINT msg)
+{
+    ++g_guardFaults;
+
+    WCHAR cls[80] = { 0 };
+    ::GetClassNameW(hwnd, cls, static_cast<int>(_countof(cls)));
+
+    if (g_guardFaults <= 6)
+    {
+        HostLogf(L"чужое окно упало: сообщение 0x%04X, класс \"%s\", hwnd 0x%p",
+                 static_cast<unsigned>(msg), cls, reinterpret_cast<void*>(hwnd));
+        HostLogf(L"  код 0x%08X, адрес 0x%p",
+                 static_cast<unsigned>(g_hostSehCode), g_hostSehAddr);
+        HostLogStep();
+        HostLogAddress(L"чужое окно: падение в ", g_hostSehAddr);
+    }
+
+    // WM_PAINT остался невыполненным — иначе окно попросит перерисовку снова.
+    if (hwnd != NULL && ::IsWindow(hwnd))
+        ::ValidateRect(hwnd, NULL);
+
+    // Раньше третье падение прятало окно (ShowWindow(SW_HIDE)). Для ленты это
+    // неверно: спрятанное окно — это и есть «лента не видна». Поэтому окно
+    // оставляем на месте, а само сообщение больше не отдаём: именно оно
+    // падает. Лента остаётся нарисованной, теряется только анимация таймера.
+    if (hwnd != NULL && !HostGuardShouldSkip(hwnd, msg))
+    {
+        if (g_guardSkipCount < static_cast<int>(_countof(g_guardSkip)))
+        {
+            g_guardSkip[g_guardSkipCount].hwnd = hwnd;
+            g_guardSkip[g_guardSkipCount].msg = msg;
+            ++g_guardSkipCount;
+            HostLogf(L"чужое окно \"%s\": сообщение 0x%04X больше не отдаём "
+                     L"(окно оставляем на экране)", cls, static_cast<unsigned>(msg));
+        }
+    }
+
+    g_hostSehCode = 0;
+    g_hostSehAddr = NULL;
+    return 0;
+}
+
+static LRESULT CALLBACK HostGuardedProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
+{
+    if (msg == WM_PAINT)
+        ::InterlockedIncrement(&g_ribbonPaints);
+
+    if (msg != WM_PAINT && msg != WM_NCPAINT && HostGuardShouldSkip(hwnd, msg))
+        return 0;                     // это сообщение уже валило процесс
+
+    const WNDPROC previous = HostGuardPrevious(hwnd);
+    if (previous == NULL || previous == &HostGuardedProc)
+        return ::DefWindowProcW(hwnd, msg, wParam, lParam);
+
+    __try
+    {
+        return ::CallWindowProcW(previous, hwnd, msg, wParam, lParam);
+    }
+    __except (HostSehFilter(GetExceptionInformation()))
+    {
+    }
+    return HostGuardedFault(hwnd, msg);
+}
+
+static void HostGuardOne(HWND hwnd, int* count)
+{
+    if (hwnd == NULL || ::IsWindow(hwnd) == FALSE || IsOwnWindow(hwnd))
+        return;
+
+    const WNDPROC current = reinterpret_cast<WNDPROC>(
+        ::GetWindowLongPtrW(hwnd, GWLP_WNDPROC));
+    if (current == NULL || current == &HostGuardedProc)
+        return;                       // уже наш
+
+    // Свою запись обновляем, чужую цепочку не рвём: previous — то, что стояло.
+    bool known = false;
+    for (int i = 0; i < g_guardCount; ++i)
+    {
+        if (g_guard[i].hwnd == hwnd)
+        {
+            g_guard[i].previous = current;
+            known = true;
+            break;
+        }
+    }
+    if (!known)
+    {
+        if (g_guardCount >= static_cast<int>(_countof(g_guard)))
+        {
+            // uiribbon пересоздаёт свои окна, и таблица постепенно заполняется
+            // записями об уже уничтоженных. Выбрасываем те, чей hwnd больше не
+            // окно, и только потом отказываемся брать новое.
+            int kept = 0;
+            for (int i = 0; i < g_guardCount; ++i)
+            {
+                if (::IsWindow(g_guard[i].hwnd))
+                    g_guard[kept++] = g_guard[i];
+            }
+            g_guardCount = kept;
+            if (g_guardCount >= static_cast<int>(_countof(g_guard)))
+                return;
+        }
+        g_guard[g_guardCount].hwnd = hwnd;
+        g_guard[g_guardCount].previous = current;
+        ++g_guardCount;
+    }
+
+    ::SetWindowLongPtrW(hwnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(&HostGuardedProc));
+    if (count != NULL)
+        ++*count;
+}
+
+// Дети: EnumChildWindows обходит всех потомков сам, поэтому обработчик простой.
+static BOOL CALLBACK HostGuardChildProc(HWND hwnd, LPARAM lParam)
+{
+    HostGuardOne(hwnd, reinterpret_cast<int*>(lParam));
+    return TRUE;
+}
+
+// Окна верхнего уровня нашей нити: галереи и всплывающие панели uiribbon —
+// это WS_POPUP, детьми рамки они не являются.
+static BOOL CALLBACK HostGuardThreadProc(HWND hwnd, LPARAM lParam)
+{
+    int* count = reinterpret_cast<int*>(lParam);
+    HostGuardOne(hwnd, count);
+    ::EnumChildWindows(hwnd, &HostGuardChildProc, lParam);
+    return TRUE;
+}
+
+// Защита включена по умолчанию: без неё первый же WM_TIMER панели NUIPane
+// закрывает процесс (UIRibbon.dll+0x8F2CB). Выключатель — MSPAINT_WINDOW_GUARD=0,
+// он нужен, только чтобы проверить «падает ли что-то ещё, кроме ленты».
+bool HostGuardOffFlag()
+{
+    WCHAR flag[16] = { 0 };
+    if (::GetEnvironmentVariableW(L"MSPAINT_WINDOW_GUARD", flag, _countof(flag)) > 0)
+        return flag[0] == L'0';
+    return false;
+}
+
+bool HostWindowGuardEnabled()
+{
+    return !HostGuardOffFlag();
+}
+
+// Защита включена по умолчанию и снимается только выключателем; g_guardActive
+// говорит, что лента уже создана и сторож вообще имеет смысл.
+static bool g_guardActive = false;
+
+// Взять одно окно под защиту — ровно то окно, которому сейчас уйдёт сообщение.
+//
+// Это главный путь защиты, а не обход по таймеру. uiribbon пересоздаёт свои
+// окна (в логе видно, как UIRibbonWorkPane 0x15414C0 превращается в 0xA60E46),
+// и первое же WM_TIMER новой панели NUIPane успевает прийти раньше, чем
+// 60-миллисекундный таймер рамки её заметит: обход опаздывал, исключение
+// выходило из оконной процедуры уже НЕ нашей, и процесс закрывался
+// (host-9.log). Проверка перед DispatchMessage стоит один GetWindowLongPtr.
+void HostGuardWindow(HWND hwnd)
+{
+    if (!g_guardActive || hwnd == NULL || IsOwnWindow(hwnd))
+        return;
+    if (::IsWindow(hwnd) == FALSE)
+        return;
+
+    const WNDPROC current = reinterpret_cast<WNDPROC>(
+        ::GetWindowLongPtrW(hwnd, GWLP_WNDPROC));
+    if (current == &HostGuardedProc)
+        return;                       // уже наш, самый частый случай
+
+    HostGuardOne(hwnd, NULL);
+
+    if (g_guardFaults == 0 && g_guardCount <= 40)
+    {
+        WCHAR cls[80] = { 0 };
+        ::GetClassNameW(hwnd, cls, static_cast<int>(_countof(cls)));
+        HostLogf(L"host: под защиту (перед сообщением) — \"%s\", hwnd 0x%p", cls,
+                 reinterpret_cast<void*>(hwnd));
+    }
+}
+
+// Обойти все чужие окна нити и взять их под защиту. Вызывается после LoadUI и
+// повторяется по таймеру: окна uiribbon создаёт и пересоздаёт позже.
+void CMainFrame::GuardRibbonWindows()
+{
+    if (!m_ribbonOk || m_hWnd == NULL)
+        return;
+
+    g_ownWindows[0] = m_hWnd;
+    g_ownWindows[1] = m_view.GetSafeHwnd();
+    g_ownWindows[2] = m_status.GetSafeHwnd();
+    g_ownWindows[3] = NULL;
+
+    int count = 0;
+    ::EnumThreadWindows(::GetCurrentThreadId(), &HostGuardThreadProc,
+                        reinterpret_cast<LPARAM>(&count));
+    if (count > 0)
+        HostLogf(L"host: окна под защитой — %d", count);
+}
+
 void CMainFrame::StartRibbon()
 {
+    // Аварийный выключатель ленты: MSPAINT_NO_RIBBON=1.
+    // Нужен, чтобы отделить «падает приложение» от «падает лента»: с ним окно,
+    // меню и холст работают как обычно, а uiribbon не трогается вовсе.
+    {
+        WCHAR flag[16] = { 0 };
+        if (::GetEnvironmentVariableW(L"MSPAINT_NO_RIBBON", flag, _countof(flag)) > 0 &&
+            flag[0] != L'0')
+        {
+            m_ribbonText = _T("Лента отключена (MSPAINT_NO_RIBBON)");
+            m_view.SetRibbon(NULL);
+            m_view.NotifyStatus();
+            HostLogf(L"host: лента не создаётся — задана переменная MSPAINT_NO_RIBBON");
+            LayoutView();
+            return;
+        }
+    }
+
     CResourceStore& store = theApp.Store();
 
     m_pRibbon = new CRibbonHost();
-    const HRESULT hr = m_pRibbon->Init(m_hWnd, &store);
+    HostLogf(L"host: создаю ленту");
+    const HRESULT hr = RibbonInitSeh(m_pRibbon, m_hWnd, &store);
     m_ribbonOk = SUCCEEDED(hr);
+    HostLogf(L"host: Init ленты вернул 0x%08X", static_cast<unsigned>(hr));
+
+    if (g_ribbonCrashCode != 0)
+    {
+        CString where;
+        WCHAR buf[64] = { 0 };
+        swprintf_s(buf, L"лента упала: код 0x%08X, адрес 0x%p",
+                   static_cast<unsigned>(g_ribbonCrashCode), g_ribbonCrashAddr);
+        where = buf;
+        HostLogf(L"host: %s", static_cast<LPCWSTR>(where));
+        HostLogAddress(L"host: лента упала в ", g_ribbonCrashAddr);
+        m_ribbonCrashText = where;
+
+        // Лента не годится — работаем без неё, чтобы окно, меню и холст
+        // остались рабочими. Объект нарочно НЕ освобождаем: Release() вызывает
+        // IUIFramework::Destroy(), то есть снова заходим в uiribbon после его
+        // падения. Утечка нескольких килобайт на один запуск дешевле второго
+        // исключения.
+        m_pRibbon = NULL;
+        m_view.SetRibbon(NULL);
+        m_ribbonText = where;
+        m_view.NotifyStatus();
+        LayoutView();
+        return;
+    }
 
     CString line;
     if (m_ribbonOk)
@@ -216,16 +675,41 @@ void CMainFrame::StartRibbon()
         line.Format(_T("Лента не загрузилась: HRESULT 0x%08X"), static_cast<unsigned>(hr));
     }
     m_ribbonText = line;
-    if (m_status.GetSafeHwnd())
-        m_status.Invalidate();
+
+    // С этого момента холст берёт инструмент, цвет и толщину из ленты.
+    // Без этой строки выбор в ленте существовал сам по себе: он запоминался,
+    // показывался в строке состояния, но рисование оставалось чёрным
+    // карандашом на два пикселя.
+    m_view.SetRibbon(m_ribbonOk ? m_pRibbon : NULL);
+
+    // Сразу заполнить панели строки состояния: размер изображения, масштаб,
+    // пустые выделение и координаты — как в Paint при запуске.
+    m_view.NotifyStatus();
     HostLogf(L"host: статус — %s", static_cast<LPCWSTR>(line));
 
     LayoutView();
+
+    // Окна ленты уже созданы — сразу берём их под SEH-защиту (до ShowWindow,
+    // иначе таймер NUIPane успевает сработать и унести процесс), а потом ещё
+    // несколько раз повторяем обход: галереи и всплывающие панели uiribbon
+    // создаёт позже.
+    //
+    // Выключить можно: MSPAINT_WINDOW_GUARD=0.
+    if (HostWindowGuardEnabled())
+    {
+        g_guardActive = true;
+        GuardRibbonWindows();
+    }
+    ::SetTimer(m_hWnd, kRibbonGuardTimerId, 60, NULL);
 }
 
 void CMainFrame::ShowStartupDiagnostics()
 {
-    if (!m_ribbonOk)
+    // Модальное окно диагностики — только когда лента должна была быть, но не
+    // создалась. Если ленту выключили переменной или она упала (тогда причина
+    // уже в host.log), окно не мешаем показывать.
+    if (!m_ribbonOk && m_ribbonCrashText.IsEmpty() &&
+        m_ribbonText != _T("Лента отключена (MSPAINT_NO_RIBBON)"))
         ShowRibbonDiagnostics();
 }
 
@@ -239,8 +723,87 @@ void CMainFrame::OnDestroy()
     CFrameWnd::OnDestroy();
 }
 
+// SetModes заходит в uiribbon; если он там на чём-то споткнётся, исключение
+// должно остаться в логе, а не унести процесс.
+static void RibbonModesSeh(CRibbonHost* host)
+{
+    __try
+    {
+        host->ApplyPendingModes();
+    }
+    __except (RibbonSehFilter(GetExceptionInformation()))
+    {
+    }
+}
+
+// Опись окон нити: класс, прямоугольник, видимость. Нужна, чтобы отличить
+// «ленты нет» от «лента есть, но пустая/скрытая/нулевого размера».
+static BOOL CALLBACK HostDumpWindowProc(HWND hwnd, LPARAM lParam)
+{
+    int* left = reinterpret_cast<int*>(lParam);
+    if (left != NULL && *left <= 0)
+        return TRUE;
+    if (left != NULL)
+        --*left;
+
+    WCHAR cls[80] = { 0 };
+    ::GetClassNameW(hwnd, cls, static_cast<int>(_countof(cls)));
+
+    RECT rc = { 0, 0, 0, 0 };
+    ::GetWindowRect(hwnd, &rc);
+
+    HostLogf(L"host: окно \"%s\" hwnd 0x%p, %d,%d %dx%d, %s, видимо %s",
+             cls, reinterpret_cast<void*>(hwnd),
+             static_cast<int>(rc.left), static_cast<int>(rc.top),
+             static_cast<int>(rc.right - rc.left),
+             static_cast<int>(rc.bottom - rc.top),
+             (::GetWindowLongPtr(hwnd, GWL_STYLE) & WS_CHILD) ? L"дочернее" : L"верхнее",
+             ::IsWindowVisible(hwnd) ? L"да" : L"нет");
+    return TRUE;
+}
+
+void CMainFrame::DumpRibbonWindows()
+{
+    int left = 24;
+    ::EnumThreadWindows(::GetCurrentThreadId(), &HostDumpWindowProc,
+                        reinterpret_cast<LPARAM>(&left));
+}
+
+void CMainFrame::OnTimer(UINT_PTR nIDEvent)
+{
+    if (nIDEvent == kRibbonGuardTimerId)
+    {
+        static int ticks = 0;
+        ++ticks;
+
+        if (HostWindowGuardEnabled())
+            GuardRibbonWindows();
+
+        // Режимы, отложенные до первого кадра (только с MSPAINT_RIBBON_MODES_LATE).
+        if (m_pRibbon != NULL && ticks >= 10)
+            RibbonModesSeh(m_pRibbon);
+
+        // Опись окон: сразу после показа (2-й тик, ~120 мс) и через секунду
+        // (16-й). Первая показывает, что успело появиться до таймера панели,
+        // вторая — что осталось после него. Плюс счётчик кадров: если лента
+        // больше не перерисовывается, её WM_PAINT перестали отдавать.
+        if (ticks == 2 || ticks == 16)
+        {
+            HostLogf(L"host: кадров ленты — %ld, падений в чужих окнах — %d",
+                     static_cast<long>(g_ribbonPaints), g_guardFaults);
+            DumpRibbonWindows();
+        }
+
+        if (ticks >= 20)
+            ::KillTimer(m_hWnd, kRibbonGuardTimerId);
+        return;
+    }
+    CFrameWnd::OnTimer(nIDEvent);
+}
+
 void CMainFrame::OnSize(UINT nType, int cx, int cy)
 {
+    HostSetStep(L"рамка: OnSize");
     CFrameWnd::OnSize(nType, cx, cy);
     if (nType != SIZE_MINIMIZED)
         LayoutView();
@@ -280,11 +843,13 @@ void CMainFrame::LayoutView()
             rcRest.bottom = rcBar.top;
     }
 
+    HostSetStep(L"рамка: высота ленты");
     const int ribbonHeight = m_pRibbon ? static_cast<int>(m_pRibbon->Height()) : 0;
     rcRest.top += ribbonHeight;
     if (rcRest.Width() <= 0 || rcRest.Height() <= 0)
         return;
 
+    HostSetStep(L"рамка: место холсту");
     m_view.SetWindowPos(NULL, rcRest.left, rcRest.top,
                         rcRest.Width(), rcRest.Height(),
                         SWP_NOZORDER | SWP_NOACTIVATE);
@@ -314,6 +879,27 @@ LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
 {
     const UINT commandId = static_cast<UINT>(wParam);
 
+    // Инструмент «Текст»: смена инструмента фиксирует надпись в рисунке (так
+    // же поступает Paint), а начертание из ленты сразу применяется к вводу.
+    if (m_view.IsTextEditing() && commandId >= 21300 && commandId < 21400 &&
+        commandId != 21303)
+        m_view.CommitText();
+    if (m_pRibbon != NULL)
+    {
+        m_view.SetTextFont(m_pRibbon->TextPointSize(), m_pRibbon->TextBold(),
+                           m_pRibbon->TextItalic(), m_pRibbon->TextUnderline(),
+                           m_pRibbon->TextStrike());
+        m_view.SetTextFamily(m_pRibbon->TextFamily());
+        m_view.SetTextTransparent(m_pRibbon->TextTransparent());
+    }
+
+    // Смена инструмента: недоделанное выделение фиксируется — CImgWnd::
+    // CommitCurrentTool (0x14002b398) делает это до переключения.
+    if (commandId >= 21301 && commandId <= 21306)
+        m_view.CommitCurrentTool();
+    if (commandId == 21203 || commandId == 21204)   // «Выделение» / «Произвольная»
+        m_view.CommitCurrentTool();
+
     // «Изменение цветов» из палитры: диалог показывает сама рамка, потому что
     // лента не должна открывать модальные окна внутри своего вызова.
     if (commandId == 21704 && m_pRibbon != NULL)
@@ -325,17 +911,112 @@ LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
             m_pRibbon->SetActiveColor(dialog.GetColor());
     }
 
+    // Команды, которые делает сам холст.
+    switch (commandId)
+    {
+    case 31001:                 // «Отменить» на панели быстрого доступа
+        m_view.Undo();
+        break;
+    case 31002:                 // «Вернуть»
+        m_view.Redo();
+        break;
+    // Группа «Буфер обмена» (21100). Подписи из mspaint.exe.mui:
+    // 21101/21102 «Вставить», 21103 «Вставить из», 21104 «Вырезать»,
+    // 21105 «Копировать». В оригинале это CPBView::OnUpdateEditPaste и
+    // CImgWnd::CmdPaste/CmdCut/CmdCopy.
+    case 21101:
+    case 21102:                 // «Вставить»
+        m_view.CmdPaste();
+        break;
+    case 21103:                 // «Вставить из» — нужен диалог открытия файла
+        HostLogf(L"host: «Вставить из» пока не поддержано (нет загрузки файлов)");
+        break;
+    case 21104:                 // «Вырезать»
+        m_view.CmdCut();
+        break;
+    case 21105:                 // «Копировать»
+        m_view.CmdCopy();
+        break;
+    case 21205:                 // «Выделить все»
+        m_view.SelectAll();
+        break;
+    case 21206:                 // «Обратить выделение»
+        m_view.InvertSelection();
+        break;
+    case 21207:                 // «Удалить» — залить выделение цветом 2
+        m_view.DeleteSelection();
+        break;
+    case 21211:                 // «Обрезать»
+        m_view.CropToSelection();
+        break;
+    case 22101:                 // «Увеличить»
+        m_view.ZoomIn();
+        break;
+    case 22102:                 // «Уменьшить»
+        m_view.ZoomOut();
+        break;
+    case 22103:                 // «100%»
+        m_view.ZoomTo100();
+        break;
+    case 22203:                 // «Строка состояния» — показать/скрыть
+        ShowStatusBar(m_status.IsWindowVisible() ? FALSE : TRUE);
+        break;
+    case 32012:                 // «Обратить цвета»
+        m_view.InvertColors();
+        break;
+    case 21212:                 // «Изменить размер» — диалог 113
+        ShowResizeSkew();
+        break;
+    case 21214:                 // «Повернуть на 90° вправо»
+        m_view.Rotate90(TRUE);
+        break;
+    case 21215:                 // «Повернуть на 90° влево»
+        m_view.Rotate90(FALSE);
+        break;
+    case 21216:                 // «Повернуть на 180°»
+        m_view.Rotate180();
+        break;
+    case 21217:                 // «Отразить по вертикали»
+        m_view.FlipImage(TRUE);
+        break;
+    case 21218:                 // «Отразить по горизонтали»
+        m_view.FlipImage(FALSE);
+        break;
+    case 20026:                 // «Свойства» в меню приложения
+        ShowImageProperties();
+        break;
+    case 20013:                 // «Параметры страницы» — диалог 133
+        ShowPageSetup();
+        break;
+    case 20014:                 // «Печать» — окно печати с DEVMODE
+        m_view.PostMessage(WM_COMMAND, ID_FILE_PRINT);
+        break;
+    case 20017:                 // «Предварительный просмотр»
+        m_view.PostMessage(WM_COMMAND, ID_FILE_PRINT_PREVIEW);
+        break;
+    case 59500:                 // «Изменить с помощью Paint 3D»
+    case 59501:                 // «Открыть Paint 3D»
+        LaunchPaint3DOrComplain();
+        break;
+    default:
+        break;
+    }
+
     // В строке состояния — состояние, которое лента сейчас показывает.
     // Раньше здесь было «логики нет»; теперь видно, что выбор дошёл до хоста.
     CString text;
     if (m_pRibbon != NULL)
+    {
         text = m_pRibbon->StateText();
+        // 0 приходит от холста: инструмент нажат, но холсту нечего делать.
+        if (commandId == 0)
+            text += _T(" — этот инструмент холст пока не поддерживает");
+    }
     else
+    {
         text.Format(_T("Команда ленты 0x%04X (%u) — лента не создана"),
                     commandId, commandId);
-    m_cmdText = text;
-    if (m_status.GetSafeHwnd())
-        m_status.Invalidate();
+    }
     HostLogf(L"host: команда %u -> %s", commandId, static_cast<LPCWSTR>(text));
     return 0;
 }
@@ -360,6 +1041,15 @@ void CMainFrame::OnPaintCommand(UINT nID)
     case ID_E120:                        // «Очистить выделение»
         m_view.Clear();
         break;
+    case ID_E122:                        // «Копировать» — ID_EDIT_COPY
+        m_view.CmdCopy();
+        break;
+    case ID_E123:                        // «Вырезать» — ID_EDIT_CUT
+        m_view.CmdCut();
+        break;
+    case ID_E125:                        // «Вставить» — ID_EDIT_PASTE
+        m_view.CmdPaste();
+        break;
     default:
         // Раньше здесь был MessageBox, но акселераторы MUI висят на этих же id
         // (Ctrl+C, Ctrl+V, Ctrl+S…), и окно выскакивало на каждое нажатие.
@@ -367,9 +1057,7 @@ void CMainFrame::OnPaintCommand(UINT nID)
         break;
     }
     text.Format(_T("Меню Paint 0x%04X (%u)"), nID, nID);
-    m_cmdText = text;
-    if (m_status.GetSafeHwnd())
-        m_status.Invalidate();
+    HostLogf(L"host: %s", static_cast<LPCWSTR>(text));
 }
 
 // Настоящее контекстное меню Paint — ресурс 113 из mspaint.exe.mui
@@ -413,6 +1101,16 @@ void CMainFrame::OnHostSelectAll()
 void CMainFrame::OnHostClear()
 {
     m_view.Clear();
+}
+
+void CMainFrame::OnHostUndo()
+{
+    m_view.Undo();
+}
+
+void CMainFrame::OnHostRedo()
+{
+    m_view.Redo();
 }
 
 void CMainFrame::OnHostExit()
@@ -459,23 +1157,14 @@ void CMainFrame::OnHostDialog(UINT nID)
     switch (nID)
     {
     case IDM_HOST_ATTR:
-    {
-        CAttrDlg dlg(this);
-        dlg.DoModal();
+        ShowImageProperties();
         break;
-    }
     case IDM_HOST_RESIZE:
-    {
-        CResizeDlg dlg(this);
-        dlg.DoModal();
+        ShowResizeSkew();
         break;
-    }
     case IDM_HOST_PAGESETUP:
-    {
-        CPageSetupDlg dlg(this);
-        dlg.DoModal();
+        ShowPageSetup();
         break;
-    }
     case IDM_HOST_ABOUT:
         OnHostAbout();
         break;
@@ -492,26 +1181,191 @@ void CMainFrame::OnHostAbout()
                _T("лента, меню и диалоги — настоящие, логика Paint — нет.\n\n")
                _T("Строка меню: хост строит её сам (в ресурсах 10.0.19041 главного\n")
                _T("меню нет). Контекстное меню Paint — по правой кнопке в холсте.\n\n")
+               _T("Сборка: %s\n\n")
                _T("Откуда ресурсы:\n%s\n\n")
                _T("Кода оригинального Paint здесь нет: он не восстанавливается из PDB."),
                s.IsEmpty() ? _T("Paint") : static_cast<LPCWSTR>(s),
+               HOST_BUILD_TAG,
                static_cast<LPCWSTR>(theApp.Store().Summary()));
     AfxMessageBox(msg, MB_ICONINFORMATION);
 }
 
 // ------------------------------------------------------------ строка состояния
+//
+// Панели заполняет холст: он присылает WM_PAINTVIEW_STATUS, а раскладка
+// (координаты, выделение, размер изображения, масштаб) — та же, что у CStatBar.
 
-void CMainFrame::OnUpdatePaneStore(CCmdUI* pCmdUI)
+LRESULT CMainFrame::OnPaintViewStatus(WPARAM wParam, LPARAM lParam)
 {
-    pCmdUI->SetText(m_storeText);
+    // История приходит и до создания полосы, а нужна ленте, не ей — поэтому
+    // обрабатывается раньше проверки окна строки состояния.
+    if (wParam == PVSTATUS_HISTORY)
+    {
+        if (m_pRibbon)
+            m_pRibbon->SetHistoryState(LOWORD(lParam) != 0, HIWORD(lParam) != 0);
+        return 0;
+    }
+
+    // Холст создаётся раньше строки состояния (CFrameWnd::OnCreate сначала
+    // зовёт OnCreateClient), поэтому сообщения могут прийти раньше, чем у
+    // полосы появится окно и панели.
+    if (!m_status.GetSafeHwnd())
+        return 0;
+
+    const int value = static_cast<int>(lParam);
+    const int x = LOWORD(lParam);
+    const int y = HIWORD(lParam);
+
+    switch (wParam)
+    {
+    case PVSTATUS_CURSOR:
+        m_status.SetCursorPos(x, y, x != PV_EMPTY && y != PV_EMPTY);
+        break;
+    case PVSTATUS_SELECTION:
+        m_status.SetSelectionSize(CSize(x, y), x != PV_EMPTY && y != PV_EMPTY);
+        break;
+    case PVSTATUS_IMAGE:
+        m_status.SetImageSize(CSize(x, y));
+        break;
+    case PVSTATUS_ZOOM:
+        m_status.SetZoom(value / 1000.0);
+        break;
+    default:
+        break;
+    }
+    return 0;
 }
 
-void CMainFrame::OnUpdatePaneRibbon(CCmdUI* pCmdUI)
+LRESULT CMainFrame::OnPaintViewSetZoom(WPARAM /*wParam*/, LPARAM lParam)
 {
-    pCmdUI->SetText(m_ribbonText);
+    m_view.SetZoom(static_cast<int>(lParam) / 1000.0, true);
+    return 0;
 }
 
-void CMainFrame::OnUpdatePaneLastCmd(CCmdUI* pCmdUI)
+// «−» и «+» рядом с ползунком масштаба — шаг по пресетам, как в Paint.
+LRESULT CMainFrame::OnPaintViewZoomStep(WPARAM wParam, LPARAM /*lParam*/)
 {
-    pCmdUI->SetText(m_cmdText.IsEmpty() ? CString(_T("—")) : m_cmdText);
+    if (static_cast<int>(wParam) < 0)
+        m_view.ZoomOut();
+    else
+        m_view.ZoomIn();
+    return 0;
+}
+
+void CMainFrame::ShowStatusBar(BOOL show)
+{
+    m_status.ShowWindow(show ? SW_SHOW : SW_HIDE);
+    LayoutView();
+    DrawMenuBar();
+}
+
+void CMainFrame::OnHostToggleStatus()
+{
+    ShowStatusBar(m_status.IsWindowVisible() ? FALSE : TRUE);
+}
+
+void CMainFrame::OnUpdateStatusBar(CCmdUI* pCmdUI)
+{
+    pCmdUI->SetCheck(m_status.IsWindowVisible());
+}
+
+void CMainFrame::OnHostZoomIn()
+{
+    m_view.ZoomIn();
+}
+
+void CMainFrame::OnHostZoomOut()
+{
+    m_view.ZoomOut();
+}
+
+void CMainFrame::OnHostZoom100()
+{
+    m_view.ZoomTo100();
+}
+
+void CMainFrame::OnUpdateZoomIn(CCmdUI* pCmdUI)
+{
+    pCmdUI->Enable(m_view.Zoom() < 8.0);
+}
+
+void CMainFrame::OnUpdateZoomOut(CCmdUI* pCmdUI)
+{
+    pCmdUI->Enable(m_view.Zoom() > 0.125);
+}
+
+// Paint 3D: запуск через диспетчер активации, при отказе — строка 59502 из
+// MUI («Не удалось запустить Paint 3D. Убедитесь, что он установлен.»).
+void CMainFrame::LaunchPaint3DOrComplain()
+{
+    if (LaunchPaint3D(m_hWnd, NULL))
+        return;
+
+    CString text;
+    CResourceStore& store = theApp.Store();
+    if (!store.LoadString(59502, text) || text.IsEmpty())
+        text = _T("Не удалось запустить Paint 3D. Убедитесь, что он установлен.");
+    AfxMessageBox(text, MB_OK | MB_ICONINFORMATION);
+}
+
+// Диалог 133 «Параметры страницы»: ориентация, поля, центрирование, бумага.
+// Значения хранит холст — из них собирается DEVMODE перед печатью.
+void CMainFrame::ShowPageSetup()
+{
+    CPageSetupDlg dialog(m_view.PageSetup(), this);
+    if (dialog.DoModal() != IDOK)
+        return;
+
+    m_view.SetPageSetup(dialog.Result());
+    const HOST_PAGE_SETUP setup = dialog.Result();
+    HostLogf(L"host: параметры страницы — %s, поля %d/%d/%d/%d мм, центр %d/%d, бумага %d",
+             setup.orientation == DMORIENT_LANDSCAPE ? L"альбомная" : L"книжная",
+             setup.marginLeft, setup.marginTop, setup.marginRight, setup.marginBottom,
+             setup.centerHorizontally, setup.centerVertically, setup.paperSize);
+}
+
+// Диалог 113 «Изменение размеров и наклона»: процент или точки, «Сохранить
+// пропорции» и два угла наклона. Paint применяет размер и наклон за один шаг.
+void CMainFrame::ShowResizeSkew()
+{
+    CResizeDlg dialog(&m_view, this);
+    if (dialog.DoModal() != IDOK)
+        return;
+
+    const CSize size = dialog.ResultSize();
+    const double skewH = dialog.SkewHorizontal();
+    const double skewV = dialog.SkewVertical();
+    if (size.cx <= 0 || size.cy <= 0)
+        return;
+
+    const CSize before = m_view.ImageSize();
+    if (size != before)
+        m_view.ResizeImage(size.cx, size.cy, true);
+    if (skewH != 0.0 || skewV != 0.0)
+        m_view.SkewImage(skewH, skewV);
+
+    HostLogf(L"host: размер %d x %d -> %d x %d, наклон %.1f / %.1f",
+             before.cx, before.cy, size.cx, size.cy, skewH, skewV);
+}
+
+// Диалог 105 «Свойства изображения» — здесь меняется размер холста (Ctrl+E)
+// и цветность изображения (группа «Цветность» того же диалога).
+void CMainFrame::ShowImageProperties()
+{
+    CAttrDlg dialog(&m_view, this);
+    if (dialog.DoModal() != IDOK)
+        return;
+
+    // «Цветность» — отдельная кнопка в том же диалоге. Порядок как в Paint:
+    // сначала размер, потом перевод в ч/б (он сам кладёт шаг в историю).
+    if (dialog.ResultMonochrome() != m_view.IsMonochrome())
+        m_view.SetMonochrome(dialog.ResultMonochrome());
+
+    const CSize size = dialog.Result();
+    const CSize before = m_view.ImageSize();
+    if (size.cx == before.cx && size.cy == before.cy)
+        return;
+
+    m_view.ResizeImage(size.cx, size.cy, true);
+    HostLogf(L"host: холст %d x %d -> %d x %d", before.cx, before.cy, size.cx, size.cy);
 }

@@ -30,6 +30,10 @@
 #include <map>
 #include <vector>
 
+// Интерфейс набора свойств (propsys.h). Нужен только как указатель в
+// объявлениях: Paint отдаёт/принимает состояние шрифта именно им.
+struct IPropertyStore;
+
 #include "ribbon_cmds.h"      // таблица id команд (сгенерирована из разметки)
 #include "ResourceStore.h"    // откуда брать UIFILE/IMAGE/строки
 #include "RibbonGallery.h"    // IUICollection/IUISimplePropertySet для галерей
@@ -46,7 +50,9 @@ enum RIBBON_TOOL
     TOOL_PICKER,
     TOOL_ZOOM,
     TOOL_BRUSH,
-    TOOL_SHAPE
+    TOOL_SHAPE,
+    TOOL_SELECT,        // 21203 «Прямоугольная область»
+    TOOL_SELECT_FREE    // 21204 «Произвольная область»
 };
 
 // Уведомления окну от ленты.
@@ -78,10 +84,17 @@ public:
     bool     FillActive() const { return m_fillActive; }
     UINT     BrushIndex() const { return m_brushIndex; }
     UINT     ShapeIndex() const { return m_shapeIndex; }
+    UINT     OutlineIndex() const { return m_outlineIndex; }   // 0 = без контура
+    UINT     FillIndex() const { return m_fillIndex; }         // 0 = без заливки
 
     // Поставить цвет для активного образца (цвет 1 или цвет 2). Нужно диалогу
     // «Изменение цветов»: сам он живёт в главном окне.
     void     SetActiveColor(COLORREF color) { SelectColorValue(color); }
+
+    // Поставить конкретный образец. Нужно пипетке: она берёт цвет из холста и
+    // кладёт его в цвет 1 (левая кнопка) — активный образец тут не при чём.
+    void     SetStrokeColor(COLORREF color);
+    void     SetFillColor(COLORREF color);
 
     // «Кисть, 4 пкс, цвет 1 #000000» — одна строка для строки состояния,
     // чтобы было видно, что выбор в ленте дошёл до хоста.
@@ -114,9 +127,47 @@ public:
     IFACEMETHODIMP Execute(UINT commandId, UI_EXECUTIONVERB verb,
                            const PROPERTYKEY* key, const PROPVARIANT* pPropvarValue,
                            IUISimplePropertySet* pCommandExecutionProperties);
+    HRESULT UpdatePropertyImpl(UINT commandId, REFPROPERTYKEY key,
+                               const PROPVARIANT* pPropvarCurrentValue,
+                               PROPVARIANT* pPropvarNewValue);
+    // Настоящая работа колбэков uiribbon. Обёртки IFACEMETHODIMP ниже зовут их
+    // через SEH (HostSehFilter): падение внутри нашего обработчика не должно
+    // убивать процесс в чужом стеке.
+    HRESULT OnViewChangedImpl(UI_VIEWTYPE typeID, IUnknown* pView, UI_VIEWVERB verb);
+    HRESULT ExecuteImpl(UINT commandId, UI_EXECUTIONVERB verb, const PROPERTYKEY* key,
+                        const PROPVARIANT* pPropvarValue,
+                        IUISimplePropertySet* pCommandExecutionProperties);
+    int m_labelLogLeft;
+
     IFACEMETHODIMP UpdateProperty(UINT commandId, REFPROPERTYKEY key,
                                   const PROPVARIANT* pPropvarCurrentValue,
                                   PROPVARIANT* pPropvarNewValue);
+
+    // Состояние истории: лента спрашивает UI_PKEY_Enabled у «Отменить» (31001)
+    // и «Вернуть» (31002), и Paint отвечает по своей истории, а не «всегда да».
+    // Вызывает рамка по PVSTATUS_HISTORY от холста.
+    void    SetHistoryState(bool canUndo, bool canRedo);
+
+    // Начертание надписи для инструмента «Текст»: кегль и стили берутся из
+    // ленты (группа «Текст», команды 50001-50006).
+    int     TextPointSize() const { return m_fontSize; }
+    bool    TextBold() const { return m_textBold; }
+    bool    TextItalic() const { return m_textItalic; }
+    bool    TextUnderline() const { return m_textUnderline; }
+    bool    TextStrike() const { return m_textStrike; }
+    bool    TextTransparent() const { return m_textTransparent; }
+    CString TextFamily() const { return m_fontFamily; }
+
+    // Выбрать инструмент из кода, а не из ленты. Нужно холсту: после вставки
+    // из буфера Paint переключается на «Выделение» (CImgTool::Select(0x259)),
+    // иначе рамка вставленного не тянется.
+    void    ActivateTool(int tool, UINT brushIndex = 0) { SetTool(tool, brushIndex); }
+
+    // Отдать ленте режимы, когда она уже нарисовала первый кадр. Вызывает
+    // рамка: SetModes запускает в ленте переход, и его первый кадр снимается с
+    // панели, которая ещё ничего не рисовала, — пустой снимок framework потом
+    // разыменовывает в WM_TIMER панели NUIPane (UIRibbon.dll+0x8F2CB).
+    void    ApplyPendingModes();
 
 private:
     const RIBBON_COMMAND* Find(UINT commandId) const;
@@ -137,16 +188,41 @@ private:
     void    UpdateWidthForTool();
     const std::vector<UINT>& WidthValues() const;
     void    EnsureFontFamilies();
+
+    // Режимы ленты (IUIFramework::SetModes). В оригинале это
+    // CPBApp::SetRibbonMode (0x140043bd4): маска `1 << режим`, нумерация с нуля
+    // — как в разметке (ApplicationModes: "0" → 0x1, "1" → 0x2, "0,1" → 0x3).
+    // Вкладки «Главная»/«Вид» помечены ApplicationModes = 2, то есть живут в
+    // режиме "1". Бит вне объявленных режимов ставить нельзя — framework
+    // собирает пустой режим и падает на его отрисовке (см. Init).
+    void    SetRibbonMode(int mode);
+    void    ApplyModes();
+    IUIImage* SwatchImage(COLORREF color);   // образец палитры, нарисованный GDI
+    IUIImage* WidthImage(int pixels);        // образец толщины (линия нужной толщины)
+
+    // «FontControl». В разметке оба поля («Шрифт» и «Кегль») и все тумблеры
+    // начертания привязаны к одному контролу 23101 (свойство FontControl).
+    // Paint отвечает на UI_PKEY_FontProperties набором свойств (IPropertyStore)
+    // и принимает изменения через UI_PKEY_FontProperties_ChangedProperties —
+    // см. CFontSite::UpdateProperty (0x140015e60) и CFontSite::Execute
+    // (0x140015c40). Списки шрифтов и кеглей лента строит сама.
+    HRESULT UpdateFontProperties(UINT commandId, REFPROPERTYKEY key,
+                                 const PROPVARIANT* pPropvarCurrentValue,
+                                 PROPVARIANT* pPropvarNewValue);
+    bool    ApplyFontStore(IPropertyStore* store);
     void    InvalidateValue(UINT commandId, const PROPERTYKEY& key);
     void    InvalidateItems(UINT commandId);
     void    NotifyFrame(UINT commandId);
     void    InvalidateSelection(UINT commandId);
+    void    InvalidateToolButtons();
 
     // Строка из STRINGTABLE без первой строки подсказки: в MUI одна запись
     // хранит «подсказка\nподпись», а ленте нужна вторая половина.
     CString LabelOf(UINT stringId) const;
     void    LogGalleryRequest(UINT commandId);
 
+    bool                m_canUndo;
+    bool                m_canRedo;
     LONG                m_refs;
     HWND                m_hwnd;
     CResourceStore*     m_store;
@@ -156,6 +232,8 @@ private:
     IWICImagingFactory* m_pWic;
     std::map<UINT, IUIImage*> m_images;    // id IMAGE -> картинка для ленты
     std::map<UINT, HBITMAP>   m_bitmaps;   // чтобы было что удалять в Destroy()
+    std::map<COLORREF, IUIImage*> m_swatches; // образцы палитры (по цвету)
+    std::map<int, IUIImage*>  m_widthImages;  // образцы толщины (по пикселям)
     std::map<UINT, IUICollection*> m_collections;  // ItemsSource по id галереи
     CString                   m_galleryLog;        // какие галереи попросили
 
@@ -173,6 +251,7 @@ private:
     bool     m_textItalic;
     bool     m_textUnderline;
     bool     m_textStrike;
+    bool     m_textTransparent;  // 23202 «Прозрачный» против 23201 «Непрозрачный»
     CString  m_fontFamily;
     int      m_fontSize;
     std::vector<CString> m_fontFamilies;
@@ -185,4 +264,6 @@ private:
     HINSTANCE m_hModUsed;         // модуль, из которого читали UIFILE
     bool      m_uifileFound;      // FindResource(L"UIFILE") нашёл ресурс
     DWORD     m_uifileSize;
+    UINT      m_modes;            // маска активных режимов ленты
+    bool      m_modesPending;     // режимы заданы, но ещё не отданы framework
 };

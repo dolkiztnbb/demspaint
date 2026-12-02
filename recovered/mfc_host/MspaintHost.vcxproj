@@ -93,6 +93,12 @@
       <SubSystem>Windows</SubSystem>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
+      <!-- Карта символов и PDB и в Release: в host.log фильтр исключений
+           пишет «модуль+смещение», и по карте видно, в какой функции это было
+           (tools/map_lookup.py берёт RVA и печатает функцию). -->
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(OutDir)MspaintHost.map</MapFileName>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
     <Manifest>
       <AdditionalManifestFiles>$(ProjectDir)res\MspaintHost.manifest;%(AdditionalManifestFiles)</AdditionalManifestFiles>
@@ -106,11 +112,15 @@
     <ClCompile Include="src\PaintHostApp.cpp" />
     <ClCompile Include="src\MainFrame.cpp" />
     <ClCompile Include="src\PaintView.cpp" />
+    <ClCompile Include="src\AppletStatusBar.cpp" />
     <ClCompile Include="src\Dialogs.cpp" />
     <ClCompile Include="src\RibbonHost.cpp" />
     <ClCompile Include="src\RibbonGallery.cpp" />
     <ClCompile Include="src\ResourceStore.cpp" />
     <ClCompile Include="src\LegacyRuntime.cpp" />
+    <ClCompile Include="src\Paint3D.cpp" />
+    <ClCompile Include="src\TextTool.cpp" />
+    <ClCompile Include="src\Print.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\pch.h" />
@@ -118,7 +128,9 @@
     <ClInclude Include="src\PaintHostApp.h" />
     <ClInclude Include="src\MainFrame.h" />
     <ClInclude Include="src\PaintView.h" />
+    <ClInclude Include="src\AppletStatusBar.h" />
     <ClInclude Include="src\Dialogs.h" />
+    <ClInclude Include="src\Paint3D.h" />
     <ClInclude Include="src\RibbonHost.h" />
     <ClInclude Include="src\RibbonGallery.h" />
     <ClInclude Include="src\ResourceStore.h" />
@@ -133,5 +145,20 @@
   </ItemGroup>
   <ItemGroup>
   </ItemGroup>
+  <!-- Понятная ошибка вместо MSB8020. Частая путаница:
+       v141 — это VS 2017 (отдельный компонент, обычно не установлен);
+       v170 — вообще не набор, а ИМЯ ПАПКИ MSBuild у VS 2022
+              (...\MSBuild\Microsoft\VC\v170\), поэтому MSBuild его не находит;
+       у VS 2022 набор называется v143, у VS 2026 — v145;
+       у VS 2019 — v142. Параметр /p:PlatformToolset можно не передавать вовсе:
+       выше .vcxproj сам выбирает установленный набор. -->
+  <Target Name="PB_CheckToolset" BeforeTargets="PrepareForBuild">
+    <ItemGroup Condition="'$(VCTargetsPath)'!=''">
+      <_PB_InstalledToolset
+          Include="$([System.IO.Directory]::GetDirectories('$(VCTargetsPath)\Platforms\$(Platform)\PlatformToolsets'))" />
+    </ItemGroup>
+    <Error Condition="'$(VCTargetsPath)'!='' and !Exists('$(VCTargetsPath)\Platforms\$(Platform)\PlatformToolsets\$(PlatformToolset)\Toolset.props')"
+           Text="Набор инструментов '$(PlatformToolset)' не установлен. Установленные наборы: @(_PB_InstalledToolset->'%(Filename)', ', '). Самые частые ошибки: v141 — это VS 2017, v170 — не набор, а имя папки MSBuild у VS 2022; у VS 2022 набор называется v143, у VS 2026 — v145. Запустите без /p:PlatformToolset — .vcxproj выберет установленный набор сам." />
+  </Target>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

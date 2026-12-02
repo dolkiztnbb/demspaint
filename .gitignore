@@ -35,3 +35,6 @@ __pycache__/
 
 # --- рабочие файлы хоста ---
 host.log
+
+# --- кэш инструментов (tools/winapi_check.py) ---
+.cache/
