@@ -31,6 +31,14 @@ BOOL CPaintHostApp::InitInstance()
     if (!AfxOleInit())
         return FALSE;
 
+    // Ресурсы Paint: сначала локальные каталоги (%MSPAINT_RES_DIR%, .\resources,
+    // каталог exe), потом Windows\SystemResources и System32\<язык>, в конце —
+    // вкомпилированные в exe. Меню, диалоги и строки MFC берёт через
+    // AfxGetResourceHandle(), поэтому после загрузки .mui переключаем его.
+    m_store.Init();
+    if (m_store.MuiModule() != AfxGetInstanceHandle())
+        AfxSetResourceHandle(m_store.MuiModule());
+
     SetRegistryKey(_T("PaintHost"));
 
     CMainFrame* pFrame = new CMainFrame();
@@ -48,5 +56,6 @@ BOOL CPaintHostApp::InitInstance()
 
 int CPaintHostApp::ExitInstance()
 {
+    m_store.Shutdown();
     return CWinApp::ExitInstance();
 }

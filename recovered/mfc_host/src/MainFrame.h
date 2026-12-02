@@ -17,12 +17,14 @@ public:
 protected:
     CMenu      m_menu;       // меню 113
     CMenu      m_dlgMenu;    // добавляемое подменю «Диалоги»
+    HACCEL     m_hAccel;     // акселераторы из MUI (ресурс 2)
     CPaintView m_view;
     CRibbonHost* m_pRibbon;  // настоящая лента: UIFILE MSPAINT_RIBBON из .mun
                              // (COM-объект: живёт по счётчику ссылок, см. Release)
     CStatusBar  m_status;    // сюда пишутся id команд, пришедших из ленты
 
     virtual BOOL OnCreateClient(LPCREATESTRUCT lpcs, CCreateContext* pContext);
+    virtual BOOL PreTranslateMessage(MSG* pMsg);
     void AddHostMenu();
     void LayoutView();               // поставить холст под лентой
 

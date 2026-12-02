@@ -93,6 +93,7 @@
     <ClCompile Include="src\PaintView.cpp" />
     <ClCompile Include="src\Dialogs.cpp" />
     <ClCompile Include="src\RibbonHost.cpp" />
+    <ClCompile Include="src\ResourceStore.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\pch.h" />
@@ -102,6 +103,7 @@
     <ClInclude Include="src\PaintView.h" />
     <ClInclude Include="src\Dialogs.h" />
     <ClInclude Include="src\RibbonHost.h" />
+    <ClInclude Include="src\ResourceStore.h" />
     <ClInclude Include="src\ribbon_cmds.h" />
     <ClInclude Include="res\resource.h" />
   </ItemGroup>

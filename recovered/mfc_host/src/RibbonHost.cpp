@@ -57,7 +57,7 @@ HRESULT InitStringProp(LPCWSTR text, PROPVARIANT* ppropvar)
 } // namespace
 
 CRibbonHost::CRibbonHost()
-    : m_refs(1), m_hwnd(NULL), m_pFramework(NULL), m_pRibbon(NULL),
+    : m_refs(1), m_hwnd(NULL), m_store(NULL), m_pFramework(NULL), m_pRibbon(NULL),
       m_pImageFactory(NULL), m_pWic(NULL)
 {
 }
@@ -67,9 +67,10 @@ CRibbonHost::~CRibbonHost()
     Destroy();
 }
 
-HRESULT CRibbonHost::Init(HWND hwnd)
+HRESULT CRibbonHost::Init(HWND hwnd, CResourceStore* store)
 {
     m_hwnd = hwnd;
+    m_store = store;
 
     HRESULT hr = ::CoCreateInstance(CLSID_UIRibbonFramework, NULL, CLSCTX_INPROC_SERVER,
                                     IID_PPV_ARGS(&m_pFramework));
@@ -81,7 +82,10 @@ HRESULT CRibbonHost::Init(HWND hwnd)
         return hr;
 
     // Ресурс: тип UIFILE, имя MSPAINT_RIBBON (21 724 Б из mspaint.exe.mun).
-    hr = m_pFramework->CreateUI(AfxGetInstanceHandle(), L"MSPAINT_RIBBON");
+    // Модуль берём у хранилища: если рядом с exe (или по MSPAINT_RES_DIR) лежит
+    // свой mspaint.exe.mun, разметка придёт из него, а не из встроенной копии.
+    HINSTANCE hMod = m_store ? m_store->RibbonModule() : AfxGetInstanceHandle();
+    hr = m_pFramework->CreateUI(hMod, L"MSPAINT_RIBBON");
     if (FAILED(hr))
         return hr;
 
@@ -255,11 +259,20 @@ HRESULT CRibbonHost::InitText(UINT stringId, PROPVARIANT* ppropvar)
 {
     if (!stringId)
         return E_INVALIDARG;
-    WCHAR buf[512] = { 0 };
-    const int len = ::LoadStringW(AfxGetInstanceHandle(), stringId, buf, _countof(buf));
-    if (len <= 0)
-        return E_INVALIDARG;
-    return InitStringProp(buf, ppropvar);
+    CString text;
+    if (m_store)
+    {
+        if (!m_store->LoadString(stringId, text))
+            return E_INVALIDARG;
+    }
+    else
+    {
+        WCHAR buf[512] = { 0 };
+        if (::LoadStringW(AfxGetInstanceHandle(), stringId, buf, _countof(buf)) <= 0)
+            return E_INVALIDARG;
+        text = buf;
+    }
+    return InitStringProp(text, ppropvar);
 }
 
 HRESULT CRibbonHost::InitImageProp(UINT imageId, PROPVARIANT* ppropvar)
@@ -305,18 +318,21 @@ IUIImage* CRibbonHost::GetImage(UINT imageId)
 // PNG из ресурса IMAGE -> HBITMAP 32bpp с альфой (то же, что делает Paint через WIC).
 HBITMAP CRibbonHost::LoadImageFromResource(UINT imageId)
 {
-    HINSTANCE hInst = AfxGetInstanceHandle();
-    HRSRC hRes = ::FindResource(hInst, MAKEINTRESOURCE(imageId), L"IMAGE");
-    if (!hRes)
+    // Источник — хранилище: локальный .mun, иначе системный, иначе свой exe.
+    RESOURCE_HIT hit;
+    if (m_store)
+        hit = m_store->Find(imageId, L"IMAGE");
+    if (!hit.Found())
     {
         // Так же поступает Paint (LoadImageResource, 0x14006a080): если ресурса
         // IMAGE нет, пробуем BITMAP — это случай id 38001…38011 из разметки.
+        HINSTANCE hFallback = m_store ? m_store->RibbonModule() : AfxGetInstanceHandle();
         return static_cast<HBITMAP>(
-            ::LoadImage(hInst, MAKEINTRESOURCE(imageId), IMAGE_BITMAP, 0, 0,
+            ::LoadImage(hFallback, MAKEINTRESOURCE(imageId), IMAGE_BITMAP, 0, 0,
                         LR_CREATEDIBSECTION));
     }
-    const DWORD size = ::SizeofResource(hInst, hRes);
-    HGLOBAL hData = ::LoadResource(hInst, hRes);
+    const DWORD size = ::SizeofResource(hit.module, hit.handle);
+    HGLOBAL hData = ::LoadResource(hit.module, hit.handle);
     const BYTE* data = hData ? static_cast<const BYTE*>(::LockResource(hData)) : NULL;
     if (!data || !size)
         return NULL;

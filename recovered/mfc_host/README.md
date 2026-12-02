@@ -18,6 +18,11 @@ build.bat
 bin\x64\Release\MspaintHost.exe
 ```
 
+`build.bat` в конце раскладывает ресурсы рядом с exe: `resources\mspaint.exe.mun` и
+`resources\ru-RU\mspaint.exe.mui` (копии из `symbols\`). Хост сначала смотрит туда, потом в
+`C:\Windows`, потом в самого себя — см. «Откуда берутся ресурсы» ниже. Без этих файлов
+программа тоже запустится: всё нужное уже вкомпилировано в её `.rc`.
+
 или открыть `MspaintHost.sln` в VS и нажать F5.
 
 ## Что работает
@@ -98,6 +103,53 @@ IUIFramework::GetView(0, IID_IUIRibbon)     // высота ленты
 подсказки. Меню (ресурс 113) при этом остаётся — в настоящем Paint его нет, но оно нужно,
 чтобы открывать диалоги, которых у ленты нет (105/113/133).
 
+## Откуда берутся ресурсы (локальные файлы раньше системных)
+
+Настоящий Paint ничего не знает про свои `.mun`/`.mui`: их подставляет загрузчик Windows, и
+только для модулей из `System32` — ключ там имя модуля. Свою копию рядом с чужим exe он не
+подхватит, поэтому хост делает это сам, `src/ResourceStore.cpp`, в таком порядке:
+
+| # | Где ищет | Что берёт |
+|---|---|---|
+| 1 | `%MSPAINT_RES_DIR%\` | `mspaint.exe.mun`, `<язык>\mspaint.exe.mui` — явное указание |
+| 2 | `<каталог exe>\resources\` | то же; именно сюда кладёт файлы `build.bat` |
+| 3 | `<каталог exe>\` | то же, «просто рядом» |
+| 4 | `C:\Windows\SystemResources\` и `C:\Windows\System32\<язык>\` | живые файлы установленного Paint |
+| 5 | встроенные ресурсы | `res/mspaint.rc` — 943 ресурса, уже внутри exe |
+
+Язык берётся из `GetUserDefaultLocaleName` (`ru-RU`), затем пробуются `ru-RU` и `en-US`.
+Файлы открываются как данные — `LoadLibraryEx(LOAD_LIBRARY_AS_DATAFILE |
+LOAD_LIBRARY_AS_IMAGE_RESOURCE)`: ни `DllMain`, ни релокации не выполняются, а
+`FindResource`/`LoadString` работают как с настоящим модулем. Дальше:
+
+* `.mun` — модуль для `IUIFramework::CreateUI` и для картинок `IMAGE` (функция хранилища
+  `Find()`; порядок внутри — `.mun`, потом `.mui`, потом свой exe);
+* `.mui` — `AfxSetResourceHandle()`, поэтому меню 113, диалоги 105/113/133, строки и
+  акселераторы MFC берёт из него; иконка `IDI_MAIN` грузится явно из своего модуля, её в MUI нет.
+
+Что реально взято, видно в строке статуса (левая панель) и в «О программе». Проверить цепочку
+без Windows можно тем же порядком путей:
+
+```bash
+python3 tools/res_probe.py                                   # как есть
+python3 tools/res_probe.py --exe-dir bin/x64/Release         # после build.bat
+python3 tools/res_probe.py --res-dir symbols                 # указать каталог вручную
+```
+
+`res_probe.py` печатает, что нашлось, сколько внутри ресурсов, версию файла — и предупреждает,
+если `.mun` и `.mui` из разных сборок (`symbols/mspaint.exe.mui` — это, например, Windows 7:
+`6.1.7600.16385`, её строки к 19041-й разметке не подойдут).
+
+Хотите взять ресурсы из другого места:
+
+```bat
+set MSPAINT_RES_DIR=D:\paint-files
+bin\x64\Release\MspaintHost.exe
+```
+
+Файлы там должны называться как у Windows: `mspaint.exe.mun` и `<язык>\mspaint.exe.mui`
+(переименование — просто `copy symbols\mspaint.exe.19041.4597.mui resources\ru-RU\mspaint.exe.mui`).
+
 ## Структура
 
 ```
@@ -111,6 +163,7 @@ mfc_host/
 │   ├── MainFrame.h/.cpp          CFrameWnd: меню из ресурса, подменю «Диалоги»,
 │   │                             лента, статус-бар, раскладка холста под лентой
 │   ├── RibbonHost.h/.cpp         IUIApplication/IUICommandHandler + LoadUI
+│   ├── ResourceStore.h/.cpp      поиск .mun/.mui: локально -> Windows -> встроенные
 │   ├── ribbon_cmds.h             таблица id команд (генерация, не править руками)
 │   ├── PaintView.h/.cpp          холст (CBitmap + рисование мышью)
 │   └── Dialogs.h/.cpp            CDialog-обёртки над IDD_ATTR/RESIZE/PAGESETUP

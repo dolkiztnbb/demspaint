@@ -30,6 +30,7 @@
 #include <map>
 
 #include "ribbon_cmds.h"      // таблица id команд (сгенерирована из разметки)
+#include "ResourceStore.h"    // откуда брать UIFILE/IMAGE/строки
 
 // Уведомления окну от ленты.
 #define WM_RIBBON_COMMAND  (WM_APP + 21)   // WPARAM = id команды
@@ -42,7 +43,9 @@ public:
     virtual ~CRibbonHost();
 
     // Загрузить разметку и создать ленту. Возвращает S_OK или код ошибки.
-    HRESULT Init(HWND hwnd);
+    // store — источник ресурсов (локальный .mun, системный или встроенный);
+    // объект живёт у приложения, здесь только ссылка.
+    HRESULT Init(HWND hwnd, CResourceStore* store);
     void    Destroy();
 
     UINT    Height();                      // высота ленты в пикселях
@@ -78,6 +81,7 @@ private:
 
     LONG                m_refs;
     HWND                m_hwnd;
+    CResourceStore*     m_store;
     IUIFramework*       m_pFramework;
     IUIRibbon*          m_pRibbon;
     IUIImageFromBitmap* m_pImageFactory;

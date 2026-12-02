@@ -839,6 +839,18 @@ python3 tools/rc_from_mun.py symbols/mspaint.exe.mun --out recovered/mfc_host/re
 145 в `IMAGE` и 2 в `BITMAP`, то есть с откатом разрешаются все 147. Картинок для 120/144/192 DPI
 хост не различает (берёт 96-DPI вариант и масштабирует) — Paint выбирает вариант по DPI сам.
 
+**Откуда хост берёт эти файлы.** Загрузчик Windows подставляет `.mun`/`.mui` только своему
+модулю из `System32` (ключ — имя модуля), поэтому чужой exe так не обслуживается. Хост ищет сам,
+`src/ResourceStore.cpp`, в порядке: `%MSPAINT_RES_DIR%` → `<exe>\resources` → `<exe>` →
+`C:\Windows\SystemResources` и `C:\Windows\System32\<язык>` → встроенные ресурсы `.rc`.
+`.mun` открывается через `LoadLibraryEx(LOAD_LIBRARY_AS_DATAFILE | LOAD_LIBRARY_AS_IMAGE_RESOURCE)`
+и идёт как модуль в `IUIFramework::CreateUI` и в `FindResource` для `IMAGE`; `.mui` — в
+`AfxSetResourceHandle()`, откуда MFC берёт меню, диалоги, строки и акселераторы. Это позволяет,
+например, подсунуть хосту ресурсы другой сборки или собранные вручную, не пересобирая exe.
+Цепочка воспроизводится без Windows: `python3 tools/res_probe.py --exe-dir ... --res-dir ...`
+печатает найденные файлы, число ресурсов внутри, их `VERSION` и предупреждает, если `.mun` и
+`.mui` из разных сборок.
+
 Это ещё не Paint: лента рисуется по настоящей разметке, с настоящими подписями и значками, но
 клик по любой команде только пишет её id в строку статуса — 219 обработчиков остаются
 псевдокодом. Оценка сходства с настоящим Paint от этого меняется так: хром ленты 85–90 % →
@@ -963,6 +975,7 @@ cut -d, -f5 recovered/mspaint/functions.csv | sort | uniq -c | sort -rn | head -
 | `gui_emit.py` | генерация `mspaint.rc` + `resource.h` и самодостаточного HTML-превью интерфейса; подключает `rc_from_mun.py` для ресурсов `.mun` |
 | `rc_from_mun.py` | `mspaint.exe.mun` → файлы ресурсов + строки `.rc` (`UIFILE`, 799 `IMAGE`, 33 `BITMAP` c `BITMAPFILEHEADER`, `HTML` из MUI) и `manifest.tsv` с sha256; `--emit-header` пишет `src/ribbon_cmds.h` |
 | `rc_check.py` | проверка `.rc` без `rc.exe`: кодировка, `#include`, существование файлов, дубликаты «id + тип», `BEGIN`/`END` |
+| `res_probe.py` | цепочка поиска `.mun`/`.mui` в хосте (`%MSPAINT_RES_DIR%` → `resources` → каталог exe → Windows → встроенные): что нашлось, что внутри, версия, предупреждение о разных сборках |
 | `pe_imports.py` | таблицы импорта/delay-импорта и экспорта любого PE (`imports()`, `delay_imports()`, `exports()`) |
 | `pe_pdburl.py` | отладочный каталог PE: GUID/age из записи CodeView → точный адрес PDB на сервере символов Microsoft; `--check` сверяет локальный PDB с exe |
 | `import_map.py` | склейка импортов exe с экспортами и PDB MFC42u → `recovered/imports/*` (ординалы → имена) |
