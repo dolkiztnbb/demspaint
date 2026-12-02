@@ -11,10 +11,17 @@ bool HostGuardOffFlag();
 bool HostWindowGuardEnabled();
 
 // Взять под защиту ровно то окно, которому уйдёт сообщение. Вызывается из
-// цикла сообщений (CPaintHostApp::PreTranslateMessage) перед DispatchMessage:
-// uiribbon пересоздаёт свои окна, и обход по таймеру опаздывает к первому
-// WM_TIMER новой панели.
+// HostGuardMessage (тот — из CPaintHostApp::PreTranslateMessage) перед
+// DispatchMessage: uiribbon пересоздаёт свои окна, и обход по таймеру
+// опаздывает к первому WM_TIMER новой панели.
 void HostGuardWindow(HWND hwnd);
+
+// То же, но для целого сообщения: кроме оконной процедуры защищает ещё и
+// процедуру таймера. WM_TIMER с непустым lParam DispatchMessage отдаёт прямо
+// функции из lParam, вообще не заходя в оконную процедуру, — падение в ней
+// (NUIPane, UIRibbon.dll+0x8F2CB) убивает процесс мимо HostGuardedProc.
+// Вызывается из CPaintHostApp::PreTranslateMessage вместо HostGuardWindow.
+void HostGuardMessage(MSG* pMsg);
 
 class CMainFrame : public CFrameWnd
 {

@@ -594,6 +594,196 @@ void HostGuardWindow(HWND hwnd)
     }
 }
 
+// ---------------------------------------------------------------------------
+// Таймеры чужих окон: процедура таймера обходит защиту оконной процедуры.
+//
+// SetTimer можно позвать с адресом функции (TIMERPROC). Тогда WM_TIMER приходит
+// в очередь с непустым lParam, и DispatchMessage зовёт ЭТУ функцию напрямую —
+// оконная процедура не участвует вовсе. Подмена GWLP_WNDPROC (HostGuardOne) и
+// проверка перед DispatchMessage (HostGuardWindow) такой вызов не видят:
+// GetWindowLongPtr по-прежнему отдаёт нашу процедуру, а падает чужой колбэк.
+// Именно так падает NUIPane (UIRibbon.dll+0x8F2CB, чтение по нулю): в стеке
+// USER32 → atlthunk.dll → UIRibbon.dll, без единого нашего кадра, хотя окно
+// числится под защитой.
+//
+// Поэтому в цикле сообщений WM_TIMER чужого окна с непустым lParam
+// подменяется на нашу процедуру таймера: она находит настоящую и зовёт её под
+// SEH. После первого падения пара «окно + id таймера» больше не отдаётся
+// оригиналу — теряется только анимация таймера, как и для оконной процедуры.
+struct HOST_TIMER_GUARD_ENTRY
+{
+    HWND      hwnd;
+    UINT_PTR  id;
+    TIMERPROC original;
+};
+static HOST_TIMER_GUARD_ENTRY g_timerGuard[32];
+static int g_timerGuardCount = 0;
+
+struct HOST_TIMER_GUARD_SKIP
+{
+    HWND     hwnd;
+    UINT_PTR id;
+};
+static HOST_TIMER_GUARD_SKIP g_timerSkip[16];
+static int g_timerSkipCount = 0;
+
+static TIMERPROC HostTimerGuardOriginal(HWND hwnd, UINT_PTR id)
+{
+    for (int i = 0; i < g_timerGuardCount; ++i)
+    {
+        if (g_timerGuard[i].hwnd == hwnd && g_timerGuard[i].id == id)
+            return g_timerGuard[i].original;
+    }
+    return NULL;
+}
+
+static bool HostTimerShouldSkip(HWND hwnd, UINT_PTR id)
+{
+    for (int i = 0; i < g_timerSkipCount; ++i)
+    {
+        if (g_timerSkip[i].hwnd == hwnd && g_timerSkip[i].id == id)
+            return true;
+    }
+    return false;
+}
+
+// Сюда попадаем, когда процедура таймера чужого окна действительно рухнула.
+static void HostGuardedTimerFault(HWND hwnd, UINT_PTR id)
+{
+    ++g_guardFaults;
+
+    WCHAR cls[80] = { 0 };
+    if (hwnd != NULL)
+        ::GetClassNameW(hwnd, cls, static_cast<int>(_countof(cls)));
+
+    if (g_guardFaults <= 6)
+    {
+        HostLogf(L"чужое окно упало: таймер %u, класс \"%s\", hwnd 0x%p",
+                 static_cast<unsigned>(id), cls, reinterpret_cast<void*>(hwnd));
+        HostLogf(L"  код 0x%08X, адрес 0x%p",
+                 static_cast<unsigned>(g_hostSehCode), g_hostSehAddr);
+        HostLogStep();
+        HostLogAddress(L"чужое окно: падение в ", g_hostSehAddr);
+    }
+
+    if (g_timerSkipCount < static_cast<int>(_countof(g_timerSkip)))
+    {
+        g_timerSkip[g_timerSkipCount].hwnd = hwnd;
+        g_timerSkip[g_timerSkipCount].id = id;
+        ++g_timerSkipCount;
+        HostLogf(L"чужое окно \"%s\": таймер %u больше не отдаём "
+                 L"(окно оставляем на экране)", cls, static_cast<unsigned>(id));
+    }
+
+    g_hostSehCode = 0;
+    g_hostSehAddr = NULL;
+}
+
+// Процедура таймера, которой DispatchMessage отдаёт WM_TIMER вместо чужой.
+// Настоящую ищем по паре «окно + id»: в lParam её уже нет, а адрес мог
+// смениться (uiribbon пересоздаёт таймеры вместе с панелями).
+//
+// Нарочно без объектов с деструкторами: при /EHsc компилятор запрещает __try в
+// функции, которой нужна раскрутка стека (C2712).
+static VOID CALLBACK HostGuardedTimerProc(HWND hwnd, UINT msg, UINT_PTR id, DWORD dwTime)
+{
+    const TIMERPROC original = HostTimerGuardOriginal(hwnd, id);
+    if (original == NULL || original == &HostGuardedTimerProc)
+        return;
+    if (HostTimerShouldSkip(hwnd, id))
+        return;                      // этот таймер уже валил процесс
+
+    __try
+    {
+        original(hwnd, msg, id, dwTime);
+    }
+    __except (HostSehFilter(GetExceptionInformation()))
+    {
+    }
+    HostGuardedTimerFault(hwnd, id);
+}
+
+// Полная защита сообщения: оконная процедура (HostGuardWindow) плюс процедура
+// таймера, если она есть. Вызывается из цикла сообщений перед DispatchMessage.
+void HostGuardMessage(MSG* pMsg)
+{
+    if (pMsg == NULL)
+        return;
+
+    HostGuardWindow(pMsg->hwnd);
+
+    if (pMsg->message != WM_TIMER || pMsg->lParam == 0)
+        return;
+    if (!g_guardActive || IsOwnWindow(pMsg->hwnd))
+        return;
+
+    const TIMERPROC original = reinterpret_cast<TIMERPROC>(pMsg->lParam);
+    if (original == &HostGuardedTimerProc)
+        return;                      // уже наша (быть не должно)
+
+    int slot = -1;
+    for (int i = 0; i < g_timerGuardCount; ++i)
+    {
+        if (g_timerGuard[i].hwnd == pMsg->hwnd && g_timerGuard[i].id == pMsg->wParam)
+        {
+            slot = i;
+            break;
+        }
+    }
+    if (slot < 0)
+    {
+        if (g_timerGuardCount >= static_cast<int>(_countof(g_timerGuard)))
+        {
+            // uiribbon пересоздаёт окна и таймеры: сначала выбрасываем записи
+            // об уже уничтоженных окнах.
+            int kept = 0;
+            for (int i = 0; i < g_timerGuardCount; ++i)
+            {
+                if (g_timerGuard[i].hwnd == NULL || ::IsWindow(g_timerGuard[i].hwnd))
+                    g_timerGuard[kept++] = g_timerGuard[i];
+            }
+            g_timerGuardCount = kept;
+
+            if (g_timerGuardCount >= static_cast<int>(_countof(g_timerGuard)))
+            {
+                // Таблица заполнена живыми окнами. Отдаём сообщение оконной
+                // процедуре (она под защитой) вместо колбэка таймера: анимации
+                // не будет, зато и упасть в чужом колбэке нечему.
+                pMsg->lParam = 0;
+                static bool warned = false;
+                if (!warned)
+                {
+                    warned = true;
+                    HostLogf(L"host: таблица таймеров заполнена — WM_TIMER окна "
+                             L"0x%p отдаю оконной процедуре",
+                             reinterpret_cast<void*>(pMsg->hwnd));
+                }
+                return;
+            }
+        }
+        slot = g_timerGuardCount++;
+    }
+    g_timerGuard[slot].hwnd = pMsg->hwnd;
+    g_timerGuard[slot].id = pMsg->wParam;
+    g_timerGuard[slot].original = original;
+
+    pMsg->lParam = reinterpret_cast<LPARAM>(&HostGuardedTimerProc);
+
+    static int logged = 0;
+    if (logged < 8)
+    {
+        ++logged;
+        WCHAR cls[80] = { 0 };
+        if (pMsg->hwnd != NULL)
+            ::GetClassNameW(pMsg->hwnd, cls, static_cast<int>(_countof(cls)));
+        HostLogf(L"host: таймер чужого окна под защиту — \"%s\", hwnd 0x%p, "
+                 L"id %u, процедура 0x%p",
+                 cls, reinterpret_cast<void*>(pMsg->hwnd),
+                 static_cast<unsigned>(pMsg->wParam),
+                 reinterpret_cast<void*>(original));
+    }
+}
+
 // Обойти все чужие окна нити и взять их под защиту. Вызывается после LoadUI и
 // повторяется по таймеру: окна uiribbon создаёт и пересоздаёт позже.
 void CMainFrame::GuardRibbonWindows()
