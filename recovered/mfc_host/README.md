@@ -40,8 +40,10 @@ bin\x64\Release\MspaintHost.exe
   `*(int*)(p0 + 0x400)`. Он компилируется по отдельности (см. §5.3 отчёта), но не
   может стать телами MFC-классов: MFC ждёт `CWnd*`, `CDC*`, а восстановление
   даёт `void*`.
-* **Ленты.** Ресурса `MSPAINT_RIBBON` нет ни в exe, ни в MUI: с Windows 10 1903 он лежит
-  в `SystemResources\mspaint.exe.mun` (см. §5.11 отчёта), этого файла у нас нет.
+* **Ленты.** Сам ресурс `MSPAINT_RIBBON` (`UIFILE`) взят из `symbols/mspaint.exe.mun` и
+  лежит в `res/MSPAINT_RIBBON.bml`; в `res/mspaint.rc` он подключён строкой
+  `MSPAINT_RIBBON UIFILE "MSPAINT_RIBBON.bml"`. Чего нет — обработчиков команд
+  (`IUICommandHandler`, 219 штук в оригинале) и картинок ленты в `.rc`.
 * **MFC 4.2.** Проект собран на современной MFC (`mfc140u.dll`), а оригинальный
   Paint — на `mfc42u.dll` 6.06.8063.0. Совместимость по ресурсам полная,
   по ABI — нет.

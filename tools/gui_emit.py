@@ -11,6 +11,7 @@ import base64
 import io
 import json
 import os
+import shutil
 import struct
 import sys
 
@@ -223,6 +224,28 @@ def rc_version(model, out):
         return
 
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RIBBON_BML = os.path.join(ROOT, 'recovered', 'ribbon', 'real', 'MSPAINT_RIBBON.bml')
+
+
+def rc_ribbon(outdir, out):
+    """Настоящий `UIFILE`: скомпилированная разметка ленты из `mspaint.exe.mun`.
+
+    Файл кладёт `tools/ribbon_real.py` (разбор — `tools/bml_decode.py`). Если его нет,
+    секция просто не попадает в `.rc` — остальные ресурсы от этого не зависят.
+    """
+    if not os.path.exists(RIBBON_BML):
+        return None
+    dst = os.path.join(outdir, 'MSPAINT_RIBBON.bml')
+    if os.path.abspath(dst) != os.path.abspath(RIBBON_BML):
+        shutil.copyfile(RIBBON_BML, dst)
+    out.append('')
+    out.append('// MSPAINT_RIBBON — настоящий .bml (выход uicc.exe) из symbols/mspaint.exe.mun.')
+    out.append('// uiribbon!LoadUI находит ресурс по имени, тип ресурса — UIFILE.')
+    out.append('MSPAINT_RIBBON UIFILE "MSPAINT_RIBBON.bml"')
+    return dst
+
+
 def write_rc(model, outdir, hostdir=None):
     src = model.get('source') or 'mspaint.exe.mui'
     out = ['// Paint (mspaint.exe) - restored resource script',
@@ -235,6 +258,7 @@ def write_rc(model, outdir, hostdir=None):
     rc_dialogs(model, out)
     rc_strings(model, out)
     rc_accel(model, out)
+    rc_ribbon(outdir, out)
     open(os.path.join(outdir, 'mspaint.rc'), 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 
     hdr = ['// resource IDs recovered from %s' % src,
@@ -281,6 +305,7 @@ def write_rc(model, outdir, hostdir=None):
                         '#include <windows.h>\r\n#include "resource.h"', 1)
         rc = rc.replace('\r\n', '\n').replace('\n', '\r\n')
         os.makedirs(hostdir, exist_ok=True)
+        rc_ribbon(hostdir, [])
         open(os.path.join(hostdir, 'mspaint.rc'), 'w', encoding='utf-16').write(rc)
         open(os.path.join(hostdir, 'resource.h'), 'w',
              encoding='utf-8').write('\n'.join(hdr) + '\n')

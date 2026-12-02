@@ -1185,3 +1185,7 @@ BEGIN
     VK_NEXT, 58114, VIRTKEY
     VK_PRIOR, 58115, VIRTKEY
 END
+
+// MSPAINT_RIBBON — настоящий .bml (выход uicc.exe) из symbols/mspaint.exe.mun.
+// uiribbon!LoadUI находит ресурс по имени, тип ресурса — UIFILE.
+MSPAINT_RIBBON UIFILE "MSPAINT_RIBBON.bml"
