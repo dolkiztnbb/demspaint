@@ -1549,7 +1549,13 @@ void CMainFrame::ShowImageProperties()
     // «Цветность» — отдельная кнопка в том же диалоге. Порядок как в Paint:
     // сначала размер, потом перевод в ч/б (он сам кладёт шаг в историю).
     if (dialog.ResultMonochrome() != m_view.IsMonochrome())
-        m_view.SetMonochrome(dialog.ResultMonochrome());
+    {
+        const BOOL mono = dialog.ResultMonochrome();
+        m_view.SetMonochrome(mono);
+        // Образцы кнопок «Цвет 1/2» в ч/б рисуются текстурой — сообщить ленте.
+        if (m_pRibbon != NULL)
+            m_pRibbon->SetMonochrome(mono != FALSE);
+    }
 
     const CSize size = dialog.Result();
     const CSize before = m_view.ImageSize();

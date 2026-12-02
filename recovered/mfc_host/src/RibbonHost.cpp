@@ -26,6 +26,10 @@
                             //  поэтому разбор VT_DECIMAL в DecimalToDouble)
 #include <wincodec.h>
 
+// GDI+ — для образцов кнопок «Цвет 1/2» (GetBitmapForColorSwatch). Заголовок
+// <gdiplus.h> уже включён в RibbonHost.h, здесь только линковка.
+#pragma comment(lib, "gdiplus.lib")
+
 #pragma comment(lib, "propsys.lib")
 #pragma comment(lib, "oleaut32.lib")
 #include <algorithm>
@@ -358,6 +362,7 @@ CRibbonHost::CRibbonHost()
       m_fillActive(false),
       m_textBold(false), m_textItalic(false), m_textUnderline(false),
       m_textStrike(false), m_textTransparent(false), m_fontSize(12),
+      m_gdiplusToken(0), m_gdiplusStarted(false), m_monochrome(false),
       m_canUndo(false), m_canRedo(false),
       m_hrCreate(E_FAIL), m_hrInitialize(E_FAIL), m_hrLoadUI(E_FAIL),
       m_hrGetView(E_FAIL),
@@ -380,6 +385,18 @@ HRESULT CRibbonHost::Init(HWND hwnd, CResourceStore* store)
 {
     m_hwnd = hwnd;
     m_store = store;
+
+    // GDI+ поднимаем до первого запроса образца кнопки «Цвет 1/2»
+    // (GetBitmapForColorSwatch). Оригинал держит GDI+ с самого старта
+    // (CMainWindow::CMainWindow вызывает GdiplusStartup), здесь — так же.
+    // using namespace — канонический способ вызова GDI+ (как в примерах MSDN):
+    // GdiplusStartupInput и Ok лежат в namespace Gdiplus и в MSVC, и в mingw.
+    {
+        using namespace Gdiplus;
+        GdiplusStartupInput input;
+        m_gdiplusStarted = (GdiplusStartup(&m_gdiplusToken, &input, NULL) == Ok);
+        HostLogf(L"ribbon: GdiplusStartup -> %s", m_gdiplusStarted ? L"ok" : L"fail");
+    }
 
     HostLogf(L"ribbon: Init, hwnd=0x%p, store=%s",
              reinterpret_cast<void*>(hwnd),
@@ -546,6 +563,22 @@ void CRibbonHost::Destroy()
     }
     m_widthImages.clear();
 
+    // Образцы кнопок «Цвет 1/2» и их HBITMAP-источники.
+    for (std::map<UINT64, IUIImage*>::iterator it = m_swatchButtons.begin();
+         it != m_swatchButtons.end(); ++it)
+    {
+        if (it->second)
+            it->second->Release();
+    }
+    m_swatchButtons.clear();
+    for (std::map<UINT64, HBITMAP>::iterator it = m_swatchButtonBmps.begin();
+         it != m_swatchButtonBmps.end(); ++it)
+    {
+        if (it->second)
+            ::DeleteObject(it->second);
+    }
+    m_swatchButtonBmps.clear();
+
     for (std::map<UINT, HBITMAP>::iterator it = m_bitmaps.begin(); it != m_bitmaps.end(); ++it)
     {
         if (it->second)
@@ -557,6 +590,15 @@ void CRibbonHost::Destroy()
     if (m_pFramework)    { m_pFramework->Release();    m_pFramework = NULL; }
     if (m_pImageFactory) { m_pImageFactory->Release(); m_pImageFactory = NULL; }
     if (m_pWic)          { m_pWic->Release();          m_pWic = NULL; }
+
+    // GDI+ гасим последним — после того, как все созданные им растры
+    // (HBITMAP из GdipCreateHBITMAPFromBitmap) уже удалены выше.
+    if (m_gdiplusStarted)
+    {
+        Gdiplus::GdiplusShutdown(m_gdiplusToken);
+        m_gdiplusStarted = false;
+        m_gdiplusToken = 0;
+    }
 }
 
 // Короткий разбор для диалога «Диагностика ленты»: по нему видно, на каком шаге
@@ -1340,6 +1382,32 @@ HRESULT CRibbonHost::UpdatePropertyImpl(UINT commandId, REFPROPERTYKEY key,
         return InitText(cmd->tipTitle, pPropvarNewValue);
     if (IsKey(key, UI_PKEY_TooltipDescription))
         return InitText(cmd->tipDescription, pPropvarNewValue);
+
+    // Кнопки «Цвет 1» (21702) и «Цвет 2» (21703) — ToggleButton без статичных
+    // картинок в разметке (ribbon_cmds.h: imageSmall=imageLarge=0). Оригинал
+    // рисует их образец сам: CPBView::OnUpdateColorsStroke/OnUpdateColorsFill
+    // (0x14004dd50/0x14004de90) читают цвет из атрибута 0x1f/0x20 и зовут
+    // GetBitmapForColorSwatch(0/1, color, mono), а HBITMAP отдают в CCmdUI.
+    // Здесь — тот же растровый образец, обёрнутый в IUIImage. Лента спрашивает
+    // UI_PKEY_LargeImage (кнопки крупные, шаблон GroupItems 0x2600) и
+    // UI_PKEY_SmallImage; отдаём один и тот же 32×32 растр — как и оригинал,
+    // который всегда делает 32×32 независимо от размера в разметке.
+    if ((commandId == kCmdColorsStroke || commandId == kCmdColorsFill) &&
+        (IsKey(key, UI_PKEY_LargeImage) || IsKey(key, UI_PKEY_SmallImage)))
+    {
+        const int which = (commandId == kCmdColorsFill) ? 1 : 0;
+        const COLORREF color = (which == 1) ? m_fillColor : m_strokeColor;
+        IUIImage* image = SwatchButtonImage(which, color, m_monochrome);
+        if (image)
+        {
+            pPropvarNewValue->vt = VT_UNKNOWN;
+            pPropvarNewValue->punkVal = image;
+            image->AddRef();
+            return S_OK;
+        }
+        return E_NOTIMPL;
+    }
+
     if (IsKey(key, UI_PKEY_LargeImage))
         return InitImageProp(cmd->imageLarge, pPropvarNewValue);
     if (IsKey(key, UI_PKEY_SmallImage))
@@ -1563,6 +1631,173 @@ IUIImage* CRibbonHost::WidthImage(int pixels)
     }
 
     m_widthImages[pixels] = image;
+    return image;
+}
+
+// ---------------------------------------------------------------------
+// Образцы кнопок «Цвет 1»/«Цвет 2» — порт GetBitmapForColorSwatch
+// (0x140036074) и CreateMonoBitmap (0x140036380) из декомпиляции.
+//
+// which:  0 = «Цвет 1» (stroke, атрибут 0x1f), 1 = «Цвет 2» (fill, 0x20).
+// color:  COLORREF активного цвета.
+// mono:   *(int*)(g_pColors+0x1c) — признак черно-белого изображения.
+//
+// Алгоритм (псевдокод по _no_compiland.cpp.c:42464):
+//   GdipCreateBitmapFromScan0(32,32,0, PixelFormat32bppARGB, 0, &bmp)
+//   GdipGetImageGraphicsContext(bmp, &g)
+//   GdipGraphicsClear(g, 0x00FFFFFF)                       // фон: белый (матируется позже)
+//   GdipCreatePen1(0xFF808080, 1.0f, UnitWorld, &pen)      // серая рамка
+//   mono == 0:
+//       GdipCreateSolidFill(COLORREF->ARGB 0xFFRRGGBB, &brush)
+//   mono != 0:
+//       CreateMonoBitmap(&monoBmp, color, {32,32})         // 1-битный растр, залитый color
+//       GdipCreateTexture(monoBmp, &brush)                 // текстурная кисть
+//   which == 0: DrawRectangle(pen, 0,0,31,31); FillRect(brush, 2,2,28,28)
+//   which == 1: DrawRectangle(pen, 4,4,23,23); FillRect(brush, 6,6,20,20)
+//   GdipCreateHBITMAPFromBitmap(bmp, &hbm, 0xFFFFFF)       // матирование прозрачного — белым
+//   delete pen/graphics/image; return hbm
+//
+// COLORREF в Paint — 0x00BBGGRR; ARGB собирается как 0xFFRRGGBB (байты R/G/B
+// переставляются в нормальный порядок). У GDI+ Color(r,g,b) даёт ровно это.
+HBITMAP CRibbonHost::GetBitmapForColorSwatch(int which, COLORREF color, bool mono)
+{
+    using namespace Gdiplus;
+
+    Bitmap bmp(32, 32, PixelFormat32bppARGB);
+    Status st;
+    Graphics* g = Graphics::FromImage(&bmp);
+    if (g == NULL)
+        return NULL;
+
+    // 0x00FFFFFF в декомпиляции — прозрачный белый; матирование при
+    // GdipCreateHBITMAPFromBitmap(..., 0xFFFFFF) всё равно даст белый фон.
+    // Ставим непрозрачный белый, результат идентичен.
+    g->Clear(Color(255, 255, 255, 255));
+
+    Pen pen(Color(255, 128, 128, 128), 1.0f);   // 0xFF808080; 2-арг конструктор
+                                                 // зовёт GdipCreatePen1(…, UnitWorld, &pen) — unit=0 как в декомпиляции
+
+    // Кисть: в цвете — сплошная заливка цветом; в ч/б — текстура из
+    // 1-битного растра, нарисованного GDI (CreateMonoBitmap). У владельца
+    // собственного растра — Bitmap::FromHBITMAP, оборачивающий тот же HBITMAP.
+    // SolidBrush не имеет конструктора по умолчанию, поэтому держим кисти
+    // через указатели и создаём нужную в ветке (как GdipAlloc в декомпиляции).
+    SolidBrush*   pSolid   = NULL;
+    TextureBrush* pTexture = NULL;
+    Bitmap*       pMonoBmp = NULL;
+    Brush*        pBrush   = NULL;
+
+    const Color brushColor(255, GetRValue(color), GetGValue(color), GetBValue(color));
+    if (!mono)
+    {
+        pSolid = new SolidBrush(brushColor);
+        pBrush = pSolid;
+    }
+    else
+    {
+        // CreateMonoBitmap: CreateCompatibleDC, CreateBitmap(w,h,1,1,NULL),
+        // CreateSolidBrush(color), Rectangle(0,0,w,h), затем GdipCreateBitmapFromHBITMAP.
+        const int w = 32, h = 32;
+        HDC hdc = ::CreateCompatibleDC(NULL);
+        HBITMAP hbmMono = ::CreateBitmap(w, h, 1, 1, NULL);
+        HBRUSH hbr = ::CreateSolidBrush(color);
+        if (hdc != NULL && hbmMono != NULL && hbr != NULL)
+        {
+            HGDIOBJ oldBmp = ::SelectObject(hdc, hbmMono);
+            HGDIOBJ oldBr  = ::SelectObject(hdc, hbr);
+            ::Rectangle(hdc, 0, 0, w, h);          // рамка+заливка в монохромный растр
+            ::SelectObject(hdc, oldBr);
+            ::SelectObject(hdc, oldBmp);
+        }
+        if (hbr)  ::DeleteObject(hbr);
+        if (hbmMono != NULL)
+        {
+            // GdipCreateBitmapFromHBITMAP(hbm, 0 /*hpal*/, &bmp): второй аргумент
+            // в декомпиляции — HPALETTE=NULL. static_cast выбирает перегрузку с
+            // HPALETTE (а не Color), где 0 однозначно означает «без палитры».
+            pMonoBmp = Bitmap::FromHBITMAP(hbmMono, static_cast<HPALETTE>(NULL));
+            ::DeleteObject(hbmMono);
+        }
+        if (hdc)  ::DeleteDC(hdc);
+
+        if (pMonoBmp != NULL)
+        {
+            pTexture = new TextureBrush(pMonoBmp);   // WrapModeTile по умолчанию
+            pBrush   = pTexture;
+        }
+        else
+        {
+            // GDI+ не смог обернуть моно-растр — откат к сплошной заливке,
+            // чтобы кнопка не осталась пустой.
+            pSolid = new SolidBrush(brushColor);
+            pBrush = pSolid;
+        }
+    }
+
+    if (which == 0)
+    {
+        // «Цвет 1»: рамка по внешнему контуру, заливка с отступом 2.
+        g->DrawRectangle(&pen, 0, 0, 31, 31);
+        g->FillRectangle(pBrush, 2, 2, 28, 28);
+    }
+    else
+    {
+        // «Цвет 2»: рамка и заливка сдвинуты внутрь — визуально «меньше».
+        g->DrawRectangle(&pen, 4, 4, 23, 23);
+        g->FillRectangle(pBrush, 6, 6, 20, 20);
+    }
+
+    HBITMAP hbm = NULL;
+    // 0xFFFFFF — фоновый цвет матирования (как в декомпиляции).
+    st = bmp.GetHBITMAP(Color(255, 255, 255, 255), &hbm);
+
+    // delete NULL безопасен; установлена ровно одна из (pSolid, pTexture).
+    delete pTexture;
+    delete pSolid;
+    delete pMonoBmp;
+    delete g;
+
+    if (st != Ok || hbm == NULL)
+    {
+        if (hbm) ::DeleteObject(hbm);
+        return NULL;
+    }
+    return hbm;
+}
+
+// Обёртка: HBITMAP -> IUIImage с кэшем по (which,color,mono). Каркас тот же,
+// что у SwatchImage/WidthImage: UI_OWNERSHIP_COPY — framework берёт свою копию,
+// наш HBITMAP оставляем себе (храним в m_swatchButtonBmps и удаляем в Destroy).
+IUIImage* CRibbonHost::SwatchButtonImage(int which, COLORREF color, bool mono)
+{
+    HostSetStepf(L"лента: образец кнопки %s #%02X%02X%02X%s",
+                 which == 1 ? L"Цвет 2" : L"Цвет 1",
+                 GetRValue(color), GetGValue(color), GetBValue(color),
+                 mono ? L" (ч/б)" : L"");
+    const UINT64 key =
+        (UINT64(which) << 40) | (UINT64(mono ? 1 : 0) << 32) | UINT64(color & 0xFFFFFFFFu);
+    std::map<UINT64, IUIImage*>::iterator it = m_swatchButtons.find(key);
+    if (it != m_swatchButtons.end())
+        return it->second;
+
+    if (!m_pImageFactory)
+    {
+        ::CoCreateInstance(CLSID_UIRibbonImageFromBitmapFactory, NULL, CLSCTX_INPROC_SERVER,
+                           IID_PPV_ARGS(&m_pImageFactory));
+    }
+
+    IUIImage* image = NULL;
+    if (m_gdiplusStarted)
+    {
+        HBITMAP hbm = GetBitmapForColorSwatch(which, color, mono);
+        if (hbm != NULL)
+        {
+            m_swatchButtonBmps[key] = hbm;          // DeleteObject — в Destroy()
+            if (m_pImageFactory)
+                m_pImageFactory->CreateImage(hbm, UI_OWNERSHIP_COPY, &image);
+        }
+    }
+    m_swatchButtons[key] = image;
     return image;
 }
 
@@ -2032,6 +2267,10 @@ void CRibbonHost::SelectColorValue(COLORREF color)
         m_strokeColor = color;
     InvalidateValue(21701, UI_PKEY_Color);
     InvalidateSelection(21701);
+    // Перерисовать образец той кнопки, чей цвет только что сменился.
+    const UINT cmd = m_fillActive ? kCmdColorsFill : kCmdColorsStroke;
+    InvalidateValue(cmd, UI_PKEY_LargeImage);
+    InvalidateValue(cmd, UI_PKEY_SmallImage);
     HostLogf(L"ribbon: цвет %s = #%02X%02X%02X",
              m_fillActive ? L"2" : L"1",
              GetRValue(color), GetGValue(color), GetBValue(color));
@@ -2194,6 +2433,9 @@ void CRibbonHost::SetStrokeColor(COLORREF color)
     m_strokeColor = color;
     InvalidateValue(21701, UI_PKEY_Color);
     NotifyFrame(21701);
+    // Образец «Цвет 1» зависит от этого цвета — перерисовать кнопку.
+    InvalidateValue(kCmdColorsStroke, UI_PKEY_LargeImage);
+    InvalidateValue(kCmdColorsStroke, UI_PKEY_SmallImage);
 }
 
 void CRibbonHost::SetFillColor(COLORREF color)
@@ -2203,6 +2445,25 @@ void CRibbonHost::SetFillColor(COLORREF color)
     m_fillColor = color;
     InvalidateValue(21701, UI_PKEY_Color);
     NotifyFrame(21701);
+    // Образец «Цвет 2» зависит от этого цвета — перерисовать кнопку.
+    InvalidateValue(kCmdColorsFill, UI_PKEY_LargeImage);
+    InvalidateValue(kCmdColorsFill, UI_PKEY_SmallImage);
+}
+
+// «Черно-белое» из диалога 105. Меняет вид образцов обеих кнопок: в ч/б
+// GetBitmapForColorSwatch кладёт текстуру вместо сплошной заливки, поэтому
+// переспрашиваем картинки у обеих. Аналог в оригинале — после смены
+// g_pColors+0x1c CCmdUI OnUpdateColorsStroke/Fill перерисовывают кнопки.
+void CRibbonHost::SetMonochrome(bool on)
+{
+    if (m_monochrome == on)
+        return;
+    m_monochrome = on;
+    InvalidateValue(kCmdColorsStroke, UI_PKEY_LargeImage);
+    InvalidateValue(kCmdColorsStroke, UI_PKEY_SmallImage);
+    InvalidateValue(kCmdColorsFill, UI_PKEY_LargeImage);
+    InvalidateValue(kCmdColorsFill, UI_PKEY_SmallImage);
+    HostLogf(L"ribbon: черно-белые образцы кнопок: %s", on ? L"да" : L"нет");
 }
 
 void CRibbonHost::NotifyFrame(UINT commandId)

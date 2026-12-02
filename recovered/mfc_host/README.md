@@ -806,3 +806,40 @@ GUI от этого слоя не зависит: нет образа рядом
   точек = 6.67 дюйма); если он больше области печати, уменьшается целиком с
   сохранением пропорций, иначе печатается 1:1, с учётом полей и
   центрирования. HALFTONE-растяжка, как у Paint.
+
+## Сборка build15: образцы кнопок «Цвет 1/2» через GDI+
+
+Кнопки «Цвет 1» (21702) и «Цвет 2» (21703) — ToggleButton без статичных
+картинок в разметке (`ribbon_cmds.h`: `imageSmall=imageLarge=0`). Раньше лента
+спрашивала у них `UI_PKEY_LargeImage`/`UI_PKEY_SmallImage`, хост отвечал
+`E_INVALIDARG`, и кнопки были пустыми. Теперь образец рисуется как в оригинале.
+
+Порт с декомпиляции (`recovered/mspaint/src/_no_compiland.cpp.c`):
+
+* `GetBitmapForColorSwatch` (0x140036074) — 32×32 через GDI+:
+  `Bitmap`/`Graphics::FromImage`, заливка белым, `Pen` 0xFF808080 толщиной 1,
+  `SolidBrush` цвета (или `TextureBrush` в ч/б), рамка и заливка с теми же
+  отступами, что в псевдокоде (stroke: draw 0,0,31,31 / fill 2,2,28,28;
+  fill: draw 4,4,23,23 / fill 6,6,20,20), `Bitmap::GetHBITMAP` с белым матом.
+* `CreateMonoBitmap` (0x140036380) — 1-битный растр: `CreateCompatibleDC`,
+  `CreateBitmap(w,h,1,1,NULL)`, `CreateSolidBrush(color)`, `Rectangle`,
+  затем `Bitmap::FromHBITMAP`; в ч/б он становится текстурной кистью образца.
+
+COLORREF→ARGB идёт как `Color(255, R, G, B)` = `0xFFRRGGBB` (байты
+переставляются из `0x00BBGGRR` — ровно то вычисление, что в псевдокоде).
+
+Связка с лентой:
+
+* `CRibbonHost::SwatchButtonImage(which, color, mono)` — кэш `IUIImage` по
+  ключу (which, color, mono); HBITMAP-источники хранятся отдельно и удаляются
+  в `Destroy()`.
+* `UpdatePropertyImpl` отдаёт этот образец по `UI_PKEY_LargeImage`/
+  `UI_PKEY_SmallImage` для 21702/21703.
+* При смене цвета (`SetStrokeColor`/`SetFillColor`/`SelectColorValue`) или
+  ч/б (`SetMonochrome` из диалога 105) соответствующие `UI_PKEY_*Image`
+  инвалидируются — кнопка перерисовывается.
+
+GDI+ поднимается в `CRibbonHost::Init` (`GdiplusStartup`) и гасится в
+`Destroy` последним — после удаления всех растров. Линковка —
+`#pragma comment(lib, "gdiplus.lib")` в `RibbonHost.cpp`.
+

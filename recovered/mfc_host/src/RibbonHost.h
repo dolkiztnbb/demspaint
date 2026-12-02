@@ -39,6 +39,12 @@ struct IPropertyStore;
 // без него тип неизвестен и класс считается некорректным.
 #include <wincodec.h>
 
+// GDI+ нужен для образцов кнопок «Цвет 1/2» (GetBitmapForColorSwatch,
+// 0x140036074): Paint рисует их 32×32 через Gdiplus::Bitmap/Graphics/Pen/Brush,
+// а не через GDI DIB, как образцы палитры. Заголовок сам подключает нужные
+// определения; линковка — через #pragma comment(lib, "gdiplus.lib") в .cpp.
+#include <gdiplus.h>
+
 #include "ribbon_cmds.h"      // таблица id команд (сгенерирована из разметки)
 #include "ResourceStore.h"    // откуда брать UIFILE/IMAGE/строки
 #include "RibbonGallery.h"    // IUICollection/IUISimplePropertySet для галерей
@@ -100,6 +106,10 @@ public:
     // кладёт его в цвет 1 (левая кнопка) — активный образец тут не при чём.
     void     SetStrokeColor(COLORREF color);
     void     SetFillColor(COLORREF color);
+    // Признак «черно-белое» из диалога 105 — от него зависит, рисуются ли
+    // образцы кнопок «Цвет 1/2» как сплошная заливка (нет) или как
+    // монохромная текстура (да). См. GetBitmapForColorSwatch(…, mono).
+    void     SetMonochrome(bool on);
 
     // «Кисть, 4 пкс, цвет 1 #000000» — одна строка для строки состояния,
     // чтобы было видно, что выбор в ленте дошёл до хоста.
@@ -205,6 +215,14 @@ private:
     IUIImage* SwatchImage(COLORREF color);   // образец палитры, нарисованный GDI
     IUIImage* WidthImage(int pixels);        // образец толщины (линия нужной толщины)
 
+    // Образец кнопки «Цвет 1» (which=0) или «Цвет 2» (which=1). Рисуется как в
+    // оригинале — GetBitmapForColorSwatch (0x140036074): 32×32 GDI+ с серой
+    // рамкой 0xFF808080 и прямоугольником заливки. В монохромном режиме
+    // (mono=true) вместо сплошной заливки кладётся текстура из 1-битного
+    // растра (CreateMonoBitmap, 0x140036380). Кэшируется по (which,color,mono).
+    IUIImage* SwatchButtonImage(int which, COLORREF color, bool mono);
+    static HBITMAP GetBitmapForColorSwatch(int which, COLORREF color, bool mono);
+
     // «FontControl». В разметке оба поля («Шрифт» и «Кегль») и все тумблеры
     // начертания привязаны к одному контролу 23101 (свойство FontControl).
     // Paint отвечает на UI_PKEY_FontProperties набором свойств (IPropertyStore)
@@ -239,6 +257,11 @@ private:
     std::map<UINT, HBITMAP>   m_bitmaps;   // чтобы было что удалять в Destroy()
     std::map<COLORREF, IUIImage*> m_swatches; // образцы палитры (по цвету)
     std::map<int, IUIImage*>  m_widthImages;  // образцы толщины (по пикселям)
+    std::map<UINT64, IUIImage*> m_swatchButtons; // образцы кнопок «Цвет 1/2» (ключ см. SwatchButtonImage)
+    std::map<UINT64, HBITMAP>   m_swatchButtonBmps; // их HBITMAP-источники (удаляем в Destroy)
+    ULONG_PTR m_gdiplusToken;                 // GdiplusStartup — для GetBitmapForColorSwatch
+    bool      m_gdiplusStarted;
+    bool      m_monochrome;                   // «черно-белое» — влияет на образцы кнопок
     std::map<UINT, IUICollection*> m_collections;  // ItemsSource по id галереи
     CString                   m_galleryLog;        // какие галереи попросили
 

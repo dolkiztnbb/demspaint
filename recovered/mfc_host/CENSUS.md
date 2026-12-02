@@ -114,6 +114,8 @@
 | `CRibbonHost::Execute` | `XGenericCommandSiteCommandHandler::Execute` | общий обработчик команд | приближено |
 | `CRibbonHost::Execute` | `CShapeModesGallery::Execute` | выбор контура/заливки → атрибут фигуры | приближено |
 | `CRibbonHost::Execute` | `CToolSizeGallerySite::Execute` | смена толщины инструмента по индексу | приближено |
+| `CRibbonHost::GetBitmapForColorSwatch` | `GetBitmapForColorSwatch` (0x140036074) | 32×32 GDI+ образец цвета: `Bitmap`/`Graphics`, `Pen` 0xFF808080, `SolidBrush` цвета (или `TextureBrush` в ч/б), рамка+заливка, `GetHBITMAP` с белым матом | портировано |
+| `CRibbonHost::GetBitmapForColorSwatch` | `CreateMonoBitmap` (0x140036380) | 1-битный растр (`CreateBitmap` 1bpp + `CreateSolidBrush` + `Rectangle`) → `Bitmap::FromHBITMAP`; текстурная кисть для ч/б образца | портировано |
 | `CRibbonHost::Height` | `CPBFrame::SetRibbonHeight` | высота ленты из GetView → раскладка окна | портировано |
 | `CRibbonHost::Init` | `CApplication::Initialize` | IUIFramework::Initialize + LoadUI, OnCreateUICommand на все id | портировано |
 | `CRibbonHost::OnCreateUICommand` | `CPBFrame::GetGalleryInfo` | карта id → объект-сайт: ровно шесть галерей 21401, 21501, 21502, 21503, 21601, 21701 и никаких других | портировано |
@@ -123,7 +125,9 @@
 | `CRibbonHost::SelectColorValue` | `CColorGallerySite::SetNewColor` | запись выбранного цвета в атрибут и инвалидация образцов | портировано |
 | `CRibbonHost::SelectGalleryItem` | `XGenericGallerySiteCommandHandler::Execute` | выбор элемента галереи | приближено |
 | `CRibbonHost::SelectedIndex` | `CPaintToolGallerySite::GetSelectedItemIndex` | текущий элемент галереи по индексу из состояния инструмента | портировано |
+| `CRibbonHost::SetMonochrome` | смена `g_pColors+0x1c` | ч/б из диалога 105 → образцы кнопок «Цвет 1/2» рисуются текстурой; инвалидация `UI_PKEY_*Image` | портировано |
 | `CRibbonHost::SetRibbonMode` | `CPBApp::SetRibbonMode` | m_modes |= 1<<mode, пары 1↔2 и 3↔4, затем IUIFramework::SetModes | портировано |
+| `CRibbonHost::SwatchButtonImage` | `CPBView::OnUpdateColorsStroke`/`OnUpdateColorsFill` (0x14004dd50/0x14004de90) | образец кнопки «Цвет 1/2» → `UI_PKEY_LargeImage`/`SmallImage` (в оригинале — HBITMAP в CCmdUI по атрибуту 0x1f/0x20) | портировано |
 | `CRibbonHost::UpdateFontProperties` | `CFontSite::UpdateProperty` | UI_PKEY_FontProperties: заполнить IPropertyStore (Bold/Italic/Underline/Strike/Family/Size) | портировано |
 | `CRibbonHost::UpdatePropertyImpl` | `XGenericCommandSiteCommandHandler::UpdateProperty` | 385 строк: общий поставщик свойств для команд (Enabled/Label/BooleanValue/ItemsSource) | приближено |
 | `CRibbonHost::UpdatePropertyImpl` | `XGenericGallerySiteCommandHandler::UpdateProperty` | 606 строк: свойства элементов галерей и коллекция ItemsSource | приближено |

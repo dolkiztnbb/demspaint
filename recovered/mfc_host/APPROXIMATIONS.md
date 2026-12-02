@@ -218,6 +218,20 @@ DIB), а `UI_PKEY_ColorMode`, который нашёлся в `_no_compiland.cp
 элементов картинок в ресурсах нет вовсе, `CToolSizeGallerySite` рисует
 линию — хост рисует её в `WidthImage`.
 
+Кнопки «Цвет 1/2» (21702/21703) — ToggleButton без статичных картинок в
+разметке (`ribbon_cmds.h`: `imageSmall=imageLarge=0`), поэтому framework
+спрашивает `UI_PKEY_LargeImage`/`UI_PKEY_SmallImage`, и раньше хост отвечал
+`E_INVALIDARG` — кнопки были пустыми. Теперь хост рисует образец как в
+оригинале: порт `GetBitmapForColorSwatch` (0x140036074) + `CreateMonoBitmap`
+(0x140036380) — 32×32 GDI+ (`Bitmap`/`Graphics`/`Pen` 0xFF808080 /
+`SolidBrush` или `TextureBrush`), рамка+заливка с теми же отступами, что в
+декомпиляции (stroke: draw 0,0,31,31 / fill 2,2,28,28; fill: draw 4,4,23,23 /
+fill 6,6,20,20). В ч/б (`m_monochrome` из диалога 105, аналог `g_pColors+0x1c`)
+кладётся текстура из 1-битного растра вместо сплошной заливки. GDI+
+поднимается в `Init` (`GdiplusStartup`) и гасится в `Destroy`. Кэш образов —
+`SwatchButtonImage` по ключу (which, color, mono); при смене цвета или ч/б
+инвалидируются `UI_PKEY_LargeImage`/`UI_PKEY_SmallImage` обоих кнопок.
+
 Группа «Фон» (`cmdChunkTextBackground`, 23200): 23201 «Непрозрачный»,
 23202 «Прозрачный» — тумблеры, состояние держим в `m_textTransparent`.
 
