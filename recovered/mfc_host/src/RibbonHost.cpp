@@ -362,6 +362,7 @@ CRibbonHost::CRibbonHost()
       m_hrCreate(E_FAIL), m_hrInitialize(E_FAIL), m_hrLoadUI(E_FAIL),
       m_hrGetView(E_FAIL),
       m_hModUsed(NULL), m_uifileFound(false), m_uifileSize(0), m_modes(0),
+      m_modesPending(false),
       m_labelLogLeft(40)
 {
     // Такой же шрифт по умолчанию выбирает и инструмент «Текст»
@@ -481,7 +482,9 @@ HRESULT CRibbonHost::Init(HWND hwnd, CResourceStore* store)
             m_modes = requested & 0xFu;     // за пределы известных битов не пускаем
         }
     }
-    ApplyModes();
+    // Отдать режимы СЕЙЧАС нельзя: лента ещё ни разу не рисовалась.
+    m_modesPending = true;
+    HostLogf(L"ribbon: режимы отложены до первого кадра ленты (маска 0x%X)", m_modes);
 
     // Список шрифтов нужен панели «Шрифт» (контекстная вкладка «Текст»).
     EnsureFontFamilies();
@@ -2102,8 +2105,16 @@ void CRibbonHost::SetRibbonMode(int mode)
     ApplyModes();
 }
 
+void CRibbonHost::ApplyPendingModes()
+{
+    if (!m_modesPending)
+        return;
+    ApplyModes();
+}
+
 void CRibbonHost::ApplyModes()
 {
+    m_modesPending = false;
     if (!m_pFramework)
         return;
 

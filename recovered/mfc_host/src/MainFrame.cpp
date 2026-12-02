@@ -330,14 +330,39 @@ static HRESULT RibbonInitSeh(CRibbonHost* host, HWND hwnd, CResourceStore* store
 // SetUnhandledExceptionFilter этого не ловят — обработчик должен быть ВНУТРИ
 // процедуры.
 //
-// Поэтому окна uiribbon подменяются своей процедурой: она зовёт оригинал через
-// DefSubclassProc под SEH. Раньше падало так: лента дорисовывалась, приходил
+// Поэтому окна uiribbon подменяются своей процедурой: она зовёт прежнюю через
+// CallWindowProcW под SEH. Раньше падало так: лента дорисовывалась, приходил
 // WM_TIMER её панели (класс NUIPane), внутри UIRibbon.dll чтение по нулю — и
 // весь редактор закрывался.
 // ---------------------------------------------------------------------------
-static const UINT_PTR kRibbonGuardId = 0x50414744;      // 'PAGD'
 static const UINT_PTR kRibbonGuardTimerId = 0x50414754; // 'PAGT'
 static int g_guardFaults = 0;
+static volatile LONG g_ribbonPaints = 0;     // сколько раз чужие окна получили WM_PAINT
+
+// Таблица «окно → его прежняя процедура». Оконная процедура подменяется
+// через SetWindowLongPtr, а не comctl32-подклассом: uiribbon сам ставит свои
+// процедуры (ATL-thunk) уже после создания окна и подкласс бы слетел. Поэтому
+// обход повторяется по таймеру, а здесь хранится, кому передавать сообщение.
+//
+// Все окна принадлежат нашей нити, поэтому блокировка не нужна.
+struct HOST_GUARD_ENTRY
+{
+    HWND    hwnd;
+    WNDPROC previous;
+};
+
+static HOST_GUARD_ENTRY g_guard[128];
+static int g_guardCount = 0;
+
+static WNDPROC HostGuardPrevious(HWND hwnd)
+{
+    for (int i = 0; i < g_guardCount; ++i)
+    {
+        if (g_guard[i].hwnd == hwnd)
+            return g_guard[i].previous;
+    }
+    return NULL;
+}
 
 // Чужое окно — то, чей класс зарегистрирован НЕ нашим модулем. Так попадают и
 // окна uiribbon (UIRibbonCommandBar, NUIPane, NetUI*), и служебные окна ATL
@@ -348,7 +373,6 @@ static bool IsForeignWindowClass(HWND hwnd)
     if (hwnd == NULL || ::IsWindow(hwnd) == FALSE)
         return false;
 
-    // GCLP_HMODULE — модуль, который регистрировал класс.
     const HMODULE owner = reinterpret_cast<HMODULE>(::GetClassLongPtr(hwnd, GCLP_HMODULE));
     if (owner == NULL)
         return true;                 // системный класс: своего модуля у него нет
@@ -387,7 +411,7 @@ static LRESULT HostGuardedFault(HWND hwnd, UINT msg)
     // WM_PAINT остался невыполненным — иначе окно попросит перерисовку снова.
     if (hwnd != NULL && ::IsWindow(hwnd))
         ::ValidateRect(hwnd, NULL);
-    // Третье падение того же окна — убираем его с экрана: оно уже не жилец.
+    // Одно и то же окно падает третий раз — убираем его с экрана.
     if (sameHwnd == 3 && hwnd != NULL && ::IsWindow(hwnd))
     {
         ::ShowWindow(hwnd, SW_HIDE);
@@ -399,19 +423,21 @@ static LRESULT HostGuardedFault(HWND hwnd, UINT msg)
     return 0;
 }
 
-#pragma comment(lib, "comctl32.lib")     // SetWindowSubclass / DefSubclassProc
-
-// SUBCLASSPROC (commctrl.h) — шесть параметров, не четыре.
-static LRESULT CALLBACK HostGuardedProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam,
-                                        UINT_PTR /*uIdSubclass*/, DWORD_PTR /*dwRefData*/)
+static LRESULT CALLBACK HostGuardedProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
+    if (msg == WM_PAINT)
+        ::InterlockedIncrement(&g_ribbonPaints);
+
+    const WNDPROC previous = HostGuardPrevious(hwnd);
+    if (previous == NULL || previous == &HostGuardedProc)
+        return ::DefWindowProcW(hwnd, msg, wParam, lParam);
+
     __try
     {
-        return ::DefSubclassProc(hwnd, msg, wParam, lParam);
+        return ::CallWindowProcW(previous, hwnd, msg, wParam, lParam);
     }
     __except (HostSehFilter(GetExceptionInformation()))
     {
-        (void)0;
     }
     return HostGuardedFault(hwnd, msg);
 }
@@ -420,11 +446,35 @@ static void HostGuardOne(HWND hwnd, int* count)
 {
     if (!IsForeignWindowClass(hwnd))
         return;
-    if (::SetWindowSubclass(hwnd, &HostGuardedProc, kRibbonGuardId, 0) != FALSE)
+
+    const WNDPROC current = reinterpret_cast<WNDPROC>(
+        ::GetWindowLongPtrW(hwnd, GWLP_WNDPROC));
+    if (current == NULL || current == &HostGuardedProc)
+        return;                       // уже наш
+
+    // Свою запись обновляем, чужую цепочку не рвём: previous — то, что стояло.
+    bool known = false;
+    for (int i = 0; i < g_guardCount; ++i)
     {
-        if (count != NULL)
-            ++*count;
+        if (g_guard[i].hwnd == hwnd)
+        {
+            g_guard[i].previous = current;
+            known = true;
+            break;
+        }
     }
+    if (!known)
+    {
+        if (g_guardCount >= static_cast<int>(_countof(g_guard)))
+            return;
+        g_guard[g_guardCount].hwnd = hwnd;
+        g_guard[g_guardCount].previous = current;
+        ++g_guardCount;
+    }
+
+    ::SetWindowLongPtrW(hwnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(&HostGuardedProc));
+    if (count != NULL)
+        ++*count;
 }
 
 // Дети: EnumChildWindows обходит всех потомков сам, поэтому обработчик простой.
@@ -444,9 +494,8 @@ static BOOL CALLBACK HostGuardThreadProc(HWND hwnd, LPARAM lParam)
     return TRUE;
 }
 
-// Обойти все окна ленты (они дети нашей рамки) и взять их под защиту.
-// Вызывается после LoadUI и ещё несколько раз по таймеру: галереи и всплывающие
-// панели uiribbon создаёт позже.
+// Обойти все чужие окна нити и взять их под защиту. Вызывается после LoadUI и
+// повторяется по таймеру: окна uiribbon создаёт и пересоздаёт позже.
 void CMainFrame::GuardRibbonWindows()
 {
     if (!m_ribbonOk || m_hWnd == NULL)
@@ -538,7 +587,7 @@ void CMainFrame::StartRibbon()
     // Окна ленты уже созданы — берём их под SEH-защиту и ещё несколько раз
     // повторяем обход: галереи и всплывающие панели появляются позже.
     GuardRibbonWindows();
-    ::SetTimer(m_hWnd, kRibbonGuardTimerId, 400, NULL);
+    ::SetTimer(m_hWnd, kRibbonGuardTimerId, 60, NULL);
 }
 
 void CMainFrame::ShowStartupDiagnostics()
@@ -561,14 +610,38 @@ void CMainFrame::OnDestroy()
     CFrameWnd::OnDestroy();
 }
 
+// SetModes заходит в uiribbon; если он там на чём-то споткнётся, исключение
+// должно остаться в логе, а не унести процесс.
+static void RibbonModesSeh(CRibbonHost* host)
+{
+    __try
+    {
+        host->ApplyPendingModes();
+    }
+    __except (RibbonSehFilter(GetExceptionInformation()))
+    {
+    }
+}
+
 void CMainFrame::OnTimer(UINT_PTR nIDEvent)
 {
     if (nIDEvent == kRibbonGuardTimerId)
     {
-        // Первые ~6 секунд после старта: uiribbon создаёт окна не сразу.
+        // Первые ~2,5 секунды после старта: uiribbon создаёт и пересоздаёт окна
+        // не сразу, а подменять процедуру надо у каждого.
         static int ticks = 0;
+        ++ticks;
         GuardRibbonWindows();
-        if (++ticks >= 15)
+
+        // Режимы ставим, только когда лента уже нарисовалась: SetModes запускает
+        // переход, и его первый кадр снимается с пустой панели — пустой снимок
+        // framework потом разыменовывает в WM_TIMER панели NUIPane.
+        // Если кадра нет (лента скрыта), ставим по таймауту, чтобы вкладки
+        // «Главная»/«Вид» не пропали.
+        if (m_pRibbon != NULL && (g_ribbonPaints > 0 || ticks >= 10))
+            RibbonModesSeh(m_pRibbon);
+
+        if (ticks >= 40)
             ::KillTimer(m_hWnd, kRibbonGuardTimerId);
         return;
     }

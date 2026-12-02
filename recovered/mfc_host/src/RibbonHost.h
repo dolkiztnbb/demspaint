@@ -191,6 +191,12 @@ private:
     // собирает пустой режим и падает на его отрисовке (см. Init).
     void    SetRibbonMode(int mode);
     void    ApplyModes();
+
+    // Отдать режимы, когда лента уже нарисована. SetModes запускает в ней
+    // переход, и первый кадр перехода снимается с панели, которая ещё ничего
+    // не рисовала: снимок пуст, следующий WM_TIMER панели NUIPane
+    // разыменовывает NULL (UIRibbon.dll+0x8F2CB). Вызывает рамка.
+    void    ApplyPendingModes();
     IUIImage* SwatchImage(COLORREF color);   // образец палитры, нарисованный GDI
     IUIImage* WidthImage(int pixels);        // образец толщины (линия нужной толщины)
 
@@ -259,4 +265,5 @@ private:
     bool      m_uifileFound;      // FindResource(L"UIFILE") нашёл ресурс
     DWORD     m_uifileSize;
     UINT      m_modes;            // маска активных режимов ленты
+    bool      m_modesPending;     // режимы заданы, но ещё не отданы framework
 };
