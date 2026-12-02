@@ -598,7 +598,8 @@ IFACEMETHODIMP CRibbonHost::Execute(UINT commandId, UI_EXECUTIONVERB verb,
         InvalidateValue(commandId, UI_PKEY_BooleanValue);
         NotifyFrame(commandId);
         HostLogf(L"ribbon: начертание — Ж %d, К %d, Ч %d, abc %d",
-                 m_textBold, m_textItalic, m_textUnderline, m_textStrike);
+                 m_textBold ? 1 : 0, m_textItalic ? 1 : 0,
+                 m_textUnderline ? 1 : 0, m_textStrike ? 1 : 0);
         return S_OK;
     }
 
@@ -834,14 +835,14 @@ HRESULT CRibbonHost::UpdatePropertyImpl(UINT commandId, REFPROPERTYKEY key,
     {
         switch (commandId)
         {
-        case kCmdTextBold:          return InitBoolProp(m_textBold ? TRUE : FALSE, ppropvarNewValue);
-        case kCmdTextItalic:        return InitBoolProp(m_textItalic ? TRUE : FALSE, ppropvarNewValue);
-        case kCmdTextUnderline:     return InitBoolProp(m_textUnderline ? TRUE : FALSE, ppropvarNewValue);
-        case kCmdTextStrike:        return InitBoolProp(m_textStrike ? TRUE : FALSE, ppropvarNewValue);
-        case kCmdColorsStroke:      return InitBoolProp(m_fillActive ? FALSE : TRUE, ppropvarNewValue);
-        case kCmdColorsFill:        return InitBoolProp(m_fillActive ? TRUE : FALSE, ppropvarNewValue);
-        case kCmdTextBgSolid:       return InitBoolProp(m_textTransparent ? FALSE : TRUE, ppropvarNewValue);
-        case kCmdTextBgClear:       return InitBoolProp(m_textTransparent ? TRUE : FALSE, ppropvarNewValue);
+        case kCmdTextBold:          return InitBoolProp(m_textBold ? TRUE : FALSE, pPropvarNewValue);
+        case kCmdTextItalic:        return InitBoolProp(m_textItalic ? TRUE : FALSE, pPropvarNewValue);
+        case kCmdTextUnderline:     return InitBoolProp(m_textUnderline ? TRUE : FALSE, pPropvarNewValue);
+        case kCmdTextStrike:        return InitBoolProp(m_textStrike ? TRUE : FALSE, pPropvarNewValue);
+        case kCmdColorsStroke:      return InitBoolProp(m_fillActive ? FALSE : TRUE, pPropvarNewValue);
+        case kCmdColorsFill:        return InitBoolProp(m_fillActive ? TRUE : FALSE, pPropvarNewValue);
+        case kCmdTextBgSolid:       return InitBoolProp(m_textTransparent ? FALSE : TRUE, pPropvarNewValue);
+        case kCmdTextBgClear:       return InitBoolProp(m_textTransparent ? TRUE : FALSE, pPropvarNewValue);
         default: break;
         }
     }
@@ -854,7 +855,7 @@ HRESULT CRibbonHost::UpdatePropertyImpl(UINT commandId, REFPROPERTYKEY key,
             CString value = m_fontFamily;
             if (commandId == kCmdFontSize)
                 value.Format(L"%d", m_fontSize);
-            return InitStringProp(value, ppropvarNewValue);
+            return InitStringProp(value, pPropvarNewValue);
         }
     }
 
@@ -1572,6 +1573,7 @@ void CRibbonHost::SetTool(int tool, UINT brushIndex)
     UpdateWidthForTool();
     InvalidateSelection(21401);
     InvalidateSelection(21500);
+    InvalidateSelection(21501);      // сама галерея фигур живёт под 21501
     InvalidateSelection(21601);
     InvalidateToolButtons();
     HostLogf(L"ribbon: инструмент %d, кисть %u, толщина %d",
