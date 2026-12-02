@@ -1,0 +1,3296 @@
+{
+ "el": "Ribbon",
+ "type": "0x2400",
+ "children": [
+  {
+   "el": "Collection",
+   "semantic": "appMenu",
+   "ctype": "0x00",
+   "children": [
+    {
+     "el": "AppMenu",
+     "type": "0x1300",
+     "command": "cmdAppMenu",
+     "command_id": 20000,
+     "label": "Paint",
+     "children": [
+      {
+       "el": "Pointer",
+       "target": "0x3A8F",
+       "block": {
+        "el": "Collection",
+        "semantic": "items",
+        "ctype": "0x3E",
+        "children": [
+         {
+          "el": "MenuGroup",
+          "type": "0x1800",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "Button",
+              "type": "0x0F00",
+              "command": "cmdFileNew",
+              "command_id": 20002,
+              "label": "&Создать"
+             },
+             {
+              "el": "Button",
+              "type": "0x0F00",
+              "command": "cmdFileOpen",
+              "command_id": 20003,
+              "label": "&Открыть"
+             },
+             {
+              "el": "Button",
+              "type": "0x0F00",
+              "command": "cmdFileSave",
+              "command_id": 20004,
+              "label": "Со&хранить"
+             },
+             {
+              "el": "Button",
+              "type": "0x0F00",
+              "command": "cmdFileUpdate",
+              "command_id": 20029,
+              "label": "О&бновить документ"
+             },
+             {
+              "el": "DropDownButton",
+              "type": "0x1200",
+              "command": "cmdFileSaveAsMenu",
+              "command_id": 20005,
+              "label": "Сохранить к&ак",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "flyoutMenu",
+                "ctype": "0x48",
+                "children": [
+                 {
+                  "el": "Button",
+                  "type": "0x0F00",
+                  "command": "cmdFileSaveAsMenuCommand",
+                  "command_id": 20006,
+                  "label": "Сохранить &как"
+                 }
+                ]
+               },
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "MenuGroup",
+                  "type": "0x1800",
+                  "command": "cmdMenuFileSaveAs",
+                  "command_id": 20007,
+                  "label": "Сохранить как",
+                  "children": [
+                   {
+                    "el": "Collection",
+                    "semantic": "items",
+                    "ctype": "0x3E",
+                    "children": [
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdFileSaveAsPNG",
+                      "command_id": 20008,
+                      "label": "&Изображение в формате PNG"
+                     },
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdFileSaveAsJPEG",
+                      "command_id": 20009,
+                      "label": "Изобра&жение в формате JPEG"
+                     },
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdFileSaveAsBMP",
+                      "command_id": 20010,
+                      "label": "Изо&бражение в формате BMP"
+                     },
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdFileSaveAsGIF",
+                      "command_id": 20011,
+                      "label": "И&зображение в формате GIF"
+                     },
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdFileSaveAsOther",
+                      "command_id": 20012,
+                      "label": "Дру&гие форматы"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "el": "DropDownButton",
+              "type": "0x1200",
+              "command": "cmdFileSaveCopyAsMenu",
+              "command_id": 20030,
+              "label": "Сохранить копию как",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "flyoutMenu",
+                "ctype": "0x48",
+                "children": [
+                 {
+                  "el": "Button",
+                  "type": "0x0F00",
+                  "command": "cmdFileSaveCopyAsMenuCommand",
+                  "command_id": 20031,
+                  "label": "Сохранить копию &как"
+                 }
+                ]
+               },
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "MenuGroup",
+                  "type": "0x1800",
+                  "command": "cmdMenuFileSaveAs",
+                  "command_id": 20007,
+                  "label": "Сохранить как",
+                  "children": [
+                   {
+                    "el": "Collection",
+                    "semantic": "items",
+                    "ctype": "0x3E",
+                    "children": [
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdFileSaveAsPNG",
+                      "command_id": 20008,
+                      "label": "&Изображение в формате PNG"
+                     },
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdFileSaveAsJPEG",
+                      "command_id": 20009,
+                      "label": "Изобра&жение в формате JPEG"
+                     },
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdFileSaveAsBMP",
+                      "command_id": 20010,
+                      "label": "Изо&бражение в формате BMP"
+                     },
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdFileSaveAsGIF",
+                      "command_id": 20011,
+                      "label": "И&зображение в формате GIF"
+                     },
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdFileSaveAsOther",
+                      "command_id": 20012,
+                      "label": "Дру&гие форматы"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "el": "MenuGroup",
+          "type": "0x1800",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "DropDownButton",
+              "type": "0x1200",
+              "command": "cmdFilePrintMenu",
+              "command_id": 20013,
+              "label": "Пе&чать",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "flyoutMenu",
+                "ctype": "0x48",
+                "children": [
+                 {
+                  "el": "Button",
+                  "type": "0x0F00",
+                  "command": "cmdFilePrint",
+                  "command_id": 20014,
+                  "label": "&Печать"
+                 }
+                ]
+               },
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "MenuGroup",
+                  "type": "0x1800",
+                  "command": "cmdMenuPrint",
+                  "command_id": 20015,
+                  "label": "Печать",
+                  "children": [
+                   {
+                    "el": "Collection",
+                    "semantic": "items",
+                    "ctype": "0x3E",
+                    "children": [
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdFilePrint",
+                      "command_id": 20014,
+                      "label": "&Печать"
+                     },
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdFilePrintPageSetup",
+                      "command_id": 20016,
+                      "label": "Пара&метры страницы"
+                     },
+                     {
+                      "el": "ToggleButton",
+                      "type": "0x0600",
+                      "command": "cmdFilePrintPreview",
+                      "command_id": 20017,
+                      "label": "Пр&едварительный просмотр"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "el": "Button",
+              "type": "0x0F00",
+              "command": "cmdFileScan",
+              "command_id": 20018,
+              "label": "Со сканера и&ли камеры"
+             },
+             {
+              "el": "Button",
+              "type": "0x0F00",
+              "command": "cmdFileSendMail",
+              "command_id": 20019,
+              "label": "Отправить по &электронной почте"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "el": "MenuGroup",
+          "type": "0x1800",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "DropDownButton",
+              "type": "0x1200",
+              "command": "cmdFileSetDesktopBGMenu",
+              "command_id": 20020,
+              "label": "Сделать &фоном рабочего стола",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "flyoutMenu",
+                "ctype": "0x48",
+                "children": [
+                 {
+                  "el": "Button",
+                  "type": "0x0F00",
+                  "command": "cmdFileSetDesktopBGMenuCommand",
+                  "command_id": 20021,
+                  "label": "Сделать фоном ра&бочего стола"
+                 }
+                ]
+               },
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "MenuGroup",
+                  "type": "0x1800",
+                  "command": "cmdMenuSetDesktopBG",
+                  "command_id": 20022,
+                  "label": "Сделать фоном рабочего стола",
+                  "children": [
+                   {
+                    "el": "Collection",
+                    "semantic": "items",
+                    "ctype": "0x3E",
+                    "children": [
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdFileSetDesktopBGMenuFit",
+                      "command_id": 20025,
+                      "label": "&Растянуть"
+                     },
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdFileSetDesktopBGMenuTile",
+                      "command_id": 20023,
+                      "label": "&Замостить"
+                     },
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdFileSetDesktopBGMenuCenter",
+                      "command_id": 20024,
+                      "label": "&По центру"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "el": "MenuGroup",
+          "type": "0x1800",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "Button",
+              "type": "0x0F00",
+              "command": "cmdFileProperties",
+              "command_id": 20026,
+              "label": "Сво&йства"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "el": "MenuGroup",
+          "type": "0x1800",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "Button",
+              "type": "0x0F00",
+              "command": "cmdFileAboutPaint",
+              "command_id": 20027,
+              "label": "О про&грамме"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "el": "MenuGroup",
+          "type": "0x1800",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "Button",
+              "type": "0x0F00",
+              "command": "cmdFileExit",
+              "command_id": 20028,
+              "label": "&Выход"
+             },
+             {
+              "el": "Button",
+              "type": "0x0F00",
+              "command": "cmdFileExitAndReturn",
+              "command_id": 20032,
+              "label": "&Выйти и вернуться к документу"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "el": "Pointer",
+       "target": "0x3DAC",
+       "block": {
+        "el": "Collection",
+        "semantic": "flyoutMenu",
+        "ctype": "0x48",
+        "children": [
+         {
+          "el": "MenuGroup",
+          "type": "0x1800",
+          "command": "cmdMRUMenu",
+          "command_id": 20001,
+          "label": "Последние изображения",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "MruItem",
+              "type": "0x1000",
+              "command": null,
+              "command_id": 65146,
+              "label": null
+             },
+             {
+              "el": "MruItem",
+              "type": "0x1000",
+              "command": null,
+              "command_id": 65146,
+              "label": null
+             },
+             {
+              "el": "MruItem",
+              "type": "0x1000",
+              "command": null,
+              "command_id": 65146,
+              "label": null
+             },
+             {
+              "el": "MruItem",
+              "type": "0x1000",
+              "command": null,
+              "command_id": 65146,
+              "label": null
+             },
+             {
+              "el": "MruItem",
+              "type": "0x1000",
+              "command": null,
+              "command_id": 65146,
+              "label": null
+             },
+             {
+              "el": "MruItem",
+              "type": "0x1000",
+              "command": null,
+              "command_id": 65146,
+              "label": null
+             },
+             {
+              "el": "MruItem",
+              "type": "0x1000",
+              "command": null,
+              "command_id": 65146,
+              "label": null
+             },
+             {
+              "el": "MruItem",
+              "type": "0x1000",
+              "command": null,
+              "command_id": 65146,
+              "label": null
+             },
+             {
+              "el": "MruItem",
+              "type": "0x1000",
+              "command": null,
+              "command_id": 65146,
+              "label": null
+             },
+             {
+              "el": "MruItem",
+              "type": "0x1000",
+              "command": null,
+              "command_id": 65146,
+              "label": null
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "el": "Pointer",
+       "target": "0x3F42",
+       "block": {
+        "el": "Collection",
+        "semantic": "unknown49",
+        "ctype": "0x49"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "el": "Collection",
+   "semantic": "helpButton",
+   "ctype": "0x05",
+   "children": [
+    {
+     "el": "Button",
+     "type": "0x0F00",
+     "command": "cmdHelp",
+     "command_id": 33000,
+     "label": "Справка"
+    }
+   ]
+  },
+  {
+   "el": "Collection",
+   "semantic": "tabs",
+   "ctype": "0x02",
+   "children": [
+    {
+     "el": "Tab",
+     "type": "0x1A00",
+     "command": "cmdTabHome",
+     "command_id": 21000,
+     "label": "Главная",
+     "children": [
+      {
+       "el": "Pointer",
+       "target": "0x3F49",
+       "block": {
+        "el": "Collection",
+        "semantic": "items",
+        "ctype": "0x3E",
+        "children": [
+         {
+          "el": "Group",
+          "type": "0x0700",
+          "command": "cmdChunkClipboard",
+          "command_id": 21100,
+          "label": "Буфер обмена",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "GroupItems",
+              "type": "0x2600",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "DropDownButton",
+                  "type": "0x1200",
+                  "command": "cmdClipboardPasteChoose",
+                  "command_id": 21101,
+                  "label": "Вс&тавить",
+                  "children": [
+                   {
+                    "el": "Collection",
+                    "semantic": "flyoutMenu",
+                    "ctype": "0x48",
+                    "children": [
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdClipboardPasteCommand",
+                      "command_id": 21102,
+                      "label": "Вс&тавить"
+                     }
+                    ]
+                   },
+                   {
+                    "el": "Collection",
+                    "semantic": "items",
+                    "ctype": "0x3E",
+                    "children": [
+                     {
+                      "el": "MenuGroup",
+                      "type": "0x1800",
+                      "children": [
+                       {
+                        "el": "Collection",
+                        "semantic": "items",
+                        "ctype": "0x3E",
+                        "children": [
+                         {
+                          "el": "Button",
+                          "type": "0x0F00",
+                          "command": "cmdClipboardPasteCommand",
+                          "command_id": 21102,
+                          "label": "Вс&тавить"
+                         },
+                         {
+                          "el": "Button",
+                          "type": "0x0F00",
+                          "command": "cmdClipboardPasteFromCommand",
+                          "command_id": 21103,
+                          "label": "Вставить и&з"
+                         }
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "el": "Button",
+                  "type": "0x0F00",
+                  "command": "cmdClipboardCutCommand",
+                  "command_id": 21104,
+                  "label": "В&ырезать"
+                 },
+                 {
+                  "el": "Button",
+                  "type": "0x0F00",
+                  "command": "cmdClipboardCopyCommand",
+                  "command_id": 21105,
+                  "label": "Копироват&ь"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "el": "Group",
+          "type": "0x0700",
+          "command": "cmdChunkImage",
+          "command_id": 21200,
+          "label": "Изображение",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "GroupItems",
+              "type": "0x2600",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "DropDownButton",
+                  "type": "0x1200",
+                  "command": "cmdImageSelectChoose",
+                  "command_id": 21201,
+                  "label": "Выделить",
+                  "children": [
+                   {
+                    "el": "Collection",
+                    "semantic": "flyoutMenu",
+                    "ctype": "0x48",
+                    "children": [
+                     {
+                      "el": "ToggleButton",
+                      "type": "0x0600",
+                      "command": "cmdImageSelectCommand",
+                      "command_id": 21202,
+                      "label": "Выделить"
+                     }
+                    ]
+                   },
+                   {
+                    "el": "Collection",
+                    "semantic": "items",
+                    "ctype": "0x3E",
+                    "children": [
+                     {
+                      "el": "MenuGroup",
+                      "type": "0x1800",
+                      "command": "cmdImageSelectShapeCategory",
+                      "command_id": 21209,
+                      "label": "Формы выделения",
+                      "children": [
+                       {
+                        "el": "Collection",
+                        "semantic": "items",
+                        "ctype": "0x3E",
+                        "children": [
+                         {
+                          "el": "ToggleButton",
+                          "type": "0x0600",
+                          "command": "cmdImageSelectRectangularCommand",
+                          "command_id": 21203,
+                          "label": "&Прямоугольная область"
+                         },
+                         {
+                          "el": "ToggleButton",
+                          "type": "0x0600",
+                          "command": "cmdImageSelectFreeformCommand",
+                          "command_id": 21204,
+                          "label": "Про&извольная область"
+                         }
+                        ]
+                       }
+                      ]
+                     },
+                     {
+                      "el": "MenuGroup",
+                      "type": "0x1800",
+                      "command": "cmdImageSelectOptionsCategory",
+                      "command_id": 21210,
+                      "label": "Параметры выделения",
+                      "children": [
+                       {
+                        "el": "Collection",
+                        "semantic": "items",
+                        "ctype": "0x3E",
+                        "children": [
+                         {
+                          "el": "Button",
+                          "type": "0x0F00",
+                          "command": "cmdImageSelectAllCommand",
+                          "command_id": 21205,
+                          "label": "Выделить &все"
+                         },
+                         {
+                          "el": "Button",
+                          "type": "0x0F00",
+                          "command": "cmdImageSelectInvertCommand",
+                          "command_id": 21206,
+                          "label": "&Обратить выделение"
+                         },
+                         {
+                          "el": "Button",
+                          "type": "0x0F00",
+                          "command": "cmdImageSelectClearCommand",
+                          "command_id": 21207,
+                          "label": "&Удалить"
+                         },
+                         {
+                          "el": "ToggleButton",
+                          "type": "0x0600",
+                          "command": "cmdImageSelectTransparentCommand",
+                          "command_id": 21208,
+                          "label": "Прозра&чное выделение"
+                         }
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 },
+                 {
+                  "el": "Button",
+                  "type": "0x0F00",
+                  "command": "cmdImageCropCommand",
+                  "command_id": 21211,
+                  "label": "Обр&езать"
+                 },
+                 {
+                  "el": "Button",
+                  "type": "0x0F00",
+                  "command": "cmdImageResizeCommand",
+                  "command_id": 21212,
+                  "label": "Из&менить размер"
+                 },
+                 {
+                  "el": "SplitButton",
+                  "type": "0x1400",
+                  "command": "cmdImageRotateCommand",
+                  "command_id": 21213,
+                  "label": "&Повернуть",
+                  "children": [
+                   {
+                    "el": "Collection",
+                    "semantic": "items",
+                    "ctype": "0x3E",
+                    "children": [
+                     {
+                      "el": "MenuGroup",
+                      "type": "0x1800",
+                      "children": [
+                       {
+                        "el": "Collection",
+                        "semantic": "items",
+                        "ctype": "0x3E",
+                        "children": [
+                         {
+                          "el": "Button",
+                          "type": "0x0F00",
+                          "command": "cmdImageRotateRight90Command",
+                          "command_id": 21214,
+                          "label": "Повернуть на 90° в&право"
+                         },
+                         {
+                          "el": "Button",
+                          "type": "0x0F00",
+                          "command": "cmdImageRotateLeft90Command",
+                          "command_id": 21215,
+                          "label": "Повернуть на 90° в&лево"
+                         },
+                         {
+                          "el": "Button",
+                          "type": "0x0F00",
+                          "command": "cmdImageRotate180Command",
+                          "command_id": 21216,
+                          "label": "Повернуть на 1&80°"
+                         },
+                         {
+                          "el": "Button",
+                          "type": "0x0F00",
+                          "command": "cmdImageFlipVerticalCommand",
+                          "command_id": 21217,
+                          "label": "Отразить по &вертикали"
+                         },
+                         {
+                          "el": "Button",
+                          "type": "0x0F00",
+                          "command": "cmdImageFlipHorizontalCommand",
+                          "command_id": 21218,
+                          "label": "Отразить по &горизонтали"
+                         }
+                        ]
+                       }
+                      ]
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "el": "Group",
+          "type": "0x0700",
+          "command": "cmdChunkTools",
+          "command_id": 21300,
+          "label": "Инструменты",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "GroupItems",
+              "type": "0x2600",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "ToggleButton",
+                  "type": "0x0600",
+                  "command": "cmdToolsPencilCommand",
+                  "command_id": 21301,
+                  "label": "Карандаш"
+                 },
+                 {
+                  "el": "ToggleButton",
+                  "type": "0x0600",
+                  "command": "cmdToolsFillBucketCommand",
+                  "command_id": 21302,
+                  "label": "Заливка цветом"
+                 },
+                 {
+                  "el": "ToggleButton",
+                  "type": "0x0600",
+                  "command": "cmdToolsTextCommand",
+                  "command_id": 21303,
+                  "label": "Текст"
+                 },
+                 {
+                  "el": "ToggleButton",
+                  "type": "0x0600",
+                  "command": "cmdToolsEraserCommand",
+                  "command_id": 21304,
+                  "label": "Ластик"
+                 },
+                 {
+                  "el": "ToggleButton",
+                  "type": "0x0600",
+                  "command": "cmdToolsColorPickCommand",
+                  "command_id": 21305,
+                  "label": "Палитра"
+                 },
+                 {
+                  "el": "ToggleButton",
+                  "type": "0x0600",
+                  "command": "cmdToolsZoomCommand",
+                  "command_id": 21306,
+                  "label": "Масштаб"
+                 }
+                ]
+               },
+               {
+                "el": "Collection",
+                "semantic": "sizeDef1",
+                "ctype": "0x43",
+                "children": [
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x03",
+                  "value": 21301,
+                  "command": "cmdToolsPencilCommand",
+                  "label": "Карандаш"
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x03",
+                  "value": 21302,
+                  "command": "cmdToolsFillBucketCommand",
+                  "label": "Заливка цветом"
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x03",
+                  "value": 21303,
+                  "command": "cmdToolsTextCommand",
+                  "label": "Текст"
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 5
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 6
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 7
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 5
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x03",
+                  "value": 21304,
+                  "command": "cmdToolsEraserCommand",
+                  "label": "Ластик"
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x03",
+                  "value": 21305,
+                  "command": "cmdToolsColorPickCommand",
+                  "label": "Палитра"
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x03",
+                  "value": 21306,
+                  "command": "cmdToolsZoomCommand",
+                  "label": "Масштаб"
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 6
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 7
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 8
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 7
+                 }
+                ]
+               },
+               {
+                "el": "Collection",
+                "semantic": "sizeDef2",
+                "ctype": "0x44",
+                "children": [
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x03",
+                  "value": 21301,
+                  "command": "cmdToolsPencilCommand",
+                  "label": "Карандаш"
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x03",
+                  "value": 21302,
+                  "command": "cmdToolsFillBucketCommand",
+                  "label": "Заливка цветом"
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x03",
+                  "value": 21303,
+                  "command": "cmdToolsTextCommand",
+                  "label": "Текст"
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 7
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 5
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x03",
+                  "value": 21304,
+                  "command": "cmdToolsEraserCommand",
+                  "label": "Ластик"
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x03",
+                  "value": 21305,
+                  "command": "cmdToolsColorPickCommand",
+                  "label": "Палитра"
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x03",
+                  "value": 21306,
+                  "command": "cmdToolsZoomCommand",
+                  "label": "Масштаб"
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 6
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 7
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 5
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 6
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 7
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 8
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 7
+                 }
+                ]
+               },
+               {
+                "el": "Collection",
+                "semantic": "sizeDef3",
+                "ctype": "0x45",
+                "children": [
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x03",
+                  "value": 21301,
+                  "command": "cmdToolsPencilCommand",
+                  "label": "Карандаш"
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x03",
+                  "value": 21302,
+                  "command": "cmdToolsFillBucketCommand",
+                  "label": "Заливка цветом"
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x03",
+                  "value": 21303,
+                  "command": "cmdToolsTextCommand",
+                  "label": "Текст"
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 7
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 5
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x03",
+                  "value": 21304,
+                  "command": "cmdToolsEraserCommand",
+                  "label": "Ластик"
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x03",
+                  "value": 21305,
+                  "command": "cmdToolsColorPickCommand",
+                  "label": "Палитра"
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x03",
+                  "value": 21306,
+                  "command": "cmdToolsZoomCommand",
+                  "label": "Масштаб"
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 6
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 7
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 5
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 6
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 3
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 4
+                 },
+                 {
+                  "el": "3B",
+                  "subtype": "0x09",
+                  "value": 7
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "el": "Group",
+          "type": "0x0700",
+          "command": "cmdChunkBrushes",
+          "command_id": 21400,
+          "label": "Кисти",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "GroupItems",
+              "type": "0x2600",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "Gallery",
+                  "type": "0x1500",
+                  "command": "cmdBrushesGallery",
+                  "command_id": 21401,
+                  "label": "Кисти",
+                  "children": [
+                   {
+                    "el": "Collection",
+                    "semantic": "galleryItems",
+                    "ctype": "0x56"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "el": "Group",
+          "type": "0x0700",
+          "command": "cmdChunkShapes",
+          "command_id": 21500,
+          "label": "Фигуры",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "GroupItems",
+              "type": "0x2600",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "Gallery",
+                  "type": "0x1500",
+                  "command": "cmdShapesGallery",
+                  "command_id": 21501,
+                  "label": "Фигуры",
+                  "children": [
+                   {
+                    "el": "Collection",
+                    "semantic": "galleryItems",
+                    "ctype": "0x56"
+                   }
+                  ]
+                 },
+                 {
+                  "el": "Gallery",
+                  "type": "0x1500",
+                  "command": "cmdShapeOutlineFlyout",
+                  "command_id": 21502,
+                  "label": "Ко&нтур",
+                  "children": [
+                   {
+                    "el": "Collection",
+                    "semantic": "galleryItems",
+                    "ctype": "0x56"
+                   }
+                  ]
+                 },
+                 {
+                  "el": "Gallery",
+                  "type": "0x1500",
+                  "command": "cmdShapeFillFlyout",
+                  "command_id": 21503,
+                  "label": "&Заливка",
+                  "children": [
+                   {
+                    "el": "Collection",
+                    "semantic": "galleryItems",
+                    "ctype": "0x56"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "el": "Group",
+          "type": "0x0700",
+          "command": "cmdChunkSize",
+          "command_id": 21600,
+          "label": "Толщина",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "GroupItems",
+              "type": "0x2600",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "Gallery",
+                  "type": "0x1500",
+                  "command": "cmdWidthGallery",
+                  "command_id": 21601,
+                  "label": "Толщина",
+                  "children": [
+                   {
+                    "el": "Collection",
+                    "semantic": "galleryItems",
+                    "ctype": "0x56"
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "el": "Group",
+          "type": "0x0700",
+          "command": "cmdChunkColors",
+          "command_id": 21700,
+          "label": "Цвета",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "GroupItems",
+              "type": "0x2600",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "ToggleButton",
+                  "type": "0x0600",
+                  "command": "cmdColorsStroke",
+                  "command_id": 21702,
+                  "label": "Цвет 1"
+                 },
+                 {
+                  "el": "ToggleButton",
+                  "type": "0x0600",
+                  "command": "cmdColorsFill",
+                  "command_id": 21703,
+                  "label": "Цвет 2"
+                 },
+                 {
+                  "el": "Gallery",
+                  "type": "0x1500",
+                  "command": null,
+                  "command_id": 21701,
+                  "label": null,
+                  "children": [
+                   {
+                    "el": "Collection",
+                    "semantic": "galleryItems",
+                    "ctype": "0x56"
+                   }
+                  ]
+                 },
+                 {
+                  "el": "Button",
+                  "type": "0x0F00",
+                  "command": "cmdColorsLaunch",
+                  "command_id": 21704,
+                  "label": "Изменение цветов"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "el": "Group",
+          "type": "0x0700",
+          "command": "cmdChunkPaint3D",
+          "command_id": 21800,
+          "label": null,
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "GroupItems",
+              "type": "0x2600",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "Button",
+                  "type": "0x0F00",
+                  "command": "cmdPaint3DLaunch",
+                  "command_id": 21705,
+                  "label": "Изменить с помощью Paint 3D"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "el": "Tab",
+     "type": "0x1A00",
+     "command": "cmdTabView",
+     "command_id": 22000,
+     "label": "Вид",
+     "children": [
+      {
+       "el": "Pointer",
+       "target": "0x470C",
+       "block": {
+        "el": "Collection",
+        "semantic": "items",
+        "ctype": "0x3E",
+        "children": [
+         {
+          "el": "Group",
+          "type": "0x0700",
+          "command": "cmdChunkViewZoom",
+          "command_id": 22100,
+          "label": "Масштаб",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "GroupItems",
+              "type": "0x2600",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "Button",
+                  "type": "0x0F00",
+                  "command": "cmdViewZoomInCommand",
+                  "command_id": 22101,
+                  "label": "Увеличить"
+                 },
+                 {
+                  "el": "Button",
+                  "type": "0x0F00",
+                  "command": "cmdViewZoomOutCommand",
+                  "command_id": 22102,
+                  "label": "Уменьшить"
+                 },
+                 {
+                  "el": "Button",
+                  "type": "0x0F00",
+                  "command": "cmdViewZoom100Command",
+                  "command_id": 22103,
+                  "label": "100%"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "el": "Group",
+          "type": "0x0700",
+          "command": "cmdChunkShowHide",
+          "command_id": 22200,
+          "label": "Показать или скрыть",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "GroupItems",
+              "type": "0x2600",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "ToggleButton",
+                  "type": "0x0600",
+                  "command": "cmdViewShowHideRulersCommand",
+                  "command_id": 22201,
+                  "label": "Линейки"
+                 },
+                 {
+                  "el": "ToggleButton",
+                  "type": "0x0600",
+                  "command": "cmdViewShowHideGridlinesCommand",
+                  "command_id": 22202,
+                  "label": "Линии сетки"
+                 },
+                 {
+                  "el": "ToggleButton",
+                  "type": "0x0600",
+                  "command": "cmdViewShowHideStatusBarCommand",
+                  "command_id": 22203,
+                  "label": "Строка состояния"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "el": "Group",
+          "type": "0x0700",
+          "command": "cmdChunkDisplay",
+          "command_id": 22300,
+          "label": "Показать",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "GroupItems",
+              "type": "0x2600",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "ToggleButton",
+                  "type": "0x0600",
+                  "command": "cmdViewDisplayFullScreenCommand",
+                  "command_id": 22304,
+                  "label": "Во весь экран"
+                 },
+                 {
+                  "el": "ToggleButton",
+                  "type": "0x0600",
+                  "command": "cmdViewDisplayThumbnailCommand",
+                  "command_id": 22303,
+                  "label": "Эскиз"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "el": "Tab",
+     "type": "0x1A00",
+     "command": "cmdTabPrintPreview",
+     "command_id": 24000,
+     "label": "Предварительный просмотр",
+     "children": [
+      {
+       "el": "Pointer",
+       "target": "0x48D3",
+       "block": {
+        "el": "Collection",
+        "semantic": "items",
+        "ctype": "0x3E",
+        "children": [
+         {
+          "el": "Group",
+          "type": "0x0700",
+          "command": "cmdChunkPrint",
+          "command_id": 24100,
+          "label": "Печать",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "GroupItems",
+              "type": "0x2600",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "Button",
+                  "type": "0x0F00",
+                  "command": "cmdFilePrint",
+                  "command_id": 20014,
+                  "label": "&Печать"
+                 },
+                 {
+                  "el": "Button",
+                  "type": "0x0F00",
+                  "command": "cmdFilePrintPageSetup",
+                  "command_id": 20016,
+                  "label": "Пара&метры страницы"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "el": "Group",
+          "type": "0x0700",
+          "command": "cmdChunkPreviewZoom",
+          "command_id": 24200,
+          "label": "Масштаб",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "GroupItems",
+              "type": "0x2600",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "Button",
+                  "type": "0x0F00",
+                  "command": "cmdPreviewZoomInCommand",
+                  "command_id": 24201,
+                  "label": "Увеличить"
+                 },
+                 {
+                  "el": "Button",
+                  "type": "0x0F00",
+                  "command": "cmdPreviewZoomOutCommand",
+                  "command_id": 24202,
+                  "label": "Уменьшить"
+                 },
+                 {
+                  "el": "ToggleButton",
+                  "type": "0x0600",
+                  "command": "cmdPreviewOnePageCommand",
+                  "command_id": 24203,
+                  "label": "Одна страница"
+                 },
+                 {
+                  "el": "ToggleButton",
+                  "type": "0x0600",
+                  "command": "cmdPreviewTwoPageCommand",
+                  "command_id": 24204,
+                  "label": "Две страницы"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "el": "Group",
+          "type": "0x0700",
+          "command": "cmdChunkPreviewPage",
+          "command_id": 24300,
+          "label": "Просмотр",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "GroupItems",
+              "type": "0x2600",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "Button",
+                  "type": "0x0F00",
+                  "command": "cmdPreviewPrevPageCommand",
+                  "command_id": 24302,
+                  "label": "Предыдущая страница"
+                 },
+                 {
+                  "el": "Button",
+                  "type": "0x0F00",
+                  "command": "cmdPreviewNextPageCommand",
+                  "command_id": 24301,
+                  "label": "Следующая страница"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "el": "Group",
+          "type": "0x0700",
+          "command": "cmdChunkPreviewClose",
+          "command_id": 24400,
+          "label": "Закрыть окно предварительного просмотра",
+          "children": [
+           {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "GroupItems",
+              "type": "0x2600",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "Button",
+                  "type": "0x0F00",
+                  "command": "cmdPreviewCloseCommand",
+                  "command_id": 24401,
+                  "label": "Закрыть окно предварительного просмотра"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "el": "Collection",
+   "semantic": "contextualTabs",
+   "ctype": "0x03",
+   "children": [
+    {
+     "el": "TabGroup",
+     "type": "0x1B00",
+     "command": "cmdTabSetTextTools",
+     "command_id": 23000,
+     "label": "Инструменты работы с текстом",
+     "children": [
+      {
+       "el": "Collection",
+       "semantic": "items",
+       "ctype": "0x3E",
+       "children": [
+        {
+         "el": "Tab",
+         "type": "0x1A00",
+         "command": "cmdTabText",
+         "command_id": 23001,
+         "label": "Текст",
+         "children": [
+          {
+           "el": "Pointer",
+           "target": "0x4A83",
+           "block": {
+            "el": "Collection",
+            "semantic": "items",
+            "ctype": "0x3E",
+            "children": [
+             {
+              "el": "Group",
+              "type": "0x0700",
+              "command": "cmdChunkClipboard",
+              "command_id": 21100,
+              "label": "Буфер обмена",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "GroupItems",
+                  "type": "0x2600",
+                  "children": [
+                   {
+                    "el": "Collection",
+                    "semantic": "items",
+                    "ctype": "0x3E",
+                    "children": [
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdClipboardPasteCommand",
+                      "command_id": 21102,
+                      "label": "Вс&тавить"
+                     },
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdClipboardCutCommand",
+                      "command_id": 21104,
+                      "label": "В&ырезать"
+                     },
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdClipboardCopyCommand",
+                      "command_id": 21105,
+                      "label": "Копироват&ь"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "el": "Group",
+              "type": "0x0700",
+              "command": "cmdChunkFont",
+              "command_id": 23100,
+              "label": "Шрифт",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "GroupItems",
+                  "type": "0x2600",
+                  "children": [
+                   {
+                    "el": "Collection",
+                    "semantic": "items",
+                    "ctype": "0x3E",
+                    "children": [
+                     {
+                      "el": "Gallery",
+                      "type": "0x1500",
+                      "command": null,
+                      "command_id": 62000,
+                      "label": null,
+                      "children": [
+                       {
+                        "el": "Collection",
+                        "semantic": "galleryItems",
+                        "ctype": "0x56",
+                        "children": [
+                         {
+                          "el": "MenuGroup",
+                          "type": "0x1800",
+                          "children": [
+                           {
+                            "el": "Collection",
+                            "semantic": "items",
+                            "ctype": "0x3E",
+                            "children": [
+                             {
+                              "el": "Button",
+                              "type": "0x0F00",
+                              "command": null,
+                              "command_id": 63900,
+                              "label": null
+                             }
+                            ]
+                           }
+                          ]
+                         }
+                        ]
+                       }
+                      ]
+                     },
+                     {
+                      "el": "Gallery",
+                      "type": "0x1500",
+                      "command": null,
+                      "command_id": 62300,
+                      "label": null,
+                      "children": [
+                       {
+                        "el": "Collection",
+                        "semantic": "galleryItems",
+                        "ctype": "0x56"
+                       }
+                      ]
+                     },
+                     {
+                      "el": "ToggleButton",
+                      "type": "0x0600",
+                      "command": null,
+                      "command_id": 62400,
+                      "label": null
+                     },
+                     {
+                      "el": "ToggleButton",
+                      "type": "0x0600",
+                      "command": null,
+                      "command_id": 62100,
+                      "label": null
+                     },
+                     {
+                      "el": "ToggleButton",
+                      "type": "0x0600",
+                      "command": null,
+                      "command_id": 62200,
+                      "label": null
+                     },
+                     {
+                      "el": "ToggleButton",
+                      "type": "0x0600",
+                      "command": null,
+                      "command_id": 62600,
+                      "label": null
+                     }
+                    ]
+                   },
+                   {
+                    "el": "Collection",
+                    "semantic": "sizeDef1",
+                    "ctype": "0x43",
+                    "children": [
+                     {
+                      "el": "3B",
+                      "subtype": "0x02",
+                      "value": 62000,
+                      "command": null,
+                      "label": null
+                     },
+                     {
+                      "el": "3B",
+                      "subtype": "0x09",
+                      "value": 7
+                     },
+                     {
+                      "el": "3B",
+                      "subtype": "0x02",
+                      "value": 62300,
+                      "command": null,
+                      "label": null
+                     },
+                     {
+                      "el": "3B",
+                      "subtype": "0x09",
+                      "value": 3
+                     },
+                     {
+                      "el": "3B",
+                      "subtype": "0x02",
+                      "value": 62400,
+                      "command": null,
+                      "label": null
+                     },
+                     {
+                      "el": "3B",
+                      "subtype": "0x02",
+                      "value": 62100,
+                      "command": null,
+                      "label": null
+                     },
+                     {
+                      "el": "3B",
+                      "subtype": "0x02",
+                      "value": 62200,
+                      "command": null,
+                      "label": null
+                     },
+                     {
+                      "el": "3B",
+                      "subtype": "0x02",
+                      "value": 62600,
+                      "command": null,
+                      "label": null
+                     },
+                     {
+                      "el": "3B",
+                      "subtype": "0x09",
+                      "value": 4
+                     },
+                     {
+                      "el": "3B",
+                      "subtype": "0x09",
+                      "value": 7
+                     }
+                    ]
+                   },
+                   {
+                    "el": "Collection",
+                    "semantic": "sizeDef2",
+                    "ctype": "0x44",
+                    "children": [
+                     {
+                      "el": "3B",
+                      "subtype": "0x02",
+                      "value": 62000,
+                      "command": null,
+                      "label": null
+                     },
+                     {
+                      "el": "3B",
+                      "subtype": "0x09",
+                      "value": 7
+                     },
+                     {
+                      "el": "3B",
+                      "subtype": "0x02",
+                      "value": 62300,
+                      "command": null,
+                      "label": null
+                     },
+                     {
+                      "el": "3B",
+                      "subtype": "0x09",
+                      "value": 7
+                     },
+                     {
+                      "el": "3B",
+                      "subtype": "0x09",
+                      "value": 3
+                     },
+                     {
+                      "el": "3B",
+                      "subtype": "0x02",
+                      "value": 62400,
+                      "command": null,
+                      "label": null
+                     },
+                     {
+                      "el": "3B",
+                      "subtype": "0x02",
+                      "value": 62100,
+                      "command": null,
+                      "label": null
+                     },
+                     {
+                      "el": "3B",
+                      "subtype": "0x02",
+                      "value": 62200,
+                      "command": null,
+                      "label": null
+                     },
+                     {
+                      "el": "3B",
+                      "subtype": "0x02",
+                      "value": 62600,
+                      "command": null,
+                      "label": null
+                     },
+                     {
+                      "el": "3B",
+                      "subtype": "0x09",
+                      "value": 4
+                     },
+                     {
+                      "el": "3B",
+                      "subtype": "0x09",
+                      "value": 7
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "el": "Group",
+              "type": "0x0700",
+              "command": "cmdChunkTextBackground",
+              "command_id": 23200,
+              "label": "Фон",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "GroupItems",
+                  "type": "0x2600",
+                  "children": [
+                   {
+                    "el": "Collection",
+                    "semantic": "items",
+                    "ctype": "0x3E",
+                    "children": [
+                     {
+                      "el": "ToggleButton",
+                      "type": "0x0600",
+                      "command": "cmdTextBgSolidCommand",
+                      "command_id": 23201,
+                      "label": "Непрозрачный"
+                     },
+                     {
+                      "el": "ToggleButton",
+                      "type": "0x0600",
+                      "command": "cmdTextBgTransparentCommand",
+                      "command_id": 23202,
+                      "label": "Прозрачный"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "el": "Group",
+              "type": "0x0700",
+              "command": "cmdChunkColors",
+              "command_id": 21700,
+              "label": "Цвета",
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "GroupItems",
+                  "type": "0x2600",
+                  "children": [
+                   {
+                    "el": "Collection",
+                    "semantic": "items",
+                    "ctype": "0x3E",
+                    "children": [
+                     {
+                      "el": "ToggleButton",
+                      "type": "0x0600",
+                      "command": "cmdColorsStroke",
+                      "command_id": 21702,
+                      "label": "Цвет 1"
+                     },
+                     {
+                      "el": "ToggleButton",
+                      "type": "0x0600",
+                      "command": "cmdColorsFill",
+                      "command_id": 21703,
+                      "label": "Цвет 2"
+                     },
+                     {
+                      "el": "Gallery",
+                      "type": "0x1500",
+                      "command": null,
+                      "command_id": 21701,
+                      "label": null,
+                      "children": [
+                       {
+                        "el": "Collection",
+                        "semantic": "galleryItems",
+                        "ctype": "0x56"
+                       }
+                      ]
+                     },
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdColorsLaunch",
+                      "command_id": 21704,
+                      "label": "Изменение цветов"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "el": "Group",
+              "type": "0x0700",
+              "command": "cmdChunkPaint3D",
+              "command_id": 21800,
+              "label": null,
+              "children": [
+               {
+                "el": "Collection",
+                "semantic": "items",
+                "ctype": "0x3E",
+                "children": [
+                 {
+                  "el": "GroupItems",
+                  "type": "0x2600",
+                  "children": [
+                   {
+                    "el": "Collection",
+                    "semantic": "items",
+                    "ctype": "0x3E",
+                    "children": [
+                     {
+                      "el": "Button",
+                      "type": "0x0F00",
+                      "command": "cmdPaint3DLaunch",
+                      "command_id": 21705,
+                      "label": "Изменить с помощью Paint 3D"
+                     }
+                    ]
+                   }
+                  ]
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "el": "Qat",
+   "type": "0x2500",
+   "command": null,
+   "command_id": 31000,
+   "label": null,
+   "children": [
+    {
+     "el": "Collection",
+     "semantic": "items",
+     "ctype": "0x3E",
+     "children": [
+      {
+       "el": "Button",
+       "type": "0x0F00",
+       "command": "cmdFileNew",
+       "command_id": 20002,
+       "label": "&Создать"
+      },
+      {
+       "el": "Button",
+       "type": "0x0F00",
+       "command": "cmdFileOpen",
+       "command_id": 20003,
+       "label": "&Открыть"
+      },
+      {
+       "el": "Button",
+       "type": "0x0F00",
+       "command": "cmdFileSave",
+       "command_id": 20004,
+       "label": "Со&хранить"
+      },
+      {
+       "el": "Button",
+       "type": "0x0F00",
+       "command": "cmdFilePrint",
+       "command_id": 20014,
+       "label": "&Печать"
+      },
+      {
+       "el": "ToggleButton",
+       "type": "0x0600",
+       "command": "cmdFilePrintPreview",
+       "command_id": 20017,
+       "label": "Пр&едварительный просмотр"
+      },
+      {
+       "el": "Button",
+       "type": "0x0F00",
+       "command": "cmdFileSendMail",
+       "command_id": 20019,
+       "label": "Отправить по &электронной почте"
+      },
+      {
+       "el": "Button",
+       "type": "0x0F00",
+       "command": "cmdQATUndoCommand",
+       "command_id": 31001,
+       "label": "Отменить"
+      },
+      {
+       "el": "Button",
+       "type": "0x0F00",
+       "command": "cmdQATRedoCommand",
+       "command_id": 31002,
+       "label": "Вернуть"
+      }
+     ]
+    },
+    {
+     "el": "Collection",
+     "semantic": "qatAppMenu",
+     "ctype": "0x42",
+     "children": [
+      {
+       "el": "SplitButton",
+       "type": "0x1400",
+       "command": null,
+       "command_id": 65164,
+       "label": null,
+       "children": [
+        {
+         "el": "Collection",
+         "semantic": "items",
+         "ctype": "0x3E",
+         "children": [
+          {
+           "el": "MenuGroup",
+           "type": "0x1800",
+           "command": null,
+           "command_id": 65172,
+           "label": null,
+           "children": [
+            {
+             "el": "Collection",
+             "semantic": "items",
+             "ctype": "0x3E",
+             "children": [
+              {
+               "el": "ToggleButton",
+               "type": "0x0600",
+               "command": null,
+               "command_id": 65173,
+               "label": null
+              },
+              {
+               "el": "ToggleButton",
+               "type": "0x0600",
+               "command": null,
+               "command_id": 65173,
+               "label": null
+              },
+              {
+               "el": "ToggleButton",
+               "type": "0x0600",
+               "command": null,
+               "command_id": 65173,
+               "label": null
+              },
+              {
+               "el": "ToggleButton",
+               "type": "0x0600",
+               "command": null,
+               "command_id": 65173,
+               "label": null
+              },
+              {
+               "el": "ToggleButton",
+               "type": "0x0600",
+               "command": null,
+               "command_id": 65173,
+               "label": null
+              },
+              {
+               "el": "ToggleButton",
+               "type": "0x0600",
+               "command": null,
+               "command_id": 65173,
+               "label": null
+              },
+              {
+               "el": "ToggleButton",
+               "type": "0x0600",
+               "command": null,
+               "command_id": 65173,
+               "label": null
+              },
+              {
+               "el": "ToggleButton",
+               "type": "0x0600",
+               "command": null,
+               "command_id": 65173,
+               "label": null
+              },
+              {
+               "el": "ToggleButton",
+               "type": "0x0600",
+               "command": null,
+               "command_id": 65173,
+               "label": null
+              },
+              {
+               "el": "ToggleButton",
+               "type": "0x0600",
+               "command": null,
+               "command_id": 65173,
+               "label": null
+              },
+              {
+               "el": "ToggleButton",
+               "type": "0x0600",
+               "command": null,
+               "command_id": 65173,
+               "label": null
+              },
+              {
+               "el": "ToggleButton",
+               "type": "0x0600",
+               "command": null,
+               "command_id": 65173,
+               "label": null
+              },
+              {
+               "el": "ToggleButton",
+               "type": "0x0600",
+               "command": null,
+               "command_id": 65173,
+               "label": null
+              },
+              {
+               "el": "ToggleButton",
+               "type": "0x0600",
+               "command": null,
+               "command_id": 65173,
+               "label": null
+              },
+              {
+               "el": "ToggleButton",
+               "type": "0x0600",
+               "command": null,
+               "command_id": 65173,
+               "label": null
+              },
+              {
+               "el": "ToggleButton",
+               "type": "0x0600",
+               "command": null,
+               "command_id": 65173,
+               "label": null
+              },
+              {
+               "el": "ToggleButton",
+               "type": "0x0600",
+               "command": null,
+               "command_id": 65173,
+               "label": null
+              },
+              {
+               "el": "ToggleButton",
+               "type": "0x0600",
+               "command": null,
+               "command_id": 65173,
+               "label": null
+              },
+              {
+               "el": "ToggleButton",
+               "type": "0x0600",
+               "command": null,
+               "command_id": 65173,
+               "label": null
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "el": "MenuGroup",
+           "type": "0x1800",
+           "children": [
+            {
+             "el": "Collection",
+             "semantic": "items",
+             "ctype": "0x3E",
+             "children": [
+              {
+               "el": "Button",
+               "type": "0x0F00",
+               "command": null,
+               "command_id": 65153,
+               "label": null
+              },
+              {
+               "el": "Button",
+               "type": "0x0F00",
+               "command": null,
+               "command_id": 65152,
+               "label": null
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "el": "MenuGroup",
+           "type": "0x1800",
+           "children": [
+            {
+             "el": "Collection",
+             "semantic": "items",
+             "ctype": "0x3E",
+             "children": [
+              {
+               "el": "ToggleButton",
+               "type": "0x0600",
+               "command": null,
+               "command_id": 65176,
+               "label": null
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "el": "Collection",
+   "semantic": "contextPopups",
+   "ctype": "0x0A",
+   "children": [
+    {
+     "el": "ContextPopup",
+     "type": "0x0400",
+     "command": null,
+     "command_id": 32010,
+     "label": null,
+     "children": [
+      {
+       "el": "Collection",
+       "semantic": "items",
+       "ctype": "0x3E",
+       "children": [
+        {
+         "el": "MenuGroup",
+         "type": "0x1800",
+         "children": [
+          {
+           "el": "Collection",
+           "semantic": "items",
+           "ctype": "0x3E",
+           "children": [
+            {
+             "el": "Button",
+             "type": "0x0F00",
+             "command": "cmdClipboardCutCommand",
+             "command_id": 21104,
+             "label": "В&ырезать"
+            },
+            {
+             "el": "Button",
+             "type": "0x0F00",
+             "command": "cmdClipboardCopyCommand",
+             "command_id": 21105,
+             "label": "Копироват&ь"
+            },
+            {
+             "el": "Button",
+             "type": "0x0F00",
+             "command": "cmdClipboardPasteCommand",
+             "command_id": 21102,
+             "label": "Вс&тавить"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "el": "MenuGroup",
+         "type": "0x1800",
+         "children": [
+          {
+           "el": "Collection",
+           "semantic": "items",
+           "ctype": "0x3E",
+           "children": [
+            {
+             "el": "Button",
+             "type": "0x0F00",
+             "command": "cmdImageCropCommand",
+             "command_id": 21211,
+             "label": "Обр&езать"
+            },
+            {
+             "el": "Button",
+             "type": "0x0F00",
+             "command": "cmdImageSelectAllCommand",
+             "command_id": 21205,
+             "label": "Выделить &все"
+            },
+            {
+             "el": "Button",
+             "type": "0x0F00",
+             "command": "cmdImageSelectInvertCommand",
+             "command_id": 21206,
+             "label": "&Обратить выделение"
+            },
+            {
+             "el": "Button",
+             "type": "0x0F00",
+             "command": "cmdImageSelectClearCommand",
+             "command_id": 21207,
+             "label": "&Удалить"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "el": "MenuGroup",
+         "type": "0x1800",
+         "children": [
+          {
+           "el": "Collection",
+           "semantic": "items",
+           "ctype": "0x3E",
+           "children": [
+            {
+             "el": "SplitButton",
+             "type": "0x1400",
+             "command": "cmdImageRotateCommand",
+             "command_id": 21213,
+             "label": "&Повернуть",
+             "children": [
+              {
+               "el": "Collection",
+               "semantic": "items",
+               "ctype": "0x3E",
+               "children": [
+                {
+                 "el": "MenuGroup",
+                 "type": "0x1800",
+                 "children": [
+                  {
+                   "el": "Collection",
+                   "semantic": "items",
+                   "ctype": "0x3E",
+                   "children": [
+                    {
+                     "el": "Button",
+                     "type": "0x0F00",
+                     "command": "cmdImageRotateRight90Command",
+                     "command_id": 21214,
+                     "label": "Повернуть на 90° в&право"
+                    },
+                    {
+                     "el": "Button",
+                     "type": "0x0F00",
+                     "command": "cmdImageRotateLeft90Command",
+                     "command_id": 21215,
+                     "label": "Повернуть на 90° в&лево"
+                    },
+                    {
+                     "el": "Button",
+                     "type": "0x0F00",
+                     "command": "cmdImageRotate180Command",
+                     "command_id": 21216,
+                     "label": "Повернуть на 1&80°"
+                    },
+                    {
+                     "el": "Button",
+                     "type": "0x0F00",
+                     "command": "cmdImageFlipVerticalCommand",
+                     "command_id": 21217,
+                     "label": "Отразить по &вертикали"
+                    },
+                    {
+                     "el": "Button",
+                     "type": "0x0F00",
+                     "command": "cmdImageFlipHorizontalCommand",
+                     "command_id": 21218,
+                     "label": "Отразить по &горизонтали"
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "el": "Button",
+             "type": "0x0F00",
+             "command": "cmdImageResizeCommand",
+             "command_id": 21212,
+             "label": "Из&менить размер"
+            },
+            {
+             "el": "Button",
+             "type": "0x0F00",
+             "command": "cmdMenuInvertColorsCommand",
+             "command_id": 32012,
+             "label": "Обрат&ить цвета"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "el": "ContextPopup",
+     "type": "0x0400",
+     "command": null,
+     "command_id": 32020,
+     "label": null,
+     "children": [
+      {
+       "el": "Collection",
+       "semantic": "items",
+       "ctype": "0x3E",
+       "children": [
+        {
+         "el": "MenuGroup",
+         "type": "0x1800",
+         "children": [
+          {
+           "el": "Collection",
+           "semantic": "items",
+           "ctype": "0x3E",
+           "children": [
+            {
+             "el": "Button",
+             "type": "0x0F00",
+             "command": "cmdMenuShapeDeleteCommand",
+             "command_id": 32022,
+             "label": "&Удалить"
+            },
+            {
+             "el": "Button",
+             "type": "0x0F00",
+             "command": "cmdClipboardPasteCommand",
+             "command_id": 21102,
+             "label": "Вс&тавить"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "el": "MenuGroup",
+         "type": "0x1800",
+         "children": [
+          {
+           "el": "Collection",
+           "semantic": "items",
+           "ctype": "0x3E",
+           "children": [
+            {
+             "el": "SplitButton",
+             "type": "0x1400",
+             "command": "cmdImageRotateCommand",
+             "command_id": 21213,
+             "label": "&Повернуть",
+             "children": [
+              {
+               "el": "Collection",
+               "semantic": "items",
+               "ctype": "0x3E",
+               "children": [
+                {
+                 "el": "MenuGroup",
+                 "type": "0x1800",
+                 "children": [
+                  {
+                   "el": "Collection",
+                   "semantic": "items",
+                   "ctype": "0x3E",
+                   "children": [
+                    {
+                     "el": "Button",
+                     "type": "0x0F00",
+                     "command": "cmdImageRotateRight90Command",
+                     "command_id": 21214,
+                     "label": "Повернуть на 90° в&право"
+                    },
+                    {
+                     "el": "Button",
+                     "type": "0x0F00",
+                     "command": "cmdImageRotateLeft90Command",
+                     "command_id": 21215,
+                     "label": "Повернуть на 90° в&лево"
+                    },
+                    {
+                     "el": "Button",
+                     "type": "0x0F00",
+                     "command": "cmdImageRotate180Command",
+                     "command_id": 21216,
+                     "label": "Повернуть на 1&80°"
+                    },
+                    {
+                     "el": "Button",
+                     "type": "0x0F00",
+                     "command": "cmdImageFlipVerticalCommand",
+                     "command_id": 21217,
+                     "label": "Отразить по &вертикали"
+                    },
+                    {
+                     "el": "Button",
+                     "type": "0x0F00",
+                     "command": "cmdImageFlipHorizontalCommand",
+                     "command_id": 21218,
+                     "label": "Отразить по &горизонтали"
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "el": "Button",
+             "type": "0x0F00",
+             "command": "cmdMenuInvertColorsCommand",
+             "command_id": 32012,
+             "label": "Обрат&ить цвета"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "el": "MenuGroup",
+         "type": "0x1800",
+         "children": [
+          {
+           "el": "Collection",
+           "semantic": "items",
+           "ctype": "0x3E",
+           "children": [
+            {
+             "el": "Gallery",
+             "type": "0x1500",
+             "command": "cmdShapeOutlineFlyout",
+             "command_id": 21502,
+             "label": "Ко&нтур",
+             "children": [
+              {
+               "el": "Collection",
+               "semantic": "galleryItems",
+               "ctype": "0x56"
+              }
+             ]
+            },
+            {
+             "el": "Gallery",
+             "type": "0x1500",
+             "command": "cmdShapeFillFlyout",
+             "command_id": 21503,
+             "label": "&Заливка",
+             "children": [
+              {
+               "el": "Collection",
+               "semantic": "galleryItems",
+               "ctype": "0x56"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
