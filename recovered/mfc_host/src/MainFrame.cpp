@@ -1005,19 +1005,46 @@ void CMainFrame::OnSize(UINT nType, int cx, int cy)
         LayoutView();
 }
 
-// SEH-обёртка для DefWindowProc. Модальные циклы перемещения и изменения
-// размера окна (WM_NCLBUTTONDOWN/HTCAPTION, WM_SYSCOMMAND/SC_MOVE, захват
-// рамки для ресайза) выполняются ВНУТРИ ::DefWindowProc — там свой цикл
-// GetMessage/DispatchMessage. Этот вложенный диспетчер НЕ проходит через
-// наш PumpMessage (с __try) и PreTranslateMessage (с HostGuardMessage),
-// поэтому падение UIRibbon при NC-отрисовке во время перетаскивания окна
-// уходит в VEH и убивает процесс:
-//   UxTheme → USER32 → atlthunk → UIRibbon.dll+0x8F2CB (чтение по нулю).
+// SEH + повторная защита ленты для DefWindowProc.
 //
-// __try здесь охватывает весь модальный цикл, включая вложенные диспетчеризации
-// в окна ленты. Без объектов с деструкторами — иначе C2712 при /EHsc.
+// Проблема, которую решает эта функция: модальный цикл перемещения/изменения
+// размера окна (WM_NCLBUTTONDOWN/HTCAPTION, WM_SYSCOMMAND/SC_MOVE) живёт ВНУТРИ
+// ::DefWindowProc и диспетчеризует сообщения сам — минуя PumpMessage (с __try)
+// и PreTranslateMessage (с HostGuardMessage). Хуже того: DispatchMessage в этом
+// цикле вызывает оконные процедуры ЧУЖИХ окон ленты через механизм
+// kernel-callback (KiUserCallbackDispatcher, ntdll+0xA147E) — на отдельном
+// callback-стеке. Падение UIRibbon там (UIRibbon.dll+0x8F2CB, чтение по нулю)
+// НЕ может пересечь границу callback'а и дойти до __try на обычном стеке:
+// диспетчер callback'а сам превращает необработанное исключение в 0xC000041D
+// («unhandled exception during user callback») и убивает процесс.
+//
+// Значит, __try должен стоять ВНУТРИ той оконной процедуры, что вызывается на
+// callback-стеке — т.е. в HostGuardedProc. Окна ленты защищались на старте, но
+// uiribbon пересоздаёт/пересабклассирует их (процедура снова atlthunk), а
+// модальный цикл не запускает HostGuardMessage, чтобы переподставить защиту.
+//
+// Поэтому перед запуском модального цикла мы перепроверяем ВСЕ окна ленты
+// (GuardRibbonWindows): кто сбросил процедуру — снова под HostGuardedProc.
+// Тогда DispatchMessage модального цикла зовёт HostGuardedProc, её __try ловит
+// падение прямо на callback-стеке. __try ниже — страховка для исключений,
+// что всё же дойдут до обычного стека.
 LRESULT CMainFrame::DefWindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 {
+    // Сообщения, запускающие модальный цикл перемещения/изменения размера:
+    // перед ними переподставляем защиту всем окнам ленты — иначе uiribbon,
+    // пересабклассивший панель после последнего обхода, встретит модальный
+    // DispatchMessage без нашего __try (краш 0xC000041D на callback-стеке).
+    // WM_NCHITTEST/WM_SETCURSOR сюда НЕ входят: они летят на каждом движении
+    // мыши, и полный обход EnumThreadWindows был бы слишком частым.
+    if (HostWindowGuardEnabled() &&
+        (message == WM_NCLBUTTONDOWN || message == WM_NCRBUTTONDOWN ||
+         message == WM_SYSCOMMAND))
+    {
+        GuardRibbonWindows();
+    }
+
+    // Нарочно без объектов с деструкторами: при /EHsc __try в такой функции
+    // компилятор запрещает (C2712).
     __try
     {
         return CFrameWnd::DefWindowProc(message, wParam, lParam);
@@ -1026,9 +1053,7 @@ LRESULT CMainFrame::DefWindowProc(UINT message, WPARAM wParam, LPARAM lParam)
     {
     }
 
-    // Падение в модальном цикле (обычно NC-отрисовка ленты при перетаскивании):
-    // логируем первые несколько раз и продолжаем — перетаскивание прерывается,
-    // но процесс живёт, окно можно двигать снова.
+    // Страховка: исключение всё же дошло до обычного стека (не через callback).
     static int s_defFaults = 0;
     ++s_defFaults;
     if (s_defFaults <= 6)
