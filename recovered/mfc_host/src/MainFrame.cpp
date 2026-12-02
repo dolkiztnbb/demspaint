@@ -39,7 +39,7 @@ BEGIN_MESSAGE_MAP(CMainFrame, CFrameWnd)
 END_MESSAGE_MAP()
 
 CMainFrame::CMainFrame()
-    : m_hAccel(NULL), m_pRibbon(NULL), m_ribbonOk(FALSE)
+    : m_hAccel(NULL), m_pRibbon(NULL), m_ribbonOk(FALSE), m_lastLayout(0, 0, 0, 0)
 {
 }
 
@@ -128,6 +128,17 @@ void CMainFrame::BuildMenuBar()
     // После SetMenu меню принадлежит окну и будет уничтожено вместе с ним.
     // Если оставить его в CMenu, деструктор вызовет DestroyMenu второй раз.
     m_bar.Detach();
+
+    // Меню сдвигает клиентскую область вниз. Без SWP_FRAMECHANGED рамка
+    // остаётся прежней, клиент считается начинающимся под заголовком, и лента,
+    // которую uiribbon ставит по клиентской области, наезжает на заголовок.
+    SetWindowPos(NULL, 0, 0, 0, 0,
+                 SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_FRAMECHANGED);
+    RecalcLayout();
+    CRect rcClient;
+    GetClientRect(&rcClient);
+    HostLogf(L"host: меню поставлено, клиентская область %d x %d",
+             rcClient.Width(), rcClient.Height());
 }
 
 BOOL CMainFrame::PreTranslateMessage(MSG* pMsg)
@@ -174,9 +185,22 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
     m_storeText = store.Summary();
     m_cmdText.Empty();
 
-    // Настоящая лента Paint: UIFILE MSPAINT_RIBBON + 799 ресурсов IMAGE из
-    // mspaint.exe.mun. Разметку читает uiribbon.dll, строки и картинки отдаёт
-    // CRibbonHost (в Paint это CApplication + 219 обработчиков).
+    m_ribbonText = _T("Лента ещё не создана");
+
+    LayoutView();
+    UpdateWindow();
+
+    HostLogf(L"host: OnCreate завершён");
+    return 0;
+}
+
+// Лента создаётся здесь, а не в OnCreate: к этому моменту окно уже с меню,
+// показано и имеет настоящий размер. uiribbon ставит своё окно по клиентской
+// области на момент Initialize, поэтому создавать ленту раньше меню нельзя.
+void CMainFrame::StartRibbon()
+{
+    CResourceStore& store = theApp.Store();
+
     m_pRibbon = new CRibbonHost();
     const HRESULT hr = m_pRibbon->Init(m_hWnd, &store);
     m_ribbonOk = SUCCEEDED(hr);
@@ -194,14 +218,9 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
     m_ribbonText = line;
     if (m_status.GetSafeHwnd())
         m_status.Invalidate();
-
     HostLogf(L"host: статус — %s", static_cast<LPCWSTR>(line));
 
     LayoutView();
-    UpdateWindow();
-
-    HostLogf(L"host: OnCreate завершён");
-    return 0;
 }
 
 void CMainFrame::ShowStartupDiagnostics()
@@ -243,9 +262,23 @@ void CMainFrame::LayoutView()
     // проходе, из OnCreate, кроме нас этого никто не сделал.
     RecalcLayout();
 
+    // nIDLeftOver — id холста (AFX_IDW_PANE_FIRST). Именно с ним MFC вычитает
+    // панели и отдаёт ту область, которую получил бы вид. С нулём возвращался
+    // весь клиент, холст ложился поверх строки состояния — её не было видно.
     CRect rcRest(0, 0, 0, 0);
-    RepositionBars(AFX_IDW_CONTROLBAR_FIRST, AFX_IDW_CONTROLBAR_LAST, 0,
-                   CFrameWnd::reposQuery, &rcRest);
+    GetClientRect(&rcRest);
+    RepositionBars(AFX_IDW_CONTROLBAR_FIRST, AFX_IDW_CONTROLBAR_LAST,
+                   AFX_IDW_PANE_FIRST, CFrameWnd::reposQuery, &rcRest);
+
+    // Подстраховка: даже если MFC не вычла панель, холст не должен её накрыть.
+    if (m_status.GetSafeHwnd())
+    {
+        CRect rcBar;
+        m_status.GetWindowRect(&rcBar);
+        ScreenToClient(&rcBar);
+        if (rcBar.Height() > 0 && rcBar.top > 0 && rcBar.top < rcRest.bottom)
+            rcRest.bottom = rcBar.top;
+    }
 
     const int ribbonHeight = m_pRibbon ? static_cast<int>(m_pRibbon->Height()) : 0;
     rcRest.top += ribbonHeight;
@@ -255,6 +288,26 @@ void CMainFrame::LayoutView()
     m_view.SetWindowPos(NULL, rcRest.left, rcRest.top,
                         rcRest.Width(), rcRest.Height(),
                         SWP_NOZORDER | SWP_NOACTIVATE);
+
+    // Перетаскивание окна даёт десятки WM_SIZE: пишем только когда геометрия
+    // действительно изменилась, иначе лог превращается в мусор.
+    if (rcRest != m_lastLayout)
+    {
+        m_lastLayout = rcRest;
+        CRect rcClient;
+        GetClientRect(&rcClient);
+        CRect rcBar(0, 0, 0, 0);
+        if (m_status.GetSafeHwnd())
+        {
+            m_status.GetWindowRect(&rcBar);
+            ScreenToClient(&rcBar);
+        }
+        HostLogf(L"host: раскладка — клиент %dx%d, лента %d, статус %d,%d %dx%d, "
+                 L"холст %d,%d %dx%d",
+                 rcClient.Width(), rcClient.Height(), ribbonHeight,
+                 rcBar.left, rcBar.top, rcBar.Width(), rcBar.Height(),
+                 rcRest.left, rcRest.top, rcRest.Width(), rcRest.Height());
+    }
 }
 
 LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
