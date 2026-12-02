@@ -159,6 +159,9 @@ protected:
     void RecalcSelectionBox();
     void ClearSelectionMask();
     void DrawMarquee(CDC* pDC);
+    void DrawViewBackground(CDC* pDC, const CRect& rc);
+    void DrawCanvasShadow(CDC* pDC, const CRect& image);
+    COLORREF BackgroundAt(int y, int cx, int cy) const;
     void DrawPixelGrid(CDC* pDC, const CRect& dst);
 
     // ручки

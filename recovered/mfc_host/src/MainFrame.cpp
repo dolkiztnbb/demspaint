@@ -203,6 +203,21 @@ BOOL CMainFrame::PreTranslateMessage(MSG* pMsg)
     return CFrameWnd::PreTranslateMessage(pMsg);
 }
 
+// Фон рамки. У CFrameWnd класс окна регистрируется с кистью COLOR_APPWORKSPACE
+// (тёмно-серая «рабочая область» MDI), поэтому полосы вокруг ленты и меню
+// выглядели заметно темнее, чем у Paint. У Paint фон вокруг ленты — COLOR_3DFACE.
+BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& cs)
+{
+    if (!CFrameWnd::PreCreateWindow(cs))
+        return FALSE;
+
+    cs.lpszClass = AfxRegisterWndClass(CS_DBLCLKS,
+                                       ::LoadCursor(NULL, IDC_ARROW),
+                                       ::GetSysColorBrush(COLOR_3DFACE),
+                                       NULL);
+    return TRUE;
+}
+
 BOOL CMainFrame::OnCreateClient(LPCREATESTRUCT /*lpcs*/, CCreateContext* pContext)
 {
     return m_view.Create(NULL, NULL, AFX_WS_DEFAULT_VIEW,
@@ -598,9 +613,11 @@ void CMainFrame::OnHostAbout()
                _T("лента, меню и диалоги — настоящие, логика Paint — нет.\n\n")
                _T("Строка меню: хост строит её сам (в ресурсах 10.0.19041 главного\n")
                _T("меню нет). Контекстное меню Paint — по правой кнопке в холсте.\n\n")
+               _T("Сборка: %s\n\n")
                _T("Откуда ресурсы:\n%s\n\n")
                _T("Кода оригинального Paint здесь нет: он не восстанавливается из PDB."),
                s.IsEmpty() ? _T("Paint") : static_cast<LPCWSTR>(s),
+               HOST_BUILD_TAG,
                static_cast<LPCWSTR>(theApp.Store().Summary()));
     AfxMessageBox(msg, MB_ICONINFORMATION);
 }

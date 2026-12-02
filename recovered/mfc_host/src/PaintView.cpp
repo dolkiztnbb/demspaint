@@ -2069,19 +2069,103 @@ void CPaintView::Redo()
 
 // ------------------------------------------------------------------- отрисовка
 
+// Цвет «рабочей области» вокруг полотна. В Paint это не сплошная заливка:
+// CWindowDecorator::DrawViewBackground (0x140064920) заливает фон вертикальным
+// градиентом GdiGradientFill от RGB(0xC5,0xCF,0xDF) к RGB(0xDD,0xE6,0xF3)
+// (TRIVERTEX Red=0xc500/Green=0xcf00/Blue=0xdf00 -> 0xdd00/0xe600/0xf300,
+// то есть старшие байты COLOR16). В высококонтрастном режиме — COLOR_WINDOW.
+COLORREF CPaintView::BackgroundAt(int y, int cx, int cy) const
+{
+    (void)cx;
+    const int height = max(1, cy);
+    int t = (height > 1) ? (y * 255) / (height - 1) : 0;
+    if (t < 0) t = 0;
+    if (t > 255) t = 255;
+
+    const int r = 0xC5 + ((0xDD - 0xC5) * t) / 255;
+    const int g = 0xCF + ((0xE6 - 0xCF) * t) / 255;
+    const int b = 0xDF + ((0xF3 - 0xDF) * t) / 255;
+    return RGB(r, g, b);
+}
+
+void CPaintView::DrawViewBackground(CDC* pDC, const CRect& rc)
+{
+    HIGHCONTRAST hc;
+    ZeroMemory(&hc, sizeof(hc));
+    hc.cbSize = sizeof(hc);
+    const bool highContrast =
+        ::SystemParametersInfo(SPI_GETHIGHCONTRAST, sizeof(hc), &hc, 0) != FALSE &&
+        (hc.dwFlags & HCF_HIGHCONTRASTON) != 0;
+
+    if (highContrast)
+    {
+        pDC->FillSolidRect(&rc, ::GetSysColor(COLOR_WINDOW));
+        return;
+    }
+
+    for (int i = 0; i < rc.Height(); ++i)
+        pDC->FillSolidRect(rc.left, rc.top + i, rc.Width(), 1, BackgroundAt(i, rc.Width(), rc.Height()));
+}
+
+// CWindowDecorator::DrawDropShadow: 8 точек тени справа и снизу от полотна,
+// плавно уходящей в фон. Кисти с альфой GDI не умеет, поэтому цвет каждой
+// полоски считается смешением чёрного с градиентом фона.
+void CPaintView::DrawCanvasShadow(CDC* pDC, const CRect& image)
+{
+    CRect client;
+    GetClientRect(&client);
+
+    const int kShadow = 8;
+    for (int k = 0; k < kShadow; ++k)
+    {
+        const int alpha = 40 - k * 5;           // 40 … 5 из 255
+        const int ia = 255 - alpha;
+
+        // правая полоса
+        if (image.right + k < client.right)
+        {
+            for (int y = max(client.top, image.top); y < min(client.bottom, image.bottom + kShadow); ++y)
+            {
+                const COLORREF bg = BackgroundAt(y - client.top, client.Width(), client.Height());
+                const COLORREF c = RGB((GetRValue(bg) * ia) / 255,
+                                       (GetGValue(bg) * ia) / 255,
+                                       (GetBValue(bg) * ia) / 255);
+                pDC->FillSolidRect(image.right + k, y, 1, 1, c);
+            }
+        }
+
+        // нижняя полоса
+        if (image.bottom + k < client.bottom)
+        {
+            for (int x = max(client.left, image.left); x < min(client.right, image.right + kShadow); ++x)
+            {
+                const int y = image.bottom + k;
+                const COLORREF bg = BackgroundAt(y - client.top, client.Width(), client.Height());
+                const COLORREF c = RGB((GetRValue(bg) * ia) / 255,
+                                       (GetGValue(bg) * ia) / 255,
+                                       (GetBValue(bg) * ia) / 255);
+                pDC->FillSolidRect(x, y, 1, 1, c);
+            }
+        }
+    }
+}
+
 void CPaintView::OnDraw(CDC* pDC)
 {
     EnsureDoc(pDC->GetSafeHdc());
 
     CRect rc;
     GetClientRect(&rc);
-    // Вокруг полотна — «рабочая область» окна, как COLOR_APPWORKSPACE в Paint.
-    pDC->FillSolidRect(&rc, ::GetSysColor(COLOR_APPWORKSPACE));
+    // Вокруг полотна — тот же фон, что рисует CWindowDecorator в Paint:
+    // вертикальный градиент, а не COLOR_APPWORKSPACE.
+    DrawViewBackground(pDC, rc);
 
     if (m_bits == NULL || m_mem == NULL)
         return;
 
     const CRect dst = ImageRectOnScreen();
+    DrawCanvasShadow(pDC, dst);
+
     CDC* src = CDC::FromHandle(m_mem);
     if (m_zoom == 1.0)
     {
@@ -2093,6 +2177,11 @@ void CPaintView::OnDraw(CDC* pDC)
         pDC->StretchBlt(dst.left, dst.top, dst.Width(), dst.Height(), src,
                         0, 0, m_size.cx, m_size.cy, SRCCOPY);
     }
+
+    // Тонкая рамка полотна: без неё белый лист сливается со светлым низом
+    // градиента, и непонятно, где кончается изображение.
+    pDC->Draw3dRect(CRect(dst.left - 1, dst.top - 1, dst.right + 1, dst.bottom + 1),
+                    RGB(112, 112, 112), RGB(112, 112, 112));
 
     DrawPixelGrid(pDC, dst);        // сетка при 400 % и больше, как в Paint
 

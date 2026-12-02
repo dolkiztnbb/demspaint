@@ -44,6 +44,7 @@ protected:
     CRect   m_lastLayout;    // последний прямоугольник холста (чтобы не
                              // писать в лог на каждый WM_SIZE при перетаскивании)
 
+    virtual BOOL PreCreateWindow(CREATESTRUCT& cs);
     virtual BOOL OnCreateClient(LPCREATESTRUCT lpcs, CCreateContext* pContext);
     virtual BOOL PreTranslateMessage(MSG* pMsg);
     void BuildMenuBar();

@@ -39,6 +39,9 @@ BOOL CPaintHostApp::InitInstance()
         return FALSE;
     }
 
+    // Первая строка после старта: по ней видно, какая сборка запущена.
+    HostLogf(L"host: сборка %s", HOST_BUILD_TAG);
+
     // Лента — это COM: CoCreateInstance(CLSID_UIRibbonFramework) без инициализации
     // квартиры вернёт CO_E_NOTINITIALIZED. Paint делает то же самое перед
     // CPBFrame::InitRibbonUI.
