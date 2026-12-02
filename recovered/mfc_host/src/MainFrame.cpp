@@ -2,6 +2,7 @@
 #include "MainFrame.h"
 #include "Dialogs.h"
 #include "PaintHostApp.h"
+#include "HostLog.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -9,27 +10,42 @@
 
 IMPLEMENT_DYNAMIC(CMainFrame, CFrameWnd)
 
-// Две панели: слева — откуда взяты ресурсы, справа — последняя команда.
-static UINT g_statusIndicators[] = { ID_SEPARATOR, ID_SEPARATOR };
+// Три панели со своими id (ID_INDICATOR_*): что нашли, что с лентой, что нажали.
+// ID_SEPARATOR здесь использовать нельзя — это панель сообщений MFC, её текст
+// затирается на каждом простое (см. комментарий в hostres.h).
+static UINT g_statusIndicators[] = {
+    ID_INDICATOR_RES_STORE,
+    ID_INDICATOR_RIBBON,
+    ID_INDICATOR_LASTCMD
+};
 
 BEGIN_MESSAGE_MAP(CMainFrame, CFrameWnd)
     ON_WM_CREATE()
     ON_WM_SIZE()
     ON_WM_DESTROY()
+    ON_WM_CONTEXTMENU()
     ON_MESSAGE(WM_RIBBON_COMMAND, &CMainFrame::OnRibbonCommand)
     ON_MESSAGE(WM_RIBBON_RESIZE, &CMainFrame::OnRibbonResize)
     ON_COMMAND_RANGE(ID_E120, ID_E12C, &CMainFrame::OnPaintCommand)
     ON_COMMAND_RANGE(IDM_HOST_ATTR, IDM_HOST_ABOUT, &CMainFrame::OnHostDialog)
+    ON_COMMAND(IDM_HOST_SELECTALL, &CMainFrame::OnHostSelectAll)
+    ON_COMMAND(IDM_HOST_CLEAR, &CMainFrame::OnHostClear)
+    ON_COMMAND(IDM_HOST_EXIT, &CMainFrame::OnHostExit)
+    ON_COMMAND(IDM_HOST_CONTEXTMENU, &CMainFrame::OnHostContextMenuCommand)
+    ON_COMMAND(IDM_HOST_RIBBON_INFO, &CMainFrame::OnHostRibbonInfo)
+    ON_UPDATE_COMMAND_UI(ID_INDICATOR_RES_STORE, &CMainFrame::OnUpdatePaneStore)
+    ON_UPDATE_COMMAND_UI(ID_INDICATOR_RIBBON, &CMainFrame::OnUpdatePaneRibbon)
+    ON_UPDATE_COMMAND_UI(ID_INDICATOR_LASTCMD, &CMainFrame::OnUpdatePaneLastCmd)
 END_MESSAGE_MAP()
 
 CMainFrame::CMainFrame()
-    : m_hAccel(NULL), m_pRibbon(NULL)
+    : m_hAccel(NULL), m_pRibbon(NULL), m_ribbonOk(FALSE)
 {
 }
 
 BOOL CMainFrame::CreateHost()
 {
-    CRect rc(0, 0, 1000, 700);
+    CRect rc(0, 0, 1100, 760);
     if (!Create(NULL, _T("Paint — хост реконструкции ресурсов"),
                 WS_OVERLAPPEDWINDOW, rc))
         return FALSE;
@@ -46,19 +62,65 @@ BOOL CMainFrame::CreateHost()
         SetIcon(hIcon, FALSE);
     }
 
-    // Меню 113 — из .mui (локального или системного), поэтому через
-    // AfxGetResourceHandle(), а не через свой модуль.
-    HMENU hMenu = ::LoadMenu(AfxGetResourceHandle(), MAKEINTRESOURCE(IDR_MAIN_MENU));
-    if (hMenu)
-    {
-        m_menu.Attach(hMenu);
-        SetMenu(&m_menu);
-        AddHostMenu();
-    }
+    BuildMenuBar();
 
-    // Акселераторы MUI (ресурс 2) — Ctrl+N/O/S/P/V/C/X/A/E/G/R.
+    // Акселераторы MUI (ресурс 2) — Ctrl+N/O/S/P/V/C/X/A/E/G/R. Часть команд
+    // Paint у нас без обработчика: лента и меню честно покажут, что логики нет.
     m_hAccel = ::LoadAccelerators(AfxGetResourceHandle(), MAKEINTRESOURCE(IDR_ACCEL));
     return TRUE;
+}
+
+// Строку меню строим сами. В ресурсах Paint 10.0.19041 главного меню нет:
+// интерфейс — лента, а меню в .mui только контекстные (113 — для текста,
+// 2 — пустое «Справка»). Раньше 113 грузилось как главное и давало
+// единственный пункт «Текст»; теперь оно открывается по правой кнопке,
+// где ему и место.
+void CMainFrame::BuildMenuBar()
+{
+    if (!m_bar.CreateMenu())
+        return;
+
+    CMenu file;
+    if (file.CreatePopupMenu())
+    {
+        file.AppendMenu(MF_STRING, IDM_HOST_EXIT, _T("Выход"));
+        m_bar.AppendMenu(MF_POPUP, reinterpret_cast<UINT_PTR>(file.Detach()), _T("&Файл"));
+    }
+
+    CMenu edit;
+    if (edit.CreatePopupMenu())
+    {
+        edit.AppendMenu(MF_STRING, IDM_HOST_SELECTALL, _T("Выделить все"));
+        edit.AppendMenu(MF_STRING, IDM_HOST_CLEAR, _T("Очистить"));
+        edit.AppendMenu(MF_SEPARATOR);
+        edit.AppendMenu(MF_STRING, IDM_HOST_CONTEXTMENU,
+                        _T("Контекстное меню Paint (ресурс 113)…"));
+        m_bar.AppendMenu(MF_POPUP, reinterpret_cast<UINT_PTR>(edit.Detach()), _T("&Правка"));
+    }
+
+    CMenu dlg;
+    if (dlg.CreatePopupMenu())
+    {
+        dlg.AppendMenu(MF_STRING, IDM_HOST_ATTR, _T("Свойства изображения…"));
+        dlg.AppendMenu(MF_STRING, IDM_HOST_RESIZE, _T("Изменение размеров и наклона…"));
+        dlg.AppendMenu(MF_STRING, IDM_HOST_PAGESETUP, _T("Параметры страницы…"));
+        m_bar.AppendMenu(MF_POPUP, reinterpret_cast<UINT_PTR>(dlg.Detach()), _T("&Диалоги"));
+    }
+
+    CMenu help;
+    if (help.CreatePopupMenu())
+    {
+        help.AppendMenu(MF_STRING, IDM_HOST_RIBBON_INFO, _T("Диагностика ленты…"));
+        help.AppendMenu(MF_STRING, IDM_HOST_ABOUT, _T("О программе…"));
+        m_bar.AppendMenu(MF_POPUP, reinterpret_cast<UINT_PTR>(help.Detach()), _T("&Справка"));
+    }
+
+    SetMenu(&m_bar);
+    DrawMenuBar();
+
+    // После SetMenu меню принадлежит окну и будет уничтожено вместе с ним.
+    // Если оставить его в CMenu, деструктор вызовет DestroyMenu второй раз.
+    m_bar.Detach();
 }
 
 BOOL CMainFrame::PreTranslateMessage(MSG* pMsg)
@@ -66,24 +128,6 @@ BOOL CMainFrame::PreTranslateMessage(MSG* pMsg)
     if (m_hAccel && ::TranslateAccelerator(m_hWnd, m_hAccel, pMsg))
         return TRUE;
     return CFrameWnd::PreTranslateMessage(pMsg);
-}
-
-void CMainFrame::AddHostMenu()
-{
-    CMenu* pBar = GetMenu();
-    if (!pBar)
-        return;
-
-    m_dlgMenu.CreatePopupMenu();
-    m_dlgMenu.AppendMenu(MF_STRING, IDM_HOST_ATTR,      _T("Свойства изображения…"));
-    m_dlgMenu.AppendMenu(MF_STRING, IDM_HOST_RESIZE,    _T("Изменение размеров и наклона…"));
-    m_dlgMenu.AppendMenu(MF_STRING, IDM_HOST_PAGESETUP, _T("Параметры страницы…"));
-    m_dlgMenu.AppendMenu(MF_SEPARATOR);
-    m_dlgMenu.AppendMenu(MF_STRING, IDM_HOST_ABOUT,     _T("О программе…"));
-
-    pBar->AppendMenu(MF_POPUP | MF_STRING,
-                     (UINT_PTR)m_dlgMenu.GetSafeHmenu(), _T("&Диалоги"));
-    DrawMenuBar();
 }
 
 BOOL CMainFrame::OnCreateClient(LPCREATESTRUCT /*lpcs*/, CCreateContext* pContext)
@@ -97,37 +141,48 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
     if (CFrameWnd::OnCreate(lpCreateStruct) == -1)
         return -1;
 
-    if (!m_status.Create(this) || !m_status.SetIndicators(g_statusIndicators, 2))
+    if (!m_status.Create(this) ||
+        !m_status.SetIndicators(g_statusIndicators,
+                                static_cast<int>(_countof(g_statusIndicators))))
         return -1;
-    m_status.SetPaneInfo(0, ID_SEPARATOR, SBPS_NORMAL, 520);
-    m_status.SetPaneInfo(1, ID_SEPARATOR, SBPS_STRETCH, 0);
+    m_status.SetPaneInfo(0, ID_INDICATOR_RES_STORE, SBPS_NORMAL, 430);
+    m_status.SetPaneInfo(1, ID_INDICATOR_RIBBON, SBPS_NORMAL, 400);
+    m_status.SetPaneInfo(2, ID_INDICATOR_LASTCMD, SBPS_STRETCH, 0);
+    m_status.Invalidate();
 
     CResourceStore& store = theApp.Store();
-    m_status.SetPaneText(0, store.Summary());
-    m_status.SetPaneText(1, _T("Лента ещё не загружена"));
+    m_storeText = store.Summary();
+    m_cmdText.Empty();
 
     // Настоящая лента Paint: UIFILE MSPAINT_RIBBON + 799 ресурсов IMAGE из
     // mspaint.exe.mun. Разметку читает uiribbon.dll, строки и картинки отдаёт
     // CRibbonHost (в Paint это CApplication + 219 обработчиков).
     m_pRibbon = new CRibbonHost();
     const HRESULT hr = m_pRibbon->Init(m_hWnd, &store);
-    if (FAILED(hr))
+    m_ribbonOk = SUCCEEDED(hr);
+
+    CString line;
+    if (m_ribbonOk)
     {
-        CString text;
-        text.Format(_T("Ленту загрузить не удалось: HRESULT 0x%08X. ")
-                    _T("Проверьте, что в .rc попали UIFILE MSPAINT_RIBBON и ресурсы IMAGE."),
-                    static_cast<unsigned>(hr));
-        m_status.SetPaneText(1, text);
+        line.Format(_T("Лента: %u команд, высота %u пикс."),
+                    g_ribbonCommandCount, m_pRibbon->Height());
     }
     else
     {
-        CString text;
-        text.Format(_T("Лента загружена: %u команд в таблице, высота %u пикс."),
-                    g_ribbonCommandCount, m_pRibbon->Height());
-        m_status.SetPaneText(1, text);
+        line.Format(_T("Лента не загрузилась: HRESULT 0x%08X"), static_cast<unsigned>(hr));
     }
+    m_ribbonText = line;
+    m_status.Invalidate();
+
+    HostLogf(L"host: статус — %s", static_cast<LPCWSTR>(line));
 
     LayoutView();
+    UpdateWindow();
+
+    // Причину неудачи видно только здесь: в статусе места мало, а без окна
+    // пользователь не узнает ни HRESULT, ни модуль, из которого читали UIFILE.
+    if (!m_ribbonOk)
+        ShowRibbonDiagnostics();
     return 0;
 }
 
@@ -148,19 +203,34 @@ void CMainFrame::OnSize(UINT nType, int cx, int cy)
         LayoutView();
 }
 
-// Холст занимает всё, что осталось под лентой. Сама лента — окно, которое
-// создаёт uiribbon.dll внутри клиентской области рамки, поэтому её высоту
-// приходится вычитать вручную (IUIRibbon::GetHeight).
+// Холст — всё, что осталось между лентой и строкой состояния.
+//
+// RepositionBars(..., reposQuery) отдаёт клиентскую область за вычетом панелей
+// (строку состояния ставит RecalcLayout); лента панелью не является — её окно
+// создаёт uiribbon.dll, высоту отдаёт IUIRibbon::GetHeight, поэтому верх
+// подрезаем сами. Раньше холст растягивался на весь клиент, лёг поверх
+// строки состояния, и её текст было не видно.
 void CMainFrame::LayoutView()
 {
     if (!m_view.GetSafeHwnd())
         return;
-    CRect rc;
-    GetClientRect(&rc);
-    const int top = m_pRibbon ? static_cast<int>(m_pRibbon->Height()) : 0;
-    const int height = rc.Height() - top;
-    if (height > 0)
-        m_view.SetWindowPos(NULL, 0, top, rc.Width(), height, SWP_NOZORDER | SWP_NOACTIVATE);
+
+    // RecalcLayout ставит панели (строку состояния) по местам; на первом
+    // проходе, из OnCreate, кроме нас этого никто не сделал.
+    RecalcLayout();
+
+    CRect rcRest(0, 0, 0, 0);
+    RepositionBars(AFX_IDW_CONTROLBAR_FIRST, AFX_IDW_CONTROLBAR_LAST, 0,
+                   CFrameWnd::reposQuery, &rcRest);
+
+    const int ribbonHeight = m_pRibbon ? static_cast<int>(m_pRibbon->Height()) : 0;
+    rcRest.top += ribbonHeight;
+    if (rcRest.Width() <= 0 || rcRest.Height() <= 0)
+        return;
+
+    m_view.SetWindowPos(NULL, rcRest.left, rcRest.top,
+                        rcRest.Width(), rcRest.Height(),
+                        SWP_NOZORDER | SWP_NOACTIVATE);
 }
 
 LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
@@ -169,7 +239,10 @@ LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
     CString text;
     text.Format(_T("Команда ленты 0x%04X (%u) — логики Paint в хосте нет."),
                 commandId, commandId);
-    m_status.SetPaneText(1, text);
+    m_cmdText = text;
+    if (m_status.GetSafeHwnd())
+        m_status.Invalidate();
+    HostLogf(L"host: %s", static_cast<LPCWSTR>(text));
     return 0;
 }
 
@@ -187,18 +260,104 @@ void CMainFrame::OnPaintCommand(UINT nID)
     CString text;
     switch (nID)
     {
-    case 0xE12A:                         // «Выделить все»
+    case ID_E12A:                        // «Выделить все»
         m_view.SelectAll();
-        return;
-    case 0xE120:                         // «Очистить выделение»
+        break;
+    case ID_E120:                        // «Очистить выделение»
         m_view.Clear();
-        return;
+        break;
     default:
-        text.Format(_T("Команда Paint 0x%04X (%u) распознана, но её логики в хосте нет."),
-                    nID, nID);
-        AfxMessageBox(text, MB_ICONINFORMATION);
+        // Раньше здесь был MessageBox, но акселераторы MUI висят на этих же id
+        // (Ctrl+C, Ctrl+V, Ctrl+S…), и окно выскакивало на каждое нажатие.
+        // Строки состояния достаточно: команда распознана, логики нет.
+        break;
+    }
+    text.Format(_T("Меню Paint 0x%04X (%u)"), nID, nID);
+    m_cmdText = text;
+    if (m_status.GetSafeHwnd())
+        m_status.Invalidate();
+}
+
+// Настоящее контекстное меню Paint — ресурс 113 из mspaint.exe.mui
+// (popup «Текст»: Отменить/Вернуть/Вырезать/Копировать/Вставить/…).
+void CMainFrame::ShowContextMenu(CPoint point)
+{
+    CMenu menu;
+    if (!menu.LoadMenu(IDR_MAIN_MENU))
+    {
+        HostLogf(L"host: меню 113 не загрузилось (IDR_MAIN_MENU)");
         return;
     }
+    CMenu* pPopup = menu.GetSubMenu(0);
+    if (pPopup)
+        pPopup->TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON, point.x, point.y, this);
+}
+
+void CMainFrame::OnContextMenu(CWnd* /*pWnd*/, CPoint point)
+{
+    if (point.x == -1 && point.y == -1)      // Shift+F10 / клавиша «Меню»
+    {
+        CRect rc;
+        GetWindowRect(&rc);
+        point = rc.CenterPoint();
+    }
+    ShowContextMenu(point);
+}
+
+void CMainFrame::OnHostContextMenuCommand()
+{
+    CPoint point;
+    ::GetCursorPos(&point);
+    ShowContextMenu(point);
+}
+
+void CMainFrame::OnHostSelectAll()
+{
+    m_view.SelectAll();
+}
+
+void CMainFrame::OnHostClear()
+{
+    m_view.Clear();
+}
+
+void CMainFrame::OnHostExit()
+{
+    PostMessage(WM_CLOSE);
+}
+
+void CMainFrame::OnHostRibbonInfo()
+{
+    ShowRibbonDiagnostics();
+}
+
+CString CMainFrame::RibbonDiagnosticsText() const
+{
+    CString text;
+    text += _T("Ресурсы Paint:\r\n  ");
+    text += theApp.Store().Summary();
+    text += _T("\r\n\r\n");
+
+    if (m_pRibbon)
+    {
+        text += _T("Лента Windows Ribbon Framework:\r\n");
+        text += m_pRibbon->Diagnostic();
+    }
+    else
+    {
+        text += _T("Лента не создана: нет объекта CRibbonHost.\r\n");
+    }
+
+    text += _T("\r\nПросмотренные пути и все HRESULT — в host.log рядом с exe.");
+    return text;
+}
+
+void CMainFrame::ShowRibbonDiagnostics()
+{
+    const CString text = RibbonDiagnosticsText();
+    HostLogLine(_T("---- диагностика ленты ----"));
+    HostLogLine(text);
+    AfxMessageBox(text, m_ribbonOk ? MB_ICONINFORMATION : MB_ICONERROR);
 }
 
 void CMainFrame::OnHostDialog(UINT nID)
@@ -236,10 +395,29 @@ void CMainFrame::OnHostAbout()
     CString msg;
     msg.Format(_T("%s\n\n")
                _T("Хост MFC, собранный из реконструированных ресурсов mspaint.exe.mui:\n")
-               _T("меню, диалоги и лента — настоящие, логика Paint — нет.\n\n")
-               _T("Откуда ресурсы (порядок поиска: %MSPAINT_RES_DIR%, .\\resources,\n")
-               _T("каталог exe, Windows\\SystemResources и System32\\<язык>, встроенные):\n%s\n\n")
+               _T("лента, меню и диалоги — настоящие, логика Paint — нет.\n\n")
+               _T("Строка меню: хост строит её сам (в ресурсах 10.0.19041 главного\n")
+               _T("меню нет). Контекстное меню Paint — по правой кнопке в холсте.\n\n")
+               _T("Откуда ресурсы:\n%s\n\n")
                _T("Кода оригинального Paint здесь нет: он не восстанавливается из PDB."),
-               s.IsEmpty() ? _T("Paint") : (LPCTSTR)s, (LPCTSTR)theApp.Store().Summary());
+               s.IsEmpty() ? _T("Paint") : static_cast<LPCWSTR>(s),
+               static_cast<LPCWSTR>(theApp.Store().Summary()));
     AfxMessageBox(msg, MB_ICONINFORMATION);
+}
+
+// ------------------------------------------------------------ строка состояния
+
+void CMainFrame::OnUpdatePaneStore(CCmdUI* pCmdUI)
+{
+    pCmdUI->SetText(m_storeText);
+}
+
+void CMainFrame::OnUpdatePaneRibbon(CCmdUI* pCmdUI)
+{
+    pCmdUI->SetText(m_ribbonText);
+}
+
+void CMainFrame::OnUpdatePaneLastCmd(CCmdUI* pCmdUI)
+{
+    pCmdUI->SetText(m_cmdText.IsEmpty() ? CString(_T("—")) : m_cmdText);
 }
