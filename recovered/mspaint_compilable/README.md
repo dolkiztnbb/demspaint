@@ -35,18 +35,45 @@ MSVC-clean:
   is emitted, because MSVC declares that C11 Annex K type and glibc/libstdc++
   do not (the decompiled bodies use it for `memcpy_s`-style locals).
 
-Result: **52 of 63 translation units compile** with
+Result: **63 of 63 translation units compile** in strict mode — no
+`/permissive`, no `-fpermissive`:
 
 ```bat
 call ..\libs\build_env.bat
 cl /nologo /c /EHsc /std:c++17 /I . src\pbrush.cpp
 ```
 
-The remaining 11 (`_misc01/02/03/05/06/07/08/09/10/11`, `saveimag`) fail only
-on strict C++ conversions that `g++ -fpermissive` tolerated: assigning a
-pointer to `uint64_t`, comparing `char *` with `uint8_t *`, ambiguous
-`Any`/`ExtAny` operators, and calling an `ExtAny`. Closing them needs explicit
-casts in the generated bodies (or a `-fpermissive` compiler).
+### Как закрывались строгие конверсии
+
+Тела Ghidra написаны без типов: указатель присваивается в `uint64_t`, `char *`
+сравнивается с `uint8_t *`, указатель кастуется в `int`, а вызов функции иногда
+записан именем её типа (`failure(local_58, p0)` — так выглядит вызов
+`std::failure`-конструктора, у которого декомпилятор потерял имя). `g++ -fpermissive`
+всё это терпел, `cl.exe` — нет (C2440/C2446/C2059/C2593).
+
+Расстановка приведений сделана скриптом `tools/msvc_strict.py`, а не руками:
+
+| Что видит компилятор | Во что превращается |
+|---|---|
+| `expression list … in functional cast` | `Type(a, b)` → `__ext_undef_call_any(a, b)` — хелпер в `recovered.h` возвращает `Any`, который преобразуется в любой тип |
+| `ISO C++ forbids casting to an array type 'va_list'` | `(va_list)&x` → `*(va_list *)&x` |
+| `invalid conversion from 'T *' to 'U'` | `expr` → `(U)(uintptr_t)(expr)` |
+| `cast from 'T *' to 'U' loses precision` | `(U)` → `(U)(uintptr_t)` |
+
+Скрипт итеративный: компилирует, разбирает диагностику, правит, повторяет.
+Тринадцать сравнений указателя с целым и разных типов указателей он не трогает
+(там нужно понимать смысл выражения) — они исправлены вручную: `(uint8_t *)p1`
+вместо неявного `char *`, `local_60 != 0` вместо сравнения целого с
+`(CDragger *)0x0`, `*(uint16_t *)p1->cfFormat` вместо сравнения массива
+`cfFormat[2]` (в заглушке `tagFORMATETC` это `CLIPFORMAT`, а не массив).
+
+Проверка (на машине без MSVC роль `cl.exe` играет строгий g++ — он ругается на
+те же конструкции):
+
+```bash
+make strict                       # 63/63 без -fpermissive
+python3 tools/msvc_strict.py      # то же + разбор остатка по категориям
+```
 
 `make` is the g++ path: all 63 translation units parse again with g++ 12/13
 (`0` errors). Two generated bodies used to end a block right after a `goto`

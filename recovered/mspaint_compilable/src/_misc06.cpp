@@ -233,8 +233,8 @@ void param_7_7(uint64_t p0, int p1, uint8_t p2, uint64_t p3, uint64_t p4, uint64
 // address 140048c8c
 void McGenEventRegister_EventRegister(void) {
   if (__ext_Microsoft_Windows_MSPaint_Context == 0) {
-    EventRegister((LPCGUID)__mk_addr_of(__ext_Microsoft_Windows_MSPaint),__ext_McGenControlCallbackV2,
-                  __mk_addr_of(__ext_Microsoft_Windows_MSPaint_Context),(PREGHANDLE)__mk_addr_of(__ext_Microsoft_Windows_MSPaint_Context))
+    EventRegister((LPCGUID)(uintptr_t)__mk_addr_of(__ext_Microsoft_Windows_MSPaint),__ext_McGenControlCallbackV2,
+                  __mk_addr_of(__ext_Microsoft_Windows_MSPaint_Context),(PREGHANDLE)(uintptr_t)__mk_addr_of(__ext_Microsoft_Windows_MSPaint_Context))
     ;
   }
   return;
@@ -508,7 +508,7 @@ AFX_MSGMAP * self_351(CPBView * p0) {
 // void * __thiscall `scalar_deleting_destructor'(CPBView * this, uint param_1)
 // address 1400493c0
 void * param_1_334(CPBView * p0, uint32_t p1) {
-  ~CPBView(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }
@@ -1318,7 +1318,7 @@ void self_363(CPBView * p0) {
   
   local_18 = __ext___security_cookie ^ (uint64_t)__ext_auStackY_58;
   if (((uint8_t)__ext_Microsoft_Windows_MSPaintEnableBits & 2) != 0) {
-    __ext_McGenEventWrite_EventWriteTransfer(p0,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_UndoStart),__ext_in_R8,1,&local_28);
+    __ext_McGenEventWrite_EventWriteTransfer(p0,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_UndoStart),__ext_in_R8,1,&local_28);
   }
   __ext_pIVar2 = (IMG *)0xe12b;
   iVar1 = __ext_TextToolProcessed(0xe12b);
@@ -1334,7 +1334,7 @@ void self_363(CPBView * p0) {
     __ext_DirtyImg(__ext_pIVar2);
   }
   if (((uint8_t)__ext_Microsoft_Windows_MSPaintEnableBits & 2) != 0) {
-    __ext_McGenEventWrite_EventWriteTransfer(__ext_pIVar2,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_UndoStop),__ext_in_R8,1,&local_28);
+    __ext_McGenEventWrite_EventWriteTransfer(__ext_pIVar2,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_UndoStop),__ext_in_R8,1,&local_28);
   }
   return;
 }
@@ -1638,7 +1638,7 @@ void self_380(CPBView * p0) {
   
   local_18 = __ext___security_cookie ^ (uint64_t)__ext_auStackY_58;
   if (((uint8_t)__ext_Microsoft_Windows_MSPaintEnableBits & 2) != 0) {
-    __ext_McGenEventWrite_EventWriteTransfer(p0,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_InvertColorStart),__ext_in_R8,1,&local_28)
+    __ext_McGenEventWrite_EventWriteTransfer(p0,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_InvertColorStart),__ext_in_R8,1,&local_28)
     ;
   }
   __ext_CancelToolMode(1);
@@ -1647,7 +1647,7 @@ void self_380(CPBView * p0) {
   __ext_CImgWnd_CmdInvertColors(__ext_this_00);
   if (((uint8_t)__ext_Microsoft_Windows_MSPaintEnableBits & 2) != 0) {
     __ext_McGenEventWrite_EventWriteTransfer
-              (__ext_this_00,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_InvertColorStop),__ext_in_R8,1,&local_28);
+              (__ext_this_00,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_InvertColorStop),__ext_in_R8,1,&local_28);
   }
   return;
 }
@@ -1815,12 +1815,12 @@ void self_383(CPBView * p0) {
   uVar1 = 0xe883;
   __ext_NarratorBridge_Announce(0xe883);
   if (((uint8_t)__ext_Microsoft_Windows_MSPaintEnableBits & 2) != 0) {
-    __ext_McGenEventWrite_EventWriteTransfer(uVar1,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_CropStart),__ext_in_R8,1,&local_28);
+    __ext_McGenEventWrite_EventWriteTransfer(uVar1,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_CropStart),__ext_in_R8,1,&local_28);
   }
   __ext_this_00 = *(CImgWnd **)(p0 + 0x90);
   __ext_CImgWnd_CmdCrop(__ext_this_00);
   if (((uint8_t)__ext_Microsoft_Windows_MSPaintEnableBits & 2) != 0) {
-    __ext_McGenEventWrite_EventWriteTransfer(__ext_this_00,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_CropStop),__ext_in_R8,1,&local_28);
+    __ext_McGenEventWrite_EventWriteTransfer(__ext_this_00,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_CropStop),__ext_in_R8,1,&local_28);
   }
   return;
 }
@@ -2413,14 +2413,14 @@ void self_403(CPBView * p0) {
   __ext_pCVar1 = p0;
   TraceImageRotate();
   if (((uint8_t)__ext_Microsoft_Windows_MSPaintEnableBits & 2) != 0) {
-    __ext_McGenEventWrite_EventWriteTransfer(__ext_pCVar1,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_RotateStart),__ext_in_R8,1,&local_28);
+    __ext_McGenEventWrite_EventWriteTransfer(__ext_pCVar1,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_RotateStart),__ext_in_R8,1,&local_28);
   }
   __ext_CancelToolMode(1);
   __ext_NarratorBridge_Announce(0xe878);
   __ext_this_00 = *(CImgWnd **)(p0 + 0x90);
   __ext_CImgWnd_CmdRot(__ext_this_00,0x5a);
   if (((uint8_t)__ext_Microsoft_Windows_MSPaintEnableBits & 2) != 0) {
-    __ext_McGenEventWrite_EventWriteTransfer(__ext_this_00,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_RotateStop),__ext_in_R8,1,&local_28);
+    __ext_McGenEventWrite_EventWriteTransfer(__ext_this_00,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_RotateStop),__ext_in_R8,1,&local_28);
   }
   return;
 }
@@ -2438,14 +2438,14 @@ void self_404(CPBView * p0) {
   __ext_pCVar1 = p0;
   TraceImageRotate();
   if (((uint8_t)__ext_Microsoft_Windows_MSPaintEnableBits & 2) != 0) {
-    __ext_McGenEventWrite_EventWriteTransfer(__ext_pCVar1,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_RotateStart),__ext_in_R8,1,&local_28);
+    __ext_McGenEventWrite_EventWriteTransfer(__ext_pCVar1,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_RotateStart),__ext_in_R8,1,&local_28);
   }
   __ext_CancelToolMode(1);
   __ext_NarratorBridge_Announce(0xe878);
   __ext_this_00 = *(CImgWnd **)(p0 + 0x90);
   __ext_CImgWnd_CmdRot(__ext_this_00,0x10e);
   if (((uint8_t)__ext_Microsoft_Windows_MSPaintEnableBits & 2) != 0) {
-    __ext_McGenEventWrite_EventWriteTransfer(__ext_this_00,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_RotateStop),__ext_in_R8,1,&local_28);
+    __ext_McGenEventWrite_EventWriteTransfer(__ext_this_00,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_RotateStop),__ext_in_R8,1,&local_28);
   }
   return;
 }
@@ -2465,7 +2465,7 @@ void self_405(CPBView * p0) {
   __ext_pCVar1 = p0;
   TraceImageRotate();
   if (((uint8_t)__ext_Microsoft_Windows_MSPaintEnableBits & 2) != 0) {
-    __ext_McGenEventWrite_EventWriteTransfer(__ext_pCVar1,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_RotateStart),__ext_in_R8,1,&local_28);
+    __ext_McGenEventWrite_EventWriteTransfer(__ext_pCVar1,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_RotateStart),__ext_in_R8,1,&local_28);
   }
   __ext_CancelToolMode(1);
   __ext_this_00 = (CUndoBmObj *)0xe878;
@@ -2477,7 +2477,7 @@ void self_405(CPBView * p0) {
   __ext_CImgWnd_CmdFlipBshV(__ext_this_01);
   __ext_CUndoBmObj_EndUndo((CUndoBmObj *)__ext_this_01);
   if (((uint8_t)__ext_Microsoft_Windows_MSPaintEnableBits & 2) != 0) {
-    __ext_McGenEventWrite_EventWriteTransfer(__ext_this_01,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_RotateStop),uVar2,1,&local_28);
+    __ext_McGenEventWrite_EventWriteTransfer(__ext_this_01,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_RotateStop),uVar2,1,&local_28);
   }
   return;
 }
@@ -2495,14 +2495,14 @@ void self_406(CPBView * p0) {
   uVar1 = 0;
   __ext_TraceFlip(0);
   if (((uint8_t)__ext_Microsoft_Windows_MSPaintEnableBits & 2) != 0) {
-    __ext_McGenEventWrite_EventWriteTransfer(uVar1,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_FlipStart),__ext_in_R8,1,&local_28);
+    __ext_McGenEventWrite_EventWriteTransfer(uVar1,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_FlipStart),__ext_in_R8,1,&local_28);
   }
   __ext_CancelToolMode(1);
   __ext_NarratorBridge_Announce(0xe878);
   __ext_this_00 = *(CImgWnd **)(p0 + 0x90);
   __ext_CImgWnd_CmdFlipBshV(__ext_this_00);
   if (((uint8_t)__ext_Microsoft_Windows_MSPaintEnableBits & 2) != 0) {
-    __ext_McGenEventWrite_EventWriteTransfer(__ext_this_00,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_FlipStop),__ext_in_R8,1,&local_28);
+    __ext_McGenEventWrite_EventWriteTransfer(__ext_this_00,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_FlipStop),__ext_in_R8,1,&local_28);
   }
   return;
 }
@@ -2520,14 +2520,14 @@ void self_407(CPBView * p0) {
   uVar1 = 1;
   __ext_TraceFlip(1);
   if (((uint8_t)__ext_Microsoft_Windows_MSPaintEnableBits & 2) != 0) {
-    __ext_McGenEventWrite_EventWriteTransfer(uVar1,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_FlipStart),__ext_in_R8,1,&local_28);
+    __ext_McGenEventWrite_EventWriteTransfer(uVar1,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_FlipStart),__ext_in_R8,1,&local_28);
   }
   __ext_CancelToolMode(1);
   __ext_NarratorBridge_Announce(0xe878);
   __ext_this_00 = *(CImgWnd **)(p0 + 0x90);
   __ext_CImgWnd_CmdFlipBshH(__ext_this_00);
   if (((uint8_t)__ext_Microsoft_Windows_MSPaintEnableBits & 2) != 0) {
-    __ext_McGenEventWrite_EventWriteTransfer(__ext_this_00,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_FlipStop),__ext_in_R8,1,&local_28);
+    __ext_McGenEventWrite_EventWriteTransfer(__ext_this_00,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_FlipStop),__ext_in_R8,1,&local_28);
   }
   return;
 }
@@ -2912,7 +2912,7 @@ void param_9_2(uint64_t p0, uint64_t p1, uint64_t p2, uint32_t p3, uint8_t p4, u
   local_20 = 4;
   local_res20[0] = p3;
   __ext_McGenEventWrite_EventWriteTransfer
-            (p0,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_ResizeSkewStop),p2,8,&local_98);
+            (p0,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_ResizeSkewStop),p2,8,&local_98);
   return;
 }
 // __uint64 __cdecl PageSetupHook(HWND__ * param_1, uint param_2, __uint64 param_3, __int64 param_4)
@@ -3161,9 +3161,9 @@ uint64_t param_4_54(uint8_t * p0, uint32_t p1, uint64_t p2, int64_t p3) {
       local_50 = (CPageSetupData *)(*(code_t *)__ext___guard_dispatch_icall_fptr)(__ext_pCVar6,7);
       local_58 = (*(code_t *)__ext___guard_dispatch_icall_fptr)(__ext_pCVar6,1);
       Rectangle(*(void * *)(__ext_pCVar6 + 8),iVar12,__ext_top,iVar8,iVar9);
-      __ext_CDC_MoveTo(__ext_pCVar6,(int)&local_60,iVar12);
+      __ext_CDC_MoveTo(__ext_pCVar6,(int)(uintptr_t)&local_60,iVar12);
       __ext_CDC_LineTo(__ext_pCVar6,iVar8 + -1,iVar9 + -1);
-      __ext_CDC_MoveTo(__ext_pCVar6,(int)&local_60,iVar12);
+      __ext_CDC_MoveTo(__ext_pCVar6,(int)(uintptr_t)&local_60,iVar12);
       __ext_CDC_LineTo(__ext_pCVar6,iVar8 + -1,__ext_top);
       __ext_pvVar7 = (void *)0x0;
       if (local_50 != (CPageSetupData *)0x0) {
@@ -3597,11 +3597,11 @@ void self_420(CRulerBar * p0) {
   }
   FillRect(local_108,&local_d8,__ext_hbr);
   if (*(int *)(p0 + 0x80) == 0) {
-    __ext_CDC_MoveTo(local_110,(int)&local_118,local_d8.left);
+    __ext_CDC_MoveTo(local_110,(int)(uintptr_t)&local_118,local_d8.left);
     local_d8.bottom = local_d8.bottom + -1;
   }
   else {
-    __ext_CDC_MoveTo(local_110,(int)&local_118,local_d8.right + -1);
+    __ext_CDC_MoveTo(local_110,(int)(uintptr_t)&local_118,local_d8.right + -1);
     local_d8.right = local_d8.right + -1;
   }
   __ext_CDC_LineTo(local_110,local_d8.right,local_d8.bottom);
@@ -3625,7 +3625,7 @@ void self_420(CRulerBar * p0) {
     if (-1 < *(int *)(p0 + 0x108)) {
       iVar6 = *(int *)(p0 + 0x108);
     }
-    __ext_CDC_MoveTo(local_110,(int)&local_d8,
+    __ext_CDC_MoveTo(local_110,(int)(uintptr_t)&local_d8,
                 (int)((double)(*(int *)(p0 + 0xf8) + iVar6) * *(double *)(p0 + 0x100)) + 5);
     iVar7 = local_b8.bottom - local_b8.top;
     iVar6 = (int)((double)(*(int *)(p0 + 0xf8) + iVar6) * *(double *)(p0 + 0x100)) + 5;
@@ -3635,7 +3635,7 @@ void self_420(CRulerBar * p0) {
     if (-1 < *(int *)(p0 + 0x10c)) {
       iVar6 = *(int *)(p0 + 0x10c);
     }
-    __ext_CDC_MoveTo(local_110,(int)&local_d8,0);
+    __ext_CDC_MoveTo(local_110,(int)(uintptr_t)&local_d8,0);
     iVar7 = (int)((double)(*(int *)(p0 + 0xfc) + iVar6) * *(double *)(p0 + 0x100)) + 5;
     iVar6 = local_b8.right - local_b8.left;
   }
@@ -3786,12 +3786,12 @@ void param_4_55(CRulerBar * p0, CDC * p1, int p2, int p3, int p4) {
         if (__ext____real_0000000000000000 < (double)iVar8 * *(double *)(p0 + 0x100) + dVar9) {
           iVar6 = (int)dVar9;
           if (*(int *)(p0 + 0x80) == 0) {
-            __ext_CDC_MoveTo(p1,(int)local_e0,iVar6);
+            __ext_CDC_MoveTo(p1,(int)(uintptr_t)local_e0,iVar6);
             iVar2 = iVar6;
             iVar6 = iVar7 + -6;
           }
           else {
-            __ext_CDC_MoveTo(p1,(int)local_d8,iVar7 + -1);
+            __ext_CDC_MoveTo(p1,(int)(uintptr_t)local_d8,iVar7 + -1);
             iVar2 = iVar7 + -6;
           }
           __ext_CDC_LineTo(p1,iVar2,iVar6);
@@ -3802,12 +3802,12 @@ void param_4_55(CRulerBar * p0, CDC * p1, int p2, int p3, int p4) {
       if (__ext____real_c044000000000000 < dVar9 * dVar12 + dVar1) {
         iVar8 = (int)dVar1;
         if (*(int *)(p0 + 0x80) == 0) {
-          __ext_CDC_MoveTo(p1,(int)local_d0,iVar8);
+          __ext_CDC_MoveTo(p1,(int)(uintptr_t)local_d0,iVar8);
           iVar7 = iVar8;
           iVar8 = -1;
         }
         else {
-          __ext_CDC_MoveTo(p1,(int)local_c8,iVar3 + -1);
+          __ext_CDC_MoveTo(p1,(int)(uintptr_t)local_c8,iVar3 + -1);
           iVar7 = -1;
         }
         __ext_CDC_LineTo(p1,iVar7,iVar8);
@@ -4240,7 +4240,7 @@ uint8_t * param_1_379(CPBApp * p0, uint32_t p1) {
     }
     RegCloseKey(local_18);
   }
-  return local_10;
+  return (uint8_t*)(local_10);
 }
 // STUBBED: void __thiscall LoadProfileSettings(CPBApp * this)
 // address 140053e14
@@ -4572,7 +4572,7 @@ long param_2_172(CShapeModesGallery * p0, uint32_t p1, uint8_t * p2) {
   uint32_t local_38;
   uint64_t local_28;
   
-  uVar3 = (uint32_t)p2;
+  uVar3 = (uint32_t)(uintptr_t)p2;
   local_28 = __ext___security_cookie ^ (uint64_t)__ext_auStack_c8;
   lVar4 = -0x7fffbffb;
   if (p1 == 0x53fe) {

@@ -185,7 +185,7 @@ long param_3_3(uint16_t * p0, uint64_t p1, uint16_t * p2, ...) {
     __ext__Count = p1 - 1;
     lVar2 = 0;
     local_res20 = __ext_in_R9;
-    iVar1 = _vsnwprintf((uint16_t *)p0,__ext__Count,(uint16_t *)p2,(va_list)&local_res20);
+    iVar1 = _vsnwprintf((uint16_t *)p0,__ext__Count,(uint16_t *)p2,*(va_list *)&local_res20);
     if ((iVar1 < 0) || (__ext__Count < (uint64_t)(int64_t)iVar1)) {
       p0[__ext__Count] = 0;
       lVar2 = -0x7ff8ff86;
@@ -373,7 +373,7 @@ uint8_t param_4_2(void * p0, uint32_t * p1, char * p2, uint64_t p3) {
   local_148[0] = (void *)0x0;
   if ((p0 == (void *)0x0) || (__ext_BVar2 = GetModuleHandleExW(6,p0,local_148), __ext_BVar2 != 0)) {
     if (p1 != (uint32_t *)0x0) {
-      *p1 = -(uint32_t)(p0 != (void *)0x0) & (int)p0 - (int)local_148[0];
+      *p1 = -(uint32_t)(p0 != (void *)0x0) & (int)(uintptr_t)p0 - (int)(uintptr_t)local_148[0];
     }
     if (p2 != (char *)0x0) {
       __ext_DVar3 = GetModuleFileNameA(local_148[0],&local_138,0x104);
@@ -383,7 +383,7 @@ uint8_t param_4_2(void * p0, uint32_t * p1, char * p2, uint64_t p3) {
         lVar6 = lVar5;
         lVar5 = lVar6 + 1;
       } while (__ext_acStack_137[lVar6] != '\0');
-      for (__ext_pcVar4 = __ext_acStack_137 + lVar6; (&local_138 < __ext_pcVar4 && (__ext_pcVar4[-1] != '\\'));
+      for (__ext_pcVar4 = __ext_acStack_137 + lVar6; ((uint8_t *)&local_138 < (uint8_t *)__ext_pcVar4 && (__ext_pcVar4[-1] != '\\'));
           __ext_pcVar4 = __ext_pcVar4 + -1) {
       }
       if (p3 - 1 < 0x7fffffff) {
@@ -477,7 +477,7 @@ long param_3_8(char * p0, uint64_t p1, char * p2, ...) {
     __ext__MaxCount = p1 - 1;
     lVar2 = 0;
     local_res20 = __ext_in_R9;
-    iVar1 = _vsnprintf_s(p0,p1,__ext__MaxCount,p2,(va_list)&local_res20);
+    iVar1 = _vsnprintf_s(p0,p1,__ext__MaxCount,p2,*(va_list *)&local_res20);
     if ((iVar1 < 0) || (__ext__MaxCount < (uint64_t)(int64_t)iVar1)) {
       p0[__ext__MaxCount] = '\0';
       lVar2 = -0x7ff8ff86;
@@ -746,7 +746,7 @@ char * self(ResultException * p0) {
 // void * __thiscall `vector_deleting_destructor'(ResultException * this, uint param_1)
 // address 140003600
 void * param_1_7(ResultException * p0, uint32_t p1) {
-  ~ResultException(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }
@@ -2283,7 +2283,7 @@ void self_9(failure * p0) {
   uint64_t local_18;
   
   local_18 = __ext___security_cookie ^ (uint64_t)__ext_auStack_78;
-  failure(local_58,p0);
+  __ext_undef_call_any(local_58,p0);
                     /* __ext_WARNING: __ext_Subroutine __ext_does not return */
   _CxxThrowException(local_58,(ThrowInfo *)__mk_addr_of(__ext__TI3_AVfailure_ios_base_std__));
 }
@@ -2313,7 +2313,7 @@ void self_11(runtime_error * p0) {
   uint64_t local_18;
   
   local_18 = __ext___security_cookie ^ (uint64_t)__ext_auStack_78;
-  runtime_error(local_58,p0);
+  __ext_undef_call_any(local_58,p0);
                     /* __ext_WARNING: __ext_Subroutine __ext_does not return */
   _CxxThrowException(local_58,(ThrowInfo *)__mk_addr_of(__ext__TI2_AVruntime_error_std__));
 }
@@ -2380,7 +2380,7 @@ void self_13(length_error * p0) {
   uint64_t local_18;
   
   local_18 = __ext___security_cookie ^ (uint64_t)__ext_auStack_78;
-  length_error(local_58,p0);
+  __ext_undef_call_any(local_58,p0);
                     /* __ext_WARNING: __ext_Subroutine __ext_does not return */
   _CxxThrowException(local_58,(ThrowInfo *)__mk_addr_of(__ext__TI3_AVlength_error_std__));
 }
@@ -2617,14 +2617,14 @@ uint8_t * param_2_20(uint8_t * p0, char * p1, uint64_t p2) {
   else {
     __ext_pbVar2 = *(uint8_t **)__ext_pbVar3;
   }
-  if (__ext_pbVar2 <= p1) {
+  if (__ext_pbVar2 <= (uint8_t *)p1) {
     if (uVar4 < 0x10) {
       __ext_pbVar2 = __ext_pbVar3;
     }
     else {
       __ext_pbVar2 = *(uint8_t **)__ext_pbVar3;
     }
-    if (p1 < __ext_pbVar2 + *(int64_t *)(p0 + 0x18)) {
+    if ((uint8_t *)p1 < __ext_pbVar2 + *(int64_t *)(p0 + 0x18)) {
       if (0xf < uVar4) {
         __ext_pbVar3 = *(uint8_t **)__ext_pbVar3;
       }
@@ -2700,7 +2700,7 @@ void self_17(logic_error * p0) {
   uint64_t local_18;
   
   local_18 = __ext___security_cookie ^ (uint64_t)__ext_auStack_78;
-  logic_error(local_58,p0);
+  __ext_undef_call_any(local_58,p0);
                     /* __ext_WARNING: __ext_Subroutine __ext_does not return */
   _CxxThrowException(local_58,(ThrowInfo *)__mk_addr_of(__ext__TI2_AVlogic_error_std__));
 }
@@ -2899,7 +2899,7 @@ void self_18(out_of_range * p0) {
   uint64_t local_18;
   
   local_18 = __ext___security_cookie ^ (uint64_t)__ext_auStack_78;
-  out_of_range(local_58,p0);
+  __ext_undef_call_any(local_58,p0);
                     /* __ext_WARNING: __ext_Subroutine __ext_does not return */
   _CxxThrowException(local_58,(ThrowInfo *)__mk_addr_of(__ext__TI3_AVout_of_range_std__));
 }
@@ -2954,7 +2954,7 @@ void * param_1_41(bad_alloc * p0, uint32_t p1) {
 void self_20(bad_alloc * p0) {
   bad_alloc local_28 [40];
   
-  bad_alloc(local_28,p0);
+  __ext_undef_call_any(local_28,p0);
                     /* __ext_WARNING: __ext_Subroutine __ext_does not return */
   _CxxThrowException(local_28,(ThrowInfo *)__mk_addr_of(__ext__TI2_AVbad_alloc_std__));
 }
@@ -3040,7 +3040,7 @@ CStatBar * self_25(CStatBar * p0) {
 // void * __thiscall `vector_deleting_destructor'(CStatBar * this, uint param_1)
 // address 140009820
 void * param_1_43(CStatBar * p0, uint32_t p1) {
-  ~CStatBar(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }
@@ -4729,7 +4729,7 @@ void * param_1_60(CBitmap * p0, uint32_t p1) {
 // void * __thiscall `vector_deleting_destructor'(CGdiObject * this, uint param_1)
 // address 14000de00
 void * param_1_61(CGdiObject * p0, uint32_t p1) {
-  ~CGdiObject(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }
@@ -5062,7 +5062,7 @@ void param_2_34(uint16_t * p0, uint16_t * p1) {
       __ext_CString_CString((CString *)&local_12f0,local_1290);
       iVar2 = __ext_CString_ReverseFind((CString *)&local_12f0,0x3a);
       if (1 < iVar2) {
-        __ext_pCVar4 = (CString *)__ext_CString_Mid((CString *)&local_12f0,(int)local_12c0,0);
+        __ext_pCVar4 = (CString *)__ext_CString_Mid((CString *)&local_12f0,(int)(uintptr_t)local_12c0,0);
         __ext_CString_operator=((CString *)&local_12f0,__ext_pCVar4);
         __ext_CString_CString(local_12c0);
         __ext_CString_CString((CString *)&local_12d8);

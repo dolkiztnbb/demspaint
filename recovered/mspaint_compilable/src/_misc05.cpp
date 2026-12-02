@@ -493,7 +493,7 @@ CObject * CPBFrame_CreateObject(void) {
   self = __ext_operator_new(0x960);
   __ext_pCVar1 = (CObject *)0x0;
   if (self != (CPBFrame *)0x0) {
-    __ext_pCVar1 = (CObject *)CPBFrame(self);
+    __ext_pCVar1 = (CObject *)CPBFrame((uintptr_t)self);
   }
   return __ext_pCVar1;
 }
@@ -608,14 +608,14 @@ CPBFrame * self_269(CPBFrame * p0) {
     }
     *(uint64_t **)__ext_pCVar2 = __ext_puVar6;
   }
-  __ext_puVar6[8] = __ext_pCVar1;
+  __ext_puVar6[8] = (uint64_t)(uintptr_t)(__ext_pCVar1);
   *(uint32_t *)(p0 + 0x944) = 0x259;
   return p0;
 }
 // void * __thiscall `scalar_deleting_destructor'(CPBFrame * this, uint param_1)
 // address 140039910
 void * param_1_265(CPBFrame * p0, uint32_t p1) {
-  ~CPBFrame(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }
@@ -1289,7 +1289,7 @@ void self_280(CPBFrame * p0) {
   __ext_CPBApp_SetDefaultOrientation(__mk_addr_of(__ext_theApp));
   __ext_ptVar8 = (tagPDW *)(__ext_auStackY_248 + 0x30);
   __ext_CWinApp_GetPrinterDeviceDefaults((CWinApp *)__mk_addr_of(__ext_theApp),__ext_ptVar8);
-  iVar4 = (int)__ext_ptVar8;
+  iVar4 = (int)(uintptr_t)__ext_ptVar8;
   local_80 = (void *)0x0;
   local_88 = (void *)0x0;
   __ext_pAVar5 = AfxGetModuleState();
@@ -1681,11 +1681,11 @@ uint16_t param_2_148(CPBFrame * p0, uint32_t p1, uint8_t * p2) {
       __ext_puVar2 = (uint32_t *)0x3;
     }
   }
-  if ((int)__ext_puVar2 < 0) {
+  if ((int)(uintptr_t)__ext_puVar2 < 0) {
     return 0;
   }
 LAB_14003bf5b:
-  uVar1 = __ext_GetBestIconResource(__ext_puVar2,local_38 + (int64_t)(int)__ext_puVar2 * 4,(uint32_t)p2);
+  uVar1 = __ext_GetBestIconResource(__ext_puVar2,local_38 + (int64_t)(int)(uintptr_t)__ext_puVar2 * 4,(uint32_t)(uintptr_t)p2);
   return uVar1;
 }
 // int __thiscall OnBarCheck(CPBFrame * this, uint param_1)
@@ -1752,7 +1752,7 @@ uint32_t self_288(uint8_t * p0) {
       __ext_UNLOCK();
       if (p0[0x38] != (uint8_t)0x0) {
         p0[0x38] = (uint8_t)0x0;
-        DeleteCriticalSection((LPCRITICAL_SECTION)(p0 + 0x10));
+        DeleteCriticalSection((LPCRITICAL_SECTION)(uintptr_t)(p0 + 0x10));
       }
       __ext_operator_delete(p0);
     }
@@ -1796,7 +1796,7 @@ uint32_t param_1_285(uint8_t * p0) {
   INT_PTR __ext_IVar1;
   
   __ext_UNRECOVERED_JUMPTABLE = GetProcAddress(__ext_ghInstGDI32,"GetLayout");
-  if (__ext_UNRECOVERED_JUMPTABLE == (FARPROC)0x0) {
+  if ((void *)__ext_UNRECOVERED_JUMPTABLE == (void *)0x0) {
     __ext_UNRECOVERED_JUMPTABLE = __ext_CImgTool_GetToolThicknessOnIndex;
   }
   __ext_PBGetLayout = __ext_UNRECOVERED_JUMPTABLE;
@@ -1812,7 +1812,7 @@ uint32_t param_2_149(uint8_t * p0, uint32_t p1) {
   INT_PTR __ext_IVar1;
   
   __ext_UNRECOVERED_JUMPTABLE = GetProcAddress(__ext_ghInstGDI32,"SetLayout");
-  if (__ext_UNRECOVERED_JUMPTABLE == (FARPROC)0x0) {
+  if ((void *)__ext_UNRECOVERED_JUMPTABLE == (void *)0x0) {
     __ext_UNRECOVERED_JUMPTABLE = __ext_CImgTool_GetToolThicknessOnIndex;
   }
   __ext_PBSetLayout = __ext_UNRECOVERED_JUMPTABLE;
@@ -1837,7 +1837,7 @@ CPBApp * self_291(...) { return {}; }
 // void * __thiscall `vector_deleting_destructor'(CPBApp * this, uint param_1)
 // address 14003cd80
 void * param_1_286(CPBApp * p0, uint32_t p1) {
-  ~CPBApp(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }
@@ -2407,7 +2407,7 @@ void self_308(CPBApp * p0) {
       OnFileNew(p0);
       if (((uint8_t)__ext_Microsoft_Windows_MSPaintEnableBits & 2) != 0) {
         __ext_McGenEventWrite_EventWriteTransfer
-                  (__ext_pCVar5,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_OpenImageStart),uVar6,1,&local_20);
+                  (__ext_pCVar5,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_OpenImageStart),uVar6,1,&local_20);
       }
       __ext_pCVar5 = p0;
       lVar3 = (*(code_t *)__ext___guard_dispatch_icall_fptr)(p0,local_38);
@@ -2425,7 +2425,7 @@ void self_308(CPBApp * p0) {
       }
       if (((uint8_t)__ext_Microsoft_Windows_MSPaintEnableBits & 2) != 0) {
         __ext_McGenEventWrite_EventWriteTransfer
-                  (__ext_pCVar5,(PCEVENT_DESCRIPTOR)__mk_addr_of(__ext_OpenImageStop),uVar6,1,&local_20);
+                  (__ext_pCVar5,(PCEVENT_DESCRIPTOR)(uintptr_t)__mk_addr_of(__ext_OpenImageStop),uVar6,1,&local_20);
       }
     }
   }
@@ -2879,7 +2879,7 @@ void self_325(CPBApp * p0) {
                local_res8,&local_res8);
   }
   else {
-    *__ext_puVar2 = local_res8;
+    *__ext_puVar2 = (uint64_t)(uintptr_t)(local_res8);
     *(uint64_t **)(p0 + 0x1e0) = __ext_puVar2 + 1;
   }
   local_res8[1] = __ext_CImgWnd_GetCurrentHDC;
@@ -3323,7 +3323,7 @@ uint8_t self_333(CPBApp * p0) {
     if (__ext_LVar1 == 0) {
       local_res8 = (CPBApp *)((uint64_t)local_res8 & 0xffffffff00000000);
       __ext_LVar1 = RegQueryValueExW(local_res10,L"DisableModernPaintBootstrap",(LPDWORD)0x0,
-                               (LPDWORD)&local_res8,(LPBYTE)0x0,(LPDWORD)0x0);
+                               (LPDWORD)(uintptr_t)&local_res8,(LPBYTE)0x0,(LPDWORD)0x0);
       RegCloseKey(local_res10);
       if (__ext_LVar1 == 0) {
         return false;
@@ -3359,7 +3359,7 @@ long param_2_152(CPBApp * p0, uint8_t
                   **)__ext_pszPath;
     }
     __ext_HVar1 = SHCreateItemFromParsingName
-                      ((PCWSTR)__ext_pszPath,(IBindCtx *)0x0,
+                      ((PCWSTR)(uintptr_t)__ext_pszPath,(IBindCtx *)0x0,
                        (IID *)__mk_addr_of(__ext__GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe),&local_38);
     if (-1 < __ext_HVar1) {
       local_res20 = (void *)0x0;
@@ -4238,7 +4238,7 @@ int param_2_154(uint16_t * p0, uint16_t * p1, ...) {
   
   local_res18 = __ext_in_R8;
   local_res20 = __ext_in_R9;
-  iVar1 = vswprintf_s((uint16_t *)p0,0x10,(uint16_t *)p1,(va_list)&local_res18);
+  iVar1 = vswprintf_s((uint16_t *)p0,0x10,(uint16_t *)p1,*(va_list *)&local_res18);
   return iVar1;
 }
 // void __cdecl _Uninit_fill_n<CString**,unsigned__int64,CString,std::allocator<CString>>(CString * param_1, __uint64 param_2, CString * param_3, allocator<CString> * param_4, _Nonscalar_ptr_iterator_tag param_5, _Range_checked_iterator_tag param_6)

@@ -1,4 +1,6 @@
 // Minimal Win32 host that shows the resources restored from mspaint.exe.mui.
+// (10.0.19041: четыре диалога — 105, 113, 133, 134; диалога 51200 в этой
+//  сборке нет, он был только в Windows 7.)
 // Build (Visual Studio command prompt):
 //     rc mspaint.rc
 //     cl /EHsc /DUNICODE /D_UNICODE winhost.cpp mspaint.res user32.lib gdi32.lib comctl32.lib
@@ -16,14 +18,13 @@ static const struct { UINT id; const wchar_t *name; } DIALOGS[] = {
     { IDD_RESIZE,    L"Изменение размеров и наклона (113)" },
     { IDD_PAGESETUP, L"Параметры страницы (133)" },
     { IDD_NOTIFYBAR, L"Панель уведомления (134)" },
-    { IDD_WGA,       L"Лицензирование (51200)" },
 };
 
 static INT_PTR CALLBACK DlgProc(HWND h, UINT msg, WPARAM wp, LPARAM lp)
 {
     switch (msg) {
     case WM_COMMAND:
-        if (LOWORD(wp) == IDOK || LOWORD(wp) == IDCANCEL || LOWORD(wp) == 51201) {
+        if (LOWORD(wp) == IDOK || LOWORD(wp) == IDCANCEL) {
             EndDialog(h, LOWORD(wp));
             return TRUE;
         }

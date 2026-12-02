@@ -1,0 +1,2280 @@
+{
+ "source": "symbols/mspaint.exe.mun",
+ "count": 116,
+ "commands": [
+  {
+   "id": 20000,
+   "name": "cmdAppMenu",
+   "images": {},
+   "label": "Paint",
+   "label_id": 20000,
+   "keytip": "Ф",
+   "keytip_id": 36201,
+   "tooltip_title": "Paint",
+   "tooltip_title_id": 36009,
+   "tooltip_description": "Щелкните здесь, чтобы открыть, сохранить, напечатать изображение или выполнить любые другие доступные действия с ним.",
+   "tooltip_description_id": 36101
+  },
+  {
+   "id": 20001,
+   "name": "cmdMRUMenu",
+   "images": {},
+   "label": "Последние изображения",
+   "label_id": 20001
+  },
+  {
+   "id": 20002,
+   "name": "cmdFileNew",
+   "images": {
+    "small": {
+     "96": 60001,
+     "120": 60002,
+     "144": 60003,
+     "192": 60004
+    },
+    "large": {
+     "96": 60005,
+     "120": 60006,
+     "144": 60007,
+     "192": 60008
+    }
+   },
+   "label": "&Создать",
+   "label_id": 20002,
+   "keytip": "С",
+   "keytip_id": 36202,
+   "tooltip_title": "Создать (CTRL+N)",
+   "tooltip_title_id": 36001,
+   "tooltip_description": "Создать новое изображение.",
+   "tooltip_description_id": 36102
+  },
+  {
+   "id": 20003,
+   "name": "cmdFileOpen",
+   "images": {
+    "small": {
+     "96": 60009,
+     "120": 60010,
+     "144": 60011,
+     "192": 60012
+    },
+    "large": {
+     "96": 60013,
+     "120": 60014,
+     "144": 60015,
+     "192": 60016
+    }
+   },
+   "label": "&Открыть",
+   "label_id": 20003,
+   "keytip": "О",
+   "keytip_id": 36203,
+   "tooltip_title": "Открыть (CTRL+O)",
+   "tooltip_title_id": 36002,
+   "tooltip_description": "Открыть существующее изображение.",
+   "tooltip_description_id": 36103
+  },
+  {
+   "id": 20004,
+   "name": "cmdFileSave",
+   "images": {
+    "small": {
+     "96": 60017,
+     "120": 60018,
+     "144": 60019,
+     "192": 60020
+    },
+    "large": {
+     "96": 60021,
+     "120": 60022,
+     "144": 60023,
+     "192": 60024
+    }
+   },
+   "label": "Со&хранить",
+   "label_id": 20004,
+   "keytip": "Х",
+   "keytip_id": 36204,
+   "tooltip_title": "Сохранить (CTRL+S)",
+   "tooltip_title_id": 36003,
+   "tooltip_description": "Сохранить текущее изображение.",
+   "tooltip_description_id": 36104
+  },
+  {
+   "id": 20005,
+   "name": "cmdFileSaveAsMenu",
+   "images": {
+    "small": {
+     "96": 60025,
+     "120": 60026,
+     "144": 60027,
+     "192": 60028
+    },
+    "large": {
+     "96": 60029,
+     "120": 60030,
+     "144": 60031,
+     "192": 60032
+    }
+   },
+   "label": "Сохранить к&ак",
+   "label_id": 20005,
+   "keytip": "К",
+   "keytip_id": 36289,
+   "tooltip_title": "Сохранить как (F12)",
+   "tooltip_title_id": 36077,
+   "tooltip_description": "Сохранить текущее изображение в новом файле.",
+   "tooltip_description_id": 36105
+  },
+  {
+   "id": 20006,
+   "name": "cmdFileSaveAsMenuCommand",
+   "images": {
+    "small": {
+     "96": 60033,
+     "120": 60034,
+     "144": 60035,
+     "192": 60036
+    },
+    "large": {
+     "96": 60037,
+     "120": 60038,
+     "144": 60039,
+     "192": 60040
+    }
+   },
+   "label": "Сохранить &как",
+   "label_id": 20006,
+   "keytip": "К",
+   "keytip_id": 36206,
+   "tooltip_title": "Сохранить как (F12)",
+   "tooltip_title_id": 36011,
+   "tooltip_description": "Сохранить текущее изображение в новом файле.",
+   "tooltip_description_id": 36106
+  },
+  {
+   "id": 20007,
+   "name": "cmdMenuFileSaveAs",
+   "images": {
+    "small": {
+     "96": 60041,
+     "120": 60042,
+     "144": 60043,
+     "192": 60044
+    },
+    "large": {
+     "96": 60045,
+     "120": 60046,
+     "144": 60047,
+     "192": 60048
+    }
+   },
+   "label": "Сохранить как",
+   "label_id": 20007,
+   "keytip": "Ф",
+   "keytip_id": 36207
+  },
+  {
+   "id": 20008,
+   "name": "cmdFileSaveAsPNG",
+   "images": {
+    "small": {
+     "96": 60049,
+     "120": 60050,
+     "144": 60051,
+     "192": 60052
+    },
+    "large": {
+     "96": 60053,
+     "120": 60054,
+     "144": 60055,
+     "192": 60056
+    }
+   },
+   "label": "&Изображение в формате PNG",
+   "label_id": 20008,
+   "label_description": "Сохранение фотографий или рисунков в формате, обеспечивающем высокое качество изображения, для использования на компьютере или в Интернете.",
+   "label_description_id": 36078,
+   "keytip": "И",
+   "keytip_id": 36208
+  },
+  {
+   "id": 20009,
+   "name": "cmdFileSaveAsJPEG",
+   "images": {
+    "small": {
+     "96": 60057,
+     "120": 60058,
+     "144": 60059,
+     "192": 60060
+    },
+    "large": {
+     "96": 60061,
+     "120": 60062,
+     "144": 60063,
+     "192": 60064
+    }
+   },
+   "label": "Изобра&жение в формате JPEG",
+   "label_id": 20009,
+   "label_description": "Сохранение фотографий в формате, обеспечивающем хорошее качество изображения, для использования на компьютере, в электронной почте или в Интернете.",
+   "label_description_id": 36079,
+   "keytip": "Ж",
+   "keytip_id": 36209
+  },
+  {
+   "id": 20010,
+   "name": "cmdFileSaveAsBMP",
+   "images": {
+    "small": {
+     "96": 60065,
+     "120": 60066,
+     "144": 60067,
+     "192": 60068
+    },
+    "large": {
+     "96": 60069,
+     "120": 60070,
+     "144": 60071,
+     "192": 60072
+    }
+   },
+   "label": "Изо&бражение в формате BMP",
+   "label_id": 20010,
+   "label_description": "Сохранение любых изображений в формате, обеспечивающем высокое качество изображения, для использования на компьютере.",
+   "label_description_id": 36080,
+   "keytip": "Б",
+   "keytip_id": 36210
+  },
+  {
+   "id": 20011,
+   "name": "cmdFileSaveAsGIF",
+   "images": {
+    "small": {
+     "96": 60073,
+     "120": 60074,
+     "144": 60075,
+     "192": 60076
+    },
+    "large": {
+     "96": 60077,
+     "120": 60078,
+     "144": 60079,
+     "192": 60080
+    }
+   },
+   "label": "И&зображение в формате GIF",
+   "label_id": 20011,
+   "label_description": "Сохранение простого рисунка в формате, обеспечивающем низкое качество изображения, для использования в электронной почте или в Интернете.",
+   "label_description_id": 36081,
+   "keytip": "З",
+   "keytip_id": 36211
+  },
+  {
+   "id": 20012,
+   "name": "cmdFileSaveAsOther",
+   "images": {
+    "small": {
+     "96": 60081,
+     "120": 60082,
+     "144": 60083,
+     "192": 60084
+    },
+    "large": {
+     "96": 60085,
+     "120": 60086,
+     "144": 60087,
+     "192": 60088
+    }
+   },
+   "label": "Дру&гие форматы",
+   "label_id": 20012,
+   "label_description": "Открытие диалогового окна \"Сохранить как\" для выбора доступных типов файлов.",
+   "label_description_id": 36082,
+   "keytip": "Г",
+   "keytip_id": 36212
+  },
+  {
+   "id": 20013,
+   "name": "cmdFilePrintMenu",
+   "images": {
+    "small": {
+     "96": 60089,
+     "120": 60090,
+     "144": 60091,
+     "192": 60092
+    },
+    "large": {
+     "96": 60093,
+     "120": 60094,
+     "144": 60095,
+     "192": 60096
+    }
+   },
+   "label": "Пе&чать",
+   "label_id": 20013,
+   "keytip": "П",
+   "keytip_id": 36213
+  },
+  {
+   "id": 20014,
+   "name": "cmdFilePrint",
+   "images": {
+    "small": {
+     "96": 60097,
+     "120": 60098,
+     "144": 60099,
+     "192": 60100
+    },
+    "large": {
+     "96": 60101,
+     "120": 60102,
+     "144": 60103,
+     "192": 60104
+    }
+   },
+   "label": "&Печать",
+   "label_id": 20014,
+   "label_description": "Выбор принтера, числа копий и других параметров перед печатью.",
+   "label_description_id": 36083,
+   "keytip": "П",
+   "keytip_id": 36214,
+   "tooltip_title": "Печать (CTRL+P)",
+   "tooltip_title_id": 36004,
+   "tooltip_description": "Печать текущего изображения.",
+   "tooltip_description_id": 36107
+  },
+  {
+   "id": 20015,
+   "name": "cmdMenuPrint",
+   "images": {
+    "small": {
+     "96": 60105,
+     "120": 60106,
+     "144": 60107,
+     "192": 60108
+    },
+    "large": {
+     "96": 60109,
+     "120": 60110,
+     "144": 60111,
+     "192": 60112
+    }
+   },
+   "label": "Печать",
+   "label_id": 20015,
+   "keytip": "П",
+   "keytip_id": 36215
+  },
+  {
+   "id": 20016,
+   "name": "cmdFilePrintPageSetup",
+   "images": {
+    "small": {
+     "96": 60113,
+     "120": 60114,
+     "144": 60115,
+     "192": 60116
+    },
+    "large": {
+     "96": 60117,
+     "120": 60118,
+     "144": 60119,
+     "192": 60120
+    }
+   },
+   "label": "Пара&метры страницы",
+   "label_id": 20016,
+   "label_description": "Изменение макета изображения.",
+   "label_description_id": 36084,
+   "keytip": "М",
+   "keytip_id": 36216
+  },
+  {
+   "id": 20017,
+   "name": "cmdFilePrintPreview",
+   "images": {
+    "small": {
+     "96": 60121,
+     "120": 60122,
+     "144": 60123,
+     "192": 60124
+    },
+    "large": {
+     "96": 60125,
+     "120": 60126,
+     "144": 60127,
+     "192": 60128
+    }
+   },
+   "label": "Пр&едварительный просмотр",
+   "label_id": 20017,
+   "label_description": "Просмотр и внесение изменений перед печатью.",
+   "label_description_id": 36085,
+   "keytip": "Е",
+   "keytip_id": 36217
+  },
+  {
+   "id": 20018,
+   "name": "cmdFileScan",
+   "images": {
+    "small": {
+     "96": 60129,
+     "120": 60130,
+     "144": 60131,
+     "192": 60132
+    },
+    "large": {
+     "96": 60133,
+     "120": 60134,
+     "144": 60135,
+     "192": 60136
+    }
+   },
+   "label": "Со сканера и&ли камеры",
+   "label_id": 20018,
+   "keytip": "К",
+   "keytip_id": 36218,
+   "tooltip_title": "Со сканера или камеры",
+   "tooltip_title_id": 36012,
+   "tooltip_description": "Импорт со сканера или камеры.",
+   "tooltip_description_id": 36109
+  },
+  {
+   "id": 20019,
+   "name": "cmdFileSendMail",
+   "images": {
+    "small": {
+     "96": 60137,
+     "120": 60138,
+     "144": 60139,
+     "192": 60140
+    },
+    "large": {
+     "96": 60141,
+     "120": 60142,
+     "144": 60143,
+     "192": 60144
+    }
+   },
+   "label": "Отправить по &электронной почте",
+   "label_id": 20019,
+   "keytip": "Э",
+   "keytip_id": 36219,
+   "tooltip_title": "Электронная почта",
+   "tooltip_title_id": 36006,
+   "tooltip_description": "Отправка копии изображения по электронной почте в виде вложения.",
+   "tooltip_description_id": 36110
+  },
+  {
+   "id": 20020,
+   "name": "cmdFileSetDesktopBGMenu",
+   "images": {
+    "small": {
+     "96": 60145,
+     "120": 60146,
+     "144": 60147,
+     "192": 60148
+    },
+    "large": {
+     "96": 60149,
+     "120": 60150,
+     "144": 60151,
+     "192": 60152
+    }
+   },
+   "label": "Сделать &фоном рабочего стола",
+   "label_id": 20020,
+   "keytip": "О",
+   "keytip_id": 36220,
+   "tooltip_title": "Фон рабочего стола",
+   "tooltip_title_id": 36013,
+   "tooltip_description": "Использовать текущее изображение в качестве фона рабочего стола.",
+   "tooltip_description_id": 36112
+  },
+  {
+   "id": 20021,
+   "name": "cmdFileSetDesktopBGMenuCommand",
+   "images": {
+    "small": {
+     "96": 60153,
+     "120": 60154,
+     "144": 60155,
+     "192": 60156
+    },
+    "large": {
+     "96": 60157,
+     "120": 60158,
+     "144": 60159,
+     "192": 60160
+    }
+   },
+   "label": "Сделать фоном ра&бочего стола",
+   "label_id": 20021,
+   "keytip": "Ф",
+   "keytip_id": 36221,
+   "tooltip_title": "Фон рабочего стола",
+   "tooltip_title_id": 36014,
+   "tooltip_description": "Использовать текущее изображение в качестве фона рабочего стола.",
+   "tooltip_description_id": 36113
+  },
+  {
+   "id": 20022,
+   "name": "cmdMenuSetDesktopBG",
+   "images": {
+    "small": {
+     "96": 60161,
+     "120": 60162,
+     "144": 60163,
+     "192": 60164
+    },
+    "large": {
+     "96": 60165,
+     "120": 60166,
+     "144": 60167,
+     "192": 60168
+    }
+   },
+   "label": "Сделать фоном рабочего стола",
+   "label_id": 20022
+  },
+  {
+   "id": 20023,
+   "name": "cmdFileSetDesktopBGMenuTile",
+   "images": {
+    "small": {
+     "96": 60169,
+     "120": 60170,
+     "144": 60171,
+     "192": 60172
+    },
+    "large": {
+     "96": 60173,
+     "120": 60174,
+     "144": 60175,
+     "192": 60176
+    }
+   },
+   "label": "&Замостить",
+   "label_id": 20023,
+   "label_description": "Заполнение копиями изображения всего экрана.",
+   "label_description_id": 36086,
+   "keytip": "З",
+   "keytip_id": 36222
+  },
+  {
+   "id": 20024,
+   "name": "cmdFileSetDesktopBGMenuCenter",
+   "images": {
+    "small": {
+     "96": 60177,
+     "120": 60178,
+     "144": 60179,
+     "192": 60180
+    },
+    "large": {
+     "96": 60181,
+     "120": 60182,
+     "144": 60183,
+     "192": 60184
+    }
+   },
+   "label": "&По центру",
+   "label_id": 20024,
+   "label_description": "Вывод изображения в центре экрана.",
+   "label_description_id": 36087,
+   "keytip": "П",
+   "keytip_id": 36223
+  },
+  {
+   "id": 20025,
+   "name": "cmdFileSetDesktopBGMenuFit",
+   "images": {
+    "small": {
+     "96": 60185,
+     "120": 60186,
+     "144": 60187,
+     "192": 60188
+    },
+    "large": {
+     "96": 60189,
+     "120": 60190,
+     "144": 60191,
+     "192": 60192
+    }
+   },
+   "label": "&Растянуть",
+   "label_id": 20025,
+   "label_description": "Увеличение изображения на весь экран.",
+   "label_description_id": 36088,
+   "keytip": "Р",
+   "keytip_id": 36224
+  },
+  {
+   "id": 20026,
+   "name": "cmdFileProperties",
+   "images": {
+    "small": {
+     "96": 60193,
+     "120": 60194,
+     "144": 60195,
+     "192": 60196
+    },
+    "large": {
+     "96": 60197,
+     "120": 60198,
+     "144": 60199,
+     "192": 60200
+    }
+   },
+   "label": "Сво&йства",
+   "label_id": 20026,
+   "keytip": "Й",
+   "keytip_id": 36225,
+   "tooltip_title": "Свойства (CTRL+E)",
+   "tooltip_title_id": 36015,
+   "tooltip_description": "Изменить свойства изображения.",
+   "tooltip_description_id": 36114
+  },
+  {
+   "id": 20027,
+   "name": "cmdFileAboutPaint",
+   "images": {
+    "small": {
+     "96": 60201,
+     "120": 60202,
+     "144": 60203,
+     "192": 60204
+    },
+    "large": {
+     "96": 60205,
+     "120": 60206,
+     "144": 60207,
+     "192": 60208
+    }
+   },
+   "label": "О про&грамме",
+   "label_id": 20027,
+   "keytip": "Г",
+   "keytip_id": 36226
+  },
+  {
+   "id": 20028,
+   "name": "cmdFileExit",
+   "images": {
+    "small": {
+     "96": 60209,
+     "120": 60210,
+     "144": 60211,
+     "192": 60212
+    },
+    "large": {
+     "96": 60213,
+     "120": 60214,
+     "144": 60215,
+     "192": 60216
+    }
+   },
+   "label": "&Выход",
+   "label_id": 20028,
+   "keytip": "В",
+   "keytip_id": 36227
+  },
+  {
+   "id": 20029,
+   "name": "cmdFileUpdate",
+   "images": {
+    "small": {
+     "96": 60217,
+     "120": 60218,
+     "144": 60219,
+     "192": 60220
+    },
+    "large": {
+     "96": 60221,
+     "120": 60222,
+     "144": 60223,
+     "192": 60224
+    }
+   },
+   "label": "О&бновить документ",
+   "label_id": 20029,
+   "keytip": "Б",
+   "keytip_id": 36228
+  },
+  {
+   "id": 20030,
+   "name": "cmdFileSaveCopyAsMenu",
+   "images": {
+    "small": {
+     "96": 60225,
+     "120": 60226,
+     "144": 60227,
+     "192": 60228
+    },
+    "large": {
+     "96": 60229,
+     "120": 60230,
+     "144": 60231,
+     "192": 60232
+    }
+   },
+   "label": "Сохранить копию как",
+   "label_id": 20030,
+   "keytip": "К",
+   "keytip_id": 36229,
+   "tooltip_title": "Сохранить копию как",
+   "tooltip_title_id": 36019,
+   "tooltip_description": "Сохранить текущее изображение в новом файле.",
+   "tooltip_description_id": 36115
+  },
+  {
+   "id": 20031,
+   "name": "cmdFileSaveCopyAsMenuCommand",
+   "images": {
+    "small": {
+     "96": 60233,
+     "120": 60234,
+     "144": 60235,
+     "192": 60236
+    },
+    "large": {
+     "96": 60237,
+     "120": 60238,
+     "144": 60239,
+     "192": 60240
+    }
+   },
+   "label": "Сохранить копию &как",
+   "label_id": 20031,
+   "keytip": "К",
+   "keytip_id": 36230,
+   "tooltip_title": "Сохранить копию как",
+   "tooltip_title_id": 36020,
+   "tooltip_description": "Сохранить текущее изображение в новом файле.",
+   "tooltip_description_id": 36116
+  },
+  {
+   "id": 20032,
+   "name": "cmdFileExitAndReturn",
+   "images": {
+    "small": {
+     "96": 60241,
+     "120": 60242,
+     "144": 60243,
+     "192": 60244
+    },
+    "large": {
+     "96": 60245,
+     "120": 60246,
+     "144": 60247,
+     "192": 60248
+    }
+   },
+   "label": "&Выйти и вернуться к документу",
+   "label_id": 20032,
+   "keytip": "В",
+   "keytip_id": 36231
+  },
+  {
+   "id": 21000,
+   "name": "cmdTabHome",
+   "images": {},
+   "label": "Главная",
+   "label_id": 21000,
+   "keytip": "Г",
+   "keytip_id": 36232
+  },
+  {
+   "id": 21100,
+   "name": "cmdChunkClipboard",
+   "images": {
+    "small": {
+     "96": 60249,
+     "120": 60250,
+     "144": 60251,
+     "192": 60252
+    }
+   },
+   "label": "Буфер обмена",
+   "label_id": 21100
+  },
+  {
+   "id": 21101,
+   "name": "cmdClipboardPasteChoose",
+   "images": {
+    "small": {
+     "96": 60317,
+     "120": 60318,
+     "144": 60319,
+     "192": 60320
+    },
+    "large": {
+     "96": 60321,
+     "120": 60322,
+     "144": 60323,
+     "192": 60324
+    }
+   },
+   "label": "Вс&тавить",
+   "label_id": 21101,
+   "keytip": "В",
+   "keytip_id": 36236,
+   "tooltip_title": "Вставить (CTRL+V)",
+   "tooltip_title_id": 36021,
+   "tooltip_description": "Щелкните здесь, чтобы получить доступ к дополнительным параметрам, например, к функциям вставки содержимого из буфера обмена или файла.",
+   "tooltip_description_id": 36117
+  },
+  {
+   "id": 21102,
+   "name": "cmdClipboardPasteCommand",
+   "images": {
+    "small": {
+     "96": 60325,
+     "120": 60326,
+     "144": 60327,
+     "192": 60328
+    },
+    "large": {
+     "96": 60329,
+     "120": 60330,
+     "144": 60331,
+     "192": 60332
+    }
+   },
+   "label": "Вс&тавить",
+   "label_id": 21102,
+   "keytip": "В",
+   "keytip_id": 36237,
+   "tooltip_title": "Вставить (CTRL+V)",
+   "tooltip_title_id": 36022,
+   "tooltip_description": "Вставка содержимого из буфера обмена.",
+   "tooltip_description_id": 36118
+  },
+  {
+   "id": 21103,
+   "name": "cmdClipboardPasteFromCommand",
+   "images": {
+    "small": {
+     "96": 60333,
+     "120": 60334,
+     "144": 60335,
+     "192": 60336
+    }
+   },
+   "label": "Вставить и&з",
+   "label_id": 21103,
+   "keytip": "Е",
+   "keytip_id": 36238,
+   "tooltip_title": "Вставить из",
+   "tooltip_title_id": 36023,
+   "tooltip_description": "Открытие диалогового окна \"Вставить из\" и выбор файла для вставки.",
+   "tooltip_description_id": 36119
+  },
+  {
+   "id": 21104,
+   "name": "cmdClipboardCutCommand",
+   "images": {
+    "small": {
+     "96": 60337,
+     "120": 60338,
+     "144": 60339,
+     "192": 60340
+    }
+   },
+   "label": "В&ырезать",
+   "label_id": 21104,
+   "keytip": "Ы",
+   "keytip_id": 36239,
+   "tooltip_title": "Вырезать (CTRL+X)",
+   "tooltip_title_id": 36024,
+   "tooltip_description": "Вырезание выделенного фрагмента полотна и помещение его в буфер обмена.",
+   "tooltip_description_id": 36120
+  },
+  {
+   "id": 21105,
+   "name": "cmdClipboardCopyCommand",
+   "images": {
+    "small": {
+     "96": 60341,
+     "120": 60342,
+     "144": 60343,
+     "192": 60344
+    }
+   },
+   "label": "Копироват&ь",
+   "label_id": 21105,
+   "keytip": "Ь",
+   "keytip_id": 36240,
+   "tooltip_title": "Копировать (CTRL+C)",
+   "tooltip_title_id": 36025,
+   "tooltip_description": "Копирование выделенного фрагмента полотна и помещение его в буфер обмена.",
+   "tooltip_description_id": 36121
+  },
+  {
+   "id": 21200,
+   "name": "cmdChunkImage",
+   "images": {
+    "small": {
+     "96": 60253,
+     "120": 60254,
+     "144": 60255,
+     "192": 60256
+    }
+   },
+   "label": "Изображение",
+   "label_id": 21200
+  },
+  {
+   "id": 21201,
+   "name": "cmdImageSelectChoose",
+   "images": {
+    "small": {
+     "96": 60345,
+     "120": 60346,
+     "144": 60347,
+     "192": 60348
+    },
+    "large": {
+     "96": 60349,
+     "120": 60350,
+     "144": 60351,
+     "192": 60352
+    }
+   },
+   "label": "Выделить",
+   "label_id": 21201,
+   "keytip": "Д",
+   "keytip_id": 36241,
+   "tooltip_title": "Выделение",
+   "tooltip_title_id": 36026,
+   "tooltip_description": "Щелкните здесь, чтобы получить доступ к фигурам и параметрам выделения.",
+   "tooltip_description_id": 36122
+  },
+  {
+   "id": 21202,
+   "name": "cmdImageSelectCommand",
+   "images": {},
+   "label": "Выделить",
+   "label_id": 21202,
+   "keytip": "Д",
+   "keytip_id": 36242,
+   "tooltip_title": "Выделение",
+   "tooltip_title_id": 36027,
+   "tooltip_description": "Выделение фрагмента изображения.",
+   "tooltip_description_id": 36123
+  },
+  {
+   "id": 21203,
+   "name": "cmdImageSelectRectangularCommand",
+   "images": {
+    "small": {
+     "96": 60353,
+     "120": 60354,
+     "144": 60355,
+     "192": 60356
+    },
+    "large": {
+     "96": 60357,
+     "120": 60358,
+     "144": 60359,
+     "192": 60360
+    }
+   },
+   "label": "&Прямоугольная область",
+   "label_id": 21203,
+   "keytip": "П",
+   "keytip_id": 36243,
+   "tooltip_title": "Прямоугольная область",
+   "tooltip_title_id": 36028,
+   "tooltip_description": "Выделение прямоугольной области на полотне.",
+   "tooltip_description_id": 36124
+  },
+  {
+   "id": 21204,
+   "name": "cmdImageSelectFreeformCommand",
+   "images": {
+    "small": {
+     "96": 60361,
+     "120": 60362,
+     "144": 60363,
+     "192": 60364
+    },
+    "large": {
+     "96": 60365,
+     "120": 60366,
+     "144": 60367,
+     "192": 60368
+    }
+   },
+   "label": "Про&извольная область",
+   "label_id": 21204,
+   "keytip": "И",
+   "keytip_id": 36244,
+   "tooltip_title": "Произвольная область",
+   "tooltip_title_id": 36029,
+   "tooltip_description": "Выделение области произвольной формы на полотне.",
+   "tooltip_description_id": 36125
+  },
+  {
+   "id": 21205,
+   "name": "cmdImageSelectAllCommand",
+   "images": {
+    "small": {
+     "96": 60369,
+     "120": 60370,
+     "144": 60371,
+     "192": 60372
+    }
+   },
+   "label": "Выделить &все",
+   "label_id": 21205,
+   "keytip": "В",
+   "keytip_id": 36245,
+   "tooltip_title": "Выделить все (CTRL+A)",
+   "tooltip_title_id": 36030,
+   "tooltip_description": "Выделить все изображение.",
+   "tooltip_description_id": 36126
+  },
+  {
+   "id": 21206,
+   "name": "cmdImageSelectInvertCommand",
+   "images": {
+    "small": {
+     "96": 60373,
+     "120": 60374,
+     "144": 60375,
+     "192": 60376
+    }
+   },
+   "label": "&Обратить выделение",
+   "label_id": 21206,
+   "keytip": "О",
+   "keytip_id": 36246,
+   "tooltip_title": "Обратить выделение",
+   "tooltip_title_id": 36031,
+   "tooltip_description": "Отмена выделения выделенной области.",
+   "tooltip_description_id": 36127
+  },
+  {
+   "id": 21207,
+   "name": "cmdImageSelectClearCommand",
+   "images": {
+    "small": {
+     "96": 60377,
+     "120": 60378,
+     "144": 60379,
+     "192": 60380
+    }
+   },
+   "label": "&Удалить",
+   "label_id": 21207,
+   "keytip": "Т",
+   "keytip_id": 36247,
+   "tooltip_title": "Очистить выделение",
+   "tooltip_title_id": 36032,
+   "tooltip_description": "Очистка выделенного фрагмента на полотне.",
+   "tooltip_description_id": 36128
+  },
+  {
+   "id": 21208,
+   "name": "cmdImageSelectTransparentCommand",
+   "images": {},
+   "label": "Прозра&чное выделение",
+   "label_id": 21208,
+   "keytip": "Ч",
+   "keytip_id": 36248,
+   "tooltip_title": "Прозрачное выделение",
+   "tooltip_title_id": 36033,
+   "tooltip_description": "Выбор прозрачного или непрозрачного фона.",
+   "tooltip_description_id": 36129
+  },
+  {
+   "id": 21209,
+   "name": "cmdImageSelectShapeCategory",
+   "images": {},
+   "label": "Формы выделения",
+   "label_id": 21209
+  },
+  {
+   "id": 21210,
+   "name": "cmdImageSelectOptionsCategory",
+   "images": {},
+   "label": "Параметры выделения",
+   "label_id": 21210
+  },
+  {
+   "id": 21211,
+   "name": "cmdImageCropCommand",
+   "images": {
+    "small": {
+     "96": 60381,
+     "120": 60382,
+     "144": 60383,
+     "192": 60384
+    }
+   },
+   "label": "Обр&езать",
+   "label_id": 21211,
+   "keytip": "Е",
+   "keytip_id": 36249,
+   "tooltip_title": "Обрезать (CTRL+SHIFT+X)",
+   "tooltip_title_id": 36034,
+   "tooltip_description": "Обрезка изображения, чтобы оно содержало только выделенную область.",
+   "tooltip_description_id": 36134
+  },
+  {
+   "id": 21212,
+   "name": "cmdImageResizeCommand",
+   "images": {
+    "small": {
+     "96": 60385,
+     "120": 60386,
+     "144": 60387,
+     "192": 60388
+    }
+   },
+   "label": "Из&менить размер",
+   "label_id": 21212,
+   "keytip": "И",
+   "keytip_id": 36250,
+   "tooltip_title": "Изменить размер и наклонить (CTRL+W)",
+   "tooltip_title_id": 36035,
+   "tooltip_description": "Изменение размера и наклона изображения или выделенной области.",
+   "tooltip_description_id": 36135
+  },
+  {
+   "id": 21213,
+   "name": "cmdImageRotateCommand",
+   "images": {
+    "small": {
+     "96": 60389,
+     "120": 60390,
+     "144": 60391,
+     "192": 60392
+    }
+   },
+   "label": "&Повернуть",
+   "label_id": 21213,
+   "keytip": "У",
+   "keytip_id": 36251,
+   "tooltip_title": "Повернуть или отразить",
+   "tooltip_title_id": 36036,
+   "tooltip_description": "Поворот или отражение картинки или выделенной области.",
+   "tooltip_description_id": 36136
+  },
+  {
+   "id": 21214,
+   "name": "cmdImageRotateRight90Command",
+   "images": {
+    "small": {
+     "96": 60393,
+     "120": 60394,
+     "144": 60395,
+     "192": 60396
+    }
+   },
+   "label": "Повернуть на 90° в&право",
+   "label_id": 21214,
+   "keytip": "П",
+   "keytip_id": 36252,
+   "tooltip_title": "Повернуть на 90° вправо",
+   "tooltip_title_id": 36037,
+   "tooltip_description": "Поворот картинки или выделенной области на 90 градусов вправо.",
+   "tooltip_description_id": 36137
+  },
+  {
+   "id": 21215,
+   "name": "cmdImageRotateLeft90Command",
+   "images": {
+    "small": {
+     "96": 60397,
+     "120": 60398,
+     "144": 60399,
+     "192": 60400
+    }
+   },
+   "label": "Повернуть на 90° в&лево",
+   "label_id": 21215,
+   "keytip": "Л",
+   "keytip_id": 36253,
+   "tooltip_title": "Повернуть на 90° влево",
+   "tooltip_title_id": 36038,
+   "tooltip_description": "Поворот картинки или выделенной области на 90 градусов влево.",
+   "tooltip_description_id": 36138
+  },
+  {
+   "id": 21216,
+   "name": "cmdImageRotate180Command",
+   "images": {
+    "small": {
+     "96": 60401,
+     "120": 60402,
+     "144": 60403,
+     "192": 60404
+    }
+   },
+   "label": "Повернуть на 1&80°",
+   "label_id": 21216,
+   "keytip": "8",
+   "keytip_id": 36254,
+   "tooltip_title": "Повернуть на 180°",
+   "tooltip_title_id": 36039,
+   "tooltip_description": "Поворот картинки или выделенной области на 180 градусов.",
+   "tooltip_description_id": 36139
+  },
+  {
+   "id": 21217,
+   "name": "cmdImageFlipVerticalCommand",
+   "images": {
+    "small": {
+     "96": 60405,
+     "120": 60406,
+     "144": 60407,
+     "192": 60408
+    }
+   },
+   "label": "Отразить по &вертикали",
+   "label_id": 21217,
+   "keytip": "В",
+   "keytip_id": 36255,
+   "tooltip_title": "Отразить по вертикали",
+   "tooltip_title_id": 36040,
+   "tooltip_description": "Отражение изображения или выделенной области по вертикали.",
+   "tooltip_description_id": 36140
+  },
+  {
+   "id": 21218,
+   "name": "cmdImageFlipHorizontalCommand",
+   "images": {
+    "small": {
+     "96": 60409,
+     "120": 60410,
+     "144": 60411,
+     "192": 60412
+    }
+   },
+   "label": "Отразить по &горизонтали",
+   "label_id": 21218,
+   "keytip": "Г",
+   "keytip_id": 36256,
+   "tooltip_title": "Отразить по горизонтали",
+   "tooltip_title_id": 36041,
+   "tooltip_description": "Отражение изображения или выделенной области по горизонтали.",
+   "tooltip_description_id": 36141
+  },
+  {
+   "id": 21300,
+   "name": "cmdChunkTools",
+   "images": {
+    "small": {
+     "96": 60257,
+     "120": 60258,
+     "144": 60259,
+     "192": 60260
+    }
+   },
+   "label": "Инструменты",
+   "label_id": 21300
+  },
+  {
+   "id": 21301,
+   "name": "cmdToolsPencilCommand",
+   "images": {
+    "small": {
+     "96": 60413,
+     "120": 60414,
+     "144": 60415,
+     "192": 60416
+    }
+   },
+   "label": "Карандаш",
+   "label_id": 21301,
+   "keytip": "А",
+   "keytip_id": 36257,
+   "tooltip_title": "Карандаш",
+   "tooltip_title_id": 36042,
+   "tooltip_description": "Рисование линии произвольной формы с выбранной толщиной.",
+   "tooltip_description_id": 36142
+  },
+  {
+   "id": 21302,
+   "name": "cmdToolsFillBucketCommand",
+   "images": {
+    "small": {
+     "96": 60417,
+     "120": 60418,
+     "144": 60419,
+     "192": 60420
+    }
+   },
+   "label": "Заливка цветом",
+   "label_id": 21302,
+   "keytip": "ЗЦ",
+   "keytip_id": 36258,
+   "tooltip_title": "Заливка цветом",
+   "tooltip_title_id": 36043,
+   "tooltip_description": "Щелкните область холста, чтобы заполнить ее основным цветом, или щелкните ее правой кнопкой мыши, чтобы заполнить ее цветом фона.",
+   "tooltip_description_id": 36143
+  },
+  {
+   "id": 21303,
+   "name": "cmdToolsTextCommand",
+   "images": {
+    "small": {
+     "96": 60421,
+     "120": 60422,
+     "144": 60423,
+     "192": 60424
+    },
+    "small_hc": {
+     "96": 38011
+    }
+   },
+   "label": "Текст",
+   "label_id": 21303,
+   "keytip": "Т",
+   "keytip_id": 36259,
+   "tooltip_title": "Текст",
+   "tooltip_title_id": 36044,
+   "tooltip_description": "Вставка текста в изображение.",
+   "tooltip_description_id": 36144
+  },
+  {
+   "id": 21304,
+   "name": "cmdToolsEraserCommand",
+   "images": {
+    "small": {
+     "96": 60425,
+     "120": 60426,
+     "144": 60427,
+     "192": 60428
+    }
+   },
+   "label": "Ластик",
+   "label_id": 21304,
+   "keytip": "Л",
+   "keytip_id": 36260,
+   "tooltip_title": "Ластик",
+   "tooltip_title_id": 36045,
+   "tooltip_description": "Удалите фрагмент рисунка и замените его цветом фона.",
+   "tooltip_description_id": 36145
+  },
+  {
+   "id": 21305,
+   "name": "cmdToolsColorPickCommand",
+   "images": {
+    "small": {
+     "96": 60429,
+     "120": 60430,
+     "144": 60431,
+     "192": 60432
+    }
+   },
+   "label": "Палитра",
+   "label_id": 21305,
+   "keytip": "П",
+   "keytip_id": 36261,
+   "tooltip_title": "Палитра",
+   "tooltip_title_id": 36046,
+   "tooltip_description": "Выбор на изображении цвета для рисования.",
+   "tooltip_description_id": 36146
+  },
+  {
+   "id": 21306,
+   "name": "cmdToolsZoomCommand",
+   "images": {
+    "small": {
+     "96": 60433,
+     "120": 60434,
+     "144": 60435,
+     "192": 60436
+    }
+   },
+   "label": "Масштаб",
+   "label_id": 21306,
+   "keytip": "М",
+   "keytip_id": 36262,
+   "tooltip_title": "Масштаб",
+   "tooltip_title_id": 36047,
+   "tooltip_description": "Изменение масштаба части изображения.",
+   "tooltip_description_id": 36147
+  },
+  {
+   "id": 21400,
+   "name": "cmdChunkBrushes",
+   "images": {
+    "small": {
+     "96": 60261,
+     "120": 60262,
+     "144": 60263,
+     "192": 60264
+    }
+   },
+   "label": "Кисти",
+   "label_id": 21401
+  },
+  {
+   "id": 21401,
+   "name": "cmdBrushesGallery",
+   "images": {},
+   "label": "Кисти",
+   "label_id": 21401,
+   "keytip": "К",
+   "keytip_id": 36263,
+   "tooltip_title": "Кисти",
+   "tooltip_title_id": 36048,
+   "tooltip_description": "Рисование с использованием кистей различных типов.",
+   "tooltip_description_id": 36148
+  },
+  {
+   "id": 21500,
+   "name": "cmdChunkShapes",
+   "images": {
+    "small": {
+     "96": 60265,
+     "120": 60266,
+     "144": 60267,
+     "192": 60268
+    }
+   },
+   "label": "Фигуры",
+   "label_id": 21500
+  },
+  {
+   "id": 21501,
+   "name": "cmdShapesGallery",
+   "images": {
+    "small": {
+     "96": 60437,
+     "120": 60438,
+     "144": 60439,
+     "192": 60440
+    },
+    "large": {
+     "96": 60441,
+     "120": 60442,
+     "144": 60443,
+     "192": 60444
+    }
+   },
+   "label": "Фигуры",
+   "label_id": 21501,
+   "keytip": "Ф",
+   "keytip_id": 36264,
+   "tooltip_title": "Фигуры",
+   "tooltip_title_id": 36049,
+   "tooltip_description": "Вставка готовых фигур, в том числе прямоугольников, окружностей, треугольников, стрелок, звезд и выносок.",
+   "tooltip_description_id": 36149
+  },
+  {
+   "id": 21502,
+   "name": "cmdShapeOutlineFlyout",
+   "images": {
+    "small": {
+     "96": 60445,
+     "120": 60446,
+     "144": 60447,
+     "192": 60448
+    }
+   },
+   "label": "Ко&нтур",
+   "label_id": 21502,
+   "keytip": "Н",
+   "keytip_id": 36292,
+   "tooltip_title": "Контур фигуры",
+   "tooltip_title_id": 36050,
+   "tooltip_description": "Выбор метода рисования контура фигуры.",
+   "tooltip_description_id": 36150
+  },
+  {
+   "id": 21503,
+   "name": "cmdShapeFillFlyout",
+   "images": {
+    "small": {
+     "96": 60449,
+     "120": 60450,
+     "144": 60451,
+     "192": 60452
+    }
+   },
+   "label": "&Заливка",
+   "label_id": 21503,
+   "keytip": "ЗФ",
+   "keytip_id": 36290,
+   "tooltip_title": "Заливка фигуры",
+   "tooltip_title_id": 36051,
+   "tooltip_description": "Выбор метода заливки фигуры.",
+   "tooltip_description_id": 36151
+  },
+  {
+   "id": 21600,
+   "name": "cmdChunkSize",
+   "images": {
+    "small": {
+     "96": 60269,
+     "120": 60270,
+     "144": 60271,
+     "192": 60272
+    }
+   },
+   "label": "Толщина",
+   "label_id": 21601
+  },
+  {
+   "id": 21601,
+   "name": "cmdWidthGallery",
+   "images": {
+    "small": {
+     "96": 60453,
+     "120": 60454,
+     "144": 60455,
+     "192": 60456
+    },
+    "large": {
+     "96": 60457,
+     "120": 60458,
+     "144": 60459,
+     "192": 60460
+    }
+   },
+   "label": "Толщина",
+   "label_id": 21601,
+   "keytip": "Щ",
+   "keytip_id": 36268,
+   "tooltip_title": "Толщина (CTRL++, CTRL+-)",
+   "tooltip_title_id": 36056,
+   "tooltip_description": "Выбор ширины для заданного инструмента.",
+   "tooltip_description_id": 36156
+  },
+  {
+   "id": 21700,
+   "name": "cmdChunkColors",
+   "images": {
+    "small": {
+     "96": 60273,
+     "120": 60274,
+     "144": 60275,
+     "192": 60276
+    }
+   },
+   "label": "Цвета",
+   "label_id": 21700
+  },
+  {
+   "id": 21702,
+   "name": "cmdColorsStroke",
+   "images": {},
+   "label": "Цвет 1",
+   "label_id": 21702,
+   "keytip": "1",
+   "keytip_id": 36269,
+   "tooltip_title": "Цвет 1 (основной цвет)",
+   "tooltip_title_id": 36057,
+   "tooltip_description": "Щелкните здесь и выберите цвет на цветовой палитре. Этот цвет используется для карандаша и кистей, а также для контуров фигур.",
+   "tooltip_description_id": 36157
+  },
+  {
+   "id": 21703,
+   "name": "cmdColorsFill",
+   "images": {},
+   "label": "Цвет 2",
+   "label_id": 21703,
+   "keytip": "2",
+   "keytip_id": 36270,
+   "tooltip_title": "Цвет 2 (цвет фона)",
+   "tooltip_title_id": 36058,
+   "tooltip_description": "Щелкните здесь и выберите цвет на цветовой палитре. Этот цвет используется для ластика, а также для заливки фигур.",
+   "tooltip_description_id": 36158
+  },
+  {
+   "id": 21704,
+   "name": "cmdColorsLaunch",
+   "images": {
+    "small": {
+     "96": 60461,
+     "120": 60462,
+     "144": 60463,
+     "192": 60464
+    },
+    "large": {
+     "96": 60465,
+     "120": 60466,
+     "144": 60467,
+     "192": 60468
+    }
+   },
+   "label": "Изменение цветов",
+   "label_id": 21704,
+   "keytip": "Ц",
+   "keytip_id": 36271,
+   "tooltip_title": "Изменение цветов",
+   "tooltip_title_id": 36059,
+   "tooltip_description": "Выбор цвета в палитре.",
+   "tooltip_description_id": 36159
+  },
+  {
+   "id": 21705,
+   "name": "cmdPaint3DLaunch",
+   "images": {
+    "small": {
+     "96": 60469,
+     "120": 60470,
+     "144": 60471,
+     "192": 60472
+    },
+    "large": {
+     "96": 60473,
+     "120": 60474,
+     "144": 60475,
+     "192": 60476
+    }
+   },
+   "label": "Изменить с помощью Paint 3D",
+   "label_id": 21705,
+   "keytip": "P3",
+   "keytip_id": 36274,
+   "tooltip_title": "Изменить с помощью Paint 3D",
+   "tooltip_title_id": 36062,
+   "tooltip_description": "Воспользуйтесь дополнительными инструментами редактирования или преобразуйте это изображение в трехмерное.",
+   "tooltip_description_id": 36162
+  },
+  {
+   "id": 21800,
+   "name": "cmdChunkPaint3D",
+   "images": {
+    "small": {
+     "96": 60277,
+     "120": 60278,
+     "144": 60279,
+     "192": 60280
+    }
+   }
+  },
+  {
+   "id": 22000,
+   "name": "cmdTabView",
+   "images": {},
+   "label": "Вид",
+   "label_id": 22000,
+   "keytip": "В",
+   "keytip_id": 36233
+  },
+  {
+   "id": 22100,
+   "name": "cmdChunkViewZoom",
+   "images": {
+    "small": {
+     "96": 60281,
+     "120": 60282,
+     "144": 60283,
+     "192": 60284
+    }
+   },
+   "label": "Масштаб",
+   "label_id": 22100
+  },
+  {
+   "id": 22101,
+   "name": "cmdViewZoomInCommand",
+   "images": {
+    "small": {
+     "96": 60477,
+     "120": 60478,
+     "144": 60479,
+     "192": 60480
+    },
+    "large": {
+     "96": 60481,
+     "120": 60482,
+     "144": 60483,
+     "192": 60484
+    }
+   },
+   "label": "Увеличить",
+   "label_id": 22101,
+   "keytip": "Б",
+   "keytip_id": 36272,
+   "tooltip_title": "Увеличить (CTRL+PgUp)",
+   "tooltip_title_id": 36060,
+   "tooltip_description": "Увеличение масштаба текущего изображения.",
+   "tooltip_description_id": 36160
+  },
+  {
+   "id": 22102,
+   "name": "cmdViewZoomOutCommand",
+   "images": {
+    "small": {
+     "96": 60485,
+     "120": 60486,
+     "144": 60487,
+     "192": 60488
+    },
+    "large": {
+     "96": 60489,
+     "120": 60490,
+     "144": 60491,
+     "192": 60492
+    }
+   },
+   "label": "Уменьшить",
+   "label_id": 22102,
+   "keytip": "М",
+   "keytip_id": 36273,
+   "tooltip_title": "Уменьшить (CTRL+PgDn)",
+   "tooltip_title_id": 36061,
+   "tooltip_description": "Уменьшение масштаба текущего изображения.",
+   "tooltip_description_id": 36161
+  },
+  {
+   "id": 22103,
+   "name": "cmdViewZoom100Command",
+   "images": {
+    "small": {
+     "96": 60493,
+     "120": 60494,
+     "144": 60495,
+     "192": 60496
+    },
+    "large": {
+     "96": 60497,
+     "120": 60498,
+     "144": 60499,
+     "192": 60500
+    }
+   },
+   "label": "100%",
+   "label_id": 22103,
+   "keytip": "M",
+   "keytip_id": 59993,
+   "tooltip_title": "100%",
+   "tooltip_title_id": 59991,
+   "tooltip_description": "Масштаб: 100 %.",
+   "tooltip_description_id": 59992
+  },
+  {
+   "id": 22200,
+   "name": "cmdChunkShowHide",
+   "images": {
+    "small": {
+     "96": 60285,
+     "120": 60286,
+     "144": 60287,
+     "192": 60288
+    }
+   },
+   "label": "Показать или скрыть",
+   "label_id": 22200
+  },
+  {
+   "id": 22201,
+   "name": "cmdViewShowHideRulersCommand",
+   "images": {},
+   "label": "Линейки",
+   "label_id": 22201,
+   "keytip": "Л",
+   "keytip_id": 36275,
+   "tooltip_title": "Линейки (CTRL+R)",
+   "tooltip_title_id": 36063,
+   "tooltip_description": "Отображение линеек для выравнивания и определения размеров объектов на изображении.",
+   "tooltip_description_id": 36163
+  },
+  {
+   "id": 22202,
+   "name": "cmdViewShowHideGridlinesCommand",
+   "images": {},
+   "label": "Линии сетки",
+   "label_id": 22202,
+   "keytip": "Е",
+   "keytip_id": 36276,
+   "tooltip_title": "Линии сетки (CTRL+G)",
+   "tooltip_title_id": 36064,
+   "tooltip_description": "Отображение линий сетки для выравнивания объектов на изображении.",
+   "tooltip_description_id": 36164
+  },
+  {
+   "id": 22203,
+   "name": "cmdViewShowHideStatusBarCommand",
+   "images": {},
+   "label": "Строка состояния",
+   "label_id": 22203,
+   "keytip": "С",
+   "keytip_id": 36293,
+   "tooltip_title": "Строка состояния",
+   "tooltip_title_id": 36089,
+   "tooltip_description": "Отобразить или скрыть строку состояния в нижней части окна.",
+   "tooltip_description_id": 36179
+  },
+  {
+   "id": 22300,
+   "name": "cmdChunkDisplay",
+   "images": {
+    "small": {
+     "96": 60289,
+     "120": 60290,
+     "144": 60291,
+     "192": 60292
+    }
+   },
+   "label": "Показать",
+   "label_id": 22300
+  },
+  {
+   "id": 22303,
+   "name": "cmdViewDisplayThumbnailCommand",
+   "images": {
+    "small": {
+     "96": 60501,
+     "120": 60502,
+     "144": 60503,
+     "192": 60504
+    },
+    "large": {
+     "96": 60505,
+     "120": 60506,
+     "144": 60507,
+     "192": 60508
+    }
+   },
+   "label": "Эскиз",
+   "label_id": 22303,
+   "keytip": "Э",
+   "keytip_id": 36277,
+   "tooltip_title": "Эскиз",
+   "tooltip_title_id": 36065,
+   "tooltip_description": "Отображение или скрытие окна эскизов.",
+   "tooltip_description_id": 36165
+  },
+  {
+   "id": 22304,
+   "name": "cmdViewDisplayFullScreenCommand",
+   "images": {
+    "small": {
+     "96": 60509,
+     "120": 60510,
+     "144": 60511,
+     "192": 60512
+    },
+    "large": {
+     "96": 60513,
+     "120": 60514,
+     "144": 60515,
+     "192": 60516
+    }
+   },
+   "label": "Во весь экран",
+   "label_id": 22304,
+   "keytip": "А",
+   "keytip_id": 36278,
+   "tooltip_title": "Во весь экран (F11)",
+   "tooltip_title_id": 36066,
+   "tooltip_description": "Просмотр изображения во весь экран.",
+   "tooltip_description_id": 36166
+  },
+  {
+   "id": 23000,
+   "name": "cmdTabSetTextTools",
+   "images": {},
+   "label": "Инструменты работы с текстом",
+   "label_id": 23000
+  },
+  {
+   "id": 23001,
+   "name": "cmdTabText",
+   "images": {},
+   "label": "Текст",
+   "label_id": 23001,
+   "keytip": "Т",
+   "keytip_id": 36234
+  },
+  {
+   "id": 23100,
+   "name": "cmdChunkFont",
+   "images": {
+    "small": {
+     "96": 60293,
+     "120": 60294,
+     "144": 60295,
+     "192": 60296
+    }
+   },
+   "label": "Шрифт",
+   "label_id": 23100
+  },
+  {
+   "id": 23101,
+   "name": "cmdFontControl",
+   "images": {},
+   "keytip": "Ш",
+   "keytip_id": 36294
+  },
+  {
+   "id": 23200,
+   "name": "cmdChunkTextBackground",
+   "images": {
+    "small": {
+     "96": 60297,
+     "120": 60298,
+     "144": 60299,
+     "192": 60300
+    }
+   },
+   "label": "Фон",
+   "label_id": 23200
+  },
+  {
+   "id": 23201,
+   "name": "cmdTextBgSolidCommand",
+   "images": {
+    "small": {
+     "96": 60517,
+     "120": 60518,
+     "144": 60519,
+     "192": 60520
+    }
+   },
+   "label": "Непрозрачный",
+   "label_id": 23201,
+   "keytip": "Н",
+   "keytip_id": 36279,
+   "tooltip_title": "Непрозрачный фон",
+   "tooltip_title_id": 36067
+  },
+  {
+   "id": 23202,
+   "name": "cmdTextBgTransparentCommand",
+   "images": {
+    "small": {
+     "96": 60521,
+     "120": 60522,
+     "144": 60523,
+     "192": 60524
+    }
+   },
+   "label": "Прозрачный",
+   "label_id": 23202,
+   "keytip": "П",
+   "keytip_id": 36280,
+   "tooltip_title": "Прозрачный фон",
+   "tooltip_title_id": 36068
+  },
+  {
+   "id": 24000,
+   "name": "cmdTabPrintPreview",
+   "images": {},
+   "label": "Предварительный просмотр",
+   "label_id": 24000,
+   "keytip": "Е",
+   "keytip_id": 36235
+  },
+  {
+   "id": 24100,
+   "name": "cmdChunkPrint",
+   "images": {
+    "small": {
+     "96": 60301,
+     "120": 60302,
+     "144": 60303,
+     "192": 60304
+    }
+   },
+   "label": "Печать",
+   "label_id": 24100
+  },
+  {
+   "id": 24200,
+   "name": "cmdChunkPreviewZoom",
+   "images": {
+    "small": {
+     "96": 60305,
+     "120": 60306,
+     "144": 60307,
+     "192": 60308
+    }
+   },
+   "label": "Масштаб",
+   "label_id": 24200
+  },
+  {
+   "id": 24201,
+   "name": "cmdPreviewZoomInCommand",
+   "images": {
+    "small": {
+     "96": 60525,
+     "120": 60526,
+     "144": 60527,
+     "192": 60528
+    },
+    "large": {
+     "96": 60529,
+     "120": 60530,
+     "144": 60531,
+     "192": 60532
+    }
+   },
+   "label": "Увеличить",
+   "label_id": 24201,
+   "keytip": "Б",
+   "keytip_id": 36281,
+   "tooltip_title": "Увеличить",
+   "tooltip_title_id": 36069,
+   "tooltip_description": "Увеличение масштаба текущего изображения.",
+   "tooltip_description_id": 36167
+  },
+  {
+   "id": 24202,
+   "name": "cmdPreviewZoomOutCommand",
+   "images": {
+    "small": {
+     "96": 60533,
+     "120": 60534,
+     "144": 60535,
+     "192": 60536
+    },
+    "large": {
+     "96": 60537,
+     "120": 60538,
+     "144": 60539,
+     "192": 60540
+    }
+   },
+   "label": "Уменьшить",
+   "label_id": 24202,
+   "keytip": "М",
+   "keytip_id": 36282,
+   "tooltip_title": "Уменьшить",
+   "tooltip_title_id": 36070,
+   "tooltip_description": "Уменьшение масштаба текущего изображения.",
+   "tooltip_description_id": 36168
+  },
+  {
+   "id": 24203,
+   "name": "cmdPreviewOnePageCommand",
+   "images": {
+    "small": {
+     "96": 60541,
+     "120": 60542,
+     "144": 60543,
+     "192": 60544
+    }
+   },
+   "label": "Одна страница",
+   "label_id": 24203,
+   "keytip": "1",
+   "keytip_id": 36283,
+   "tooltip_title": "Одна страница",
+   "tooltip_title_id": 36071,
+   "tooltip_description": "Масштабирование изображения таким образом, чтобы одна страница соответствовала размеру окна.",
+   "tooltip_description_id": 36169
+  },
+  {
+   "id": 24204,
+   "name": "cmdPreviewTwoPageCommand",
+   "images": {
+    "small": {
+     "96": 60545,
+     "120": 60546,
+     "144": 60547,
+     "192": 60548
+    }
+   },
+   "label": "Две страницы",
+   "label_id": 24204,
+   "keytip": "2",
+   "keytip_id": 36284,
+   "tooltip_title": "Две страницы",
+   "tooltip_title_id": 36072,
+   "tooltip_description": "Масштабирование изображения таким образом, чтобы две страницы соответствовали размеру окна.",
+   "tooltip_description_id": 36172
+  },
+  {
+   "id": 24300,
+   "name": "cmdChunkPreviewPage",
+   "images": {
+    "small": {
+     "96": 60309,
+     "120": 60310,
+     "144": 60311,
+     "192": 60312
+    }
+   },
+   "label": "Просмотр",
+   "label_id": 24300
+  },
+  {
+   "id": 24301,
+   "name": "cmdPreviewNextPageCommand",
+   "images": {
+    "small": {
+     "96": 60549,
+     "120": 60550,
+     "144": 60551,
+     "192": 60552
+    },
+    "large": {
+     "96": 60553,
+     "120": 60554,
+     "144": 60555,
+     "192": 60556
+    }
+   },
+   "label": "Следующая страница",
+   "label_id": 24301,
+   "keytip": "Д",
+   "keytip_id": 36285,
+   "tooltip_title": "Следующая страница",
+   "tooltip_title_id": 36073,
+   "tooltip_description": "Переход к следующей странице изображения.",
+   "tooltip_description_id": 36173
+  },
+  {
+   "id": 24302,
+   "name": "cmdPreviewPrevPageCommand",
+   "images": {
+    "small": {
+     "96": 60557,
+     "120": 60558,
+     "144": 60559,
+     "192": 60560
+    },
+    "large": {
+     "96": 60561,
+     "120": 60562,
+     "144": 60563,
+     "192": 60564
+    }
+   },
+   "label": "Предыдущая страница",
+   "label_id": 24302,
+   "keytip": "Н",
+   "keytip_id": 36286,
+   "tooltip_title": "Предыдущая страница",
+   "tooltip_title_id": 36074,
+   "tooltip_description": "Переход к предыдущей странице изображения.",
+   "tooltip_description_id": 36174
+  },
+  {
+   "id": 24400,
+   "name": "cmdChunkPreviewClose",
+   "images": {
+    "small": {
+     "96": 60313,
+     "120": 60314,
+     "144": 60315,
+     "192": 60316
+    }
+   },
+   "label": "Закрыть окно предварительного просмотра",
+   "label_id": 24401
+  },
+  {
+   "id": 24401,
+   "name": "cmdPreviewCloseCommand",
+   "images": {
+    "small": {
+     "96": 60565,
+     "120": 60566,
+     "144": 60567,
+     "192": 60568
+    },
+    "large": {
+     "96": 60569,
+     "120": 60570,
+     "144": 60571,
+     "192": 60572
+    }
+   },
+   "label": "Закрыть окно предварительного просмотра",
+   "label_id": 24401,
+   "keytip": "З",
+   "keytip_id": 36287,
+   "tooltip_title": "Закрыть окно предварительного просмотра",
+   "tooltip_title_id": 36075,
+   "tooltip_description": "Закрытие окна предварительного просмотра и возврат к изображению.",
+   "tooltip_description_id": 36175
+  },
+  {
+   "id": 31001,
+   "name": "cmdQATUndoCommand",
+   "images": {
+    "small": {
+     "96": 38001,
+     "120": 38002,
+     "144": 38003,
+     "192": 38004
+    },
+    "small_hc": {
+     "96": 38010
+    }
+   },
+   "label": "Отменить",
+   "label_id": 31001,
+   "tooltip_title": "Отменить (CTRL+Z)",
+   "tooltip_title_id": 36007,
+   "tooltip_description": "Отмена последнего действия.",
+   "tooltip_description_id": 36176
+  },
+  {
+   "id": 31002,
+   "name": "cmdQATRedoCommand",
+   "images": {
+    "small": {
+     "96": 38005,
+     "120": 38006,
+     "144": 38007,
+     "192": 38008
+    },
+    "small_hc": {
+     "96": 38009
+    }
+   },
+   "label": "Вернуть",
+   "label_id": 31002,
+   "tooltip_title": "Вернуть (CTRL+Y)",
+   "tooltip_title_id": 36008,
+   "tooltip_description": "Повтор последнего действия.",
+   "tooltip_description_id": 36177
+  },
+  {
+   "id": 32012,
+   "name": "cmdMenuInvertColorsCommand",
+   "images": {
+    "small": {
+     "96": 60573,
+     "120": 60574,
+     "144": 60575,
+     "192": 60576
+    }
+   },
+   "label": "Обрат&ить цвета",
+   "label_id": 32012,
+   "tooltip_title": "Обратить цвет (CTRL+SHIFT+I)",
+   "tooltip_title_id": 36090
+  },
+  {
+   "id": 32022,
+   "name": "cmdMenuShapeDeleteCommand",
+   "images": {
+    "small": {
+     "96": 60577,
+     "120": 60578,
+     "144": 60579,
+     "192": 60580
+    }
+   },
+   "label": "&Удалить",
+   "label_id": 32022
+  },
+  {
+   "id": 33000,
+   "name": "cmdHelp",
+   "images": {},
+   "label": "Справка",
+   "label_id": 33000,
+   "tooltip_title": "Справка Paint (F1)",
+   "tooltip_title_id": 36076,
+   "tooltip_description": "Вызов справки по работе с программой Paint.",
+   "tooltip_description_id": 36178
+  }
+ ]
+}

@@ -502,7 +502,7 @@ COperation * self_643(CDrawShapeOperation * p0) {
   __ext_this_00 = __ext_operator_new(0xe8);
   __ext_pCVar1 = (COperation *)0x0;
   if (__ext_this_00 != (CDrawShapeOperation *)0x0) {
-    __ext_pCVar1 = (COperation *)CDrawShapeOperation(__ext_this_00,p0);
+    __ext_pCVar1 = (COperation *)__ext_undef_call_any(__ext_this_00,p0);
   }
   return __ext_pCVar1;
 }
@@ -1101,7 +1101,7 @@ uint8_t * self_651(uint8_t * p0) {
   __ext_DAT_1400dc460 = __ext_DAT_1400dc460 + 1;
   __ext_UNLOCK();
   if (__ext_DAT_1400dc460 == 0) {
-    __ext_lpCriticalSection = (LPCRITICAL_SECTION)__mk_addr_of(__ext_DAT_1400dcdb0);
+    __ext_lpCriticalSection = (LPCRITICAL_SECTION)(uintptr_t)__mk_addr_of(__ext_DAT_1400dcdb0);
     lVar1 = 4;
     do {
       __ext__Mtxinit(__ext_lpCriticalSection);
@@ -1115,7 +1115,7 @@ uint8_t * self_651(uint8_t * p0) {
 // address 14009285c
 uint8_t * param_1_662(uint8_t * p0, int p1) {
   *(uint32_t *)p0 = p1 & 3U;
-  __ext__Mtxlock((LPCRITICAL_SECTION)(__mk_addr_of(__ext_DAT_1400dcdb0) + (uint64_t)(p1 & 3U) * 0x28));
+  __ext__Mtxlock((LPCRITICAL_SECTION)(uintptr_t)(__mk_addr_of(__ext_DAT_1400dcdb0) + (uint64_t)(p1 & 3U) * 0x28));
   return p0;
 }
 // void __thiscall ~_Init_locks(_Init_locks * this)
@@ -1132,7 +1132,7 @@ void self_652(uint8_t * p0) {
   iVar1 = __ext_DAT_1400dc460 + -1;
   __ext_DAT_1400dc460 = iVar2;
   if (iVar1 < 0) {
-    __ext_lpCriticalSection = (LPCRITICAL_SECTION)__mk_addr_of(__ext_DAT_1400dcdb0);
+    __ext_lpCriticalSection = (LPCRITICAL_SECTION)(uintptr_t)__mk_addr_of(__ext_DAT_1400dcdb0);
     lVar3 = 4;
     do {
       __ext__Mtxdst(__ext_lpCriticalSection);
@@ -1145,7 +1145,7 @@ void self_652(uint8_t * p0) {
 // void __thiscall ~_Lockit(_Lockit * this)
 // address 1400928dc
 void self_653(uint8_t * p0) {
-  __ext__Mtxunlock((LPCRITICAL_SECTION)(__mk_addr_of(__ext_DAT_1400dcdb0) + (int64_t)*(int *)p0 * 0x28));
+  __ext__Mtxunlock((LPCRITICAL_SECTION)(uintptr_t)(__mk_addr_of(__ext_DAT_1400dcdb0) + (int64_t)*(int *)p0 * 0x28));
   return;
 }
 // undefined __thiscall _Mutex(_Mutex * this)
@@ -1505,7 +1505,7 @@ LAB_140093489:
   else {
     do {
       local_res18 = uVar10;
-      cVar1 = (char)__ext_pvVar4 + '0';
+      cVar1 = (char)(uintptr_t)__ext_pvVar4 + '0';
       __ext_pbVar9 = __ext_pbVar9 + 1;
       uVar10 = local_res18 * p2 + (int)cVar1;
       iVar2 = tolower((int)(char)*__ext_pbVar9);
@@ -1533,12 +1533,12 @@ LAB_140093489:
     if (p1 == (uint64_t *)0x0) {
       return uVar3;
     }
-    *p1 = __ext_pbVar9;
+    *p1 = (uint64_t)(uintptr_t)(__ext_pbVar9);
     return uVar3;
   }
 LAB_140093537:
   if (p1 != (uint64_t *)0x0) {
-    *p1 = p0;
+    *p1 = (uint64_t)(uintptr_t)(p0);
   }
   return 0;
 }
@@ -1756,7 +1756,7 @@ uint32_t param_4_102(uint8_t * p0, uint64_t * p1, uint32_t p2, uint32_t * p3) {
   __ext_pbVar6 = p0;
   __ext_plVar7 = &local_res8;
   if (p1 != (uint64_t *)0x0) {
-    __ext_plVar7 = p1;
+    __ext_plVar7 = (int64_t*)(p1);
   }
   while (iVar1 = isspace((uint32_t)bVar5), iVar1 != 0) {
     bVar5 = __ext_pbVar6[1];
@@ -1919,7 +1919,7 @@ int param_5_33(char * p0, char * p1, char ** p2, long * p3, int p4) {
   iVar8 = 0;
   lVar15 = (int64_t)iVar10;
   local_88 = p2;
-  local_80 = (uint8_t *)p0;
+  local_80 = (uint64_t)(uintptr_t)((uint8_t *)p0);
   iVar4 = isdigit((uint32_t)bVar3);
   if (iVar4 != 0) {
     lVar14 = 0;
@@ -2039,7 +2039,7 @@ int param_5_33(char * p0, char * p1, char ** p2, long * p3, int p4) {
   }
   if (local_88 != (char **)0x0) {
     if (bVar1) {
-      local_80 = __ext_pbVar7;
+      local_80 = (uint64_t)(uintptr_t)(__ext_pbVar7);
     }
     *local_88 = (char *)local_80;
   }
@@ -2461,7 +2461,7 @@ uint8_t Func(uint8_t p0) {
 int param_1_673(uint8_t * p0) {
   uint8_t __ext_p_Var1;
   
-  __ext_p_Var1 = _onexit((uint8_t)p0);
+  __ext_p_Var1 = _onexit((uint8_t)(uintptr_t)p0);
   return (__ext_p_Var1 != (uint8_t)0x0) - 1;
 }
 // undefined __fastcall __std_terminate(void)
@@ -2493,7 +2493,7 @@ void param_5_35(uint16_t * p0, uint16_t * p1, uint16_t * p2, uint32_t p3, uintpt
   RtlCaptureContext(local_4e8,p1,p2,CONCAT44(__ext_in_register_0000008c,p3));
   __ext_FunctionEntry = RtlLookupFunctionEntry(local_3f0,&local_508,(PUNWIND_HISTORY_TABLE)0x0);
   if (__ext_FunctionEntry != (PRUNTIME_FUNCTION)0x0) {
-    RtlVirtualUnwind(0,local_508,local_3f0,__ext_FunctionEntry,(PCONTEXT)local_4e8,local_4f8,&local_500,
+    RtlVirtualUnwind(0,local_508,local_3f0,__ext_FunctionEntry,(PCONTEXT)(uintptr_t)local_4e8,local_4f8,&local_500,
                      (PKNONVOLATILE_CONTEXT_POINTERS)0x0);
   }
   OutputDebugStringA("Invalid parameter passed to C runtime function.\n");
@@ -2502,9 +2502,9 @@ void param_5_35(uint16_t * p0, uint16_t * p1, uint16_t * p2, uint32_t p3, uintpt
 // undefined __fastcall _Init_thread_abort(undefined4 * param_1)
 // address 1400957ac
 void param_1_675(uint32_t * p0) {
-  AcquireSRWLockExclusive((PSRWLOCK)__mk_addr_of(__ext_DAT_1400dd4b0));
+  AcquireSRWLockExclusive((PSRWLOCK)(uintptr_t)__mk_addr_of(__ext_DAT_1400dd4b0));
   *p0 = 0;
-  ReleaseSRWLockExclusive((PSRWLOCK)__mk_addr_of(__ext_DAT_1400dd4b0));
+  ReleaseSRWLockExclusive((PSRWLOCK)(uintptr_t)__mk_addr_of(__ext_DAT_1400dd4b0));
                     /* __ext_WARNING: __ext_Could not __ext_recover __ext_jumptable __ext_at 0x0001400957de. Too __ext_many __ext_branches */
                     /* __ext_WARNING: __ext_Treating __ext_indirect __ext_jump __ext_as __ext_call */
   WakeAllConditionVariable(__mk_addr_of(__ext_DAT_1400dd4b8));
@@ -2515,12 +2515,12 @@ void param_1_675(uint32_t * p0) {
 void param_1_676(int * p0) {
   uint64_t uVar1;
   
-  AcquireSRWLockExclusive((PSRWLOCK)__mk_addr_of(__ext_DAT_1400dd4b0));
+  AcquireSRWLockExclusive((PSRWLOCK)(uintptr_t)__mk_addr_of(__ext_DAT_1400dd4b0));
   uVar1 = (uint64_t)__ext__tls_index;
   __ext__Init_global_epoch = __ext__Init_global_epoch + 1;
   *p0 = __ext__Init_global_epoch;
   *(int *)(*(int64_t *)((int64_t)__ext_ThreadLocalStoragePointer + uVar1 * 8) + 4) = __ext__Init_global_epoch;
-  ReleaseSRWLockExclusive((PSRWLOCK)__mk_addr_of(__ext_DAT_1400dd4b0));
+  ReleaseSRWLockExclusive((PSRWLOCK)(uintptr_t)__mk_addr_of(__ext_DAT_1400dd4b0));
                     /* __ext_WARNING: __ext_Could not __ext_recover __ext_jumptable __ext_at 0x00014009584e. Too __ext_many __ext_branches */
                     /* __ext_WARNING: __ext_Treating __ext_indirect __ext_jump __ext_as __ext_call */
   WakeAllConditionVariable(__mk_addr_of(__ext_DAT_1400dd4b8));
@@ -2529,14 +2529,14 @@ void param_1_676(int * p0) {
 // undefined __fastcall _Init_thread_header(int * param_1)
 // address 14009585c
 void param_1_677(int * p0) {
-  AcquireSRWLockExclusive((PSRWLOCK)__mk_addr_of(__ext_DAT_1400dd4b0));
+  AcquireSRWLockExclusive((PSRWLOCK)(uintptr_t)__mk_addr_of(__ext_DAT_1400dd4b0));
   do {
     if (*p0 == 0) {
       *p0 = -1;
 LAB_1400958c1:
                     /* __ext_WARNING: __ext_Could not __ext_recover __ext_jumptable __ext_at 0x0001400958cd. Too __ext_many __ext_branches */
                     /* __ext_WARNING: __ext_Treating __ext_indirect __ext_jump __ext_as __ext_call */
-      ReleaseSRWLockExclusive((PSRWLOCK)__mk_addr_of(__ext_DAT_1400dd4b0));
+      ReleaseSRWLockExclusive((PSRWLOCK)(uintptr_t)__mk_addr_of(__ext_DAT_1400dd4b0));
       return;
     }
     if (*p0 != -1) {
@@ -2546,7 +2546,7 @@ LAB_1400958c1:
       goto LAB_1400958c1;
     }
     SleepConditionVariableSRW
-              ((PCONDITION_VARIABLE)__mk_addr_of(__ext_DAT_1400dd4b8),(PSRWLOCK)__mk_addr_of(__ext_DAT_1400dd4b0),0xffffffff,0);
+              ((PCONDITION_VARIABLE)(uintptr_t)__mk_addr_of(__ext_DAT_1400dd4b8),(PSRWLOCK)(uintptr_t)__mk_addr_of(__ext_DAT_1400dd4b0),0xffffffff,0);
   } while( true );
 }
 // void * __cdecl operator_new(__uint64 param_1, nothrow_t * param_2)

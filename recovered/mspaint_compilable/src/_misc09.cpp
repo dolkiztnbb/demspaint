@@ -207,7 +207,7 @@ int param_2_246(char * p0, char * p1, ...) {
   
   local_res18 = __ext_in_R8;
   local_res20 = __ext_in_R9;
-  iVar1 = vsprintf_s(p0,0x10,p1,(va_list)&local_res18);
+  iVar1 = vsprintf_s(p0,0x10,p1,*(va_list *)&local_res18);
   return iVar1;
 }
 // bool __thiscall GetSize(CCanvas * this, PGSSize * param_1)
@@ -434,7 +434,7 @@ PGSMatrix * param_1_506(CPrimitiveLine * p0, PGSMatrix * p1) {
   local_18 = *(uint64_t *)(p0 + 8);
   local_10 = *(uint64_t *)(p0 + 0x10);
   __ext_PGS_PGSMatrix_TransformPoints(__ext_in_R8,(PGSPoint *)&local_18,2);
-  __ext_CPaintPrimitive_GetAxisRectFromPointArray((PGSPoint *)p1,(int)&local_18);
+  __ext_CPaintPrimitive_GetAxisRectFromPointArray((PGSPoint *)p1,(int)(uintptr_t)&local_18);
   return p1;
 }
 // void __thiscall Transform(CPrimitiveArc * this, PGSMatrix * param_1, int param_2)
@@ -584,7 +584,7 @@ PGSMatrix * param_1_507(CPrimitiveEllipse * p0, PGSMatrix * p1) {
   local_20 = local_38;
   local_1c = local_24;
   __ext_PGS_PGSMatrix_TransformPoints(__ext_in_R8,(PGSPoint *)&local_38,4);
-  __ext_CPaintPrimitive_GetAxisRectFromPointArray((PGSPoint *)p1,(int)&local_38);
+  __ext_CPaintPrimitive_GetAxisRectFromPointArray((PGSPoint *)p1,(int)(uintptr_t)&local_38);
   return p1;
 }
 // void __thiscall Transform(CPrimitiveBezier * this, PGSMatrix * param_1, int param_2)
@@ -932,10 +932,10 @@ CPencilTool * param_1_510(CPencilTool * p0, int p1) {
     __ext_puVar2 = (uint64_t *)0x0;
   }
   else {
-    local_res18[1] = p0;
-    local_res18[2] = p0;
+    local_res18[1] = (uint64_t)(uintptr_t)(p0);
+    local_res18[2] = (uint64_t)(uintptr_t)(p0);
     *local_res18 = __ext_CPencilToolInitState_vftable;
-    local_res18[3] = p0;
+    local_res18[3] = (uint64_t)(uintptr_t)(p0);
     __ext_puVar2 = local_res18;
   }
   *(uint64_t **)(p0 + 8) = __ext_puVar2;
@@ -944,10 +944,10 @@ CPencilTool * param_1_510(CPencilTool * p0, int p1) {
     __ext_puVar2 = (uint64_t *)0x0;
   }
   else {
-    local_res18[1] = p0;
-    local_res18[2] = p0;
+    local_res18[1] = (uint64_t)(uintptr_t)(p0);
+    local_res18[2] = (uint64_t)(uintptr_t)(p0);
     *local_res18 = __ext_CPencilToolCreatingState_vftable;
-    local_res18[3] = p0;
+    local_res18[3] = (uint64_t)(uintptr_t)(p0);
     __ext_puVar2 = local_res18;
   }
   *(uint64_t **)(p0 + 0x10) = __ext_puVar2;
@@ -956,10 +956,10 @@ CPencilTool * param_1_510(CPencilTool * p0, int p1) {
     __ext_puVar2 = (uint64_t *)0x0;
   }
   else {
-    local_res18[1] = p0;
-    local_res18[2] = p0;
+    local_res18[1] = (uint64_t)(uintptr_t)(p0);
+    local_res18[2] = (uint64_t)(uintptr_t)(p0);
     *local_res18 = __ext_CPencilToolModifyingState_vftable;
-    local_res18[3] = p0;
+    local_res18[3] = (uint64_t)(uintptr_t)(p0);
     __ext_puVar2 = local_res18;
   }
   *(uint64_t **)(p0 + 0x18) = __ext_puVar2;
@@ -1229,10 +1229,10 @@ CBrushTool * param_1_516(CBrushTool * p0, int p1) {
     __ext_puVar2 = (uint64_t *)0x0;
   }
   else {
-    local_res18[1] = p0;
-    local_res18[2] = p0;
+    local_res18[1] = (uint64_t)(uintptr_t)(p0);
+    local_res18[2] = (uint64_t)(uintptr_t)(p0);
     *local_res18 = __ext_CBrushToolInitState_vftable;
-    local_res18[3] = p0;
+    local_res18[3] = (uint64_t)(uintptr_t)(p0);
     __ext_puVar2 = local_res18;
   }
   *(uint64_t **)(p0 + 8) = __ext_puVar2;
@@ -1241,10 +1241,10 @@ CBrushTool * param_1_516(CBrushTool * p0, int p1) {
     __ext_puVar2 = (uint64_t *)0x0;
   }
   else {
-    local_res18[1] = p0;
-    local_res18[2] = p0;
+    local_res18[1] = (uint64_t)(uintptr_t)(p0);
+    local_res18[2] = (uint64_t)(uintptr_t)(p0);
     *local_res18 = __ext_CBrushToolCreatingState_vftable;
-    local_res18[3] = p0;
+    local_res18[3] = (uint64_t)(uintptr_t)(p0);
     __ext_puVar2 = local_res18;
   }
   *(uint64_t **)(p0 + 0x10) = __ext_puVar2;
@@ -1253,10 +1253,10 @@ CBrushTool * param_1_516(CBrushTool * p0, int p1) {
     __ext_puVar2 = (uint64_t *)0x0;
   }
   else {
-    local_res18[1] = p0;
-    local_res18[2] = p0;
+    local_res18[1] = (uint64_t)(uintptr_t)(p0);
+    local_res18[2] = (uint64_t)(uintptr_t)(p0);
     *local_res18 = __ext_CBrushToolModifyingState_vftable;
-    local_res18[3] = p0;
+    local_res18[3] = (uint64_t)(uintptr_t)(p0);
     __ext_puVar2 = local_res18;
   }
   *(uint64_t **)(p0 + 0x18) = __ext_puVar2;
@@ -1432,10 +1432,10 @@ CCaligraphicBrushTool * param_2_259(CCaligraphicBrushTool * p0, int p1, BRUSH_CR
     __ext_puVar6 = __ext_puVar3;
   }
   else {
-    local_res20[1] = p0;
-    local_res20[2] = p0;
+    local_res20[1] = (uint64_t)(uintptr_t)(p0);
+    local_res20[2] = (uint64_t)(uintptr_t)(p0);
     *local_res20 = __ext_CCaligraphicBrushToolInitState_vftable;
-    local_res20[3] = p0;
+    local_res20[3] = (uint64_t)(uintptr_t)(p0);
     __ext_puVar6 = local_res20;
   }
   *(uint64_t **)(p0 + 8) = __ext_puVar6;
@@ -1444,10 +1444,10 @@ CCaligraphicBrushTool * param_2_259(CCaligraphicBrushTool * p0, int p1, BRUSH_CR
     __ext_puVar6 = __ext_puVar3;
   }
   else {
-    local_res20[1] = p0;
-    local_res20[2] = p0;
+    local_res20[1] = (uint64_t)(uintptr_t)(p0);
+    local_res20[2] = (uint64_t)(uintptr_t)(p0);
     *local_res20 = __ext_CCaligraphicBrushToolCreatingState_vftable;
-    local_res20[3] = p0;
+    local_res20[3] = (uint64_t)(uintptr_t)(p0);
     __ext_puVar6 = local_res20;
   }
   *(uint64_t **)(p0 + 0x10) = __ext_puVar6;
@@ -1456,10 +1456,10 @@ CCaligraphicBrushTool * param_2_259(CCaligraphicBrushTool * p0, int p1, BRUSH_CR
     __ext_puVar6 = __ext_puVar3;
   }
   else {
-    local_res20[1] = p0;
-    local_res20[2] = p0;
+    local_res20[1] = (uint64_t)(uintptr_t)(p0);
+    local_res20[2] = (uint64_t)(uintptr_t)(p0);
     *local_res20 = __ext_CCaligraphicBrushToolModifyingState_vftable;
-    local_res20[3] = p0;
+    local_res20[3] = (uint64_t)(uintptr_t)(p0);
     __ext_puVar6 = local_res20;
   }
   *(uint64_t **)(p0 + 0x18) = __ext_puVar6;
@@ -1601,28 +1601,28 @@ CLineTool * param_1_523(CLineTool * p0, int p1) {
   *(uint8_t ***)p0 = __ext__vftable_;
   __ext_puVar1 = __ext_operator_new(0x20);
   if (__ext_puVar1 != (uint64_t *)0x0) {
-    __ext_puVar1[1] = p0;
-    __ext_puVar1[2] = p0;
+    __ext_puVar1[1] = (uint64_t)(uintptr_t)(p0);
+    __ext_puVar1[2] = (uint64_t)(uintptr_t)(p0);
     *__ext_puVar1 = __ext_CLineToolInitState_vftable;
-    __ext_puVar1[3] = p0;
+    __ext_puVar1[3] = (uint64_t)(uintptr_t)(p0);
   }
   *(uint64_t **)(p0 + 8) = __ext_puVar1;
   __ext_puVar1 = __ext_operator_new(0x30);
   if (__ext_puVar1 != (uint64_t *)0x0) {
-    __ext_puVar1[1] = p0;
-    __ext_puVar1[4] = p0;
+    __ext_puVar1[1] = (uint64_t)(uintptr_t)(p0);
+    __ext_puVar1[4] = (uint64_t)(uintptr_t)(p0);
     *__ext_puVar1 = __ext_CLineToolCreatingState_vftable;
-    __ext_puVar1[5] = p0;
+    __ext_puVar1[5] = (uint64_t)(uintptr_t)(p0);
   }
   *(uint64_t **)(p0 + 0x10) = __ext_puVar1;
   __ext_puVar1 = __ext_operator_new(0x40);
   if (__ext_puVar1 != (uint64_t *)0x0) {
-    __ext_puVar1[1] = p0;
+    __ext_puVar1[1] = (uint64_t)(uintptr_t)(p0);
     *(uint8_t *)(__ext_puVar1 + 4) = 0;
     *(uint32_t *)((int64_t)__ext_puVar1 + 0x24) = 0;
-    __ext_puVar1[5] = p0;
+    __ext_puVar1[5] = (uint64_t)(uintptr_t)(p0);
     *__ext_puVar1 = __ext_CLineToolModifyingState_vftable;
-    __ext_puVar1[6] = p0;
+    __ext_puVar1[6] = (uint64_t)(uintptr_t)(p0);
   }
   *(uint64_t **)(p0 + 0x18) = __ext_puVar1;
   *(uint64_t *)(p0 + 0x20) = *(uint64_t *)(p0 + 8);
@@ -1968,29 +1968,29 @@ CBezierTool * param_1_533(CBezierTool * p0, int p1) {
   *(uint8_t ***)p0 = __ext__vftable_;
   __ext_puVar1 = __ext_operator_new(0x20);
   if (__ext_puVar1 != (uint64_t *)0x0) {
-    __ext_puVar1[1] = p0;
-    __ext_puVar1[2] = p0;
+    __ext_puVar1[1] = (uint64_t)(uintptr_t)(p0);
+    __ext_puVar1[2] = (uint64_t)(uintptr_t)(p0);
     *__ext_puVar1 = __ext_CBezierToolInitState_vftable;
-    __ext_puVar1[3] = p0;
+    __ext_puVar1[3] = (uint64_t)(uintptr_t)(p0);
   }
   *(uint64_t **)(p0 + 8) = __ext_puVar1;
   __ext_puVar1 = __ext_operator_new(0x38);
   if (__ext_puVar1 != (uint64_t *)0x0) {
-    __ext_puVar1[1] = p0;
-    __ext_puVar1[4] = p0;
+    __ext_puVar1[1] = (uint64_t)(uintptr_t)(p0);
+    __ext_puVar1[4] = (uint64_t)(uintptr_t)(p0);
     *__ext_puVar1 = __ext_CBezierToolCreatingState_vftable;
     *(uint8_t *)((int64_t)__ext_puVar1 + 0x2c) = 0;
-    __ext_puVar1[6] = p0;
+    __ext_puVar1[6] = (uint64_t)(uintptr_t)(p0);
   }
   *(uint64_t **)(p0 + 0x10) = __ext_puVar1;
   __ext_puVar1 = __ext_operator_new(0x38);
   if (__ext_puVar1 != (uint64_t *)0x0) {
-    __ext_puVar1[1] = p0;
+    __ext_puVar1[1] = (uint64_t)(uintptr_t)(p0);
     *(uint8_t *)(__ext_puVar1 + 4) = 0;
     *(uint32_t *)((int64_t)__ext_puVar1 + 0x24) = 0;
-    __ext_puVar1[5] = p0;
+    __ext_puVar1[5] = (uint64_t)(uintptr_t)(p0);
     *__ext_puVar1 = __ext_CBezierToolModifyingState_vftable;
-    __ext_puVar1[6] = p0;
+    __ext_puVar1[6] = (uint64_t)(uintptr_t)(p0);
   }
   *(uint64_t **)(p0 + 0x18) = __ext_puVar1;
   *(uint64_t *)(p0 + 0x20) = *(uint64_t *)(p0 + 8);
@@ -2034,7 +2034,7 @@ void param_2_265(CBezierToolCreatingState * p0, IToolState * p1, CStateChangeArg
   lVar1 = __RTDynamicCast(p2,0,__mk_addr_of(__ext_class_CStateChangeArgs__RTTI_Type_Descriptor_),
                           __mk_addr_of(__ext_class_CPointStateChangeArg__RTTI_Type_Descriptor_));
   __ext_pCVar2 = __ext_operator_new(0x130);
-  local_68 = __ext_pCVar2;
+  local_68 = (uint64_t)(uintptr_t)(__ext_pCVar2);
   if (__ext_pCVar2 == (CDrawShapeOperation *)0x0) {
     __ext_pCVar2 = (CDrawShapeOperation *)0x0;
   }
@@ -2070,7 +2070,7 @@ void param_2_265(CBezierToolCreatingState * p0, IToolState * p1, CStateChangeArg
              *(uint64_t *)(*(int64_t *)(p0 + 0x30) + 0x38));
   __ext_CShapeToolCreatingState_OnEnterState((CShapeToolCreatingState *)p0,p1,p2);
   local_54 = *(uint32_t *)(lVar1 + 0x1c);
-  local_68 = (CDrawShapeOperation *)CONCAT44(__ext___real_3f800000,1);
+  local_68 = (uint64_t)(uintptr_t)((CDrawShapeOperation *)CONCAT44(__ext___real_3f800000,1));
   local_58 = *(uint32_t *)(lVar1 + 0x18);
   local_50 = local_68;
   local_48 = 0;
@@ -2300,30 +2300,30 @@ CPaintPolygonTool * param_1_537(CPaintPolygonTool * p0, int p1) {
   *(uint8_t ***)p0 = __ext__vftable_;
   __ext_puVar1 = __ext_operator_new(0x20);
   if (__ext_puVar1 != (uint64_t *)0x0) {
-    __ext_puVar1[1] = p0;
-    __ext_puVar1[2] = p0;
+    __ext_puVar1[1] = (uint64_t)(uintptr_t)(p0);
+    __ext_puVar1[2] = (uint64_t)(uintptr_t)(p0);
     *__ext_puVar1 = __ext_CPaintPolygonToolInitState_vftable;
-    __ext_puVar1[3] = p0;
+    __ext_puVar1[3] = (uint64_t)(uintptr_t)(p0);
   }
   *(uint64_t **)(p0 + 8) = __ext_puVar1;
   __ext_puVar1 = __ext_operator_new(0x40);
   if (__ext_puVar1 != (uint64_t *)0x0) {
-    __ext_puVar1[1] = p0;
-    __ext_puVar1[4] = p0;
+    __ext_puVar1[1] = (uint64_t)(uintptr_t)(p0);
+    __ext_puVar1[4] = (uint64_t)(uintptr_t)(p0);
     *__ext_puVar1 = __ext_CPaintPolygonToolCreatingState_vftable;
     *(uint32_t *)(__ext_puVar1 + 5) = 0;
     *(uint32_t *)((int64_t)__ext_puVar1 + 0x2c) = 0;
-    __ext_puVar1[7] = p0;
+    __ext_puVar1[7] = (uint64_t)(uintptr_t)(p0);
   }
   *(uint64_t **)(p0 + 0x10) = __ext_puVar1;
   __ext_puVar1 = __ext_operator_new(0x38);
   if (__ext_puVar1 != (uint64_t *)0x0) {
-    __ext_puVar1[1] = p0;
+    __ext_puVar1[1] = (uint64_t)(uintptr_t)(p0);
     *(uint8_t *)(__ext_puVar1 + 4) = 0;
     *(uint32_t *)((int64_t)__ext_puVar1 + 0x24) = 0;
-    __ext_puVar1[5] = p0;
+    __ext_puVar1[5] = (uint64_t)(uintptr_t)(p0);
     *__ext_puVar1 = __ext_CPaintPolygonToolModifyingState_vftable;
-    __ext_puVar1[6] = p0;
+    __ext_puVar1[6] = (uint64_t)(uintptr_t)(p0);
   }
   *(uint64_t **)(p0 + 0x18) = __ext_puVar1;
   *(uint64_t *)(p0 + 0x20) = *(uint64_t *)(p0 + 8);
@@ -2702,29 +2702,29 @@ CRectTool * param_2_275(CRectTool * p0, int p1, CPaintShape * p2) {
   *(CPaintShape **)(p0 + 0x110) = p2;
   __ext_puVar1 = __ext_operator_new(0x20);
   if (__ext_puVar1 != (uint64_t *)0x0) {
-    __ext_puVar1[1] = p0;
-    __ext_puVar1[2] = p0;
+    __ext_puVar1[1] = (uint64_t)(uintptr_t)(p0);
+    __ext_puVar1[2] = (uint64_t)(uintptr_t)(p0);
     *__ext_puVar1 = __ext_CAutoShapeToolInitState_vftable;
-    __ext_puVar1[3] = p0;
+    __ext_puVar1[3] = (uint64_t)(uintptr_t)(p0);
   }
   *(uint64_t **)(p0 + 8) = __ext_puVar1;
   __ext_puVar1 = __ext_operator_new(0x38);
   if (__ext_puVar1 != (uint64_t *)0x0) {
-    __ext_puVar1[1] = p0;
-    __ext_puVar1[4] = p0;
-    __ext_puVar1[5] = p0;
+    __ext_puVar1[1] = (uint64_t)(uintptr_t)(p0);
+    __ext_puVar1[4] = (uint64_t)(uintptr_t)(p0);
+    __ext_puVar1[5] = (uint64_t)(uintptr_t)(p0);
     *__ext_puVar1 = __ext_CRectToolCreatingState_vftable;
-    __ext_puVar1[6] = p0;
+    __ext_puVar1[6] = (uint64_t)(uintptr_t)(p0);
   }
   *(uint64_t **)(p0 + 0x10) = __ext_puVar1;
   __ext_puVar1 = __ext_operator_new(0x38);
   if (__ext_puVar1 != (uint64_t *)0x0) {
-    __ext_puVar1[1] = p0;
+    __ext_puVar1[1] = (uint64_t)(uintptr_t)(p0);
     *(uint8_t *)(__ext_puVar1 + 4) = 0;
     *(uint32_t *)((int64_t)__ext_puVar1 + 0x24) = 0;
-    __ext_puVar1[5] = p0;
+    __ext_puVar1[5] = (uint64_t)(uintptr_t)(p0);
     *__ext_puVar1 = __ext_CAutoShapeToolModifyingState_vftable;
-    __ext_puVar1[6] = p0;
+    __ext_puVar1[6] = (uint64_t)(uintptr_t)(p0);
   }
   *(uint64_t **)(p0 + 0x18) = __ext_puVar1;
   *(uint64_t *)(p0 + 0x20) = *(uint64_t *)(p0 + 8);
@@ -2767,28 +2767,28 @@ CAutoShapeTool * param_2_276(CAutoShapeTool * p0, int p1, CPaintShape * p2) {
   *(CPaintShape **)(p0 + 0x110) = p2;
   __ext_puVar1 = __ext_operator_new(0x20);
   if (__ext_puVar1 != (uint64_t *)0x0) {
-    __ext_puVar1[1] = p0;
-    __ext_puVar1[2] = p0;
+    __ext_puVar1[1] = (uint64_t)(uintptr_t)(p0);
+    __ext_puVar1[2] = (uint64_t)(uintptr_t)(p0);
     *__ext_puVar1 = __ext_CAutoShapeToolInitState_vftable;
-    __ext_puVar1[3] = p0;
+    __ext_puVar1[3] = (uint64_t)(uintptr_t)(p0);
   }
   *(uint64_t **)(p0 + 8) = __ext_puVar1;
   __ext_puVar1 = __ext_operator_new(0x30);
   if (__ext_puVar1 != (uint64_t *)0x0) {
-    __ext_puVar1[1] = p0;
-    __ext_puVar1[4] = p0;
+    __ext_puVar1[1] = (uint64_t)(uintptr_t)(p0);
+    __ext_puVar1[4] = (uint64_t)(uintptr_t)(p0);
     *__ext_puVar1 = __ext_CAutoShapeToolCreatingState_vftable;
-    __ext_puVar1[5] = p0;
+    __ext_puVar1[5] = (uint64_t)(uintptr_t)(p0);
   }
   *(uint64_t **)(p0 + 0x10) = __ext_puVar1;
   __ext_puVar1 = __ext_operator_new(0x38);
   if (__ext_puVar1 != (uint64_t *)0x0) {
-    __ext_puVar1[1] = p0;
+    __ext_puVar1[1] = (uint64_t)(uintptr_t)(p0);
     *(uint8_t *)(__ext_puVar1 + 4) = 0;
     *(uint32_t *)((int64_t)__ext_puVar1 + 0x24) = 0;
-    __ext_puVar1[5] = p0;
+    __ext_puVar1[5] = (uint64_t)(uintptr_t)(p0);
     *__ext_puVar1 = __ext_CAutoShapeToolModifyingState_vftable;
-    __ext_puVar1[6] = p0;
+    __ext_puVar1[6] = (uint64_t)(uintptr_t)(p0);
   }
   *(uint64_t **)(p0 + 0x18) = __ext_puVar1;
   *(uint64_t *)(p0 + 0x20) = *(uint64_t *)(p0 + 8);
@@ -2797,7 +2797,7 @@ CAutoShapeTool * param_2_276(CAutoShapeTool * p0, int p1, CPaintShape * p2) {
 // void * __thiscall `vector_deleting_destructor'(CAutoShapeTool * this, uint param_1)
 // address 14007cce0
 void * param_1_542(CAutoShapeTool * p0, uint32_t p1) {
-  ~CAutoShapeTool(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }
@@ -3037,7 +3037,7 @@ CStrokeTool * param_1_548(...) { return {}; }
 // void * __thiscall `vector_deleting_destructor'(CStrokeTool * this, uint param_1)
 // address 14007d800
 void * param_1_549(CStrokeTool * p0, uint32_t p1) {
-  ~CStrokeTool(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }

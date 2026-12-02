@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reconstructed Ribbon Framework markup for mspaint.exe (Paint, 19041).
+     Labels are the real ru-RU STRINGTABLE entries of mspaint.exe.mui;
+     the layout is a reconstruction: the original MSPAINT_RIBBON resource
+     is not part of the supplied binaries.
+
+     Build (Windows, Windows SDK):
+       uicc.exe ribbon.xml ribbon.bin /header:ribbon.h /res:ribbon.rc /name:MSPAINT_RIBBON
+       rc.exe /fo mspaint.res ribbon.rc
+     then at runtime:
+       IUIFramework::LoadUI(hInstance, L"MSPAINT_RIBBON", app)
+
+     The markup has NOT been through uicc on this machine (no Windows
+     toolchain here), so treat it as a schematic that needs one build. -->
+<Application xmlns="http://schemas.microsoft.com/windows/2009/Ribbon">
+  <Application.Commands>
+    <Command Name="appmenu_File" Id="20000" Label="Файл" TooltipTitle="Файл"/>
+    <Command Name="tab_Home" Id="21000" Label="Главная" TooltipTitle="Главная"/>
+    <Command Name="grp_Clipboard" Id="21100" Label="Буфер обмена" TooltipTitle="Буфер обмена"/>
+    <Command Name="cmd_21101" Id="21101" Label="Вставить" TooltipTitle="Вставить"/>
+    <Command Name="cmd_21103" Id="21103" Label="Вставить из" TooltipTitle="Вставить из"/>
+    <Command Name="cmd_21104" Id="21104" Label="Вырезать" TooltipTitle="Вырезать"/>
+    <Command Name="cmd_21105" Id="21105" Label="Копировать" TooltipTitle="Копировать"/>
+    <Command Name="grp_Image" Id="21200" Label="Изображение" TooltipTitle="Изображение"/>
+    <Command Name="cmd_21201" Id="21201" Label="Выделить" TooltipTitle="Выделить"/>
+    <Command Name="cmd_21203" Id="21203" Label="Прямоугольная область" TooltipTitle="Прямоугольная область" TooltipDescription="Прямоугольная область"/>
+    <Command Name="cmd_21204" Id="21204" Label="Произвольная область" TooltipTitle="Произвольная область" TooltipDescription="Произвольная область"/>
+    <Command Name="cmd_21205" Id="21205" Label="Выделить все" TooltipTitle="Выделить все" TooltipDescription="Выделить все"/>
+    <Command Name="cmd_21206" Id="21206" Label="Обратить выделение" TooltipTitle="Обратить выделение" TooltipDescription="Обратить выделение"/>
+    <Command Name="cmd_21207" Id="21207" Label="Удалить" TooltipTitle="Удалить" TooltipDescription="Удалить"/>
+    <Command Name="cmd_21208" Id="21208" Label="Прозрачное выделение" TooltipTitle="Прозрачное выделение" TooltipDescription="Прозрачное выделение"/>
+    <Command Name="cmd_21211" Id="21211" Label="Обрезать" TooltipTitle="Обрезать"/>
+    <Command Name="cmd_21212" Id="21212" Label="Изменить размер" TooltipTitle="Изменить размер"/>
+    <Command Name="cmd_21213" Id="21213" Label="Повернуть" TooltipTitle="Повернуть"/>
+    <Command Name="cmd_21214" Id="21214" Label="Повернуть на 90° вправо" TooltipTitle="Повернуть на 90° вправо" TooltipDescription="Повернуть на 90° вправо"/>
+    <Command Name="cmd_21215" Id="21215" Label="Повернуть на 90° влево" TooltipTitle="Повернуть на 90° влево" TooltipDescription="Повернуть на 90° влево"/>
+    <Command Name="cmd_21216" Id="21216" Label="Повернуть на 180°" TooltipTitle="Повернуть на 180°" TooltipDescription="Повернуть на 180°"/>
+    <Command Name="cmd_21217" Id="21217" Label="Отразить по вертикали" TooltipTitle="Отразить по вертикали" TooltipDescription="Отразить по вертикали"/>
+    <Command Name="cmd_21218" Id="21218" Label="Отразить по горизонтали" TooltipTitle="Отразить по горизонтали" TooltipDescription="Отразить по горизонтали"/>
+    <Command Name="grp_Tools" Id="21300" Label="Инструменты" TooltipTitle="Инструменты"/>
+    <Command Name="cmd_21301" Id="21301" Label="Карандаш" TooltipTitle="Карандаш" TooltipDescription="Проведение произвольной линии толщиной в один пиксел."/>
+    <Command Name="cmd_21302" Id="21302" Label="Заливка цветом" TooltipTitle="Заливка цветом" TooltipDescription="Заполнение области текущим цветом рисования."/>
+    <Command Name="cmd_21303" Id="21303" Label="Текст" TooltipTitle="Текст" TooltipDescription="Вставка текста в изображение."/>
+    <Command Name="cmd_21304" Id="21304" Label="Ластик" TooltipTitle="Ластик" TooltipDescription="Стирание части изображения с помощью ластика выбранного типа."/>
+    <Command Name="cmd_21305" Id="21305" Label="Палитра" TooltipTitle="Палитра" TooltipDescription="Выбор цвета рисования из имеющихся на изображении."/>
+    <Command Name="cmd_21306" Id="21306" Label="Масштаб" TooltipTitle="Масштаб" TooltipDescription="Изменение масштаба."/>
+    <Command Name="grp_Brushes" Id="21401" Label="Кисти" TooltipTitle="Кисти"/>
+    <!-- cmd_21401: synthetic Id, the real one shares string id 21401 with another element -->
+    <Command Name="cmd_21401" Id="28672" Label="Кисти" TooltipTitle="Кисти"/>
+    <Command Name="cmd_651" Id="651" Label="Кисть" TooltipTitle="Кисть" TooltipDescription="Рисование с помощью кисти выбранной формы и размера."/>
+    <Command Name="cmd_652" Id="652" Label="Каллиграфическая кисть 1" TooltipTitle="Каллиграфическая кисть 1" TooltipDescription="Рисование с помощью каллиграфической кисти выбранной формы и размера с наклоном 45 градусов."/>
+    <Command Name="cmd_653" Id="653" Label="Каллиграфическая кисть 2" TooltipTitle="Каллиграфическая кисть 2" TooltipDescription="Рисование с помощью каллиграфической кисти выбранной формы и размера с наклоном 135 градусов."/>
+    <Command Name="cmd_654" Id="654" Label="Распылитель" TooltipTitle="Распылитель" TooltipDescription="Рисование с помощью выбранного распылителя."/>
+    <Command Name="cmd_655" Id="655" Label="Кисть для масла" TooltipTitle="Кисть для масла" TooltipDescription="Рисование с помощью кисти для масла."/>
+    <Command Name="cmd_656" Id="656" Label="Пастель" TooltipTitle="Пастель" TooltipDescription="Рисование с помощью кисти для пастели."/>
+    <Command Name="cmd_657" Id="657" Label="Маркер" TooltipTitle="Маркер" TooltipDescription="Рисование с помощью маркера."/>
+    <Command Name="cmd_658" Id="658" Label="Текстурный карандаш" TooltipTitle="Текстурный карандаш" TooltipDescription="Рисование с использованием текстурного карандаша выбранного размера."/>
+    <Command Name="cmd_659" Id="659" Label="Кисть для акварели" TooltipTitle="Кисть для акварели" TooltipDescription="Рисование с помощью кисти для акварели."/>
+    <Command Name="grp_Shapes" Id="21500" Label="Фигуры" TooltipTitle="Фигуры"/>
+    <!-- cmd_21500: synthetic Id, the real one shares string id 21500 with another element -->
+    <Command Name="cmd_21500" Id="28673" Label="Фигуры" TooltipTitle="Фигуры"/>
+    <Command Name="cmd_701" Id="701" Label="Линия" TooltipTitle="Линия" TooltipDescription="Проведение прямой линии выбранной толщины."/>
+    <Command Name="cmd_702" Id="702" Label="Кривая" TooltipTitle="Кривая" TooltipDescription="Проведение кривой линии выбранной толщины."/>
+    <Command Name="cmd_703" Id="703" Label="Овал" TooltipTitle="Овал" TooltipDescription="Рисование овала с заданным стилем заливки."/>
+    <Command Name="cmd_704" Id="704" Label="Прямоугольник" TooltipTitle="Прямоугольник" TooltipDescription="Рисование прямоугольника с заданным типом заливки."/>
+    <Command Name="cmd_705" Id="705" Label="Скругленный прямоугольник" TooltipTitle="Скругленный прямоугольник" TooltipDescription="Рисование скругленного прямоугольника с заданным стилем заливки."/>
+    <Command Name="cmd_706" Id="706" Label="Многоугольник" TooltipTitle="Многоугольник" TooltipDescription="Рисование многоугольника с заданным типом заливки."/>
+    <Command Name="cmd_707" Id="707" Label="Треугольник" TooltipTitle="Треугольник" TooltipDescription="Рисование треугольника с заданным стилем заливки."/>
+    <Command Name="cmd_708" Id="708" Label="Прямоугольный треугольник" TooltipTitle="Прямоугольный треугольник" TooltipDescription="Рисование прямоугольного треугольника с заданным стилем заливки."/>
+    <Command Name="cmd_709" Id="709" Label="Ромб" TooltipTitle="Ромб" TooltipDescription="Рисование ромба с заданным стилем заливки."/>
+    <Command Name="cmd_710" Id="710" Label="Пятиугольник" TooltipTitle="Пятиугольник" TooltipDescription="Рисование пятиугольника с заданным стилем заливки."/>
+    <Command Name="cmd_711" Id="711" Label="Шестиугольник" TooltipTitle="Шестиугольник" TooltipDescription="Рисование шестиугольника с заданным стилем заливки."/>
+    <Command Name="cmd_712" Id="712" Label="Стрелка вправо" TooltipTitle="Стрелка вправо" TooltipDescription="Рисование стрелки вправо с заданным стилем заливки."/>
+    <Command Name="cmd_713" Id="713" Label="Стрелка влево" TooltipTitle="Стрелка влево" TooltipDescription="Рисование стрелки влево с заданным стилем заливки."/>
+    <Command Name="cmd_714" Id="714" Label="Стрелка вверх" TooltipTitle="Стрелка вверх" TooltipDescription="Рисование стрелки вверх с заданным стилем заливки."/>
+    <Command Name="cmd_715" Id="715" Label="Стрелка вниз" TooltipTitle="Стрелка вниз" TooltipDescription="Рисование стрелки вниз с заданным стилем заливки."/>
+    <Command Name="cmd_716" Id="716" Label="Четырехконечная звезда" TooltipTitle="Четырехконечная звезда" TooltipDescription="Рисование четырехконечной звезды с заданным стилем заливки."/>
+    <Command Name="cmd_717" Id="717" Label="Пятиконечная звезда" TooltipTitle="Пятиконечная звезда" TooltipDescription="Рисование пятиконечной звезды с заданным стилем заливки."/>
+    <Command Name="cmd_718" Id="718" Label="Шестиконечная звезда" TooltipTitle="Шестиконечная звезда" TooltipDescription="Рисование шестиконечной звезды с заданным стилем заливки."/>
+    <Command Name="cmd_719" Id="719" Label="Скругленная прямоугольная выноска" TooltipTitle="Скругленная прямоугольная выноска" TooltipDescription="Рисование скругленной прямоугольной выноски с заданным стилем заливки."/>
+    <Command Name="cmd_720" Id="720" Label="Овальная выноска" TooltipTitle="Овальная выноска" TooltipDescription="Рисование овальной выноски с заданным стилем заливки."/>
+    <Command Name="cmd_721" Id="721" Label="Выноска-облако" TooltipTitle="Выноска-облако" TooltipDescription="Рисование выноски-облака с заданным стилем заливки."/>
+    <Command Name="cmd_722" Id="722" Label="Сердце" TooltipTitle="Сердце" TooltipDescription="Рисование сердца с заданным стилем заливки."/>
+    <Command Name="cmd_723" Id="723" Label="Молния" TooltipTitle="Молния" TooltipDescription="Рисование молнии с заданным стилем заливки."/>
+    <Command Name="cmd_21502" Id="21502" Label="Контур" TooltipTitle="Контур"/>
+    <Command Name="cmd_50301" Id="50301" Label="Без контура" TooltipTitle="Без контура" TooltipDescription="Без контура"/>
+    <Command Name="cmd_50302" Id="50302" Label="Сплошной цвет" TooltipTitle="Сплошной цвет" TooltipDescription="Сплошной цвет"/>
+    <Command Name="cmd_50303" Id="50303" Label="Пастель" TooltipTitle="Пастель" TooltipDescription="Пастель"/>
+    <Command Name="cmd_50304" Id="50304" Label="Маркер" TooltipTitle="Маркер" TooltipDescription="Маркер"/>
+    <Command Name="cmd_50305" Id="50305" Label="Масло" TooltipTitle="Масло" TooltipDescription="Масло"/>
+    <Command Name="cmd_50306" Id="50306" Label="Текстурный карандаш" TooltipTitle="Текстурный карандаш" TooltipDescription="Текстурный карандаш"/>
+    <Command Name="cmd_50307" Id="50307" Label="Акварель" TooltipTitle="Акварель" TooltipDescription="Акварель"/>
+    <Command Name="cmd_21503" Id="21503" Label="Заливка" TooltipTitle="Заливка"/>
+    <Command Name="cmd_50351" Id="50351" Label="Без заливки" TooltipTitle="Без заливки" TooltipDescription="Без заливки"/>
+    <Command Name="cmd_50352" Id="50352" Label="Сплошной цвет" TooltipTitle="Сплошной цвет" TooltipDescription="Сплошной цвет"/>
+    <Command Name="cmd_50353" Id="50353" Label="Пастель" TooltipTitle="Пастель" TooltipDescription="Пастель"/>
+    <Command Name="cmd_50354" Id="50354" Label="Маркер" TooltipTitle="Маркер" TooltipDescription="Маркер"/>
+    <Command Name="cmd_50355" Id="50355" Label="Масло" TooltipTitle="Масло" TooltipDescription="Масло"/>
+    <Command Name="cmd_50356" Id="50356" Label="Текстурный карандаш" TooltipTitle="Текстурный карандаш" TooltipDescription="Текстурный карандаш"/>
+    <Command Name="cmd_50357" Id="50357" Label="Акварель" TooltipTitle="Акварель" TooltipDescription="Акварель"/>
+    <Command Name="grp_Size" Id="21601" Label="Толщина" TooltipTitle="Толщина"/>
+    <!-- cmd_21601: synthetic Id, the real one shares string id 21601 with another element -->
+    <Command Name="cmd_21601" Id="28674" Label="Толщина" TooltipTitle="Толщина"/>
+    <Command Name="cmd_40601" Id="40601" Label="1 пкс" TooltipTitle="1 пкс" TooltipDescription="1 пкс"/>
+    <Command Name="cmd_40602" Id="40602" Label="2 пкс" TooltipTitle="2 пкс" TooltipDescription="2 пкс"/>
+    <Command Name="cmd_40603" Id="40603" Label="3 пкс" TooltipTitle="3 пкс" TooltipDescription="3 пкс"/>
+    <Command Name="cmd_40604" Id="40604" Label="4 пкс" TooltipTitle="4 пкс" TooltipDescription="4 пкс"/>
+    <Command Name="cmd_40605" Id="40605" Label="5 пкс" TooltipTitle="5 пкс" TooltipDescription="5 пкс"/>
+    <Command Name="cmd_40606" Id="40606" Label="6 пкс" TooltipTitle="6 пкс" TooltipDescription="6 пкс"/>
+    <Command Name="cmd_40608" Id="40608" Label="8 пкс" TooltipTitle="8 пкс" TooltipDescription="8 пкс"/>
+    <Command Name="cmd_40610" Id="40610" Label="10 пкс" TooltipTitle="10 пкс" TooltipDescription="10 пкс"/>
+    <Command Name="cmd_40616" Id="40616" Label="16 пкс" TooltipTitle="16 пкс" TooltipDescription="16 пкс"/>
+    <Command Name="cmd_40624" Id="40624" Label="24 пкс" TooltipTitle="24 пкс" TooltipDescription="24 пкс"/>
+    <Command Name="cmd_40630" Id="40630" Label="30 пкс" TooltipTitle="30 пкс" TooltipDescription="30 пкс"/>
+    <Command Name="cmd_40640" Id="40640" Label="40 пкс" TooltipTitle="40 пкс" TooltipDescription="40 пкс"/>
+    <Command Name="grp_Colors" Id="21700" Label="Цвета" TooltipTitle="Цвета"/>
+    <Command Name="cmd_21701" Id="21701" Label="" TooltipTitle=""/>
+    <Command Name="cmd_21704" Id="21704" Label="Изменение цветов" TooltipTitle="Изменение цветов" TooltipDescription="Изменение цветов"/>
+    <!-- grp_Paint3D: synthetic Id, the real one shares string id None with another element -->
+    <Command Name="grp_Paint3D" Id="28675" Label="" TooltipTitle=""/>
+    <Command Name="cmd_21705" Id="21705" Label="Изменить с помощью Paint 3D" TooltipTitle="Изменить с помощью Paint 3D"/>
+    <Command Name="tab_View" Id="22000" Label="Вид" TooltipTitle="Вид"/>
+    <Command Name="grp_Zoom" Id="22100" Label="Масштаб" TooltipTitle="Масштаб"/>
+    <Command Name="cmd_22101" Id="22101" Label="Увеличить" TooltipTitle="Увеличить"/>
+    <Command Name="cmd_22102" Id="22102" Label="Уменьшить" TooltipTitle="Уменьшить"/>
+    <Command Name="cmd_22103" Id="22103" Label="100%" TooltipTitle="100%"/>
+    <Command Name="grp_ShowHide" Id="22200" Label="Показать или скрыть" TooltipTitle="Показать или скрыть"/>
+    <Command Name="cmd_22201" Id="22201" Label="Линейки" TooltipTitle="Линейки"/>
+    <Command Name="cmd_22202" Id="22202" Label="Линии сетки" TooltipTitle="Линии сетки"/>
+    <Command Name="cmd_22203" Id="22203" Label="Строка состояния" TooltipTitle="Строка состояния"/>
+    <Command Name="grp_Display" Id="22300" Label="Показать" TooltipTitle="Показать"/>
+    <Command Name="cmd_22303" Id="22303" Label="Эскиз" TooltipTitle="Эскиз"/>
+    <Command Name="cmd_22304" Id="22304" Label="Во весь экран" TooltipTitle="Во весь экран"/>
+    <Command Name="tab_TextTools" Id="23000" Label="Инструменты работы с текстом" TooltipTitle="Инструменты работы с текстом"/>
+    <Command Name="grp_Font" Id="23100" Label="Шрифт" TooltipTitle="Шрифт"/>
+    <Command Name="cmd_50004" Id="50004" Label="Выбор шрифта для текста." TooltipTitle="Выбор шрифта для текста."/>
+    <Command Name="cmd_50005" Id="50005" Label="Выбор размера знаков текста." TooltipTitle="Выбор размера знаков текста."/>
+    <Command Name="cmd_50002" Id="50002" Label="Использование или отмена полужирного начертания шрифта." TooltipTitle="Использование или отмена полужирного начертания шрифта."/>
+    <Command Name="cmd_50003" Id="50003" Label="Использование или отмена курсива." TooltipTitle="Использование или отмена курсива."/>
+    <Command Name="cmd_50006" Id="50006" Label="Использование или отмена подчеркивания текста." TooltipTitle="Использование или отмена подчеркивания текста."/>
+    <Command Name="grp_Background" Id="23200" Label="Фон" TooltipTitle="Фон"/>
+    <Command Name="cmd_23201" Id="23201" Label="Непрозрачный" TooltipTitle="Непрозрачный"/>
+    <Command Name="cmd_23202" Id="23202" Label="Прозрачный" TooltipTitle="Прозрачный"/>
+    <Command Name="tab_PrintPreview" Id="24000" Label="Предварительный просмотр" TooltipTitle="Предварительный просмотр"/>
+    <Command Name="grp_Print" Id="24100" Label="Печать" TooltipTitle="Печать"/>
+    <!-- cmd_24100: synthetic Id, the real one shares string id 24100 with another element -->
+    <Command Name="cmd_24100" Id="28676" Label="Печать" TooltipTitle="Печать"/>
+    <Command Name="grp_PreviewZoom" Id="24200" Label="Масштаб" TooltipTitle="Масштаб"/>
+    <Command Name="cmd_24201" Id="24201" Label="Увеличить" TooltipTitle="Увеличить"/>
+    <Command Name="cmd_24202" Id="24202" Label="Уменьшить" TooltipTitle="Уменьшить"/>
+    <Command Name="cmd_24203" Id="24203" Label="Одна страница" TooltipTitle="Одна страница"/>
+    <Command Name="cmd_24204" Id="24204" Label="Две страницы" TooltipTitle="Две страницы"/>
+    <Command Name="grp_Preview" Id="24300" Label="Просмотр" TooltipTitle="Просмотр"/>
+    <Command Name="cmd_24301" Id="24301" Label="Следующая страница" TooltipTitle="Следующая страница"/>
+    <Command Name="cmd_24302" Id="24302" Label="Предыдущая страница" TooltipTitle="Предыдущая страница"/>
+    <Command Name="cmd_24401" Id="24401" Label="Закрыть окно предварительного просмотра" TooltipTitle="Закрыть окно предварительного просмотра"/>
+  </Application.Commands>
+  <Application.Views>
+    <Ribbon>
+      <Ribbon.QuickAccessToolbar>
+        <QuickAccessToolbar.Commands>
+          <Command Name="cmd_20004"/>
+          <Command Name="cmd_31001"/>
+          <Command Name="cmd_31002"/>
+        </QuickAccessToolbar.Commands>
+      </Ribbon.QuickAccessToolbar>
+      <Ribbon.ApplicationMenu>
+        <!-- "Файл" is the one label that is not in the STRINGTABLE: the
+             application-menu caption lives in the missing markup. -->
+        <ApplicationMenu CommandName="appmenu_File">
+          <ApplicationMenu.Menu>
+            <Menu>
+              <MenuGroup>
+                <MenuGroup.Commands>
+                  <Command Name="cmd_20002"/>
+                  <Command Name="cmd_20003"/>
+                  <Command Name="cmd_20004"/>
+                  <Command Name="cmd_20005"/>
+                  <Command Name="cmd_20030"/>
+                  <Command Name="cmd_20013"/>
+                  <Command Name="cmd_20016"/>
+                  <Command Name="cmd_20017"/>
+                  <Command Name="cmd_20018"/>
+                  <Command Name="cmd_20019"/>
+                  <Command Name="cmd_20020"/>
+                  <Command Name="cmd_20026"/>
+                  <Command Name="cmd_20027"/>
+                  <Command Name="cmd_20028"/>
+                </MenuGroup.Commands>
+              </MenuGroup>
+            </Menu>
+          </ApplicationMenu.Menu>
+        </ApplicationMenu>
+      </Ribbon.ApplicationMenu>
+      <Ribbon.Tabs>
+        <Tab CommandName="tab_Home">
+          <Group CommandName="grp_Clipboard" SizeDefinition="LargeButton, SmallButton, SmallButton, SmallButton">
+            <Button CommandName="cmd_21101"/>
+            <Button CommandName="cmd_21103"/>
+            <Button CommandName="cmd_21104"/>
+            <Button CommandName="cmd_21105"/>
+          </Group>
+          <Group CommandName="grp_Image" SizeDefinition="LargeButton, LargeButton, LargeButton, LargeButton">
+            <DropDownButton CommandName="cmd_21201">
+              <DropDownButton.Menu>
+                <Menu>
+                  <MenuGroup>
+                    <MenuGroup.Commands>
+                      <Command Name="cmd_21203"/>
+                      <Command Name="cmd_21204"/>
+                      <Command Name="cmd_21205"/>
+                      <Command Name="cmd_21206"/>
+                      <Command Name="cmd_21207"/>
+                      <Command Name="cmd_21208"/>
+                    </MenuGroup.Commands>
+                  </MenuGroup>
+                </Menu>
+              </DropDownButton.Menu>
+            </DropDownButton>
+            <Button CommandName="cmd_21211"/>
+            <Button CommandName="cmd_21212"/>
+            <DropDownButton CommandName="cmd_21213">
+              <DropDownButton.Menu>
+                <Menu>
+                  <MenuGroup>
+                    <MenuGroup.Commands>
+                      <Command Name="cmd_21214"/>
+                      <Command Name="cmd_21215"/>
+                      <Command Name="cmd_21216"/>
+                      <Command Name="cmd_21217"/>
+                      <Command Name="cmd_21218"/>
+                    </MenuGroup.Commands>
+                  </MenuGroup>
+                </Menu>
+              </DropDownButton.Menu>
+            </DropDownButton>
+          </Group>
+          <Group CommandName="grp_Tools" SizeDefinition="SmallButton, SmallButton, SmallButton, SmallButton, SmallButton, SmallButton">
+            <Button CommandName="cmd_21301"/>
+            <Button CommandName="cmd_21302"/>
+            <Button CommandName="cmd_21303"/>
+            <Button CommandName="cmd_21304"/>
+            <Button CommandName="cmd_21305"/>
+            <Button CommandName="cmd_21306"/>
+          </Group>
+          <Group CommandName="grp_Brushes" SizeDefinition="LargeButton">
+            <DropDownGallery CommandName="cmd_21401" Type="Items">
+              <DropDownGallery.Gallery>
+                <DropDownGallery.Gallery.Commands>
+                  <Command Name="cmd_651"/>
+                  <Command Name="cmd_652"/>
+                  <Command Name="cmd_653"/>
+                  <Command Name="cmd_654"/>
+                  <Command Name="cmd_655"/>
+                  <Command Name="cmd_656"/>
+                  <Command Name="cmd_657"/>
+                  <Command Name="cmd_658"/>
+                  <Command Name="cmd_659"/>
+                </DropDownGallery.Gallery.Commands>
+              </DropDownGallery.Gallery>
+            </DropDownGallery>
+          </Group>
+          <Group CommandName="grp_Shapes" SizeDefinition="LargeButton, SmallButton, SmallButton">
+            <DropDownGallery CommandName="cmd_21500" Type="Items">
+              <DropDownGallery.Gallery>
+                <DropDownGallery.Gallery.Commands>
+                  <Command Name="cmd_701"/>
+                  <Command Name="cmd_702"/>
+                  <Command Name="cmd_703"/>
+                  <Command Name="cmd_704"/>
+                  <Command Name="cmd_705"/>
+                  <Command Name="cmd_706"/>
+                  <Command Name="cmd_707"/>
+                  <Command Name="cmd_708"/>
+                  <Command Name="cmd_709"/>
+                  <Command Name="cmd_710"/>
+                  <Command Name="cmd_711"/>
+                  <Command Name="cmd_712"/>
+                  <Command Name="cmd_713"/>
+                  <Command Name="cmd_714"/>
+                  <Command Name="cmd_715"/>
+                  <Command Name="cmd_716"/>
+                  <Command Name="cmd_717"/>
+                  <Command Name="cmd_718"/>
+                  <Command Name="cmd_719"/>
+                  <Command Name="cmd_720"/>
+                  <Command Name="cmd_721"/>
+                  <Command Name="cmd_722"/>
+                  <Command Name="cmd_723"/>
+                </DropDownGallery.Gallery.Commands>
+              </DropDownGallery.Gallery>
+            </DropDownGallery>
+            <DropDownButton CommandName="cmd_21502">
+              <DropDownButton.Menu>
+                <Menu>
+                  <MenuGroup>
+                    <MenuGroup.Commands>
+                      <Command Name="cmd_50301"/>
+                      <Command Name="cmd_50302"/>
+                      <Command Name="cmd_50303"/>
+                      <Command Name="cmd_50304"/>
+                      <Command Name="cmd_50305"/>
+                      <Command Name="cmd_50306"/>
+                      <Command Name="cmd_50307"/>
+                    </MenuGroup.Commands>
+                  </MenuGroup>
+                </Menu>
+              </DropDownButton.Menu>
+            </DropDownButton>
+            <DropDownButton CommandName="cmd_21503">
+              <DropDownButton.Menu>
+                <Menu>
+                  <MenuGroup>
+                    <MenuGroup.Commands>
+                      <Command Name="cmd_50351"/>
+                      <Command Name="cmd_50352"/>
+                      <Command Name="cmd_50353"/>
+                      <Command Name="cmd_50354"/>
+                      <Command Name="cmd_50355"/>
+                      <Command Name="cmd_50356"/>
+                      <Command Name="cmd_50357"/>
+                    </MenuGroup.Commands>
+                  </MenuGroup>
+                </Menu>
+              </DropDownButton.Menu>
+            </DropDownButton>
+          </Group>
+          <Group CommandName="grp_Size" SizeDefinition="LargeButton">
+            <DropDownButton CommandName="cmd_21601">
+              <DropDownButton.Menu>
+                <Menu>
+                  <MenuGroup>
+                    <MenuGroup.Commands>
+                      <Command Name="cmd_40601"/>
+                      <Command Name="cmd_40602"/>
+                      <Command Name="cmd_40603"/>
+                      <Command Name="cmd_40604"/>
+                      <Command Name="cmd_40605"/>
+                      <Command Name="cmd_40606"/>
+                      <Command Name="cmd_40608"/>
+                      <Command Name="cmd_40610"/>
+                      <Command Name="cmd_40616"/>
+                      <Command Name="cmd_40624"/>
+                      <Command Name="cmd_40630"/>
+                      <Command Name="cmd_40640"/>
+                    </MenuGroup.Commands>
+                  </MenuGroup>
+                </Menu>
+              </DropDownButton.Menu>
+            </DropDownButton>
+          </Group>
+          <Group CommandName="grp_Colors" SizeDefinition="LargeButton">
+            <!-- colorpickers: host-side element (CommandName=cmd_21701) -->
+          </Group>
+          <Group CommandName="grp_Paint3D" SizeDefinition="LargeButton">
+            <Button CommandName="cmd_21705"/>
+          </Group>
+        </Tab>
+        <Tab CommandName="tab_View">
+          <Group CommandName="grp_Zoom" SizeDefinition="SmallButton, SmallButton, SmallButton">
+            <Button CommandName="cmd_22101"/>
+            <Button CommandName="cmd_22102"/>
+            <Button CommandName="cmd_22103"/>
+          </Group>
+          <Group CommandName="grp_ShowHide" SizeDefinition="SmallButton, SmallButton, SmallButton">
+            <ToggleButton CommandName="cmd_22201"/>
+            <ToggleButton CommandName="cmd_22202"/>
+            <ToggleButton CommandName="cmd_22203"/>
+          </Group>
+          <Group CommandName="grp_Display" SizeDefinition="SmallButton, SmallButton">
+            <ToggleButton CommandName="cmd_22303"/>
+            <Button CommandName="cmd_22304"/>
+          </Group>
+        </Tab>
+      </Ribbon.Tabs>
+      <Ribbon.ContextualTabs>
+        <TabGroup>
+          <Tab CommandName="tab_TextTools"/>
+        </TabGroup>
+        <TabGroup>
+          <Tab CommandName="tab_PrintPreview"/>
+        </TabGroup>
+      </Ribbon.ContextualTabs>
+    </Ribbon>
+  </Application.Views>
+</Application>

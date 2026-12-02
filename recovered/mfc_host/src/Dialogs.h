@@ -33,13 +33,3 @@ public:
 protected:
     DECLARE_MESSAGE_MAP()
 };
-
-class CWgaDlg : public CDialog
-{
-    DECLARE_DYNAMIC(CWgaDlg)
-public:
-    explicit CWgaDlg(CWnd* pParent = NULL);
-    enum { IDD = IDD_WGA };             // 51200 «Лицензирование» (SysLink + битмап)
-protected:
-    DECLARE_MESSAGE_MAP()
-};

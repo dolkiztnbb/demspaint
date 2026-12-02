@@ -60,7 +60,7 @@ uint64_t * param_1_378(int64_t * p0) {
     *(uint32_t *)((int64_t)__ext_puVar5 + 0x1c) = 4;
     __ext_puVar5[1] = uVar1;
     __ext_puVar5[2] = uVar2;
-    __ext_puVar5[4] = __ext_puVar3;
+    __ext_puVar5[4] = (uint64_t)(uintptr_t)(__ext_puVar3);
   }
   return __ext_puVar5;
 }
@@ -301,7 +301,7 @@ uint8_t param_3_104(uint64_t p0, uint16_t * p1, int64_t p2) {
     AfxThrowOleException(-0x7ff8ffa9);
   }
   for (uVar8 = 0; uVar8 < local_2d0[0]; uVar8 = uVar8 + 1) {
-    __ext_CopyWicFrameAndMetadata(local_2b8,local_2b0,local_2c8,(char)__ext_pplVar9,local_2d8,uVar8,p2);
+    __ext_CopyWicFrameAndMetadata(local_2b8,local_2b0,local_2c8,(char)(uintptr_t)__ext_pplVar9,local_2d8,uVar8,p2);
   }
   iVar4 = (*(code_t *)__ext___guard_dispatch_icall_fptr)();
   if (iVar4 < 0) {

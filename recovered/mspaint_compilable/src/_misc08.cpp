@@ -202,7 +202,7 @@ AFX_MSGMAP * CAppletStatusBar_GetBaseMessageMap(void) {
 // void * __thiscall `vector_deleting_destructor'(CAppletStatusBar * this, uint param_1)
 // address 140065100
 void * param_1_437(CAppletStatusBar * p0, uint32_t p1) {
-  ~CAppletStatusBar(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }
@@ -803,7 +803,7 @@ AFX_MSGMAP * self_522(CAppletZoomControl * p0) {
 // void * __thiscall `vector_deleting_destructor'(CAppletZoomControl * this, uint param_1)
 // address 1400664d0
 void * param_1_442(CAppletZoomControl * p0, uint32_t p1) {
-  ~CAppletZoomControl(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }
@@ -1486,7 +1486,7 @@ CAppletPopoutButton * self_531(CAppletPopoutButton * p0) {
 // void * __thiscall `vector_deleting_destructor'(CAppletPopoutButton * this, uint param_1)
 // address 1400681f0
 void * param_1_452(CAppletPopoutButton * p0, uint32_t p1) {
-  ~CAppletPopoutButton(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }
@@ -1762,19 +1762,19 @@ long param_2_222(IUIRibbon * p0, uint8_t * p1) {
   int iVar2;
   LPSTREAM local_res18 [2];
   
-  local_res18[0] = (IStream *)0x0;
+  local_res18[0] = (LPSTREAM)(uintptr_t)((IStream *)(LPSTREAM)(uintptr_t)(0x0));
   __ext_HVar1 = CreateStreamOnHGlobal((HGLOBAL)0x0,1,local_res18);
   if (-1 < __ext_HVar1) {
     iVar2 = (*(code_t *)__ext___guard_dispatch_icall_fptr)(p0);
     if (iVar2 < 0) {
-      if (local_res18[0] != (IStream *)0x0) {
+      if (local_res18[0] != 0) {
         (*(code_t *)__ext___guard_dispatch_icall_fptr)();
       }
-      local_res18[0] = (IStream *)0x0;
+      local_res18[0] = (LPSTREAM)(uintptr_t)((IStream *)(LPSTREAM)(uintptr_t)(0x0));
     }
     __ext_HVar1 = __ext_SaveRibbonData(p1,local_res18[0]);
   }
-  if (local_res18[0] != (IStream *)0x0) {
+  if (local_res18[0] != 0) {
     (*(code_t *)__ext___guard_dispatch_icall_fptr)();
   }
   return __ext_HVar1;
@@ -1939,8 +1939,8 @@ long param_3_133(CRegKey * p0, uint16_t * p1, uint16_t * p2, uint32_t * p3) {
   
   local_res10 = CONCAT44((int)((uint64_t)p1 >> 0x20),*p3 * 2);
   *p3 = 0;
-  __ext_LVar1 = RegQueryValueExW(*(void * *)p0,L"QatItems",(LPDWORD)0x0,local_res8,(LPBYTE)p2,
-                           (LPDWORD)&local_res10);
+  __ext_LVar1 = RegQueryValueExW(*(void * *)p0,L"QatItems",(LPDWORD)0x0,local_res8,(LPBYTE)(uintptr_t)p2,
+                           (LPDWORD)(uintptr_t)&local_res10);
   if (__ext_LVar1 != 0) {
     return __ext_LVar1;
   }
@@ -2421,7 +2421,7 @@ CSimplePropertySet * self_549(...) { return {}; }
 // void * __thiscall `scalar_deleting_destructor'(CSimplePropertySet * this, uint param_1)
 // address 14006b900
 void * param_1_459(CSimplePropertySet * p0, uint32_t p1) {
-  ~CSimplePropertySet(p0);
+  __ext_undef_call_any(p0);
   if ((p1 & 1) != 0) {
     __ext_operator_delete(p0);
   }

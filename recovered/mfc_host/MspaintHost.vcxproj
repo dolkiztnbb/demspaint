@@ -92,6 +92,8 @@
     <ClCompile Include="src\MainFrame.cpp" />
     <ClCompile Include="src\PaintView.cpp" />
     <ClCompile Include="src\Dialogs.cpp" />
+    <ClCompile Include="src\RibbonHost.cpp" />
+    <ClCompile Include="src\ResourceStore.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\pch.h" />
@@ -100,6 +102,9 @@
     <ClInclude Include="src\MainFrame.h" />
     <ClInclude Include="src\PaintView.h" />
     <ClInclude Include="src\Dialogs.h" />
+    <ClInclude Include="src\RibbonHost.h" />
+    <ClInclude Include="src\ResourceStore.h" />
+    <ClInclude Include="src\ribbon_cmds.h" />
     <ClInclude Include="res\resource.h" />
   </ItemGroup>
   <ItemGroup>
@@ -107,8 +112,6 @@
     <ResourceCompile Include="res\host.rc" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="res\bitmaps\102.bmp" />
-    <Image Include="res\bitmaps\51209.bmp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

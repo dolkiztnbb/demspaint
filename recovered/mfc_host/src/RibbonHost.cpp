@@ -1,0 +1,402 @@
+// RibbonHost.cpp — лента Paint в хосте: uiribbon.dll + настоящая разметка.
+//
+// Что здесь происходит по шагам (сверено с псевдокодом CPBFrame::InitRibbonUI,
+// 0x14003b198 — см. recovered/mspaint/src/_no_compiland.cpp.c:46064):
+//
+//   1. CoCreateInstance(CLSID_UIRibbonFramework)          // uiribbon.dll
+//   2. IUIFramework::Initialize(hwnd, this)               // this = IUIApplication
+//   3. IUIFramework::CreateUI(hInstance, L"MSPAINT_RIBBON") — это и есть «LoadUI»:
+//      framework читает ресурс типа UIFILE и по id из него просит у нас строки
+//      и картинки (IUIFramework::CreateUI, а не отдельный LoadUI).
+//   4. IUIFramework::GetView(0, IID_IUIRibbon)            // высота ленты
+//
+// Paint грузит картинки так же: FindResource(hInst, id, L"Image") -> поток ->
+// WIC -> HBITMAP (LoadImageResource, 0x14006a080), с откатом на LoadImageW,
+// если ресурса IMAGE нет. Здесь тот же путь.
+#include "pch.h"
+#include "RibbonHost.h"
+
+// INITGUID и <uiribbon.h> — в RibbonHost.h (GUID/PKEY определяются на месте).
+#include <wincodec.h>
+
+#pragma comment(lib, "ole32.lib")
+#pragma comment(lib, "windowscodecs.lib")
+
+namespace {
+
+inline bool IsKey(REFPROPERTYKEY key, REFPROPERTYKEY want)
+{
+    return InlineIsEqualGUID(key.fmtid, want.fmtid) && key.pid == want.pid;
+}
+
+HRESULT InitBoolProp(BOOL value, PROPVARIANT* ppropvar)
+{
+    ppropvar->vt = VT_BOOL;
+    ppropvar->boolVal = value ? VARIANT_TRUE : VARIANT_FALSE;
+    return S_OK;
+}
+
+// PK_* в ленте ждут VT_LPWSTR с памятью из CoTaskMemAlloc — строку освобождает
+// framework через PropVariantClear.
+HRESULT InitStringProp(LPCWSTR text, PROPVARIANT* ppropvar)
+{
+    if (!text || !*text)
+        return E_INVALIDARG;
+    const size_t len = wcslen(text);
+    ppropvar->vt = VT_LPWSTR;
+    ppropvar->pwszVal = static_cast<LPWSTR>(::CoTaskMemAlloc((len + 1) * sizeof(WCHAR)));
+    if (!ppropvar->pwszVal)
+    {
+        ppropvar->vt = VT_EMPTY;
+        return E_OUTOFMEMORY;
+    }
+    wmemcpy(ppropvar->pwszVal, text, len + 1);
+    return S_OK;
+}
+
+} // namespace
+
+CRibbonHost::CRibbonHost()
+    : m_refs(1), m_hwnd(NULL), m_store(NULL), m_pFramework(NULL), m_pRibbon(NULL),
+      m_pImageFactory(NULL), m_pWic(NULL)
+{
+}
+
+CRibbonHost::~CRibbonHost()
+{
+    Destroy();
+}
+
+HRESULT CRibbonHost::Init(HWND hwnd, CResourceStore* store)
+{
+    m_hwnd = hwnd;
+    m_store = store;
+
+    HRESULT hr = ::CoCreateInstance(CLSID_UIRibbonFramework, NULL, CLSCTX_INPROC_SERVER,
+                                    IID_PPV_ARGS(&m_pFramework));
+    if (FAILED(hr))
+        return hr;
+
+    hr = m_pFramework->Initialize(hwnd, static_cast<IUIApplication*>(this));
+    if (FAILED(hr))
+        return hr;
+
+    // Ресурс: тип UIFILE, имя MSPAINT_RIBBON (21 724 Б из mspaint.exe.mun).
+    // Модуль берём у хранилища: если рядом с exe (или по MSPAINT_RES_DIR) лежит
+    // свой mspaint.exe.mun, разметка придёт из него, а не из встроенной копии.
+    HINSTANCE hMod = m_store ? m_store->RibbonModule() : AfxGetInstanceHandle();
+    hr = m_pFramework->CreateUI(hMod, L"MSPAINT_RIBBON");
+    if (FAILED(hr))
+        return hr;
+
+    // Номер представления ленты — 0 (единственное в приложении).
+    hr = m_pFramework->GetView(0, IID_PPV_ARGS(&m_pRibbon));
+    return hr;
+}
+
+void CRibbonHost::Destroy()
+{
+    if (m_pFramework)
+    {
+        m_pFramework->Destroy();
+    }
+    for (std::map<UINT, IUIImage*>::iterator it = m_images.begin(); it != m_images.end(); ++it)
+    {
+        if (it->second)
+            it->second->Release();
+    }
+    m_images.clear();
+    for (std::map<UINT, HBITMAP>::iterator it = m_bitmaps.begin(); it != m_bitmaps.end(); ++it)
+    {
+        if (it->second)
+            ::DeleteObject(it->second);
+    }
+    m_bitmaps.clear();
+
+    if (m_pRibbon)       { m_pRibbon->Release();       m_pRibbon = NULL; }
+    if (m_pFramework)    { m_pFramework->Release();    m_pFramework = NULL; }
+    if (m_pImageFactory) { m_pImageFactory->Release(); m_pImageFactory = NULL; }
+    if (m_pWic)          { m_pWic->Release();          m_pWic = NULL; }
+}
+
+UINT CRibbonHost::Height()
+{
+    UINT height = 0;
+    if (m_pRibbon)
+        m_pRibbon->GetHeight(&height);
+    return height;
+}
+
+// ------------------------------------------------------------- IUnknown
+IFACEMETHODIMP CRibbonHost::QueryInterface(REFIID riid, void** ppv)
+{
+    if (!ppv)
+        return E_POINTER;
+    *ppv = NULL;
+
+    if (InlineIsEqualGUID(riid, __uuidof(IUnknown)) ||
+        InlineIsEqualGUID(riid, __uuidof(IUIApplication)))
+    {
+        *ppv = static_cast<IUIApplication*>(this);
+    }
+    else if (InlineIsEqualGUID(riid, __uuidof(IUICommandHandler)))
+    {
+        *ppv = static_cast<IUICommandHandler*>(this);
+    }
+    if (!*ppv)
+        return E_NOINTERFACE;
+
+    AddRef();
+    return S_OK;
+}
+
+IFACEMETHODIMP_(ULONG) CRibbonHost::AddRef()
+{
+    return static_cast<ULONG>(::InterlockedIncrement(&m_refs));
+}
+
+IFACEMETHODIMP_(ULONG) CRibbonHost::Release()
+{
+    const LONG refs = ::InterlockedDecrement(&m_refs);
+    if (refs == 0)
+        delete this;
+    return static_cast<ULONG>(refs);
+}
+
+// ---------------------------------------------------------- IUIApplication
+IFACEMETHODIMP CRibbonHost::OnViewChanged(UINT /*viewId*/, UI_VIEWTYPE typeID,
+                                          IUnknown* pView, UI_VIEWVERB verb,
+                                          INT /*uReasonCode*/)
+{
+    if (typeID == UI_VIEWTYPE_RIBBON && verb == UI_VIEWVERB_CREATE && pView && !m_pRibbon)
+        pView->QueryInterface(IID_PPV_ARGS(&m_pRibbon));
+
+    if (verb == UI_VIEWVERB_SIZE && m_hwnd)
+        ::PostMessage(m_hwnd, WM_RIBBON_RESIZE, 0, 0);
+    return S_OK;
+}
+
+IFACEMETHODIMP CRibbonHost::OnCreateUICommand(UINT /*commandId*/, UI_COMMANDTYPE /*typeID*/,
+                                              IUICommandHandler** ppCommandHandler)
+{
+    if (!ppCommandHandler)
+        return E_POINTER;
+    *ppCommandHandler = static_cast<IUICommandHandler*>(this);
+    AddRef();
+    return S_OK;
+}
+
+IFACEMETHODIMP CRibbonHost::OnDestroyUICommand(UINT /*commandId*/, UI_COMMANDTYPE /*typeID*/,
+                                               IUICommandHandler* pCommandHandler)
+{
+    if (pCommandHandler)
+        pCommandHandler->Release();
+    return S_OK;
+}
+
+// -------------------------------------------------------- IUICommandHandler
+IFACEMETHODIMP CRibbonHost::Execute(UINT commandId, UI_EXECUTIONVERB verb,
+                                    const PROPERTYKEY* /*key*/,
+                                    const PROPVARIANT* /*pPropvarValue*/,
+                                    IUISimplePropertySet* /*pCommandExecutionProperties*/)
+{
+    if (verb != UI_EXECUTIONVERB_EXECUTE)
+        return S_OK;
+    // У Paint здесь вызывается обработчик команды (их 219). Логики у хоста нет,
+    // поэтому команда уходит в главное окно — там она попадает в строку статуса.
+    if (m_hwnd)
+        ::PostMessage(m_hwnd, WM_RIBBON_COMMAND, static_cast<WPARAM>(commandId), 0);
+    return S_OK;
+}
+
+IFACEMETHODIMP CRibbonHost::UpdateProperty(UINT commandId, REFPROPERTYKEY key,
+                                           const PROPVARIANT* /*pPropvarCurrentValue*/,
+                                           PROPVARIANT* pPropvarNewValue)
+{
+    if (!pPropvarNewValue)
+        return E_POINTER;
+
+    // Включённость отвечаем для всех команд, иначе лента серая.
+    if (IsKey(key, UI_PKEY_Enabled))
+        return InitBoolProp(TRUE, pPropvarNewValue);
+
+    const RIBBON_COMMAND* cmd = Find(commandId);
+    if (!cmd)
+        return E_NOTIMPL;
+
+    if (IsKey(key, UI_PKEY_Label))
+        return InitText(cmd->label, pPropvarNewValue);
+    if (IsKey(key, UI_PKEY_Keytip))
+        return InitText(cmd->keytip, pPropvarNewValue);
+    if (IsKey(key, UI_PKEY_TooltipTitle))
+        return InitText(cmd->tipTitle, pPropvarNewValue);
+    if (IsKey(key, UI_PKEY_TooltipDescription))
+        return InitText(cmd->tipDescription, pPropvarNewValue);
+    if (IsKey(key, UI_PKEY_LargeImage))
+        return InitImageProp(cmd->imageLarge, pPropvarNewValue);
+    if (IsKey(key, UI_PKEY_SmallImage))
+        return InitImageProp(cmd->imageSmall, pPropvarNewValue);
+    if (IsKey(key, UI_PKEY_BooleanValue))
+        return InitBoolProp(FALSE, pPropvarNewValue);
+
+    // UI_PKEY_ItemsSource (содержимое галерей) и остальное Paint отдаёт из кода,
+    // которого у нас нет: галереи останутся пустыми.
+    return E_NOTIMPL;
+}
+
+// ---------------------------------------------------------------- служебное
+const RIBBON_COMMAND* CRibbonHost::Find(UINT commandId) const
+{
+    for (UINT i = 0; i < g_ribbonCommandCount; ++i)
+    {
+        if (g_ribbonCommands[i].id == commandId)
+            return &g_ribbonCommands[i];
+    }
+    return NULL;
+}
+
+HRESULT CRibbonHost::InitText(UINT stringId, PROPVARIANT* ppropvar)
+{
+    if (!stringId)
+        return E_INVALIDARG;
+    CString text;
+    if (m_store)
+    {
+        if (!m_store->LoadString(stringId, text))
+            return E_INVALIDARG;
+    }
+    else
+    {
+        WCHAR buf[512] = { 0 };
+        if (::LoadStringW(AfxGetInstanceHandle(), stringId, buf, _countof(buf)) <= 0)
+            return E_INVALIDARG;
+        text = buf;
+    }
+    return InitStringProp(text, ppropvar);
+}
+
+HRESULT CRibbonHost::InitImageProp(UINT imageId, PROPVARIANT* ppropvar)
+{
+    IUIImage* image = GetImage(imageId);
+    if (!image)
+        return E_NOTIMPL;
+    ppropvar->vt = VT_UNKNOWN;
+    ppropvar->punkVal = image;
+    image->AddRef();
+    return S_OK;
+}
+
+IUIImage* CRibbonHost::GetImage(UINT imageId)
+{
+    if (!imageId)
+        return NULL;
+    std::map<UINT, IUIImage*>::iterator it = m_images.find(imageId);
+    if (it != m_images.end())
+        return it->second;                      // в том числе NULL: второй раз не грузим
+
+    if (!m_pImageFactory)
+    {
+        ::CoCreateInstance(CLSID_UIRibbonImageFromBitmapFactory, NULL, CLSCTX_INPROC_SERVER,
+                           IID_PPV_ARGS(&m_pImageFactory));
+    }
+
+    IUIImage* image = NULL;
+    HBITMAP hbm = LoadImageFromResource(imageId);
+    if (hbm)
+    {
+        m_bitmaps[imageId] = hbm;               // DeleteObject — в Destroy()
+        if (m_pImageFactory)
+        {
+            m_pImageFactory->CreateImage(hbm, static_cast<UI_IMAGE_PREFERRED_SIZE>(0),
+                                         static_cast<UI_IMAGE_COLOR_DEPTH>(0x20), &image);
+        }
+    }
+    m_images[imageId] = image;
+    return image;
+}
+
+// PNG из ресурса IMAGE -> HBITMAP 32bpp с альфой (то же, что делает Paint через WIC).
+HBITMAP CRibbonHost::LoadImageFromResource(UINT imageId)
+{
+    // Источник — хранилище: локальный .mun, иначе системный, иначе свой exe.
+    RESOURCE_HIT hit;
+    if (m_store)
+        hit = m_store->Find(imageId, L"IMAGE");
+    if (!hit.Found())
+    {
+        // Так же поступает Paint (LoadImageResource, 0x14006a080): если ресурса
+        // IMAGE нет, пробуем BITMAP — это случай id 38001…38011 из разметки.
+        HINSTANCE hFallback = m_store ? m_store->RibbonModule() : AfxGetInstanceHandle();
+        return static_cast<HBITMAP>(
+            ::LoadImage(hFallback, MAKEINTRESOURCE(imageId), IMAGE_BITMAP, 0, 0,
+                        LR_CREATEDIBSECTION));
+    }
+    const DWORD size = ::SizeofResource(hit.module, hit.handle);
+    HGLOBAL hData = ::LoadResource(hit.module, hit.handle);
+    const BYTE* data = hData ? static_cast<const BYTE*>(::LockResource(hData)) : NULL;
+    if (!data || !size)
+        return NULL;
+
+    if (!m_pWic)
+    {
+        if (FAILED(::CoCreateInstance(CLSID_WICImagingFactory2, NULL, CLSCTX_INPROC_SERVER,
+                                      IID_PPV_ARGS(&m_pWic))))
+        {
+            ::CoCreateInstance(CLSID_WICImagingFactory, NULL, CLSCTX_INPROC_SERVER,
+                               IID_PPV_ARGS(&m_pWic));
+        }
+    }
+    if (!m_pWic)
+        return NULL;
+
+    IWICStream* stream = NULL;
+    IWICBitmapDecoder* decoder = NULL;
+    IWICBitmapFrameDecode* frame = NULL;
+    IWICFormatConverter* converter = NULL;
+    HBITMAP hbm = NULL;
+
+    if (SUCCEEDED(m_pWic->CreateStream(&stream)) &&
+        SUCCEEDED(stream->InitializeFromMemory(const_cast<BYTE*>(data), size)) &&
+        SUCCEEDED(m_pWic->CreateDecoderFromStream(stream, NULL, WICDecodeMetadataCacheOnDemand,
+                                                  &decoder)) &&
+        SUCCEEDED(decoder->GetFrame(0, &frame)) &&
+        SUCCEEDED(m_pWic->CreateFormatConverter(&converter)) &&
+        SUCCEEDED(converter->Initialize(frame, GUID_WICPixelFormat32bppPBGRA,
+                                        WICBitmapDitherTypeNone, NULL, 0.0,
+                                        WICBitmapPaletteTypeCustom)))
+    {
+        UINT width = 0, height = 0;
+        if (SUCCEEDED(converter->GetSize(&width, &height)) && width && height)
+        {
+            BITMAPINFO bmi;
+            ZeroMemory(&bmi, sizeof(bmi));
+            bmi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+            bmi.bmiHeader.biWidth = static_cast<LONG>(width);
+            bmi.bmiHeader.biHeight = -static_cast<LONG>(height);
+            bmi.bmiHeader.biPlanes = 1;
+            bmi.bmiHeader.biBitCount = 32;
+            bmi.bmiHeader.biCompression = BI_RGB;
+
+            void* bits = NULL;
+            HDC hdc = ::GetDC(NULL);
+            hbm = ::CreateDIBSection(hdc, &bmi, DIB_RGB_COLORS, &bits, NULL, 0);
+            ::ReleaseDC(NULL, hdc);
+            if (hbm && bits)
+            {
+                const UINT stride = width * 4;
+                converter->CopyPixels(NULL, stride, stride * height, static_cast<BYTE*>(bits));
+            }
+            else if (hbm)
+            {
+                ::DeleteObject(hbm);
+                hbm = NULL;
+            }
+        }
+    }
+
+    if (converter) converter->Release();
+    if (frame)     frame->Release();
+    if (decoder)   decoder->Release();
+    if (stream)    stream->Release();
+    return hbm;
+}
