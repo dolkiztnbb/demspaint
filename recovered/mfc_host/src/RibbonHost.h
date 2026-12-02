@@ -151,6 +151,11 @@ public:
     bool    TextTransparent() const { return m_textTransparent; }
     CString TextFamily() const { return m_fontFamily; }
 
+    // Выбрать инструмент из кода, а не из ленты. Нужно холсту: после вставки
+    // из буфера Paint переключается на «Выделение» (CImgTool::Select(0x259)),
+    // иначе рамка вставленного не тянется.
+    void    ActivateTool(int tool, UINT brushIndex = 0) { SetTool(tool, brushIndex); }
+
 private:
     const RIBBON_COMMAND* Find(UINT commandId) const;
     HBITMAP LoadImageFromResource(UINT imageId);

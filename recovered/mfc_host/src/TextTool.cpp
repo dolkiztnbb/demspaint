@@ -475,7 +475,7 @@ void CPaintView::TextClipboardCopy(bool cut)
     if (!m_textEditing)
         return;
 
-    if (!::OpenClipboard())
+    if (!::OpenClipboard(m_hWnd))
     {
         HostLogf(L"текст: OpenClipboard не удался (ошибка %lu)", ::GetLastError());
         return;
@@ -518,7 +518,7 @@ void CPaintView::TextClipboardPaste()
         return;
 
     CString add;
-    if (::OpenClipboard())
+    if (::OpenClipboard(m_hWnd))
     {
         if (HGLOBAL hMem = static_cast<HGLOBAL>(::GetClipboardData(CF_UNICODETEXT)))
         {

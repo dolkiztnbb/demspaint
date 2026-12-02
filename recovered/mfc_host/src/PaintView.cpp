@@ -1966,7 +1966,7 @@ void CPaintView::CmdCopy()
     if (hDib == NULL)
         return;
 
-    if (!::OpenClipboard())
+    if (!::OpenClipboard(m_hWnd))
     {
         ::GlobalFree(hDib);
         HostLogf(L"буфер: OpenClipboard не удался (ошибка %lu)", ::GetLastError());
@@ -2061,7 +2061,7 @@ bool CPaintView::PasteImageFromClipboard()
     if (m_bits == NULL)
         return false;
 
-    if (!::OpenClipboard())
+    if (!::OpenClipboard(m_hWnd))
     {
         HostLogf(L"буфер: OpenClipboard не удался (ошибка %lu)", ::GetLastError());
         return false;
@@ -2258,7 +2258,7 @@ bool CPaintView::PasteDibToCanvas(const BITMAPINFO* bmi, const void* bits, size_
     if (m_selActive)
         SelectNone();
     if (m_ribbon != NULL)
-        m_ribbon->SetTool(TOOL_SELECT);     // CImgTool::Select(0x259)
+        m_ribbon->ActivateTool(TOOL_SELECT);    // CImgTool::Select(0x259)
     SelectionFromRect(CRect(left, top, left + cx, top + cy));
 
     // SetUndo в CmdPaste — шаг отмены сразу после вставки.

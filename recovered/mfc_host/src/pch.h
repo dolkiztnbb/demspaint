@@ -12,5 +12,8 @@
 // AfxOleInit — из afxole.h; без него лента не создастся (CoCreateInstance
 // вернёт CO_E_NOTINITIALIZED), а компилятор ругается C3861.
 #include <afxole.h>
+// VarDecToR8 (разбор VT_DECIMAL, которым Ribbon присылает кегль шрифта) —
+// объявлена в oleauto.h; afxole.h её не подтягивает.
+#include <oleauto.h>
 
 #include "hostres.h"

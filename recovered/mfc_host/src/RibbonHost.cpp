@@ -1105,7 +1105,7 @@ HRESULT CRibbonHost::UpdatePropertyImpl(UINT commandId, REFPROPERTYKEY key,
     // (0 — нет, 2 — активно). Тот же код, что в CTedit-создании: app+0x184 |= 1
     // и InvalidateUICommand(23000, UI_INVALIDATIONS_PROPERTY, &ContextAvailable).
     if (commandId == 23000 && IsKey(key, UI_PKEY_ContextAvailable))
-        return InitUIntProp(m_toolKind == TOOL_TEXT ? 2u : 0u, ppropvarNewValue);
+        return InitUIntProp(m_toolKind == TOOL_TEXT ? 2u : 0u, pPropvarNewValue);
 
     // Тумблеры контекстной вкладки «Текст» и выбор активного образца.
     if (IsKey(key, UI_PKEY_BooleanValue))
@@ -1949,15 +1949,16 @@ void CRibbonHost::ApplyModes()
     if (!m_pFramework)
         return;
 
-    UINT modes[8];
+    // IUIFramework::SetModes берёт ОДНУ маску режимов (в SDK —
+    // `HRESULT SetModes(UINT32 modes)`), а не массив. Бит i — режим i.
     UINT count = 0;
     for (int i = 0; i < 8; ++i)
     {
-        if ((m_modes & (1u << i)) && count < _countof(modes))
-            modes[count++] = static_cast<UINT>(i);
+        if (m_modes & (1u << i))
+            ++count;
     }
 
-    const HRESULT hr = m_pFramework->SetModes(count, modes);
+    const HRESULT hr = m_pFramework->SetModes(static_cast<UINT32>(m_modes));
     HostLogf(L"ribbon: SetModes -> 0x%08X, режимов %u (маска 0x%X)",
              static_cast<unsigned>(hr), count, m_modes);
 }
