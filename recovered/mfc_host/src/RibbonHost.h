@@ -5,7 +5,7 @@
 //   CoCreateInstance(CLSID_UIRibbonFramework)
 //   -> Initialize(hwnd, IUIApplication*)         // объект CApplication у Paint
 //   -> LoadUI(hInstance, L"MSPAINT_RIBBON")      // читает ресурс UIFILE
-//   -> CreateUI(...)
+//   -> LoadUI(hInstance, L"MSPAINT_RIBBON")
 //
 // Разметка — настоящая: UIFILE MSPAINT_RIBBON (21 724 Б) из mspaint.exe.mun,
 // картинки — 799 ресурсов IMAGE оттуда же (их же грузит Paint через WIC).

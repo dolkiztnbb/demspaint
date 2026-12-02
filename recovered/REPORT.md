@@ -676,12 +676,14 @@ exe `19041.5553`, MUI `19041.4597`. Панель палитры — команд
 **`UIFILE`** — это скомпилированная утилитой `uicc.exe` разметка (`.bml`), и лежит она **в самом
 `mspaint.exe`**, а не в MUI: MUI — только переводимые ресурсы (строки, диалоги, меню). Цепочка
 вызовов видна в `CPBFrame::InitRibbonUI` (`0x14003b198`): `CoCreateInstance` объекта ленты →
-`Initialize(hwnd, handler)` → **`CreateUI(hInstance, L"MSPAINT_RIBBON")`** → `InvalidateUICommand(0x54c5,
-UI_INVALIDATIONS_PROPERTY, &UI_PKEY_ItemsSource)` (это и есть команда палитры `21701`). Отдельного
-метода `LoadUI` в API нет: разметку читает именно `IUIFramework::CreateUI`, а четыре аргумента
-вызова в псевдокоде (`this`, `0x54c5`, `4`, `&UI_PKEY_ItemsSource`) — это
-`InvalidateUICommand(cmd, UI_INVALIDATIONS_PROPERTY, key)`, а не `SetUICommandProperty`
-(там третьим шёл бы `PROPVARIANT*`). `hInstance` берётся из глобальной
+`Initialize(hwnd, handler)` → **`LoadUI(hInstance, L"MSPAINT_RIBBON")`** → `InvalidateUICommand(0x54c5,
+UI_INVALIDATIONS_PROPERTY, &UI_PKEY_ItemsSource)` (это и есть команда палитры `21701`). Оба имени
+сверены по настоящему `uiribbon.h` (SDK 10.0.14393): у `IUIFramework` методы `Initialize`, `Destroy`,
+**`LoadUI`**, `GetView`, `GetUICommandProperty`, `SetUICommandProperty`, `InvalidateUICommand`,
+`FlushPendingInvalidations`, `SetModes` — никакого `CreateUI` в API нет (в первой версии этого
+абзаца он был назван неверно). Четыре аргумента вызова в псевдокоде (`this`, `0x54c5`, `4`,
+`&UI_PKEY_ItemsSource`) — это именно `InvalidateUICommand(cmd, flags, key)`: в заголовке
+`UI_INVALIDATIONS_PROPERTY = 0x4`, а третьим параметром `SetUICommandProperty` идёт `PROPVARIANT`. `hInstance` берётся из глобальной
 переменной в неинициализированной части `.data` (RVA `0xde868`), то есть это свой модуль;
 строковый литерал `MSPAINT_RIBBON` лежит в `.rdata` по `0xae210`. Лента грузится не напрямую через
 `uiribbon.dll`, а через общую библиотеку **APRIBBON** — в `.rdata` сохранился путь её исходника
@@ -819,7 +821,7 @@ python3 tools/rc_from_mun.py symbols/mspaint.exe.mun --out recovered/mfc_host/re
 
 **Сторона кода.** Добавлен `recovered/mfc_host/src/RibbonHost.cpp` — прямой аналог
 `CPBFrame::InitRibbonUI`: `CoCreateInstance(CLSID_UIRibbonFramework)` → `Initialize(hwnd, this)` →
-`CreateUI(hInstance, L"MSPAINT_RIBBON")` → `GetView(0, IID_IUIRibbon)`. Он же играет роль
+`LoadUI(hInstance, L"MSPAINT_RIBBON")` → `GetView(UI_VIEWTYPE_RIBBON, IID_IUIRibbon)`. Он же играет роль
 `IUIApplication` и `IUICommandHandler`:
 
 * `OnCreateUICommand` отдаёт себя на любую команду (в Paint это `CGenericCommandSite` поверх
@@ -844,7 +846,7 @@ python3 tools/rc_from_mun.py symbols/mspaint.exe.mun --out recovered/mfc_host/re
 `src/ResourceStore.cpp`, в порядке: `%MSPAINT_RES_DIR%` → `<exe>\resources` → `<exe>` →
 `C:\Windows\SystemResources` и `C:\Windows\System32\<язык>` → встроенные ресурсы `.rc`.
 `.mun` открывается через `LoadLibraryEx(LOAD_LIBRARY_AS_DATAFILE | LOAD_LIBRARY_AS_IMAGE_RESOURCE)`
-и идёт как модуль в `IUIFramework::CreateUI` и в `FindResource` для `IMAGE`; `.mui` — в
+и идёт как модуль в `IUIFramework::LoadUI` и в `FindResource` для `IMAGE`; `.mui` — в
 `AfxSetResourceHandle()`, откуда MFC берёт меню, диалоги, строки и акселераторы. Это позволяет,
 например, подсунуть хосту ресурсы другой сборки или собранные вручную, не пересобирая exe.
 Цепочка воспроизводится без Windows: `python3 tools/res_probe.py --exe-dir ... --res-dir ...`

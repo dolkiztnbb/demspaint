@@ -5,9 +5,8 @@
 //
 //   1. CoCreateInstance(CLSID_UIRibbonFramework)          // uiribbon.dll
 //   2. IUIFramework::Initialize(hwnd, this)               // this = IUIApplication
-//   3. IUIFramework::CreateUI(hInstance, L"MSPAINT_RIBBON") — это и есть «LoadUI»:
-//      framework читает ресурс типа UIFILE и по id из него просит у нас строки
-//      и картинки (IUIFramework::CreateUI, а не отдельный LoadUI).
+//   3. IUIFramework::LoadUI(hInstance, L"MSPAINT_RIBBON") — framework читает
+//      ресурс типа UIFILE и по id из него просит у нас строки и картинки.
 //   4. IUIFramework::GetView(0, IID_IUIRibbon)            // высота ленты
 //
 // Paint грузит картинки так же: FindResource(hInst, id, L"Image") -> поток ->
@@ -85,12 +84,15 @@ HRESULT CRibbonHost::Init(HWND hwnd, CResourceStore* store)
     // Модуль берём у хранилища: если рядом с exe (или по MSPAINT_RES_DIR) лежит
     // свой mspaint.exe.mun, разметка придёт из него, а не из встроенной копии.
     HINSTANCE hMod = m_store ? m_store->RibbonModule() : AfxGetInstanceHandle();
-    hr = m_pFramework->CreateUI(hMod, L"MSPAINT_RIBBON");
+    hr = m_pFramework->LoadUI(hMod, L"MSPAINT_RIBBON");
     if (FAILED(hr))
         return hr;
 
-    // Номер представления ленты — 0 (единственное в приложении).
-    hr = m_pFramework->GetView(0, IID_PPV_ARGS(&m_pRibbon));
+    // Представление ленты: UI_VIEWTYPE_RIBBON = 1. В части примеров SDK
+    // встречается GetView(0, ...), поэтому пробуем оба значения.
+    hr = m_pFramework->GetView(UI_VIEWTYPE_RIBBON, IID_PPV_ARGS(&m_pRibbon));
+    if (FAILED(hr))
+        hr = m_pFramework->GetView(0, IID_PPV_ARGS(&m_pRibbon));
     return hr;
 }
 
@@ -307,8 +309,11 @@ IUIImage* CRibbonHost::GetImage(UINT imageId)
         m_bitmaps[imageId] = hbm;               // DeleteObject — в Destroy()
         if (m_pImageFactory)
         {
-            m_pImageFactory->CreateImage(hbm, static_cast<UI_IMAGE_PREFERRED_SIZE>(0),
-                                         static_cast<UI_IMAGE_COLOR_DEPTH>(0x20), &image);
+            // SDK: CreateImage(HBITMAP, UI_OWNERSHIP, IUIImage**) — только так,
+            // никаких preferredSize/colorDepth в uiribbon.h нет.
+            // UI_OWNERSHIP_COPY: копию держит framework, наш HBITMAP остаётся
+            // нашим и удаляется в Destroy().
+            m_pImageFactory->CreateImage(hbm, UI_OWNERSHIP_COPY, &image);
         }
     }
     m_images[imageId] = image;

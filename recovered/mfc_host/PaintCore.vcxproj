@@ -23,17 +23,21 @@
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup>
+    <_PB_Toolset Condition="'$(VCTargetsPath)'!='' and Exists('$(VCTargetsPath)\Platforms\x64\PlatformToolsets\v145\Toolset.props')">v145</_PB_Toolset>
+    <_PB_Toolset Condition="'$(_PB_Toolset)'==''">v143</_PB_Toolset>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>$(_PB_Toolset)</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
     <UseOfMfc>false</UseOfMfc>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>$(_PB_Toolset)</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
     <UseOfMfc>false</UseOfMfc>
   </PropertyGroup>
@@ -45,8 +49,10 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
-    <OutDir>$(ProjectDir)bin\$(Platform)\$(Configuration)\</OutDir>
-    <IntDir>$(ProjectDir)obj\$(Platform)\$(Configuration)\</IntDir>
+    <!-- Свой IntDir: иначе MSBuild предупреждает MSB8028 (каталог общий с
+         MspaintHost) и «Очистить решение» сносит чужие .obj. -->
+    <OutDir>$(ProjectDir)bin\$(Platform)\$(Configuration)\core\</OutDir>
+    <IntDir>$(ProjectDir)obj\$(Platform)\$(Configuration)\core\</IntDir>
     <TargetName>PaintCore</TargetName>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
