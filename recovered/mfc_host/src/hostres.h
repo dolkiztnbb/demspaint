@@ -59,7 +59,7 @@ struct HOST_PAGE_SETUP
 // Версия сборки хоста. Пишется в host.log первой строкой и показывается в
 // «О программе»: по одному host.log видно, какой именно код запущен (при
 // сборке старой ветки строка другая, и это сразу заметно).
-#define HOST_BUILD_TAG  L"2026-12-01 build10: режимы ленты (SetModes как CPBApp::SetRibbonMode), непрозрачные образцы палитры"
+#define HOST_BUILD_TAG  L"2026-12-01 build11: SetModes, цвет образцов как в CColorGallerySite (2), доступность вкладки «Текст»"
 
 // Иконка хоста: mspaint.ico в res/host.rc. В MUI её нет, поэтому id живёт здесь,
 // а не в сгенерированном resource.h (его перезаписывает tools/gui_emit.py).

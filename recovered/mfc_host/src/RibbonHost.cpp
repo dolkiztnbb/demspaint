@@ -844,6 +844,14 @@ HRESULT CRibbonHost::UpdatePropertyImpl(UINT commandId, REFPROPERTYKEY key,
         }
     }
 
+    // Контекстная вкладка «Инструменты работы с текстом» (TabGroup 23000).
+    // В оригинале CPBApp держит бит «текст активен» и после его смены просит
+    // ленту переспросить UI_PKEY_ContextAvailable; значение — UI_CONTEXTAVAILABILITY
+    // (0 — нет, 2 — активно). Тот же код, что в CTedit-создании: app+0x184 |= 1
+    // и InvalidateUICommand(23000, UI_INVALIDATIONS_PROPERTY, &ContextAvailable).
+    if (commandId == 23000 && IsKey(key, UI_PKEY_ContextAvailable))
+        return InitUIntProp(m_toolKind == TOOL_TEXT ? 2u : 0u, ppropvarNewValue);
+
     // Тумблеры контекстной вкладки «Текст» и выбор активного образца.
     if (IsKey(key, UI_PKEY_BooleanValue))
     {
@@ -1386,7 +1394,12 @@ bool CRibbonHost::BuildGallery(UINT commandId, std::vector<GALLERY_ENTRY>& items
         for (UINT i = 0; i < kPaletteCount; ++i)
         {
             GALLERY_ENTRY entry;
-            entry.colorType = UI_SWATCHCOLORTYPE_RGB;
+            // CColorGallerySite::GetDynamicItemInfo (0x14000ed40) кладёт в
+            // GALLERYITEMINFO тройку {цвет, 2, 0} — второе поле и есть
+            // UI_PKEY_ColorType, и в Paint там именно 2, а не «RGB=1» из
+            // uiribbon.h. При единице framework цвет игнорирует, и клетки
+            // остаются пустыми — то и было на экране.
+            entry.colorType = 2;
             entry.color = kPalette[i];
             entry.value = i;
             entry.label.Format(L"#%02X%02X%02X",
@@ -1603,6 +1616,14 @@ void CRibbonHost::SetTool(int tool, UINT brushIndex)
     InvalidateSelection(21501);      // сама галерея фигур живёт под 21501
     InvalidateSelection(21601);
     InvalidateToolButtons();
+
+    // Контекстная вкладка «Текст» появляется и исчезает вместе с инструментом.
+    if (m_pFramework != NULL)
+    {
+        m_pFramework->InvalidateUICommand(23000, UI_INVALIDATIONS_PROPERTY,
+                                          &UI_PKEY_ContextAvailable);
+    }
+
     HostLogf(L"ribbon: инструмент %d, кисть %u, толщина %d",
              m_toolKind, m_brushIndex, m_widthValue);
 }
