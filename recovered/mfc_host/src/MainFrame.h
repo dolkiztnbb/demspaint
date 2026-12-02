@@ -76,6 +76,12 @@ protected:
     virtual BOOL PreCreateWindow(CREATESTRUCT& cs);
     virtual BOOL OnCreateClient(LPCREATESTRUCT lpcs, CCreateContext* pContext);
     virtual BOOL PreTranslateMessage(MSG* pMsg);
+    // SEH-обёртка: модальные циклы перемещения/изменения размера окна живут
+    // внутри ::DefWindowProc(WM_NCLBUTTONDOWN/WM_SYSCOMMAND) и диспетчеризуют
+    // сообщения сами — минуя PumpMessage (там __try) и HostGuardMessage. Без
+    // этой обёртки падение UIRibbon при NC-отрисовке во время перетаскивания
+    // окна уходит в VEH и убивает процесс (UIRibbon.dll+0x8F2CB, чтение по нулю).
+    virtual LRESULT DefWindowProc(UINT message, WPARAM wParam, LPARAM lParam);
     void BuildMenuBar();
     void LayoutView();               // холст между лентой и строкой состояния
     void ShowRibbonDiagnostics();    // «Справка -> Диагностика ленты…»

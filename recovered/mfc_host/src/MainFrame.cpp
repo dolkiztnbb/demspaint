@@ -1005,6 +1005,46 @@ void CMainFrame::OnSize(UINT nType, int cx, int cy)
         LayoutView();
 }
 
+// SEH-обёртка для DefWindowProc. Модальные циклы перемещения и изменения
+// размера окна (WM_NCLBUTTONDOWN/HTCAPTION, WM_SYSCOMMAND/SC_MOVE, захват
+// рамки для ресайза) выполняются ВНУТРИ ::DefWindowProc — там свой цикл
+// GetMessage/DispatchMessage. Этот вложенный диспетчер НЕ проходит через
+// наш PumpMessage (с __try) и PreTranslateMessage (с HostGuardMessage),
+// поэтому падение UIRibbon при NC-отрисовке во время перетаскивания окна
+// уходит в VEH и убивает процесс:
+//   UxTheme → USER32 → atlthunk → UIRibbon.dll+0x8F2CB (чтение по нулю).
+//
+// __try здесь охватывает весь модальный цикл, включая вложенные диспетчеризации
+// в окна ленты. Без объектов с деструкторами — иначе C2712 при /EHsc.
+LRESULT CMainFrame::DefWindowProc(UINT message, WPARAM wParam, LPARAM lParam)
+{
+    __try
+    {
+        return CFrameWnd::DefWindowProc(message, wParam, lParam);
+    }
+    __except (HostSehFilter(GetExceptionInformation()))
+    {
+    }
+
+    // Падение в модальном цикле (обычно NC-отрисовка ленты при перетаскивании):
+    // логируем первые несколько раз и продолжаем — перетаскивание прерывается,
+    // но процесс живёт, окно можно двигать снова.
+    static int s_defFaults = 0;
+    ++s_defFaults;
+    if (s_defFaults <= 6)
+    {
+        HostLogf(L"рамка: DefWindowProc поймал падение в сообщении 0x%04X — "
+                 L"код 0x%08X, адрес 0x%p; модальный цикл прерван",
+                 static_cast<unsigned>(message),
+                 static_cast<unsigned>(g_hostSehCode), g_hostSehAddr);
+        HostLogAddress(L"рамка: DefWindowProc падение в ", g_hostSehAddr);
+        HostLogStep();
+    }
+    g_hostSehCode = 0;
+    g_hostSehAddr = NULL;
+    return 0;
+}
+
 // Холст — всё, что осталось между лентой и строкой состояния.
 //
 // RepositionBars(..., reposQuery) отдаёт клиентскую область за вычетом панелей
