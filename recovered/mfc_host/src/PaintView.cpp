@@ -2,6 +2,7 @@
 #include "PaintView.h"
 #include "RibbonHost.h"
 #include "HostLog.h"
+#include "FileIO.h"
 
 #include <algorithm>
 #include <cmath>
@@ -172,6 +173,7 @@ CPaintView::CPaintView()
     , m_textTransparent(FALSE)      // как в оригинале: по умолчанию фон непрозрачный
     , m_richEditInited(false)
     , m_textBgBrush(NULL)
+    , m_modified(FALSE)
     , m_printCols(1)
     , m_printRows(1)
     , m_rng(0x2545F491u)
@@ -420,6 +422,127 @@ void CPaintView::StretchImage(int cx, int cy)
     Invalidate(FALSE);
     NotifyStatus();
     HostLogf(L"холст: растяжение %d x %d -> %d x %d", oldSize.cx, oldSize.cy, cx, cy);
+}
+
+// -------------------------------------------------------------------- файлы
+
+// Путь к файлу и отображаемое имя. При смене пути холст «чистый» (modified=0).
+void CPaintView::SetFilePath(LPCWSTR path)
+{
+    m_filePath = (path != NULL) ? path : L"";
+    m_modified = FALSE;
+    NotifyStatus();
+}
+
+CString CPaintView::FileName() const
+{
+    if (m_filePath.IsEmpty())
+        return L"Безымянный";      // строка 2 из mspaint.exe.mui
+    // Только имя файла, без каталога — для заголовка окна.
+    const int len = m_filePath.GetLength();
+    int slash = -1;
+    for (int i = len - 1; i >= 0; --i)
+    {
+        const WCHAR c = m_filePath[i];
+        if (c == L'\\' || c == L'/')
+        {
+            slash = i;
+            break;
+        }
+    }
+    return m_filePath.Mid(slash + 1);
+}
+
+// Новый документ — как CPBDoc::OnNewDocument: белый холст, путь пуст, история
+// и undo сброшены. Размер по умолчанию 640×480 (как в оригинале при пустом
+// запуске — CreateNewDocument ставит ImageFormatBMP и дефолтный размер).
+void CPaintView::NewDocument(int cx, int cy)
+{
+    if (m_textEditing)
+        CancelText();
+    SelectNone();
+    m_filePath.Empty();
+    m_modified = FALSE;
+
+    CClientDC dc(this);
+    m_size = CSize(cx, cy);
+    if (m_mem != NULL) ::DeleteDC(m_mem);
+    if (m_dib != NULL) ::DeleteObject(m_dib);
+    m_mem = NULL; m_dib = NULL; m_bits = NULL;
+    AllocCanvas(dc.GetSafeHdc());
+    FillWith(RGB(255, 255, 255));
+
+    m_history.clear();
+    m_historyPos = 0;
+    RememberState();
+    m_modified = FALSE;          // RememberState ставит TRUE — сбрасываем
+    m_scroll = CPoint(0, 0);
+    UpdateScrollBars();
+    Invalidate(FALSE);
+    NotifyStatus();
+    HostLogf(L"файл: новый документ %d x %d", cx, cy);
+}
+
+// Загрузка изображения любого формата — порт LoadDIBGdiplus (0x1400314dc)
+// + CPBDoc::OnOpenDocument (0x140036e30).
+bool CPaintView::LoadFromFile(LPCWSTR path)
+{
+    if (path == NULL || *path == 0)
+        return false;
+
+    int w = 0, h = 0;
+    std::vector<BYTE> bits;
+    if (!LoadImageFile(path, w, h, bits))
+        return false;
+
+    if (m_textEditing)
+        CancelText();
+    SelectNone();
+
+    CClientDC dc(this);
+    if (m_mem != NULL) ::DeleteDC(m_mem);
+    if (m_dib != NULL) ::DeleteObject(m_dib);
+    m_mem = NULL; m_dib = NULL; m_bits = NULL;
+    m_size = CSize(w, h);
+    AllocCanvas(dc.GetSafeHdc());
+
+    // Копируем загруженные пиксели в холст (BGRA top-down → BGRA top-down).
+    const size_t bytes = static_cast<size_t>(w) * h * 4;
+    memcpy(m_bits, bits.data(), min(bytes, CanvasBytes()));
+
+    m_filePath = path;
+    m_modified = FALSE;
+    m_history.clear();
+    m_historyPos = 0;
+    RememberState();
+    m_modified = FALSE;
+    m_scroll = CPoint(0, 0);
+    UpdateScrollBars();
+    Invalidate(FALSE);
+    NotifyStatus();
+    HostLogf(L"файл: загружен «%s», %d x %d", path, w, h);
+    return true;
+}
+
+// Сохранение холста в файл — порт SaveDIBGdiplus (saveimag.cpp.c:93) +
+// CPBDoc::OnSaveDocument (0x140036f60).
+bool CPaintView::SaveToFile(LPCWSTR path, int formatType, bool copy)
+{
+    if (m_bits == NULL || path == NULL || *path == 0)
+        return false;
+
+    if (!SaveImageFile(path, static_cast<HOST_FILE_FORMAT>(formatType),
+                       m_size.cx, m_size.cy, m_bits))
+        return false;
+
+    if (!copy)
+    {
+        m_filePath = path;
+        m_modified = FALSE;
+    }
+    NotifyStatus();
+    HostLogf(L"файл: сохранён «%s»%s", path, copy ? L" (копия)" : L"");
+    return true;
 }
 
 CSize CPaintView::SelectionSize() const
@@ -697,6 +820,12 @@ void CPaintView::NotifyStatus()
         parent->SendMessage(WM_PAINTVIEW_STATUS, PVSTATUS_SELECTION,
                             MAKELONG(PV_EMPTY, PV_EMPTY));
     }
+
+    // Размер файла на диске — как CStatBar::RefreshFileSize. Пустой путь —
+    // «Безымянный», размер неизвестен (полоса пустая, как в оригинале для
+    // несохранённого документа).
+    parent->SendMessage(WM_PAINTVIEW_STATUS, PVSTATUS_FILE,
+                        reinterpret_cast<LPARAM>(static_cast<LPCWSTR>(m_filePath)));
 }
 
 // «Цветность» из диалога 105. При включении ч/б пиксели переводятся по
@@ -2265,6 +2394,45 @@ bool CPaintView::PasteImageFromClipboard()
     return ok;
 }
 
+// Вставка 32-битного BGRA-буфера (из LoadImageFile) — как PasteDibToCanvas,
+// но без конвертации из чужого DIB-формата: пиксели уже 32-бит BGRA top-down.
+// «Вставить из» (21103): грузим файл любым форматом и кладём как выделение.
+bool CPaintView::PasteDibFromBuffer(int w, int h, const std::vector<BYTE>& bits)
+{
+    if (m_bits == NULL || w <= 0 || h <= 0 || bits.empty())
+        return false;
+
+    if (m_selMove) EndSelectionDrag();
+    if (m_selActive) SelectNone();
+
+    const int docW = m_size.cx;
+    const int docH = m_size.cy;
+    const int cx = min(w, docW);
+    const int cy = min(h, docH);
+
+    // Позиция — левый верхний угол видимой части, как PasteImageClip.
+    const CPoint view = ClientToImage(CPoint(0, 0));
+    const int left = max(0, min(view.x, docW - cx));
+    const int top  = max(0, min(view.y, docH - cy));
+
+    RememberState();
+    for (int y = 0; y < cy; ++y)
+    {
+        const BYTE* src = bits.data() + static_cast<size_t>(y) * w * 4;
+        BYTE* dst = Row(top + y) + static_cast<size_t>(left) * 4;
+        memcpy(dst, src, static_cast<size_t>(cx) * 4);
+    }
+
+    if (m_ribbon != NULL)
+        m_ribbon->ActivateTool(TOOL_SELECT);
+    SelectionFromRect(CRect(left, top, left + cx, top + cy));
+
+    RememberState();
+    Invalidate(FALSE);
+    HostLogf(L"вставка из файла: %d x %d в %d,%d", cx, cy, left, top);
+    return true;
+}
+
 bool CPaintView::PasteDibToCanvas(const BITMAPINFO* bmi, const void* bits, size_t bytes)
 {
     (void)bytes;
@@ -2679,7 +2847,7 @@ void CPaintView::PaintAt(CPoint point, BOOL right)
     {
     case TOOL_FILL:
         FloodFill(point, right ? Color2() : Color1());
-        m_dirty = TRUE;
+        m_dirty = TRUE; m_modified = TRUE; m_modified = TRUE;
         break;
 
     case TOOL_PICKER:
@@ -2713,17 +2881,17 @@ void CPaintView::PaintAt(CPoint point, BOOL right)
 
     case TOOL_ERASER:
         StrokeLine(point, point, Color2(), EraserWidth(), STYLE_SOLID);
-        m_dirty = TRUE;
+        m_dirty = TRUE; m_modified = TRUE; m_modified = TRUE;
         break;
 
     case TOOL_BRUSH:
         StrokeLine(point, point, right ? Color2() : Color1(), StrokeWidth(), BrushStyle());
-        m_dirty = TRUE;
+        m_dirty = TRUE; m_modified = TRUE; m_modified = TRUE;
         break;
 
     case TOOL_PENCIL:
         StrokeLine(point, point, right ? Color2() : Color1(), 1, STYLE_SOLID);
-        m_dirty = TRUE;
+        m_dirty = TRUE; m_modified = TRUE; m_modified = TRUE;
         break;
 
     case TOOL_SHAPE:
@@ -2946,7 +3114,7 @@ void CPaintView::ContinueDraw(CPoint point)
         const CPoint b = ClientToImage(point);
         if (a != b)
             RenderShape(a, b);
-        m_dirty = TRUE;
+        m_dirty = TRUE; m_modified = TRUE; m_modified = TRUE;
 
         // Стираем только там, где фигура была, и там, где она теперь: два
         // прямоугольника, а не весь холст.
@@ -2985,7 +3153,7 @@ void CPaintView::ContinueDraw(CPoint point)
     }
 
     StrokeLine(from, to, c, w, style);
-    m_dirty = TRUE;
+    m_dirty = TRUE; m_modified = TRUE;
     m_last = point;
 
     // Как CImgTool рисует прямо в растр и просит перерисовать лишь свою
@@ -3462,6 +3630,7 @@ void CPaintView::RememberState()
     state.size = m_size;
     state.bits.assign(m_bits, m_bits + bytes);
     m_history.push_back(state);
+    m_modified = TRUE;             // любое изменение холста — документ «грязный»
     while (m_history.size() > static_cast<size_t>(kHistoryLimit))
         m_history.erase(m_history.begin());
     m_historyPos = m_history.size() - 1;

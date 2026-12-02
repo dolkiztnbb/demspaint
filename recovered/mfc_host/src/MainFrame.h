@@ -84,6 +84,17 @@ protected:
     void ShowImageProperties();          // диалог 105 «Свойства изображения»
     void ShowResizeSkew();               // диалог 113 «Изменение размеров и наклона»
     void ShowPageSetup();                // диалог 133 «Параметры страницы»
+    // Файловые команды (порт CPBDoc::OnOpenDocument/OnSaveDocument + диалоги).
+    void OnFileNew();                    // 20002 «Создать»
+    void OnFileOpen();                   // 20003 «Открыть»
+    void OnFileSave();                   // 20004 «Сохранить»
+    void OnFileSaveAs();                 // 20005/20006 «Сохранить как»
+    void OnFileSaveCopyAs();             // 20030/20031 «Сохранить копию как»
+    void OnPasteFrom();                  // 21103 «Вставить из»
+    // Запрос «сохранить изменения?» перед New/Open/выходом. Возвращает IDYES/
+    // IDNO/IDCANCEL. saveAs = предложить «Сохранить как», если нет пути.
+    int  PromptSaveChanges();
+    void UpdateWindowTitle();            // «Имя — Paint» + модификатор «*»
     void LaunchPaint3DOrComplain();      // 59500/59501 → Paint 3D, иначе строка 59502
     void ShowStatusBar(BOOL show);
 

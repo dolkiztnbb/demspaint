@@ -4,6 +4,7 @@
 #include "Paint3D.h"
 #include "PaintHostApp.h"
 #include "HostLog.h"
+#include "FileIO.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -1108,6 +1109,23 @@ LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
     // Команды, которые делает сам холст.
     switch (commandId)
     {
+    case 20002:                 // «Создать»
+        OnFileNew();
+        break;
+    case 20003:                 // «Открыть»
+        OnFileOpen();
+        break;
+    case 20004:                 // «Сохранить»
+        OnFileSave();
+        break;
+    case 20005:                 // «Сохранить как» (меню)
+    case 20006:                 // «Сохранить как» (команда)
+        OnFileSaveAs();
+        break;
+    case 20030:                 // «Сохранить копию как» (меню)
+    case 20031:                 // «Сохранить копию как» (команда)
+        OnFileSaveCopyAs();
+        break;
     case 31001:                 // «Отменить» на панели быстрого доступа
         m_view.Undo();
         break;
@@ -1122,8 +1140,8 @@ LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
     case 21102:                 // «Вставить»
         m_view.CmdPaste();
         break;
-    case 21103:                 // «Вставить из» — нужен диалог открытия файла
-        HostLogf(L"host: «Вставить из» пока не поддержано (нет загрузки файлов)");
+    case 21103:                 // «Вставить из» — открыть файл и вставить
+        OnPasteFrom();
         break;
     case 21104:                 // «Вырезать»
         m_view.CmdCut();
@@ -1309,6 +1327,8 @@ void CMainFrame::OnHostRedo()
 
 void CMainFrame::OnHostExit()
 {
+    if (PromptSaveChanges() == IDCANCEL)
+        return;
     PostMessage(WM_CLOSE);
 }
 
@@ -1424,6 +1444,28 @@ LRESULT CMainFrame::OnPaintViewStatus(WPARAM wParam, LPARAM lParam)
     case PVSTATUS_ZOOM:
         m_status.SetZoom(value / 1000.0);
         break;
+    case PVSTATUS_FILE:
+        {
+            // Размер файла на диске (RefreshFileSize). Пустой путь — нет файла.
+            LPCWSTR path = reinterpret_cast<LPCWSTR>(lParam);
+            CString sizeText;
+            if (path != NULL && *path != 0)
+            {
+                const LONGLONG sz = FileSizeOnDisk(path);
+                if (sz >= 0)
+                {
+                    if (sz < 1024)
+                        sizeText.Format(L"%lld байт", sz);
+                    else if (sz < 1024 * 1024)
+                        sizeText.Format(L"%.1f КБ", sz / 1024.0);
+                    else
+                        sizeText.Format(L"%.1f МБ", sz / (1024.0 * 1024.0));
+                }
+            }
+            m_status.SetFileSizeText(sizeText);
+        }
+        UpdateWindowTitle();   // модификатор «*» при несохранённых изменениях
+        break;
     default:
         break;
     }
@@ -1504,6 +1546,195 @@ void CMainFrame::LaunchPaint3DOrComplain()
 
 // Диалог 133 «Параметры страницы»: ориентация, поля, центрирование, бумага.
 // Значения хранит холст — из них собирается DEVMODE перед печатью.
+// -------------------------------------------------------------------- файлы
+
+// «Сохранить изменения?» — как MFC CDocument::SaveModified. Возвращает IDYES,
+// IDNO или IDCANCEL. При IDYES и отсутствии пути открывает «Сохранить как».
+int CMainFrame::PromptSaveChanges()
+{
+    if (!m_view.IsModified())
+        return IDNO;
+
+    const CString name = m_view.FileName();
+    CString prompt;
+    prompt.Format(L"Сохранить изменения в «%s»?", static_cast<LPCWSTR>(name));
+    const int rc = ::MessageBoxW(m_hWnd, prompt, L"Paint",
+                                 MB_YESNOCANCEL | MB_ICONQUESTION);
+    if (rc == IDYES && m_view.FilePath()[0] == 0)
+    {
+        // Нет пути — «Сохранить как».
+        OnFileSaveAs();
+        return m_view.IsModified() ? IDCANCEL : IDYES;
+    }
+    return rc;
+}
+
+// Заголовок окна: «Имя — Paint» с «*» при несохранённых изменениях,
+// как CPBFrame (TITLE_FMT «%s - Paint», модификатор «*» перед именем).
+void CMainFrame::UpdateWindowTitle()
+{
+    CString title;
+    if (m_view.IsModified())
+        title = L"*";
+    title += m_view.FileName();
+    title += L" - Paint";
+    SetWindowText(title);
+}
+
+// 20002 «Создать» — CPBDoc::OnNewDocument.
+void CMainFrame::OnFileNew()
+{
+    if (PromptSaveChanges() == IDCANCEL)
+        return;
+    m_view.NewDocument();
+    UpdateWindowTitle();
+}
+
+// 20003 «Открыть» — DoPromptFileName (0x1400406ec) + OnOpenDocument.
+void CMainFrame::OnFileOpen()
+{
+    if (PromptSaveChanges() == IDCANCEL)
+        return;
+
+    CString filter = BuildOpenFilter();
+    CString path;
+    // GetOpenFileNameW через MFC CFileDialog.
+    CFileDialog dlg(TRUE, NULL, NULL, OFN_HIDEREADONLY | OFN_EXPLORER |
+                    OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST, filter, this);
+    dlg.m_ofn.lpstrTitle = L"Открыть";
+    if (dlg.DoModal() != IDOK)
+        return;
+
+    path = dlg.GetPathName();
+    if (!m_view.LoadFromFile(path))
+    {
+        CString msg;
+        msg.Format(L"Не удалось открыть «%s».", static_cast<LPCWSTR>(path));
+        ::MessageBoxW(m_hWnd, msg, L"Paint", MB_OK | MB_ICONWARNING);
+        return;
+    }
+    UpdateWindowTitle();
+}
+
+// 20004 «Сохранить» — OnSaveDocument: если есть путь — сохраняем, иначе «как».
+void CMainFrame::OnFileSave()
+{
+    if (m_view.FilePath()[0] != 0)
+    {
+        const HOST_FILE_FORMAT fmt = FormatFromExtension(m_view.FilePath());
+        if (!m_view.SaveToFile(m_view.FilePath(),
+                               (fmt != FMT_UNKNOWN) ? fmt : FMT_BMP_24))
+        {
+            CString msg;
+            msg.Format(L"Не удалось сохранить «%s».",
+                       m_view.FilePath());
+            ::MessageBoxW(m_hWnd, msg, L"Paint", MB_OK | MB_ICONWARNING);
+        }
+        UpdateWindowTitle();
+        return;
+    }
+    OnFileSaveAs();
+}
+
+// 20005/20006 «Сохранить как» — InvokeSaveDialog (0x140040...).
+void CMainFrame::OnFileSaveAs()
+{
+    CString filter = BuildSaveFilter();
+    CString defExt = L"bmp";
+    CString defName = m_view.FileName();
+    // Если имя «Безымянный» — предлагаем пустое, чтобы пользователь ввёл.
+    if (defName == L"Безымянный")
+        defName = L"";
+
+    CFileDialog dlg(FALSE, defExt, defName, OFN_OVERWRITEPROMPT | OFN_EXPLORER |
+                    OFN_PATHMUSTEXIST, filter, this);
+    dlg.m_ofn.lpstrTitle = L"Сохранить как";
+    // Индекс фильтра: 1=моно BMP, 2=16-color, 3=256, 4=24-bit (по умолчанию),
+    // 5+=JPEG/PNG/GIF/TIFF. nFilterIndex — 1-based.
+    dlg.m_ofn.nFilterIndex = 4;
+    if (dlg.DoModal() != IDOK)
+        return;
+
+    const CString path = dlg.GetPathName();
+    // Формат по индексу фильтра: 1..4 = BMP-подтипы, 5+ = кодеры GDI+.
+    // Для надёжности определяем формат по расширению.
+    HOST_FILE_FORMAT fmt = FormatFromExtension(path);
+    if (fmt == FMT_UNKNOWN)
+    {
+        // По индексу фильтра.
+        const DWORD idx = dlg.m_ofn.nFilterIndex;
+        if (idx == 1) fmt = FMT_BMP_MONO;
+        else if (idx == 2) fmt = FMT_BMP_16;
+        else if (idx == 3) fmt = FMT_BMP_256;
+        else if (idx == 4) fmt = FMT_BMP_24;
+        else fmt = FMT_BMP_24;
+    }
+
+    if (!m_view.SaveToFile(path, fmt))
+    {
+        CString msg;
+        msg.Format(L"Не удалось сохранить «%s».", static_cast<LPCWSTR>(path));
+        ::MessageBoxW(m_hWnd, msg, L"Paint", MB_OK | MB_ICONWARNING);
+        return;
+    }
+    UpdateWindowTitle();
+}
+
+// 20030/20031 «Сохранить копию как» — SaveToFile с copy=true.
+void CMainFrame::OnFileSaveCopyAs()
+{
+    CString filter = BuildSaveFilter();
+    CString defName = m_view.FileName();
+    if (defName == L"Безымянный")
+        defName = L"";
+
+    CFileDialog dlg(FALSE, L"bmp", defName, OFN_OVERWRITEPROMPT | OFN_EXPLORER |
+                    OFN_PATHMUSTEXIST, filter, this);
+    dlg.m_ofn.lpstrTitle = L"Сохранить копию как";
+    dlg.m_ofn.nFilterIndex = 4;
+    if (dlg.DoModal() != IDOK)
+        return;
+
+    const CString path = dlg.GetPathName();
+    HOST_FILE_FORMAT fmt = FormatFromExtension(path);
+    if (fmt == FMT_UNKNOWN) fmt = FMT_BMP_24;
+
+    if (!m_view.SaveToFile(path, fmt, true))
+    {
+        CString msg;
+        msg.Format(L"Не удалось сохранить «%s».", static_cast<LPCWSTR>(path));
+        ::MessageBoxW(m_hWnd, msg, L"Paint", MB_OK | MB_ICONWARNING);
+    }
+}
+
+// 21103 «Вставить из» — открыть файл и вставить как выделение.
+// В оригинале PasteImageClipOperation: DoPromptFileName → LoadDIBFromFile →
+// CmdPaste с новым растром.
+void CMainFrame::OnPasteFrom()
+{
+    CString filter = BuildOpenFilter();
+    CFileDialog dlg(TRUE, NULL, NULL, OFN_HIDEREADONLY | OFN_EXPLORER |
+                    OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST, filter, this);
+    dlg.m_ofn.lpstrTitle = L"Вставить из";
+    if (dlg.DoModal() != IDOK)
+        return;
+
+    const CString path = dlg.GetPathName();
+    int w = 0, h = 0;
+    std::vector<BYTE> bits;
+    if (!LoadImageFile(path, w, h, bits))
+    {
+        ::MessageBoxW(m_hWnd, L"Не удалось загрузить изображение.",
+                      L"Paint", MB_OK | MB_ICONWARNING);
+        return;
+    }
+
+    // Вставляем через буфер обмена как CF_DIB, чтобы переиспользовать CmdPaste.
+    if (!m_view.PasteDibFromBuffer(w, h, bits))
+        ::MessageBoxW(m_hWnd, L"Не удалось вставить изображение.",
+                      L"Paint", MB_OK | MB_ICONWARNING);
+}
+
 void CMainFrame::ShowPageSetup()
 {
     CPageSetupDlg dialog(m_view.PageSetup(), this);

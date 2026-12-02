@@ -149,6 +149,14 @@
 | `CPaintView::EnsureRichEdit` / `CommitRichEditToCanvas` | `CTedit::Create` (0x14005c…) / `GetBitmap` + `PrintTheContents` | RICHEDIT50W окно + EM_FORMATRANGE в DC холста | портировано |
 | `CPaintView::StretchImage` | `StretchCopy` (0x140022204) + `SetStretchBltMode` | растяжение содержимого до нового размера (HALFTONE) | портировано |
 | `CPaintView::SetTransparentSelection` | toggle `DAT_1400dd94c` + `BltColor` (0x14001c5e0) | пиксели цвета 1 прозрачны при переносе/вставке выделения | портировано |
+| `LoadImageFile` (FileIO.cpp) | `LoadDIBGdiplus` (0x1400314dc) | Bitmap::FromFile + EXIF RotateFlip + композит альфы на белый + LockBits → BGRA-буфер | портировано |
+| `SaveImageFile` (FileIO.cpp) | `SaveDIBGdiplus` (saveimag.cpp.c:93) | Bitmap из пикселей + ConvertFormat для BMP-подтипов + Save с CLSID кодера | портировано |
+| `GetEncoderClsid` (FileIO.cpp) | `GetClsidOfEncoder` (0x140031...) | GetImageEncoders → поиск по FormatID | портировано |
+| `BuildSaveFilter`/`BuildOpenFilter` (FileIO.cpp) | `DoPromptFileName` (0x1400406ec) | фильтры диалогов из GetImageEncoders/Decoders + BMP-подтипы | портировано |
+| `CPaintView::LoadFromFile` | `CPBDoc::OnOpenDocument` (0x140036e30) | загрузка в холст, сброс истории, путь | портировано |
+| `CPaintView::SaveToFile` | `CPBDoc::OnSaveDocument` (0x140036f60) | сохранение холста, сброс modified | портировано |
+| `CPaintView::NewDocument` | `CPBDoc::OnNewDocument` | белый холст, путь пуст, история сброшена | портировано |
+| `CMainFrame::OnFileOpen`/`OnFileSaveAs` | `DoPromptFileName` + `InvokeSaveDialog` | CFileDialog с фильтрами GDI+ | портировано |
 
 ## 7. Печать и предпросмотр
 

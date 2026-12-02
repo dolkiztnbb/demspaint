@@ -12,6 +12,7 @@ class CRibbonHost;
 #define PVSTATUS_IMAGE       2   // MAKELONG(cx, cy)
 #define PVSTATUS_ZOOM        3   // (int)(масштаб * 1000)
 #define PVSTATUS_HISTORY     4   // MAKELONG(canUndo, canRedo) — состояние 31001/31002
+#define PVSTATUS_FILE        5   // lParam = (LPCWSTR)путь (NULL — «Безымянный»)
 
 // Строка состояния двигает ползунок — холсту надо поставить масштаб.
 #define WM_PAINTVIEW_SETZOOM (WM_APP + 42)
@@ -47,6 +48,22 @@ public:
     // весь рисунок. Как StretchCopy в оригинале — StretchBlt, режим HALFTONE.
     void   StretchImage(int cx, int cy);
 
+    // ---- файловый ввод-вывод (порт LoadDIBGdiplus/SaveDIBGdiplus) ----
+    // Создать новый документ: белый холст, путь сброшен, история очищена.
+    void   NewDocument(int cx = 640, int cy = 480);
+    // Загрузить изображение из файла любого формата (GDI+). Возвращает false
+    // при ошибке. При успехе: путь запомнен, история сброшена, холст новый.
+    bool   LoadFromFile(LPCWSTR path);
+    // Сохранить холст в файл заданного формата. copy=true — «Сохранить копию
+    // как»: путь и modified не меняются.
+    bool   SaveToFile(LPCWSTR path, int formatType, bool copy = false);
+    // Состояние документа для строки заголовка и запроса «сохранить?».
+    bool   IsModified() const { return m_modified != FALSE; }
+    void   SetModified(bool on) { m_modified = on ? TRUE : FALSE; NotifyStatus(); }
+    LPCWSTR FilePath() const { return m_filePath; }
+    void   SetFilePath(LPCWSTR path);
+    CString FileName() const;        // «Безымянный», если пути нет
+
     // Преобразования изображения (группа «Изображение» ленты, 21213-21218).
     // Поворот меняет и размер полотна, наклон — нет: как в Paint, открывшаяся
     // площадь заливается цветом 2.
@@ -76,6 +93,8 @@ public:
     void   CmdCopy();
     void   CmdCut();
     void   CmdPaste();
+    // «Вставить из» (21103): вставить 32-битный BGRA-буфер как выделение.
+    bool   PasteDibFromBuffer(int w, int h, const std::vector<BYTE>& bits);
     void   CmdClear();
 
     afx_msg void OnEditCopy();
@@ -232,6 +251,8 @@ protected:
     BOOL     m_monochrome;         // «черно-белое» из диалога 105
     bool     m_transparentSelection; // 21208: пиксели цвета 1 прозрачны при переносе
     HOST_PAGE_SETUP m_pageSetup;   // диалог 133 «Параметры страницы»
+    CString  m_filePath;            // путь к текущему файлу (пусто — «Безымянный»)
+    BOOL     m_modified;            // есть несохранённые изменения
     int      m_printCols;          // раскладка страниц при печати: как PrintPage
     int      m_printRows;
 
