@@ -120,6 +120,7 @@ CPaintView::CPaintView()
     , m_selActive(false)
     , m_selDrag(false)
     , m_selMove(false)
+    , m_selMoveCopy(false)
     , m_selMoveDX(0)
     , m_selMoveDY(0)
     , m_handle(0)
@@ -1402,14 +1403,25 @@ void CPaintView::SelectionFromRect(const CRect& rcIn, bool quiet)
         Invalidate(FALSE);
 }
 
-// Перенос содержимого выделения.
+// Перенос содержимого выделения — четыре функции оригинала.
 //
-// В Paint нажатие внутри готовой рамки не начинает новое выделение, а
-// поднимает пиксели: CImgTool::BeginDrag копирует область во временный растр,
-// заливает освободившееся место цветом 2 и таскает копию за курсором, а на
-// экран выводит только два прямоугольника — старый и новый (EraseTracker /
-// DrawTracker). Здесь то же самое, без лишних перерисовок холста.
-void CPaintView::BeginMoveSelection(CPoint imagePoint)
+// CImgWnd::StartSelectionDrag (0x14002aefc):
+//   CImgBrush::CopyTo(&theImgBrush, &theBackupBrush)  — копия буфера,
+//   ZoomToImage + SetCapture, wCombineMode = прозрачность + 1,
+//   CImgBrush::RecalcMask / PickupSelection — подъём содержимого,
+//   EraseTracker — стереть старую рамку,
+//   и проверка модификаторов: Ctrl (GetKeyState(0x11)) → CommitSelection(1),
+//   то есть содержимое остаётся на месте, а тащится его копия;
+//   Shift (0x10) → HideBrush + CommitSelection + SetUndo (штамп копии).
+// CImgWnd::MoveSelectionDrag (0x14002b25c): на каждом движении рамка
+//   поджимается к полотну (OffsetRect к 0 и к width-1/height-1), затем
+//   ShowBrush/DrawBrush.
+// CImgWnd::EndSelectionDrag (0x14002b1b0): CommitSelection(0), FinishUndo на
+//   весь прямоугольник, ReleaseCapture, InvalImgRect.
+// CImgWnd::CancelSelectionDrag (0x14002b094): CopyTo(&theBackupBrush,&theImg-
+//   Brush) — вернуть буфер как было, сбросить режимы, CancelPainting,
+//   InvalImgRect(весь) — это Esc во время переноса.
+void CPaintView::StartSelectionDrag(CPoint imagePoint, bool leaveCopy)
 {
     if (!m_selActive || m_bits == NULL || m_sel.empty())
         return;
@@ -1417,21 +1429,26 @@ void CPaintView::BeginMoveSelection(CPoint imagePoint)
     const size_t bytes = CanvasBytes();
 
     m_selMove = true;
+    m_selMoveCopy = leaveCopy;
     m_selMoveFrom = imagePoint;
     m_selMoveBox = m_selBox;
     m_selMoveDX = 0;
     m_selMoveDY = 0;
     m_selMask0 = m_sel;
+    m_selMoveOrig.assign(m_bits, m_bits + bytes);   // «theBackupBrush»
     m_selMoveLift.assign(m_bits, m_bits + bytes);
 
-    // На месте поднятого в Paint остаётся цвет 2.
-    const COLORREF bg = Color2();
-    for (int y = m_selBox.top; y < m_selBox.bottom; ++y)
+    if (!leaveCopy)
     {
-        for (int x = m_selBox.left; x < m_selBox.right; ++x)
+        // На месте поднятого в Paint остаётся цвет 2 (PickupSelection).
+        const COLORREF bg = Color2();
+        for (int y = m_selBox.top; y < m_selBox.bottom; ++y)
         {
-            if (m_selMask0[static_cast<size_t>(y) * m_size.cx + x])
-                SetPixelOpaque(x, y, bg);
+            for (int x = m_selBox.left; x < m_selBox.right; ++x)
+            {
+                if (m_selMask0[static_cast<size_t>(y) * m_size.cx + x])
+                    SetPixelOpaque(x, y, bg);
+            }
         }
     }
     m_selMoveBase.assign(m_bits, m_bits + bytes);
@@ -1442,19 +1459,26 @@ void CPaintView::BeginMoveSelection(CPoint imagePoint)
     InvalidateDocRect(m_selBox, 8);
 }
 
-void CPaintView::MoveSelectionTo(CPoint imagePoint)
+void CPaintView::MoveSelectionDrag(CPoint imagePoint)
 {
     if (!m_selMove || m_selMoveBase.empty() || m_bits == NULL)
         return;
 
-    const int dx = imagePoint.x - m_selMoveFrom.x;
-    const int dy = imagePoint.y - m_selMoveFrom.y;
+    int dx = imagePoint.x - m_selMoveFrom.x;
+    int dy = imagePoint.y - m_selMoveFrom.y;
+
+    // Рамка не выходит за полотно: в MoveSelectionDrag это четыре OffsetRect.
+    if (m_selMoveBox.left + dx < 0)          dx = -m_selMoveBox.left;
+    if (m_selMoveBox.right + dx > m_size.cx) dx = m_size.cx - m_selMoveBox.right;
+    if (m_selMoveBox.top + dy < 0)           dy = -m_selMoveBox.top;
+    if (m_selMoveBox.bottom + dy > m_size.cy) dy = m_size.cy - m_selMoveBox.bottom;
+
     if (dx == m_selMoveDX && dy == m_selMoveDY)
         return;
 
     const CRect oldBox = m_selBox;
 
-    // База (уже без содержимого) + поднятый кусок со сдвигом.
+    // База (уже без содержимого, а при Ctrl — с ним) плюс поднятый кусок.
     memcpy(m_bits, &m_selMoveBase[0], CanvasBytes());
     memset(&m_sel[0], 0, m_sel.size());
 
@@ -1482,6 +1506,62 @@ void CPaintView::MoveSelectionTo(CPoint imagePoint)
     CRect damage(m_selBox);
     damage.UnionRect(damage, oldBox);
     InvalidateDocRect(damage, 10);
+}
+
+void CPaintView::EndSelectionDrag()
+{
+    if (!m_selMove)
+        return;
+
+    const bool moved = (m_selMoveDX != 0 || m_selMoveDY != 0);
+
+    m_selMove = false;
+    m_selMoveOrig.clear();
+    m_selMoveBase.clear();
+    m_selMoveLift.clear();
+    m_selMask0.clear();
+
+    if (GetCapture() == this)
+        ReleaseCapture();
+
+    m_drawing = FALSE;
+    m_started = FALSE;
+
+    if (moved)
+        RememberState();            // в оригинале: CommitSelection + FinishUndo
+
+    NotifyStatus();
+    Invalidate(FALSE);
+}
+
+void CPaintView::CancelSelectionDrag()
+{
+    if (!m_selMove)
+        return;
+
+    if (!m_selMoveOrig.empty())
+        memcpy(m_bits, &m_selMoveOrig[0], CanvasBytes());   // theBackupBrush
+
+    m_sel = m_selMask0;
+    m_selBox = m_selMoveBox;
+    m_selActive = !m_sel.empty();
+    m_selMoveDX = 0;
+    m_selMoveDY = 0;
+
+    m_selMove = false;
+    m_selMoveOrig.clear();
+    m_selMoveBase.clear();
+    m_selMoveLift.clear();
+    m_selMask0.clear();
+
+    if (GetCapture() == this)
+        ReleaseCapture();
+
+    m_drawing = FALSE;
+    m_started = FALSE;
+
+    Invalidate(FALSE);
+    NotifyStatus();
 }
 
 void CPaintView::SelectionFromPolygon(const std::vector<CPoint>& pts)
@@ -2012,7 +2092,10 @@ void CPaintView::BeginDraw(CPoint point, BOOL right)
         if (m_selActive && InImage(img) &&
             m_sel[static_cast<size_t>(img.y) * m_size.cx + img.x] != 0)
         {
-            BeginMoveSelection(img);
+            // Ctrl в оригинале (StartSelectionDrag, GetKeyState(0x11))
+            // оставляет содержимое на месте — тащится копия.
+            const bool leaveCopy = (::GetKeyState(VK_CONTROL) & 0x8000) != 0;
+            StartSelectionDrag(img, leaveCopy);
             return;
         }
 
@@ -2077,7 +2160,7 @@ void CPaintView::ContinueDraw(CPoint point)
     // Тащим поднятое содержимое выделения.
     if (m_selMove)
     {
-        MoveSelectionTo(ClientToImage(point));
+        MoveSelectionDrag(ClientToImage(point));
         return;
     }
 
@@ -2196,17 +2279,7 @@ void CPaintView::EndDraw(CPoint point, BOOL right)
 
     if (m_selMove)
     {
-        m_selMove = false;
-        m_selMoveBase.clear();
-        m_selMoveLift.clear();
-        m_selMask0.clear();
-        if (GetCapture() == this)
-            ReleaseCapture();
-        m_drawing = FALSE;
-        m_started = FALSE;
-        RememberState();            // перенос — один шаг «Отменить»
-        NotifyStatus();
-        Invalidate(FALSE);
+        EndSelectionDrag();         // CImgWnd::EndSelectionDrag
         return;
     }
 
@@ -2316,6 +2389,13 @@ void CPaintView::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
     }
     if (nChar == VK_ESCAPE)
     {
+        // Esc во время переноса — CImgWnd::CancelSelectionDrag (0x14002b094):
+        // вернуть буфер как было, а не просто снять выделение.
+        if (m_selMove)
+        {
+            CancelSelectionDrag();
+            return;
+        }
         SelectNone();
         return;
     }
@@ -2343,6 +2423,32 @@ BOOL CPaintView::OnSetCursor(CWnd* pWnd, UINT nHitTest, UINT message)
         ::SetCursor(::LoadCursor(NULL, IDC_SIZENS));
         return TRUE;
     }
+
+    // Внутри готового выделения Paint показывает «перетаскивание»: курсор
+    // держит CImgTool::GetCursorID (0x140022cf0), а CImgWnd::SetToolCursor
+    // (0x14002a9c0) грузит его — системный (id >= 0x7f00) или из ресурсов
+    // mspaint.exe.mun. У нас системный IDC_SIZEALL.
+    const int tool = Tool();
+    if (m_selActive && (tool == TOOL_SELECT || tool == TOOL_SELECT_FREE))
+    {
+        const CPoint img = ClientToImage(pt);
+        if (InImage(img) &&
+            m_sel[static_cast<size_t>(img.y) * m_size.cx + img.x] != 0)
+        {
+            ::SetCursor(::LoadCursor(NULL, IDC_SIZEALL));
+            return TRUE;
+        }
+    }
+
+    // Инструменты рисования — прицел (в Paint это ресурсные курсоры 0x24xx).
+    if (tool == TOOL_PENCIL || tool == TOOL_BRUSH || tool == TOOL_ERASER ||
+        tool == TOOL_FILL || tool == TOOL_SHAPE || tool == TOOL_SELECT ||
+        tool == TOOL_SELECT_FREE)
+    {
+        ::SetCursor(::LoadCursor(NULL, IDC_CROSS));
+        return TRUE;
+    }
+
     return CView::OnSetCursor(pWnd, nHitTest, message);
 }
 

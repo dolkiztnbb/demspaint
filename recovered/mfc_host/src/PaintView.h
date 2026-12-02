@@ -158,6 +158,8 @@ protected:
     CPoint   m_selMoveFrom;
     int      m_selMoveDX;
     int      m_selMoveDY;
+    bool     m_selMoveCopy;        // Ctrl при начале — содержимое остаётся на месте
+    std::vector<BYTE> m_selMoveOrig;    // снимок до подъёма (для CancelSelectionDrag)
     std::vector<BYTE> m_selMoveBase;
     std::vector<BYTE> m_selMoveLift;
     std::vector<BYTE> m_selMask0;
@@ -260,8 +262,13 @@ protected:
     // quiet = true — маску обновить, но не перерисовывать всё окно: во время
     // протяжки выделения рисуем только испорченную рамку (см. ContinueDraw).
     void SelectionFromRect(const CRect& rc, bool quiet = false);
-    void BeginMoveSelection(CPoint imagePoint);
-    void MoveSelectionTo(CPoint imagePoint);
+    // Перенос выделения — имена как в оригинале: CImgWnd::StartSelectionDrag
+    // 0x14002aefc, MoveSelectionDrag 0x14002b25c, EndSelectionDrag 0x14002b1b0,
+    // CancelSelectionDrag 0x14002b094.
+    void StartSelectionDrag(CPoint imagePoint, bool leaveCopy);
+    void MoveSelectionDrag(CPoint imagePoint);
+    void EndSelectionDrag();
+    void CancelSelectionDrag();
     void SelectionFromPolygon(const std::vector<CPoint>& pts);
     void RecalcSelectionBox();
     void ClearSelectionMask();
