@@ -594,7 +594,12 @@ void CMainFrame::StartRibbon()
 
     // Окна ленты уже созданы — берём их под SEH-защиту и ещё несколько раз
     // повторяем обход: галереи и всплывающие панели появляются позже.
-    GuardRibbonWindows();
+    // Подмена оконных процедур нужна была, пока падал SetModes. Теперь причина
+    // устранена (режимы ставятся до LoadUI), а обёртка над КАЖДЫМ окном ленты —
+    // лишний риск: лента может просто перестать рисоваться. Поэтому только по
+    // переключателю MSPAINT_WINDOW_GUARD=1.
+    if (HostEnvFlag(L"MSPAINT_WINDOW_GUARD"))
+        GuardRibbonWindows();
     ::SetTimer(m_hWnd, kRibbonGuardTimerId, 60, NULL);
 }
 
@@ -631,25 +636,60 @@ static void RibbonModesSeh(CRibbonHost* host)
     }
 }
 
+// Опись окон нити: класс, прямоугольник, видимость. Нужна, чтобы отличить
+// «ленты нет» от «лента есть, но пустая/скрытая/нулевого размера».
+static BOOL CALLBACK HostDumpWindowProc(HWND hwnd, LPARAM lParam)
+{
+    int* left = reinterpret_cast<int*>(lParam);
+    if (left != NULL && *left <= 0)
+        return TRUE;
+    if (left != NULL)
+        --*left;
+
+    WCHAR cls[80] = { 0 };
+    ::GetClassNameW(hwnd, cls, static_cast<int>(_countof(cls)));
+
+    RECT rc = { 0, 0, 0, 0 };
+    ::GetWindowRect(hwnd, &rc);
+
+    HostLogf(L"host: окно \"%s\" hwnd 0x%p, %d,%d %dx%d, %s, видимо %s",
+             cls, reinterpret_cast<void*>(hwnd),
+             static_cast<int>(rc.left), static_cast<int>(rc.top),
+             static_cast<int>(rc.right - rc.left),
+             static_cast<int>(rc.bottom - rc.top),
+             (::GetWindowLongPtr(hwnd, GWL_STYLE) & WS_CHILD) ? L"дочернее" : L"верхнее",
+             ::IsWindowVisible(hwnd) ? L"да" : L"нет");
+    return TRUE;
+}
+
+void CMainFrame::DumpRibbonWindows()
+{
+    int left = 24;
+    ::EnumThreadWindows(::GetCurrentThreadId(), &HostDumpWindowProc,
+                        reinterpret_cast<LPARAM>(&left));
+}
+
 void CMainFrame::OnTimer(UINT_PTR nIDEvent)
 {
     if (nIDEvent == kRibbonGuardTimerId)
     {
-        // Первые ~2,5 секунды после старта: uiribbon создаёт и пересоздаёт окна
-        // не сразу, а подменять процедуру надо у каждого.
         static int ticks = 0;
         ++ticks;
-        GuardRibbonWindows();
 
-        // Режимы ставим, только когда лента уже нарисовалась: SetModes запускает
-        // переход, и его первый кадр снимается с пустой панели — пустой снимок
-        // framework потом разыменовывает в WM_TIMER панели NUIPane.
-        // Если кадра нет (лента скрыта), ставим по таймауту, чтобы вкладки
-        // «Главная»/«Вид» не пропали.
-        if (m_pRibbon != NULL && (g_ribbonPaints > 0 || ticks >= 10))
+        if (HostEnvFlag(L"MSPAINT_WINDOW_GUARD"))
+            GuardRibbonWindows();
+
+        // Режимы, отложенные до первого кадра (только с MSPAINT_RIBBON_MODES_LATE).
+        if (m_pRibbon != NULL && ticks >= 10)
             RibbonModesSeh(m_pRibbon);
 
-        if (ticks >= 40)
+        // Разовая опись окон через секунду после старта: видно, есть ли окно
+        // ленты, какого оно размера и не скрыто ли — иначе «ленты нет» не
+        // отличить от «лента есть, но пустая».
+        if (ticks == 16)
+            DumpRibbonWindows();
+
+        if (ticks >= 20)
             ::KillTimer(m_hWnd, kRibbonGuardTimerId);
         return;
     }
