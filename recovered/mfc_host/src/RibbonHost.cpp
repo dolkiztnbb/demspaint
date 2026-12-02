@@ -1195,6 +1195,13 @@ HRESULT CRibbonHost::UpdatePropertyImpl(UINT commandId, REFPROPERTYKEY key,
     // uiribbon не рисует галерею вообще, сколько бы команд мы ни описывали.
     if (IsKey(key, UI_PKEY_ItemsSource))
     {
+        // Диагностика: uiribbon рисует содержимое галерей уже без нас, поэтому
+        // падение в его отрисовке ищется по этим узким переключателям — какой
+        // именно кусок данных он не переваривает.
+        if (HostEnvFlag(L"MSPAINT_RIBBON_NO_COLLECTIONS") ||
+            (commandId == 31000 && HostEnvFlag(L"MSPAINT_RIBBON_NO_QAT")))
+            return E_NOTIMPL;
+
         IUICollection* collection = NULL;
         const HRESULT hr = CreateCollection(commandId, &collection);
         if (SUCCEEDED(hr) && collection != NULL)
@@ -1340,6 +1347,9 @@ HRESULT CRibbonHost::InitText(UINT stringId, PROPVARIANT* ppropvar)
 
 HRESULT CRibbonHost::InitImageProp(UINT imageId, PROPVARIANT* ppropvar)
 {
+    if (HostEnvFlag(L"MSPAINT_RIBBON_NO_IMAGES"))
+        return E_NOTIMPL;       // диагностика: не отдаём картинки вообще
+
     IUIImage* image = GetImage(imageId);
     if (!image)
         return E_NOTIMPL;

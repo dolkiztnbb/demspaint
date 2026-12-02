@@ -29,6 +29,48 @@ static int LegacySehFilter(EXCEPTION_POINTERS* info)
     return EXCEPTION_EXECUTE_HANDLER;
 }
 
+// Чужое окно (uiribbon) обрабатывает сообщения внутри нашего цикла сообщений.
+// Если его оконная процедура падает, процесс умирает целиком: сообщение уже
+// вынуто из очереди, вернуть его некуда. Поэтому DispatchMessage обёрнут в
+// SEH — одно кривое окно не должно уносить с собой редактор.
+//
+// Что делаем при падении: пишем в лог сообщение, КЛАСС ОКНА и адрес падения
+// (по классу сразу видно, чьё окно), гасим область перерисовки — иначе WM_PAINT
+// останется невыполненным и окно будет просить перерисовку бесконечно — а если
+// это же окно падает третий раз, убираем его с экрана.
+static void HostForeignDispatchFault(const MSG& msg)
+{
+    static int faults = 0;
+    ++faults;
+
+    WCHAR cls[80] = { 0 };
+    ::GetClassNameW(msg.hwnd, cls, static_cast<int>(_countof(cls)));
+
+    if (faults <= 6)
+    {
+        HostLogf(L"чужое окно упало: сообщение 0x%04X, класс \"%s\", hwnd 0x%p",
+                 static_cast<unsigned>(msg.message), cls,
+                 reinterpret_cast<void*>(msg.hwnd));
+        HostLogf(L"  код 0x%08X, адрес 0x%p",
+                 static_cast<unsigned>(g_hostSehCode), g_hostSehAddr);
+        HostLogStep();
+        HostLogAddress(L"чужое окно: падение в ", g_hostSehAddr);
+    }
+
+    if (msg.hwnd != NULL && ::IsWindow(msg.hwnd))
+        ::ValidateRect(msg.hwnd, NULL);
+
+    if (faults == 3 && msg.hwnd != NULL && ::IsWindow(msg.hwnd))
+    {
+        ::ShowWindow(msg.hwnd, SW_HIDE);
+        HostLogf(L"чужое окно \"%s\" убрано с экрана — падает на каждом сообщении; "
+                 L"с MSPAINT_NO_RIBBON=1 его не будет вовсе", cls);
+    }
+
+    g_hostSehCode = 0;
+    g_hostSehAddr = NULL;
+}
+
 static bool LegacyStartupSeh(LPCWSTR imagePath)
 {
     __try
@@ -64,6 +106,17 @@ BOOL CPaintHostApp::InitInstance()
     // фильтром ставится векторный обработчик — его нельзя переставить, а именно
     // это делает CRT оригинального образа на шаге legacy::Startup.
     HostInstallCrashHandler();
+
+    // Какие диагностические переключатели включены — по логу сразу видно, что
+    // именно запускали, и не приходится гадать, отчего изменилось поведение.
+    HostLogf(L"app: переключатели — NO_RIBBON=%d, NO_LEGACY=%d, LOG_RIBBON=%d, "
+             L"NO_IMAGES=%d, NO_QAT=%d, NO_COLLECTIONS=%d",
+             HostEnvFlag(L"MSPAINT_NO_RIBBON") ? 1 : 0,
+             HostEnvFlag(L"MSPAINT_NO_LEGACY") ? 1 : 0,
+             HostEnvFlag(L"MSPAINT_LOG_RIBBON") ? 1 : 0,
+             HostEnvFlag(L"MSPAINT_RIBBON_NO_IMAGES") ? 1 : 0,
+             HostEnvFlag(L"MSPAINT_RIBBON_NO_QAT") ? 1 : 0,
+             HostEnvFlag(L"MSPAINT_RIBBON_NO_COLLECTIONS") ? 1 : 0);
 
     INITCOMMONCONTROLSEX icc = { sizeof(icc), ICC_WIN95_CLASSES | ICC_STANDARD_CLASSES };
     ::InitCommonControlsEx(&icc);
@@ -177,6 +230,28 @@ BOOL CPaintHostApp::InitInstance()
     }
 
     HostLogf(L"app: окно показано");
+    return TRUE;
+}
+
+// Обычный цикл MFC, только под SEH: внутри CWinThread::PumpMessage лежит
+// DispatchMessage, а он уходит в оконные процедуры чужих окон. Сообщение к
+// этому моменту уже вынуто из очереди (GetMessage его заполнил), поэтому
+// после падения просто идём дальше — m_msgCur как раз и хранит то сообщение,
+// которое обрабатывалось.
+//
+// Нарочно без объектов с деструкторами: при /EHsc __try в такой функции
+// компилятор запрещает (C2712).
+BOOL CPaintHostApp::PumpMessage()
+{
+    __try
+    {
+        return CWinThread::PumpMessage();
+    }
+    __except (HostSehFilter(GetExceptionInformation()))
+    {
+    }
+
+    HostForeignDispatchFault(AfxGetThreadState()->m_msgCur);
     return TRUE;
 }
 

@@ -109,6 +109,16 @@ inline void HostLogAddress(const WCHAR* prefix, const void* address)
     HostLogRaw(buf);
 }
 
+// Переключатель из окружения: MSPAINT_*=1 включает, «0» и пустое — нет.
+// Им же пользуются диагностические флаги ленты (MSPAINT_RIBBON_NO_*).
+inline bool HostEnvFlag(LPCWSTR name)
+{
+    WCHAR value[8] = { 0 };
+    if (::GetEnvironmentVariableW(name, value, _countof(value)) == 0)
+        return false;
+    return value[0] != L'0' && value[0] != 0;
+}
+
 // «Последний шаг»: строка, которую заполняет код на каждом входе в наш
 // колбэк, но НЕ пишет в файл (иначе лог распухнет на тысячах картинок ленты).
 // Читают её только обработчики исключений — так видно, что именно мы делали в
