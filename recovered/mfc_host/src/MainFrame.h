@@ -1,6 +1,7 @@
 #pragma once
 
 #include "PaintView.h"
+#include "RibbonHost.h"
 
 class CMainFrame : public CFrameWnd
 {
@@ -14,14 +15,22 @@ public:
     BOOL CreateHost();
 
 protected:
-    CMenu     m_menu;        // меню 113
-    CMenu     m_dlgMenu;     // добавляемое подменю «Диалоги»
+    CMenu      m_menu;       // меню 113
+    CMenu      m_dlgMenu;    // добавляемое подменю «Диалоги»
     CPaintView m_view;
+    CRibbonHost* m_pRibbon;  // настоящая лента: UIFILE MSPAINT_RIBBON из .mun
+                             // (COM-объект: живёт по счётчику ссылок, см. Release)
+    CStatusBar  m_status;    // сюда пишутся id команд, пришедших из ленты
 
     virtual BOOL OnCreateClient(LPCREATESTRUCT lpcs, CCreateContext* pContext);
     void AddHostMenu();
+    void LayoutView();               // поставить холст под лентой
 
     afx_msg int  OnCreate(LPCREATESTRUCT lpCreateStruct);
+    afx_msg void OnSize(UINT nType, int cx, int cy);
+    afx_msg void OnDestroy();
+    afx_msg LRESULT OnRibbonCommand(WPARAM wParam, LPARAM lParam);
+    afx_msg LRESULT OnRibbonResize(WPARAM wParam, LPARAM lParam);
     afx_msg void OnPaintCommand(UINT nID);
     afx_msg void OnHostDialog(UINT nID);
     afx_msg void OnHostAbout();

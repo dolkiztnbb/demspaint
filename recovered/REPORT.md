@@ -676,8 +676,12 @@ exe `19041.5553`, MUI `19041.4597`. Панель палитры — команд
 **`UIFILE`** — это скомпилированная утилитой `uicc.exe` разметка (`.bml`), и лежит она **в самом
 `mspaint.exe`**, а не в MUI: MUI — только переводимые ресурсы (строки, диалоги, меню). Цепочка
 вызовов видна в `CPBFrame::InitRibbonUI` (`0x14003b198`): `CoCreateInstance` объекта ленты →
-`Initialize(hwnd, handler)` → `LoadUI(hInstance, L"MSPAINT_RIBBON")` → `SetUICommandProperty(0x54c5,
-UI_PKEY_ItemsSource)` (это и есть команда палитры `21701`). `hInstance` берётся из глобальной
+`Initialize(hwnd, handler)` → **`CreateUI(hInstance, L"MSPAINT_RIBBON")`** → `InvalidateUICommand(0x54c5,
+UI_INVALIDATIONS_PROPERTY, &UI_PKEY_ItemsSource)` (это и есть команда палитры `21701`). Отдельного
+метода `LoadUI` в API нет: разметку читает именно `IUIFramework::CreateUI`, а четыре аргумента
+вызова в псевдокоде (`this`, `0x54c5`, `4`, `&UI_PKEY_ItemsSource`) — это
+`InvalidateUICommand(cmd, UI_INVALIDATIONS_PROPERTY, key)`, а не `SetUICommandProperty`
+(там третьим шёл бы `PROPVARIANT*`). `hInstance` берётся из глобальной
 переменной в неинициализированной части `.data` (RVA `0xde868`), то есть это свой модуль;
 строковый литерал `MSPAINT_RIBBON` лежит в `.rdata` по `0xae210`. Лента грузится не напрямую через
 `uiribbon.dll`, а через общую библиотеку **APRIBBON** — в `.rdata` сохранился путь её исходника
@@ -776,6 +780,70 @@ Win7        ru-RU mspaint.exe.mui  77 312 байт   sha256 8dc29b31ff92ed08758a
 (`IUIImageFromBitmap`, `LoadImageResource`, `GetBrushRibbonImageId`), и `uicc.exe` для сборки.
 77 функций с «Ribbon» в имени и `CPBFrame::OnCreateUICommand` (0x14003bb30) — карта того,
 куда это всё подключается.
+
+### 5.12 Ресурсы `.mun` в `.rc` и лента в собранном хосте
+
+До этого этапа `.rc` хоста содержал только то, что лежит в MUI (меню, диалоги, строки,
+акселераторы) и одну строку `MSPAINT_RIBBON UIFILE`. Картинок и остальных ресурсов ленты в нём
+не было: `rc.exe` про `SystemResources\mspaint.exe.mun` ничего не знает, а загрузчик Windows
+подставляет этот файл только готовому exe — при компиляции ресурсов его не существует.
+Поэтому ресурсы выгружаются в файлы и попадают в `.rc` как обычные:
+
+```
+python3 tools/rc_from_mun.py symbols/mspaint.exe.mun --out recovered/mfc_host/res
+```
+
+| Тип | В `.rc` | Объём | Откуда и как |
+|---|---|---|---|
+| `UIFILE` | 1 (`MSPAINT_RIBBON`) | 21 724 Б | `.mun`, байт в байт — сам `.bml` |
+| `IMAGE` | **799** | 1 730 КБ | `.mun`, PNG байт в байт (сверено sha256 по каждому) |
+| `BITMAP` | **33** | 58 КБ | `.mun`, DIB обёрнут в `BITMAPFILEHEADER` — `rc.exe` принимает только BMP-файл и сам отрезает заголовок |
+| `HTML` | 1 (`50410`) | 11 269 Б | MUI `ru-RU`, XML-таблица шрифтов (её читает `CFontTableReader`) |
+| `MENU` / `DIALOGEX` / `STRINGTABLE` / `ACCELERATORS` | 2 / 4 / 102 / 1 | — | MUI `ru-RU`, как и раньше |
+
+Итого **943 ресурса, 1.8 МБ** в одном `.rc`. В `symbols/mspaint.exe.mun` 1103 ресурса, но хосту
+не нужны 152 иконки, 36 курсоров, 40 `GROUP_ICON`, 36 `GROUP_CURSOR`, `WEVT_TEMPLATE` (ETW-схема),
+`MUI`-редирект, `MANIFEST`, `VERSION` и две EDP-метки — это ресурсы самого приложения, а не ленты.
+`IMAGE` выгружены все 799 (не только 591, на которые ссылается разметка): картинки Paint берёт
+и по номерам из кода, а лишние 219 занимают 300 КБ — не повод резать.
+
+Каждый выгруженный файл записан в `res/mun/manifest.tsv` (тип, id, размер, sha256): по нему видно,
+что `.rc` ссылается ровно на то, что лежит в `.mun`.
+
+**Проверка без `rc.exe`.** В песочнице ресурсного компилятора нет, поэтому появился
+`tools/rc_check.py`: он читает `.rc` (UTF-16LE/UTF-8/ANSI), разворачивает `#include`, проверяет,
+что каждый файл ресурса существует относительно каталога `.rc`, что нет дубликатов «id + тип»
+(`rc.exe` на них падает), что нет опечаток в типе (`UIFILE`/`IMAGE` — не ключевые слова `rc.exe`,
+они уходят как строковые типы, это ожидаемо), что `BEGIN`/`END` сбалансированы и кодировка та,
+которую ждёт `rc.exe` для кириллицы. На текущем `.rc`: **943 ресурса, 0 ошибок**.
+
+**Сторона кода.** Добавлен `recovered/mfc_host/src/RibbonHost.cpp` — прямой аналог
+`CPBFrame::InitRibbonUI`: `CoCreateInstance(CLSID_UIRibbonFramework)` → `Initialize(hwnd, this)` →
+`CreateUI(hInstance, L"MSPAINT_RIBBON")` → `GetView(0, IID_IUIRibbon)`. Он же играет роль
+`IUIApplication` и `IUICommandHandler`:
+
+* `OnCreateUICommand` отдаёт себя на любую команду (в Paint это `CGenericCommandSite` поверх
+  MFC-команд);
+* `UpdateProperty` отвечает `UI_PKEY_Label`/`Keytip`/`TooltipTitle`/`TooltipDescription` строками из
+  `STRINGTABLE` по id из разметки (таблица — сгенерированный `src/ribbon_cmds.h`, 116 записей), а
+  `UI_PKEY_SmallImage`/`LargeImage` — картинками из ресурсов `IMAGE`: `FindResource` → поток → WIC
+  (`CLSID_WICImagingFactory2`) → `HBITMAP` → `IUIImageFromBitmap`, то есть тем же путём, что
+  `LoadImageResource` (`0x14006a080`) у Paint; если ресурса `IMAGE` нет — `LoadImage(..., IMAGE_BITMAP)`,
+  ровно как его откат на `BITMAP` (случай id `38001…38011`);
+* содержимое галерей (`UI_PKEY_ItemsSource`) не отдаётся — это код, которого нет, поэтому
+  палитры и галереи фигур будут пустыми.
+
+Что из этого следует по цифрам: подписи получат **114 из 116** команд (у двух в разметке нет
+`label_id`), кинтипы — 89, заголовки подсказок — 71, тексты подсказок — 68; все эти id нашлись в
+596 строках MUI, ни одного «битого». Картинки: в таблице хоста 147 уникальных id на 96 DPI —
+145 в `IMAGE` и 2 в `BITMAP`, то есть с откатом разрешаются все 147. Картинок для 120/144/192 DPI
+хост не различает (берёт 96-DPI вариант и масштабирует) — Paint выбирает вариант по DPI сам.
+
+Это ещё не Paint: лента рисуется по настоящей разметке, с настоящими подписями и значками, но
+клик по любой команде только пишет её id в строку статуса — 219 обработчиков остаются
+псевдокодом. Оценка сходства с настоящим Paint от этого меняется так: хром ленты 85–90 % →
+~95 % (совпадают вкладки, группы, размеры, подписи, значки, кинтипы), приложение в целом 50–60 %,
+функции — по-прежнему ~10 %.
 
 ## 6. Про «для какой версии Visual Studio»
 
@@ -892,7 +960,9 @@ cut -d, -f5 recovered/mspaint/functions.csv | sort | uniq -c | sort -rn | head -
 | `gui_extract.py` | декодеры `DLGTEMPLATEEX`, `RT_MENU`, `STRINGTABLE`, `ACCELERATORS` → `model.json` |
 | `mui_strings.py` | STRINGTABLE любого MUI/каталога ресурсов → JSON; сравнение двух таблиц (добавленные/удалённые/изменённые строки) |
 | `ribbon_model.py` | модель ленты из STRINGTABLE MUI → `ribbon.json`, `ribbon.xml` (uicc), HTML-превью |
-| `gui_emit.py` | генерация `mspaint.rc` + `resource.h` и самодостаточного HTML-превью интерфейса |
+| `gui_emit.py` | генерация `mspaint.rc` + `resource.h` и самодостаточного HTML-превью интерфейса; подключает `rc_from_mun.py` для ресурсов `.mun` |
+| `rc_from_mun.py` | `mspaint.exe.mun` → файлы ресурсов + строки `.rc` (`UIFILE`, 799 `IMAGE`, 33 `BITMAP` c `BITMAPFILEHEADER`, `HTML` из MUI) и `manifest.tsv` с sha256; `--emit-header` пишет `src/ribbon_cmds.h` |
+| `rc_check.py` | проверка `.rc` без `rc.exe`: кодировка, `#include`, существование файлов, дубликаты «id + тип», `BEGIN`/`END` |
 | `pe_imports.py` | таблицы импорта/delay-импорта и экспорта любого PE (`imports()`, `delay_imports()`, `exports()`) |
 | `pe_pdburl.py` | отладочный каталог PE: GUID/age из записи CodeView → точный адрес PDB на сервере символов Microsoft; `--check` сверяет локальный PDB с exe |
 | `import_map.py` | склейка импортов exe с экспортами и PDB MFC42u → `recovered/imports/*` (ординалы → имена) |

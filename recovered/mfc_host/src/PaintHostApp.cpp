@@ -25,6 +25,12 @@ BOOL CPaintHostApp::InitInstance()
     if (!CWinApp::InitInstance())
         return FALSE;
 
+    // Лента — это COM: CoCreateInstance(CLSID_UIRibbonFramework) без инициализации
+    // квартиры вернёт CO_E_NOTINITIALIZED. Paint делает то же самое перед
+    // CPBFrame::InitRibbonUI.
+    if (!AfxOleInit())
+        return FALSE;
+
     SetRegistryKey(_T("PaintHost"));
 
     CMainFrame* pFrame = new CMainFrame();

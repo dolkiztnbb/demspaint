@@ -15,6 +15,9 @@ import shutil
 import struct
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rc_from_mun                                            # noqa: E402
+
 
 # ------------------------------------------------------------------ styles
 DLG_STYLE = [(0x80000000, 'WS_POPUP'), (0x40000000, 'WS_CHILD'),
@@ -246,7 +249,7 @@ def rc_ribbon(outdir, out):
     return dst
 
 
-def write_rc(model, outdir, hostdir=None):
+def write_rc(model, outdir, hostdir=None, mun=None, mui=None):
     src = model.get('source') or 'mspaint.exe.mui'
     out = ['// Paint (mspaint.exe) - restored resource script',
            '// rebuilt from %s by tools/gui_emit.py' % src,
@@ -259,6 +262,24 @@ def write_rc(model, outdir, hostdir=None):
     rc_strings(model, out)
     rc_accel(model, out)
     rc_ribbon(outdir, out)
+
+    # Лента: UIFILE есть в .mun, IMAGE/BITMAP — тоже (в exe их нет). Выгружаем их
+    # в файлы рядом с .rc: rc.exe про SystemResources\mspaint.exe.mun не знает.
+    # Пути в .rc — относительные, считая от каталога самого .rc, поэтому
+    # ресурсы выгружаются в hostdir (res/), а не в outdir (recovered/gui).
+    if not hostdir:
+        out.append('')
+        out.append('// ресурсы ленты (UIFILE/IMAGE/BITMAP из mspaint.exe.mun) выгружает')
+        out.append('// tools/rc_from_mun.py в recovered/mfc_host/res/mun — они нужны')
+        out.append('// только собираемому хосту, поэтому в этом файле их нет.')
+    if hostdir and mun and os.path.exists(mun):
+        mm = rc_from_mun.collect(mun, mui)
+        paths = rc_from_mun.write_binaries(mm, hostdir)
+        out.extend(rc_from_mun.rc_lines(paths, uifile=False))   # UIFILE уже выше
+        print('mun: %d IMAGE, %d BITMAP, %d HTML -> %s/mun'
+              % (len(paths['images']), len(paths['bitmaps']),
+                 len(paths['html']), hostdir))
+
     open(os.path.join(outdir, 'mspaint.rc'), 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 
     hdr = ['// resource IDs recovered from %s' % src,
@@ -300,7 +321,7 @@ def write_rc(model, outdir, hostdir=None):
     if hostdir:
         # The MFC host compiles this .rc with rc.exe, which needs <windows.h> for
         # the WS_*/DS_* constants, and a Cyrillic-safe encoding: UTF-16LE + CRLF.
-        rc = open(os.path.join(outdir, 'mspaint.rc'), encoding='utf-8').read()
+        rc = '\n'.join(out)
         rc = rc.replace('#include "resource.h"',
                         '#include <windows.h>\r\n#include "resource.h"', 1)
         rc = rc.replace('\r\n', '\n').replace('\n', '\r\n')
@@ -812,10 +833,20 @@ setTimeout(() => { document.getElementById('win').scrollIntoView(); }, 50);
 
 
 def main():
-    outdir = sys.argv[1] if len(sys.argv) > 1 else 'recovered/gui'
-    hostdir = sys.argv[2] if len(sys.argv) > 2 else None
+    argv = [a for a in sys.argv[1:] if not a.startswith('--')]
+    mun = None
+    mui = os.path.join(ROOT, 'symbols', 'mspaint.exe.19041.4597.mui')
+    for a in sys.argv[1:]:
+        if a.startswith('--mun='):
+            mun = a.split('=', 1)[1]
+        elif a.startswith('--mui='):
+            mui = a.split('=', 1)[1]
+    if mun is None and os.path.exists(os.path.join(ROOT, 'symbols', 'mspaint.exe.mun')):
+        mun = os.path.join(ROOT, 'symbols', 'mspaint.exe.mun')
+    outdir = argv[0] if len(argv) > 0 else 'recovered/gui'
+    hostdir = argv[1] if len(argv) > 1 else None
     model = json.load(open(os.path.join(outdir, 'model.json')))
-    write_rc(model, outdir, hostdir)
+    write_rc(model, outdir, hostdir, mun, mui)
     build_preview(model, outdir)
     print('wrote mspaint.rc, resource.h, preview/index.html'
           + (', bitmaps/' if model['bitmaps'] else ''))
