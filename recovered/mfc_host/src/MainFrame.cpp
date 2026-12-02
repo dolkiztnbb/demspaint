@@ -48,7 +48,12 @@ BOOL CMainFrame::CreateHost()
     CRect rc(0, 0, 1100, 760);
     if (!Create(NULL, _T("Paint — хост реконструкции ресурсов"),
                 WS_OVERLAPPEDWINDOW, rc))
+    {
+        HostLogf(L"host: CFrameWnd::Create не удался, GetLastError=%lu",
+                 static_cast<unsigned long>(::GetLastError()));
         return FALSE;
+    }
+    HostLogf(L"host: рамка создана");
 
     // The original Paint icon is not in the MUI; it is embedded from the
     // installed System32\mspaint.exe (see res/host.rc). Иконка живёт только
@@ -67,6 +72,8 @@ BOOL CMainFrame::CreateHost()
     // Акселераторы MUI (ресурс 2) — Ctrl+N/O/S/P/V/C/X/A/E/G/R. Часть команд
     // Paint у нас без обработчика: лента и меню честно покажут, что логики нет.
     m_hAccel = ::LoadAccelerators(AfxGetResourceHandle(), MAKEINTRESOURCE(IDR_ACCEL));
+    HostLogf(L"host: меню и акселераторы (%s) готовы",
+             m_hAccel ? L"есть" : L"нет");
     return TRUE;
 }
 
@@ -141,14 +148,27 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
     if (CFrameWnd::OnCreate(lpCreateStruct) == -1)
         return -1;
 
-    if (!m_status.Create(this) ||
-        !m_status.SetIndicators(g_statusIndicators,
-                                static_cast<int>(_countof(g_statusIndicators))))
-        return -1;
-    m_status.SetPaneInfo(0, ID_INDICATOR_RES_STORE, SBPS_NORMAL, 430);
-    m_status.SetPaneInfo(1, ID_INDICATOR_RIBBON, SBPS_NORMAL, 400);
-    m_status.SetPaneInfo(2, ID_INDICATOR_LASTCMD, SBPS_STRETCH, 0);
-    m_status.Invalidate();
+    // Строка состояния — не повод не открыть окно. Раньше сбой здесь
+    // превращался в return -1: Create() не удавался, InitInstance возвращал
+    // FALSE, и процесс молча закрывался без окна и без сообщения.
+    if (!m_status.Create(this))
+    {
+        HostLogf(L"host: CStatusBar::Create не удался, GetLastError=%lu",
+                 static_cast<unsigned long>(::GetLastError()));
+    }
+    else if (!m_status.SetIndicators(g_statusIndicators,
+                                     static_cast<int>(_countof(g_statusIndicators))))
+    {
+        HostLogf(L"host: CStatusBar::SetIndicators не удался");
+    }
+    else
+    {
+        m_status.SetPaneInfo(0, ID_INDICATOR_RES_STORE, SBPS_NORMAL, 430);
+        m_status.SetPaneInfo(1, ID_INDICATOR_RIBBON, SBPS_NORMAL, 400);
+        m_status.SetPaneInfo(2, ID_INDICATOR_LASTCMD, SBPS_STRETCH, 0);
+        m_status.Invalidate();
+        HostLogf(L"host: строка состояния создана");
+    }
 
     CResourceStore& store = theApp.Store();
     m_storeText = store.Summary();
@@ -172,18 +192,22 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
         line.Format(_T("Лента не загрузилась: HRESULT 0x%08X"), static_cast<unsigned>(hr));
     }
     m_ribbonText = line;
-    m_status.Invalidate();
+    if (m_status.GetSafeHwnd())
+        m_status.Invalidate();
 
     HostLogf(L"host: статус — %s", static_cast<LPCWSTR>(line));
 
     LayoutView();
     UpdateWindow();
 
-    // Причину неудачи видно только здесь: в статусе места мало, а без окна
-    // пользователь не узнает ни HRESULT, ни модуль, из которого читали UIFILE.
+    HostLogf(L"host: OnCreate завершён");
+    return 0;
+}
+
+void CMainFrame::ShowStartupDiagnostics()
+{
     if (!m_ribbonOk)
         ShowRibbonDiagnostics();
-    return 0;
 }
 
 void CMainFrame::OnDestroy()

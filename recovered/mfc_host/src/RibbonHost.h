@@ -98,7 +98,6 @@ private:
     HRESULT   m_hrCreate;
     HRESULT   m_hrInitialize;
     HRESULT   m_hrLoadUI;
-    HRESULT   m_hrLoadUISelf;     // повторная попытка со своим exe, S_FALSE — не пробовали
     HRESULT   m_hrGetView;
     HINSTANCE m_hModUsed;         // модуль, из которого читали UIFILE
     bool      m_uifileFound;      // FindResource(L"UIFILE") нашёл ресурс
