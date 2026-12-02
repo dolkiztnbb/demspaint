@@ -60,8 +60,10 @@ BOOL CPaintHostApp::InitInstance()
     HostLogf(L"app: InitInstance начался");
 
     // Крах без окна не оставляет следов вообще: фильтр пишет код исключения
-    // в тот же host.log, чтобы «закрылось и всё» стало отлаживаемым.
-    ::SetUnhandledExceptionFilter(&HostCrashFilter);
+    // в тот же host.log, чтобы «закрылось и всё» стало отлаживаемым. Вместе с
+    // фильтром ставится векторный обработчик — его нельзя переставить, а именно
+    // это делает CRT оригинального образа на шаге legacy::Startup.
+    HostInstallCrashHandler();
 
     INITCOMMONCONTROLSEX icc = { sizeof(icc), ICC_WIN95_CLASSES | ICC_STANDARD_CLASSES };
     ::InitCommonControlsEx(&icc);
@@ -161,6 +163,17 @@ BOOL CPaintHostApp::InitInstance()
         {
             HostLogf(L"app: оригинальный рантайм не поднялся — см. строки legacy: выше");
         }
+    }
+
+    // Оригинальный образ поднимает свой CRT, а тот (init 2/79 —
+    // __CxxSetUnhandledExceptionFilter) заменяет фильтр исключений процесса на
+    // свой. Возвращаем наш и смотрим, что там было: если не наш фильтр — значит
+    // его действительно переставили, и без VEH падения в лог бы не попадали.
+    {
+        LPTOP_LEVEL_EXCEPTION_FILTER previous = HostInstallCrashHandler();
+        if (previous != NULL && previous != &HostCrashFilter)
+            HostLogf(L"app: фильтр исключений был переставлен (0x%p) — вернул свой",
+                     reinterpret_cast<void*>(previous));
     }
 
     HostLogf(L"app: окно показано");

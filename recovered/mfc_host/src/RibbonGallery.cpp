@@ -11,6 +11,8 @@ inline bool IsKey(REFPROPERTYKEY key, REFPROPERTYKEY want)
 
 HRESULT InitString(LPCWSTR text, PROPVARIANT* ppropvar)
 {
+    if (!text)
+        return E_INVALIDARG;
     const size_t len = wcslen(text);
     ppropvar->vt = VT_LPWSTR;
     ppropvar->pwszVal = static_cast<LPWSTR>(::CoTaskMemAlloc((len + 1) * sizeof(WCHAR)));

@@ -202,6 +202,7 @@ int CAppletStatusBar::IconSize() const
 // Контрол рисует панели сам; поверх — значки ⌖ / ▭ / ⧉ в освобождённом отступе.
 void CAppletStatusBar::OnPaint()
 {
+    HostSetStep(L"строка состояния: панели");
     Default();
 #if APPLET_STATUSBAR_ICONS
     CClientDC dc(this);

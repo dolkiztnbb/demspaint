@@ -417,6 +417,7 @@ void CMainFrame::OnDestroy()
 
 void CMainFrame::OnSize(UINT nType, int cx, int cy)
 {
+    HostSetStep(L"рамка: OnSize");
     CFrameWnd::OnSize(nType, cx, cy);
     if (nType != SIZE_MINIMIZED)
         LayoutView();
@@ -456,11 +457,13 @@ void CMainFrame::LayoutView()
             rcRest.bottom = rcBar.top;
     }
 
+    HostSetStep(L"рамка: высота ленты");
     const int ribbonHeight = m_pRibbon ? static_cast<int>(m_pRibbon->Height()) : 0;
     rcRest.top += ribbonHeight;
     if (rcRest.Width() <= 0 || rcRest.Height() <= 0)
         return;
 
+    HostSetStep(L"рамка: место холсту");
     m_view.SetWindowPos(NULL, rcRest.left, rcRest.top,
                         rcRest.Width(), rcRest.Height(),
                         SWP_NOZORDER | SWP_NOACTIVATE);

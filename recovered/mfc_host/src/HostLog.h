@@ -15,6 +15,7 @@
 
 #include <stdarg.h>
 #include <stdio.h>
+#include <string.h>      // _TRUNCATE
 #include <wchar.h>
 
 // Запись «как есть» в host.log (UTF-8, дописывание). Никаких исключений,
@@ -108,6 +109,164 @@ inline void HostLogAddress(const WCHAR* prefix, const void* address)
     HostLogRaw(buf);
 }
 
+// «Последний шаг»: строка, которую заполняет код на каждом входе в наш
+// колбэк, но НЕ пишет в файл (иначе лог распухнет на тысячах картинок ленты).
+// Читают её только обработчики исключений — так видно, что именно мы делали в
+// момент падения, даже если очередная строка лога не успела записаться.
+inline WCHAR g_hostStep[192] = { 0 };
+
+inline void HostSetStep(LPCWSTR step)
+{
+    if (step == NULL)
+        return;
+    // Не strcpy_s: в момент падения буфер может быть заполнен наполовину, и
+    // проверка длины в _s-функции сработала бы как обработчик ошибки.
+    size_t i = 0;
+    for (; step[i] != 0 && i + 1 < _countof(g_hostStep); ++i)
+        g_hostStep[i] = step[i];
+    g_hostStep[i] = 0;
+}
+
+inline void HostSetStepf(LPCWSTR fmt, ...)
+{
+    va_list args;
+    va_start(args, fmt);
+    const int written = _vsnwprintf_s(g_hostStep, _countof(g_hostStep), _TRUNCATE,
+                                      fmt, args);
+    va_end(args);
+    if (written < 0)
+        g_hostStep[_countof(g_hostStep) - 1] = 0;
+}
+
+inline void HostLogStep()
+{
+    if (g_hostStep[0] == 0)
+        return;
+    WCHAR buf[256] = { 0 };
+    swprintf_s(buf, L"  последний шаг: %s\r\n", g_hostStep);
+    HostLogRaw(buf);
+}
+
+inline LONG WINAPI HostCrashFilter(EXCEPTION_POINTERS* info);   // ниже
+
+// ---------------------------------------------------------------------------
+// Векторный обработчик исключений (VEH).
+//
+// Зачем он нужен, если есть SetUnhandledExceptionFilter: фильтр — это одна
+// ячейка в процессе, и её может переставить любой код. Именно это и случилось:
+// после legacy::Startup, который прогоняет статические инициализаторы
+// mspaint_x64.exe, в host.log не оставалось ни строчки «КРАХ» — собственный CRT
+// оригинального образа (init 2/79 — __CxxSetUnhandledExceptionFilter) заменил
+// фильтр на свой, и наше падение уходило прямо в WER.
+//
+// VEH регистрируется в списке и вызывается ПЕРВЫМ при каждом исключении, и
+// убрать его из чужого кода нельзя. Логируем только аппаратные отказы
+// (обращение к памяти, деление на ноль, недопустимая инструкция, переполнение
+// стека): C++-исключения (0xE06D7363) и отладочные проходят мимо, иначе лог
+// утонет.
+// ---------------------------------------------------------------------------
+inline bool HostIsHardwareFault(DWORD code)
+{
+    switch (code)
+    {
+    case 0xC0000005:    // EXCEPTION_ACCESS_VIOLATION
+    case 0xC0000006:    // in page error
+    case 0xC000001D:    // illegal instruction
+    case 0xC0000025:    // noncontinuable
+    case 0xC000008C:    // array bounds
+    case 0xC000008D:    // float denormal
+    case 0xC000008E:    // float divide by zero
+    case 0xC000008F:    // float inexact
+    case 0xC0000090:    // float invalid operation
+    case 0xC0000091:    // float overflow
+    case 0xC0000092:    // float stack check
+    case 0xC0000093:    // float underflow
+    case 0xC0000094:    // integer divide by zero
+    case 0xC0000095:    // integer overflow
+    case 0xC00000FD:    // stack overflow
+    case 0xC0000409:    // stack buffer overrun / fast fail
+        return true;
+    default:
+        return false;
+    }
+}
+
+inline LONG CALLBACK HostVectoredHandler(EXCEPTION_POINTERS* info)
+{
+    static volatile LONG reported = 0;
+    static volatile LONG busy = 0;
+
+    if (info == NULL || info->ExceptionRecord == NULL)
+        return EXCEPTION_CONTINUE_SEARCH;
+    const EXCEPTION_RECORD* rec = info->ExceptionRecord;
+    if (!HostIsHardwareFault(rec->ExceptionCode))
+        return EXCEPTION_CONTINUE_SEARCH;
+
+    // Не больше 8 записей за запуск и без рекурсии: сам обработчик пишет в файл
+    // и тоже может упасть.
+    if (::InterlockedCompareExchange(&busy, 1, 0) != 0)
+        return EXCEPTION_CONTINUE_SEARCH;
+    if (::InterlockedIncrement(&reported) > 8)
+    {
+        ::InterlockedExchange(&busy, 0);
+        return EXCEPTION_CONTINUE_SEARCH;
+    }
+
+    HostLogRaw(L"ИСКЛЮЧЕНИЕ (первый проход, VEH):\r\n");
+    HostLogStep();
+    WCHAR buf[256] = { 0 };
+    swprintf_s(buf, L"  код 0x%08X, адрес 0x%p, параметров %u\r\n",
+               static_cast<unsigned>(rec->ExceptionCode),
+               reinterpret_cast<void*>(rec->ExceptionAddress),
+               static_cast<unsigned>(rec->NumberParameters));
+    HostLogRaw(buf);
+
+    HostLogAddress(L"  где — ", rec->ExceptionAddress);
+
+    if (rec->ExceptionCode == 0xC0000005 && rec->NumberParameters >= 2)
+    {
+        swprintf_s(buf, L"  обращение %s к адресу 0x%IX\r\n",
+                   rec->ExceptionInformation[0] ? L"на запись" : L"на чтение",
+                   static_cast<size_t>(rec->ExceptionInformation[1]));
+        HostLogRaw(buf);
+    }
+
+    void* frames[32];
+    const USHORT count = ::CaptureStackBackTrace(0, static_cast<ULONG>(_countof(frames)),
+                                                 frames, NULL);
+    for (USHORT i = 0; i < count; ++i)
+        HostLogAddress(L"  стек: ", frames[i]);
+
+    ::InterlockedExchange(&busy, 0);
+    return EXCEPTION_CONTINUE_SEARCH;      // не мешаем обрабатывать дальше
+}
+
+// Общий фильтр SEH для наших колбэков, которые вызывает ЧУЖОЙ код (uiribbon,
+// оригинальный образ): если внутри нашего обработчика что-то падает, лучше
+// вернуть ошибку и записать в лог, чем умереть внутри чужого стека.
+inline DWORD g_hostSehCode = 0;
+inline void* g_hostSehAddr = NULL;
+
+inline int HostSehFilter(EXCEPTION_POINTERS* info)
+{
+    if (info != NULL && info->ExceptionRecord != NULL)
+    {
+        g_hostSehCode = info->ExceptionRecord->ExceptionCode;
+        g_hostSehAddr = info->ExceptionRecord->ExceptionAddress;
+    }
+    return EXCEPTION_EXECUTE_HANDLER;
+}
+
+// Ставит и фильтр, и VEH. Возвращает прежний фильтр — по нему видно, не
+// переставил ли его кто-то (например, CRT оригинального образа).
+inline LPTOP_LEVEL_EXCEPTION_FILTER HostInstallCrashHandler()
+{
+    static PVOID handler = NULL;
+    if (handler == NULL)
+        handler = ::AddVectoredExceptionHandler(1, &HostVectoredHandler);
+    return ::SetUnhandledExceptionFilter(&HostCrashFilter);
+}
+
 // Фильтр необработанных исключений: без него «окно не открылось и процесс
 // закрылся» не оставляет вообще ничего. Пишем код, адрес, модуль со смещением
 // и стек вызовов (RtlCaptureStackBackTrace есть в kernel32, кучи не трогает),
@@ -126,6 +285,7 @@ inline LONG WINAPI HostCrashFilter(EXCEPTION_POINTERS* info)
                    static_cast<unsigned>(rec->NumberParameters));
         HostLogRaw(text);
 
+        HostLogStep();
         HostLogAddress(L"КРАХ: где — ", rec->ExceptionAddress);
 
         // Для access violation первый параметр — адрес, к которому обращались.

@@ -3708,6 +3708,7 @@ void CPaintView::DrawFrame(CDC* dc)
 
 void CPaintView::OnDraw(CDC* pDC)
 {
+    HostSetStep(L"холст: кадр");
     EnsureDoc(pDC->GetSafeHdc());
 
     CRect rc;

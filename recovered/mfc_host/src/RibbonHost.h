@@ -130,6 +130,13 @@ public:
     HRESULT UpdatePropertyImpl(UINT commandId, REFPROPERTYKEY key,
                                const PROPVARIANT* pPropvarCurrentValue,
                                PROPVARIANT* pPropvarNewValue);
+    // Настоящая работа колбэков uiribbon. Обёртки IFACEMETHODIMP ниже зовут их
+    // через SEH (HostSehFilter): падение внутри нашего обработчика не должно
+    // убивать процесс в чужом стеке.
+    HRESULT OnViewChangedImpl(UI_VIEWTYPE typeID, IUnknown* pView, UI_VIEWVERB verb);
+    HRESULT ExecuteImpl(UINT commandId, UI_EXECUTIONVERB verb, const PROPERTYKEY* key,
+                        const PROPVARIANT* pPropvarValue,
+                        IUISimplePropertySet* pCommandExecutionProperties);
     int m_labelLogLeft;
 
     IFACEMETHODIMP UpdateProperty(UINT commandId, REFPROPERTYKEY key,

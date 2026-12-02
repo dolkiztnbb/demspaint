@@ -602,9 +602,8 @@ IFACEMETHODIMP_(ULONG) CRibbonHost::Release()
 }
 
 // ---------------------------------------------------------- IUIApplication
-IFACEMETHODIMP CRibbonHost::OnViewChanged(UINT /*viewId*/, UI_VIEWTYPE typeID,
-                                          IUnknown* pView, UI_VIEWVERB verb,
-                                          INT /*uReasonCode*/)
+HRESULT CRibbonHost::OnViewChangedImpl(UI_VIEWTYPE typeID, IUnknown* pView,
+                                       UI_VIEWVERB verb)
 {
     if (typeID == UI_VIEWTYPE_RIBBON && verb == UI_VIEWVERB_CREATE && pView && !m_pRibbon)
         pView->QueryInterface(IID_PPV_ARGS(&m_pRibbon));
@@ -633,11 +632,13 @@ IFACEMETHODIMP CRibbonHost::OnDestroyUICommand(UINT /*commandId*/, UI_COMMANDTYP
 }
 
 // -------------------------------------------------------- IUICommandHandler
-IFACEMETHODIMP CRibbonHost::Execute(UINT commandId, UI_EXECUTIONVERB verb,
-                                    const PROPERTYKEY* key,
-                                    const PROPVARIANT* pPropvarValue,
-                                    IUISimplePropertySet* pCommandExecutionProperties)
+HRESULT CRibbonHost::ExecuteImpl(UINT commandId, UI_EXECUTIONVERB verb,
+                                 const PROPERTYKEY* key,
+                                 const PROPVARIANT* pPropvarValue,
+                                 IUISimplePropertySet* pCommandExecutionProperties)
 {
+    HostSetStepf(L"Execute %u", commandId);
+
     if (verb != UI_EXECUTIONVERB_EXECUTE)
         return S_OK;        // PREVIEW для галерей игнорируем: состояние меняем
                             // только по окончательному выбору
@@ -936,10 +937,80 @@ static bool RibbonTraceEnabled()
     return state == 1;
 }
 
+// Обёртки SEH вокруг того, что вызывает uiribbon. Функции нарочно без
+// объектов с деструкторами (C2712), поэтому «настоящая» работа — в Impl-методах.
+static HRESULT UpdatePropertySeh(CRibbonHost* host, UINT commandId, REFPROPERTYKEY key,
+                                 const PROPVARIANT* current, PROPVARIANT* out)
+{
+    __try
+    {
+        return host->UpdatePropertyImpl(commandId, key, current, out);
+    }
+    __except (HostSehFilter(GetExceptionInformation()))
+    {
+        return E_FAIL;
+    }
+}
+
+static HRESULT ExecuteSeh(CRibbonHost* host, UINT commandId, UI_EXECUTIONVERB verb,
+                          const PROPERTYKEY* key, const PROPVARIANT* value,
+                          IUISimplePropertySet* props)
+{
+    __try
+    {
+        return host->ExecuteImpl(commandId, verb, key, value, props);
+    }
+    __except (HostSehFilter(GetExceptionInformation()))
+    {
+        return E_FAIL;
+    }
+}
+
+static HRESULT ViewChangedSeh(CRibbonHost* host, UI_VIEWTYPE typeID, IUnknown* pView,
+                              UI_VIEWVERB verb)
+{
+    __try
+    {
+        return host->OnViewChangedImpl(typeID, pView, verb);
+    }
+    __except (HostSehFilter(GetExceptionInformation()))
+    {
+        return E_FAIL;
+    }
+}
+
+IFACEMETHODIMP CRibbonHost::OnViewChanged(UINT /*viewId*/, UI_VIEWTYPE typeID,
+                                          IUnknown* pView, UI_VIEWVERB verb,
+                                          INT /*uReasonCode*/)
+{
+    return ViewChangedSeh(this, typeID, pView, verb);
+}
+
+IFACEMETHODIMP CRibbonHost::Execute(UINT commandId, UI_EXECUTIONVERB verb,
+                                    const PROPERTYKEY* key,
+                                    const PROPVARIANT* pPropvarValue,
+                                    IUISimplePropertySet* pCommandExecutionProperties)
+{
+    const HRESULT hr = ExecuteSeh(this, commandId, verb, key, pPropvarValue,
+                                  pCommandExecutionProperties);
+    if (g_hostSehCode != 0)
+    {
+        HostLogf(L"лента: наш Execute упал (%u) — код 0x%08X, адрес 0x%p",
+                 commandId, static_cast<unsigned>(g_hostSehCode), g_hostSehAddr);
+        HostLogStep();
+        HostLogAddress(L"лента: падение в ", g_hostSehAddr);
+        g_hostSehCode = 0;
+        g_hostSehAddr = NULL;
+    }
+    return hr;
+}
+
 IFACEMETHODIMP CRibbonHost::UpdateProperty(UINT commandId, REFPROPERTYKEY key,
                                            const PROPVARIANT* pPropvarCurrentValue,
                                            PROPVARIANT* pPropvarNewValue)
 {
+    HostSetStepf(L"UpdateProperty %u, pid %u", commandId, static_cast<unsigned>(key.pid));
+
     if (RibbonTraceEnabled())
         HostLogf(L"ribbon: UpdateProperty %u, ключ %08lX-%04X-%04X-%02X%02X…, pid %u",
                  commandId, static_cast<unsigned long>(key.fmtid.Data1),
@@ -948,7 +1019,18 @@ IFACEMETHODIMP CRibbonHost::UpdateProperty(UINT commandId, REFPROPERTYKEY key,
                  static_cast<unsigned>(key.fmtid.Data4[1]),
                  static_cast<unsigned>(key.pid));
 
-    const HRESULT hr = UpdatePropertyImpl(commandId, key, pPropvarCurrentValue, pPropvarNewValue);
+    const HRESULT hr = UpdatePropertySeh(this, commandId, key, pPropvarCurrentValue,
+                                         pPropvarNewValue);
+
+    if (g_hostSehCode != 0)
+    {
+        HostLogf(L"лента: наш UpdateProperty упал (%u) — код 0x%08X, адрес 0x%p",
+                 commandId, static_cast<unsigned>(g_hostSehCode), g_hostSehAddr);
+        HostLogStep();
+        HostLogAddress(L"лента: падение в ", g_hostSehAddr);
+        g_hostSehCode = 0;
+        g_hostSehAddr = NULL;
+    }
 
     if (RibbonTraceEnabled())
         HostLogf(L"ribbon:   -> HRESULT 0x%08X", static_cast<unsigned>(hr));
@@ -1269,6 +1351,7 @@ HRESULT CRibbonHost::InitImageProp(UINT imageId, PROPVARIANT* ppropvar)
 
 IUIImage* CRibbonHost::GetImage(UINT imageId)
 {
+    HostSetStepf(L"лента: картинка %u", imageId);
     if (!imageId)
         return NULL;
     std::map<UINT, IUIImage*>::iterator it = m_images.find(imageId);
@@ -1306,6 +1389,7 @@ IUIImage* CRibbonHost::GetImage(UINT imageId)
 // Кэш по цвету: framework переспрашивает элементы при каждой перерисовке.
 IUIImage* CRibbonHost::SwatchImage(COLORREF color)
 {
+    HostSetStepf(L"лента: образец палитры 0x%06X", static_cast<unsigned>(color));
     std::map<COLORREF, IUIImage*>::iterator it = m_swatches.find(color);
     if (it != m_swatches.end())
         return it->second;
@@ -1753,6 +1837,7 @@ HRESULT CRibbonHost::CreateCollection(UINT commandId, IUICollection** ppCollecti
         return S_OK;
     }
 
+    HostSetStepf(L"лента: сборка галереи %u", commandId);
     LogGalleryRequest(commandId);
 
     std::vector<GALLERY_ENTRY> entries;
