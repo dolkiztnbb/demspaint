@@ -21,7 +21,9 @@
 // INITGUID и <uiribbon.h> — в RibbonHost.h (GUID/PKEY определяются на месте).
 #include <propsys.h>        // IPropertyStore — состояние шрифта в FontControl
 #include <propvarutil.h>    // PropVariantToString
-#include <oleauto.h>        // VarDecFromI4/VarDecToR8: кегль хранится как VT_DECIMAL
+#include <oleauto.h>        // VarDecFromI4: кегль хранится как VT_DECIMAL
+                            // (в этой версии SDK есть только «From», «To» нет —
+                            //  поэтому разбор VT_DECIMAL в DecimalToDouble)
 #include <wincodec.h>
 
 #pragma comment(lib, "propsys.lib")
@@ -122,6 +124,22 @@ CString StoreGetString(IPropertyStore* store, REFPROPERTYKEY key)
     return text;
 }
 
+// VT_DECIMAL → double своими руками.
+//
+// Кегль шрифта Ribbon присылает в FontControl именно как VT_DECIMAL
+// (UI_PKEY_FontProperties_Size). Функции VarDecToR8 в этой версии SDK нет,
+// а DECIMAL — это знаковое 96-битное целое (Hi32 : Lo64) плюс количество
+// знаков после запятой (scale) и знак в старшем бите sign.
+double DecimalToDouble(const DECIMAL& dec)
+{
+    double value = static_cast<double>(dec.Hi32) * 18446744073709551616.0 +
+                   static_cast<double>(dec.Lo64);
+    const int scale = dec.scale > 28 ? 28 : dec.scale;
+    for (int i = 0; i < scale; ++i)
+        value /= 10.0;
+    return (dec.sign & 0x80) ? -value : value;
+}
+
 int StoreGetPoints(IPropertyStore* store, REFPROPERTYKEY key, int fallback)
 {
     int points = fallback;
@@ -132,7 +150,8 @@ int StoreGetPoints(IPropertyStore* store, REFPROPERTYKEY key, int fallback)
         double dbl = 0.0;
         if (pv.vt == VT_DECIMAL)
         {
-            if (SUCCEEDED(::VarDecToR8(&pv.decVal, &dbl)) && dbl > 0.0)
+            dbl = DecimalToDouble(pv.decVal);
+            if (dbl > 0.0)
                 points = static_cast<int>(dbl + 0.5);
         }
         else if (pv.vt == VT_UI4 && pv.ulVal > 0)
