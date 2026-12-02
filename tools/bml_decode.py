@@ -63,24 +63,119 @@ AC_PROPS = {
 }
 
 # (b1, b2, b3) -> (name, payload length)
+#
+# Имена получены сверкой с официальными образцами разметки: в
+# JAM-Software/RibbonFramework лежат пары «одна и та же разметка в двух видах» —
+# RibbonMarkup.bml (вход uicc) и *.xml (исходник). 4 образца (Gallery, DropDown
+# Color Picker, Font Control, Text Pad) дали 113 выровненных элементов «XML-тег ↔
+# узел .bml», по ним и восстановлены имена. Уровни достоверности — PROP_INFO.
+#
+# Важно: пространство идентификаторов атрибутов — не глобальное, а на тип
+# элемента (один и тот же b2 у разных элементов значит разное):
+#   (01 41 2B) MenuGroup.Class · (01 41 04) GroupItems.? · (01 41 02) MiniToolbar
+# Поэтому специфичные для типа атрибуты названы с префиксом (PROP_BY_TYPE).
 TS_PROPS = {
+    # общие атрибуты, встречаются у многих типов
+    (0x01, 0x00, 0x02): ("CommandName", 4),
+    (0x01, 0x00, 0x03): ("CommandName", 2),
+    (0x01, 0x00, 0x04): ("CommandName", 1),
+    (0x01, 0x3D, 0x02): ("ApplicationModes", 4),
+    (0x01, 0x3D, 0x03): ("ApplicationModes", 2),
+    (0x01, 0x3D, 0x04): ("ApplicationModes", 1),
+    (0x01, 0x0B, 0x04): ("Index", 1),
+    # MenuGroup / ContextMap
     (0x01, 0x41, 0x2B): ("MenuGroup.Class", 1),
-    (0x01, 0x00, 0x02): ("ReferringId<4>", 4),
-    (0x01, 0x00, 0x03): ("ReferringId<2>", 2),
-    (0x01, 0x00, 0x04): ("ReferringId<1>", 1),
-    (0x01, 0x3D, 0x02): ("ApplicationModes<4>", 4),
-    (0x01, 0x3D, 0x03): ("ApplicationModes<2>", 2),
-    (0x01, 0x3D, 0x04): ("ApplicationModes<1>", 1),
-    (0x01, 0x0B, 0x04): ("StringId<1>", 1),
-    (0x01, 0x0B, 0x09): ("(01 01 0B 09)", 1),
-    (0x01, 0x33, 0x04): ("(01 01 33 04)", 1),
-    (0x01, 0x46, 0x04): ("(01 01 46 04)", 1),
-    (0x04, 0x09, 0x00): ("(01 04 09 00)<4>", 4),
-    (0x04, 0x0A, 0x00): ("(01 04 0A 00)<4>", 4),
-    (0x04, 0x3F, 0x00): ("(01 04 3F 00)<4>", 4),
-    (0x04, 0x44, 0x00): ("(01 04 44 00)<4>", 4),
-    (0x04, 0x60, 0x00): ("(01 04 60 00)<4>", 4),
+    (0x01, 0x41, 0x02): ("ContextMap.MiniToolbar", 4),
+    # галереи, ComboBox, DropDownColorPicker (0x1500)
+    (0x01, 0x46, 0x04): ("Control.Kind", 1),
+    (0x01, 0x4E, 0x04): ("TextPosition", 1),
+    (0x01, 0x57, 0x04): ("ItemWidth", 1),
+    (0x01, 0x58, 0x04): ("ItemHeight", 1),
+    (0x01, 0x6E, 0x04): ("ColorTemplate", 1),
+    # значения по умолчанию: 4 байта = 0x054000 + n*0x40, бит 24 — булев флаг
+    (0x04, 0x0A, 0x00): ("AppDefaults.IsChecked", 4),
+    (0x04, 0x09, 0x00): ("AppDefaults[2]", 4),
+    (0x04, 0x3F, 0x00): ("AppDefaults[16]", 4),
+    (0x04, 0x44, 0x00): ("AppDefaults[18]", 4),
+    (0x04, 0x60, 0x00): ("AppDefaults[24]", 4),
+    (0x04, 0x24, 0x00): ("AppDefaults[5]", 4),
+    (0x04, 0x25, 0x00): ("AppDefaults[6]", 4),
+    (0x04, 0x26, 0x00): ("AppDefaults[7]", 4),
+    (0x04, 0x2F, 0x00): ("AppDefaults[13]", 4),
+    (0x04, 0x40, 0x00): ("AppDefaults[17]", 4),
+    (0x04, 0x42, 0x00): ("AppDefaults[17]", 4),
+    (0x04, 0x43, 0x00): ("AppDefaults[18]", 4),
+    (0x04, 0x5D, 0x00): ("AppDefaults[21]", 4),
+    (0x04, 0x74, 0x00): ("AppDefaults[35]", 4),
+    (0x04, 0x75, 0x00): ("AppDefaults[36]", 4),
+    (0x04, 0xA0, 0x00): ("AppDefaults[38]", 4),
 }
+
+# (тип элемента, (b1, b2, b3)) -> (name, payload length): уточнение по типу
+PROP_BY_TYPE = {
+    (0x0700, (0x01, 0x44, 0x03)): ("Group.SizeDefinition.ref", 2),
+    (0x0700, (0x01, 0x44, 0x04)): ("Group.SizeDefinition", 1),
+}
+
+# (b1, b2, b3) -> (уровень, пояснение)
+#   "pair"   — подтверждено парой .bml + .xml (значения обоих файлов сходятся)
+#   "struct" — выведено структурно (порядок/повторяемость/арифметика значений)
+#   "guess"  — гипотеза по контексту, прямого подтверждения нет
+PROP_INFO = {
+    (0x01, 0x00, 0x02): ("pair", "ссылка на команду из Application.Commands (4 байта)"),
+    (0x01, 0x00, 0x03): ("pair", "то же, 2 байта (элементы меню, кнопки QAT)"),
+    (0x01, 0x00, 0x04): ("pair", "то же, 1 байт (вкладки, группы, контролы с id < 0x100)"),
+    (0x01, 0x3D, 0x02): ("pair", "битовая маска режимов приложения: бит 0 — режим 0, бит 1 — режим 1"),
+    (0x01, 0x3D, 0x03): ("pair", "битовая маска режимов приложения"),
+    (0x01, 0x3D, 0x04): ("pair", "битовая маска режимов: «0» → 0x1, «1» → 0x2, «0,1» → 0x3"),
+    (0x01, 0x0B, 0x04): ("struct", "номер элемента в родительской коллекции (0…N, возможны пропуски)"),
+    (0x01, 0x0B, 0x09): (None, "не расшифровано: ровно один раз в каждом из 5 файлов, всегда 0 (Ribbon)"),
+    (0x01, 0x33, 0x04): (None, "не расшифровано: ровно один раз в каждом из 5 файлов, всегда 0 (Button)"),
+    (0x01, 0x41, 0x2B): ("pair", "1 = MajorItems, 2 = StandardItems"),
+    (0x01, 0x41, 0x02): ("guess", "ссылка на именованный MiniToolbar (у ContextMap)"),
+    (0x01, 0x41, 0x04): (None, "не расшифровано: у GroupItems значения 9 и 0x0A"),
+    (0x01, 0x44, 0x03): ("guess", "ссылка на объект SizeDefinition (у Group)"),
+    (0x01, 0x44, 0x04): ("guess", "индекс SizeDefinition (у Group); у галерей коррелирует с Type: Items → 0, Commands → 1"),
+    (0x01, 0x46, 0x04): ("pair", "0 InRibbonGallery, 1 DropDownGallery, 2 ComboBox, 3 ComboBox с IsEditable, 4 SplitButtonGallery/DropDownColorPicker"),
+    (0x01, 0x4E, 0x04): ("pair", "0 = Bottom, 5 = Hide"),
+    (0x01, 0x57, 0x04): ("pair", "0xFF — авторазмер; какой из двух 57/58 ширина, а какой высота — не установлено"),
+    (0x01, 0x58, 0x04): ("pair", "0xFF — авторазмер"),
+    (0x01, 0x6E, 0x04): ("pair", "0 = ThemeColors, 1 = StandardColors, 2 = HighlightColors"),
+    (0x04, 0x0A, 0x00): ("pair", "0x0540C0 | 0x01000000 для true (8 из 8 в Text Pad)"),
+    (0x04, 0x09, 0x00): ("struct", "значение по умолчанию: 0x054000 + 2*0x40 (+ бит 24 = флаг)"),
+    (0x04, 0x3F, 0x00): ("struct", "значение по умолчанию: 0x054000 + 16*0x40 | 0x01000000"),
+    (0x04, 0x44, 0x00): ("struct", "значение по умолчанию: 0x054000 + 18*0x40 | 0x01000000"),
+    (0x04, 0x60, 0x00): ("struct", "значение по умолчанию: 0x054000 + 24*0x40 | 0x01000000"),
+    (0x04, 0x24, 0x00): ("struct", "значение по умолчанию, запись n = 5"),
+    (0x04, 0x25, 0x00): ("struct", "значение по умолчанию, запись n = 6"),
+    (0x04, 0x26, 0x00): ("struct", "значение по умолчанию, запись n = 7"),
+    (0x04, 0x2F, 0x00): ("struct", "значение по умолчанию, запись n = 13"),
+    (0x04, 0x40, 0x00): ("struct", "значение по умолчанию, запись n = 17"),
+    (0x04, 0x42, 0x00): ("struct", "значение по умолчанию, запись n = 17"),
+    (0x04, 0x43, 0x00): ("struct", "значение по умолчанию, запись n = 18"),
+    (0x04, 0x5D, 0x00): ("struct", "значение по умолчанию, запись n = 21"),
+    (0x04, 0x74, 0x00): ("struct", "значение по умолчанию, запись n = 35"),
+    (0x04, 0x75, 0x00): ("struct", "значение по умолчанию, запись n = 36"),
+    (0x04, 0xA0, 0x00): ("struct", "значение по умолчанию, запись n = 38"),
+}
+
+# (тип элемента, (b1, b2, b3)) -> (уровень, пояснение)
+INFO_BY_TYPE = {
+    (0x0700, (0x01, 0x44, 0x03)): ("guess", "у групп: ThreeButtons → 0x102, ThreeButtons-OneBigAndTwoSmall → 0x200"),
+    (0x0700, (0x01, 0x44, 0x04)): ("guess", "1 байт: индекс раскладки; одна и та же стандартная раскладка в разных файлах получала разные индексы"),
+}
+
+
+def prop_name(obj_type, b):
+    """Имя атрибута: сначала уточнение по типу элемента, потом общая таблица."""
+    hit = PROP_BY_TYPE.get((obj_type, tuple(b)))
+    if hit:
+        return hit[0]
+    return TS_PROPS.get(tuple(b), (None, 0))[0]
+
+
+def prop_info(obj_type, b):
+    return INFO_BY_TYPE.get((obj_type, tuple(b))) or PROP_INFO.get(tuple(b)) or (None, "")
 
 
 class BmlError(Exception):
@@ -233,6 +328,10 @@ def parse_node(r, pos, pointers):
     size = r.u16()
     nchildren = r.u8()
     children = [parse_tag(r, pointers) for _ in range(nchildren)]
+    # имена атрибутов зависят от типа элемента — уточняем, когда тип уже известен
+    for child in children:
+        if child["k"] == "prop":
+            child["name"] = prop_name(obj_type, child["b"])
     if r.p - pos != size:
         raise BmlError("узел @0x%04X: заявлено %d байт, разобрано %d" % (pos, size, r.p - pos))
     return {"k": "node", "pos": pos, "type": obj_type,
@@ -258,7 +357,12 @@ def parse(data):
 
     uss = parse_uss(r)
     commands = parse_ac(r)
-    ss = parse_ss(r)
+    # секция строк бывает пустой: uicc не пишет её, если в разметке нет ни одного
+    # именованного объекта (см. samples из JAM-Software/RibbonFramework)
+    if r.d[r.p:r.p + 1] == b"\x10":
+        ss = parse_ss(r)
+    else:
+        ss = {"length": 0, "used": 0, "strings": []}
 
     r.expect(0x0D, "Tree section")
     if r.u16() != 0x0003:
@@ -290,6 +394,90 @@ def parse(data):
         "root": root,
         "blocks": blocks,
     }
+
+
+def walk_nodes(bml):
+    """Все узлы дерева, включая дополнительные блоки."""
+    out = []
+
+    def walk(node):
+        if node["k"] == "node":
+            out.append(node)
+            for ch in node["children"]:
+                if ch["k"] in ("node", "coll"):
+                    walk(ch)
+        elif node["k"] == "coll":
+            for ch in node["children"]:
+                walk(ch)
+
+    walk(bml["root"])
+    for blk in bml["blocks"]:
+        if "root" in blk:
+            walk(blk["root"])
+    return out
+
+
+def census(bml):
+    """Сводка по свойствам дерева: ключ (b1,b2,b3) -> счётчики и значения."""
+    stat = {}
+    for node in walk_nodes(bml):
+        for ch in node["children"]:
+            if ch["k"] != "prop":
+                continue
+            key = tuple(ch["b"])
+            rec = stat.setdefault(key, {"n": 0, "values": {}, "types": {}, "names": {}})
+            rec["n"] += 1
+            rec["values"][ch["value"]] = rec["values"].get(ch["value"], 0) + 1
+            rec["types"][node["type"]] = rec["types"].get(node["type"], 0) + 1
+            rec["names"][ch["name"]] = rec["names"].get(ch["name"], 0) + 1
+    return stat
+
+
+def print_census(bml, out=sys.stdout):
+    stat = census(bml)
+    total = sum(rec["n"] for rec in stat.values())
+    print("свойств в дереве: %d, различных ключей: %d" % (total, len(stat)), file=out)
+    print("%-14s %-26s %-10s %-5s %-24s %s"
+          % ("ключ", "имя", "уровень", "n", "типы элементов", "значения"), file=out)
+    for key, rec in sorted(stat.items(), key=lambda kv: (-kv[1]["n"], kv[0])):
+        # у одного ключа имя может зависеть от типа элемента — показываем все
+        names = [n for n, _ in sorted(rec["names"].items(), key=lambda kv: -kv[1]) if n]
+        name = " / ".join(names) if names else None
+        anon = sorted({t for t in rec["types"] if prop_name(t, key) is None})
+        if name and anon:
+            name += " (+ без имени: " + ",".join("0x%04X" % t for t in anon) + ")"
+        level = None
+        for tname, cnt in sorted(rec["names"].items(), key=lambda kv: -kv[1]):
+            if tname is None:
+                continue
+            for t, tc in sorted(rec["types"].items(), key=lambda kv: -kv[1]):
+                if prop_name(t, key) == tname:
+                    level = prop_info(t, key)[0]
+                    break
+            break
+        vals = sorted(rec["values"])
+        if len(vals) > 6:
+            vals_txt = "%s … %s (%d разных)" % (hex(vals[0]), hex(vals[-1]), len(vals))
+        else:
+            vals_txt = ", ".join(hex(v) for v in vals)
+        types_txt = ",".join("0x%04X" % t for t in sorted(rec["types"])[:4])
+        print("(%02X %02X %02X)  %-26s %-10s %-5d %-24s %s"
+              % (key[0], key[1], key[2], name or "—", level or "—", rec["n"], types_txt, vals_txt),
+              file=out)
+    print(file=out)
+    print("уровни: pair — подтверждено парой .bml+.xml, struct — выведено структурно,"
+          " guess — гипотеза, — — не расшифровано", file=out)
+    notes = []
+    for key, rec in sorted(stat.items(), key=lambda kv: -kv[1]["n"]):
+        t = max(rec["types"], key=rec["types"].get)
+        note = prop_info(t, key)[1]
+        if note:
+            notes.append("  (%02X %02X %02X) %s — %s" % (key[0], key[1], key[2], prop_name(t, key) or "?", note))
+    if notes:
+        print(file=out)
+        print("пояснения:", file=out)
+        for line in notes:
+            print(line, file=out)
 
 
 def fmt_value(node, bml):
@@ -332,6 +520,8 @@ def main(argv=None):
     ap.add_argument("--json", metavar="FILE", help="сохранить всё дерево в JSON")
     ap.add_argument("--ac", action="store_true", help="только Application.Commands")
     ap.add_argument("--no-blocks", action="store_true", help="не печатать доп. блоки")
+    ap.add_argument("--props", action="store_true",
+                    help="только сводка по свойствам дерева (ключ, имя, достоверность)")
     args = ap.parse_args(argv)
 
     data = open(args.bml, "rb").read()
@@ -350,6 +540,10 @@ def main(argv=None):
     print("дерево   : 0x%04X..0x%04X, указателей %d"
           % (bml["tree_bytes"][0], bml["tree_bytes"][1], len(bml["blocks"])))
     print()
+
+    if args.props:
+        print_census(bml)
+        return 0
 
     if args.ac:
         for cmd in bml["commands"]:
