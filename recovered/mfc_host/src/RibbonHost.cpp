@@ -233,7 +233,7 @@ CRibbonHost::CRibbonHost()
       m_canUndo(false), m_canRedo(false),
       m_hrCreate(E_FAIL), m_hrInitialize(E_FAIL), m_hrLoadUI(E_FAIL),
       m_hrGetView(E_FAIL),
-      m_hModUsed(NULL), m_uifileFound(false), m_uifileSize(0),
+      m_hModUsed(NULL), m_uifileFound(false), m_uifileSize(0), m_modes(0),
       m_labelLogLeft(40)
 {
     // Такой же шрифт по умолчанию выбирает и инструмент «Текст»
@@ -324,10 +324,24 @@ HRESULT CRibbonHost::Init(HWND hwnd, CResourceStore* store)
     HostLogf(L"ribbon: GetView -> 0x%08X, высота %u пикс.", static_cast<unsigned>(hr),
              m_pRibbon ? Height() : 0u);
 
+    // Режимы ленты. В оригинале CPBApp::InitRibbonUI делает ровно это:
+    //   *(uint *)(app + 0x180) = 0;      // маска
+    //   *(uint *)(app + 0x180) = 2;      // бит 1 = режим 1, «обычный вид»
+    //   CPBApp::SetRibbonMode(app, 3);   // ещё и режим 3
+    // Без SetModes лента не показывает ни «Главную», ни «Вид»: у этих вкладок
+    // и у всех их групп в разметке стоит ApplicationModes = 2 (бит 1), а при
+    // пустом наборе режимов framework считает их неактивными. Отсюда и была
+    // картина «одна контекстная вкладка, остальных нет».
+    m_modes = 0x2;
+    SetRibbonMode(3);
+
     // Список шрифтов нужен панели «Шрифт» (контекстная вкладка «Текст»).
-    // Сам FontControl (23101) пока не поддержан — ему нужен IPropertyStore,
-    // но список готов и его размер виден в логе.
     EnsureFontFamilies();
+
+    // Оригинал сразу после LoadUI просит ленту переспросить содержимое палитры:
+    //   InvalidateUICommand(0x54c5 /* 21701 */, UI_INVALIDATIONS_PROPERTY,
+    //                       &UI_PKEY_ItemsSource)
+    InvalidateItems(21701);
     return hr;
 }
 
@@ -1029,6 +1043,14 @@ IUIImage* CRibbonHost::SwatchImage(COLORREF color)
             ::SelectObject(hdc, old);
             ::DeleteDC(hdc);
         }
+
+        // GDI (FillRect) не трогает альфа-канал, а для IUIImage 32-битный DIB
+        // читается как premultiplied-ARGB: с нулевой альфой образец вышел бы
+        // полностью прозрачным — те самые «пустые клетки». Ставим альфу 255.
+        DWORD* px = static_cast<DWORD*>(bits);
+        for (int i = 0; i < size * size; ++i)
+            px[i] |= 0xFF000000u;
+
         if (m_pImageFactory)
             m_pImageFactory->CreateImage(hbm, UI_OWNERSHIP_COPY, &image);
         ::DeleteObject(hbm);
@@ -1089,6 +1111,11 @@ IUIImage* CRibbonHost::WidthImage(int pixels)
             ::SelectObject(hdc, old);
             ::DeleteDC(hdc);
         }
+
+        DWORD* px = static_cast<DWORD*>(bits);
+        for (int i = 0; i < width * height; ++i)
+            px[i] |= 0xFF000000u;
+
         if (m_pImageFactory)
             m_pImageFactory->CreateImage(hbm, UI_OWNERSHIP_COPY, &image);
         ::DeleteObject(hbm);
@@ -1625,6 +1652,40 @@ void CRibbonHost::EnsureFontFamilies()
               [](const CString& a, const CString& b) { return a.CompareNoCase(b) < 0; });
 
     HostLogf(L"ribbon: шрифтов в системе %u", static_cast<unsigned>(m_fontFamilies.size()));
+}
+
+// CPBApp::SetRibbonMode (0x140043bd4): ставит бит режима и гасит бит парного
+// режима (1↔2 и 3↔4), затем отдаёт маску в IUIFramework::SetModes.
+void CRibbonHost::SetRibbonMode(int mode)
+{
+    m_modes |= (1u << (mode & 0x1F));
+    if (mode == 1)
+        m_modes &= ~0x4u;         // режим 2 выключен
+    else if (mode == 2)
+        m_modes &= ~0x2u;         // режим 1 выключен
+    else if (mode == 3)
+        m_modes &= ~0x10u;        // режим 4 выключен
+    else if (mode == 4)
+        m_modes &= ~0x8u;         // режим 3 выключен
+    ApplyModes();
+}
+
+void CRibbonHost::ApplyModes()
+{
+    if (!m_pFramework)
+        return;
+
+    UINT modes[8];
+    UINT count = 0;
+    for (int i = 0; i < 8; ++i)
+    {
+        if ((m_modes & (1u << i)) && count < _countof(modes))
+            modes[count++] = static_cast<UINT>(i);
+    }
+
+    const HRESULT hr = m_pFramework->SetModes(count, modes);
+    HostLogf(L"ribbon: SetModes -> 0x%08X, режимов %u (маска 0x%X)",
+             static_cast<unsigned>(hr), count, m_modes);
 }
 
 void CRibbonHost::InvalidateValue(UINT commandId, const PROPERTYKEY& key)

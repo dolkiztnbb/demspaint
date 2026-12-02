@@ -166,6 +166,14 @@ private:
     void    UpdateWidthForTool();
     const std::vector<UINT>& WidthValues() const;
     void    EnsureFontFamilies();
+
+    // Режимы ленты (IUIFramework::SetModes). В оригинале это
+    // CPBApp::SetRibbonMode (0x140043bd4): маска `1 << режим`, где режим 1 —
+    // обычный вид (вкладки «Главная»/«Вид» помечены ApplicationModes = 2,
+    // то есть бит 1), 2 — предпросмотр печати, 3/4 — наборы, между которыми
+    // Paint переключается в InitRibbonUI.
+    void    SetRibbonMode(int mode);
+    void    ApplyModes();
     IUIImage* SwatchImage(COLORREF color);   // образец палитры, нарисованный GDI
     IUIImage* WidthImage(int pixels);        // образец толщины (линия нужной толщины)
     void    InvalidateValue(UINT commandId, const PROPERTYKEY& key);
@@ -222,4 +230,5 @@ private:
     HINSTANCE m_hModUsed;         // модуль, из которого читали UIFILE
     bool      m_uifileFound;      // FindResource(L"UIFILE") нашёл ресурс
     DWORD     m_uifileSize;
+    UINT      m_modes;            // маска активных режимов ленты
 };
