@@ -892,6 +892,11 @@ void CMainFrame::StartRibbon()
         GuardRibbonWindows();
     }
     ::SetTimer(m_hWnd, kRibbonGuardTimerId, 60, NULL);
+
+    // Стартовый заголовок «Безымянный — Paint». NotifyStatus больше не шлёт
+    // PVSTATUS_FILE (это вызывало SetWindowText на каждой правке и роняло
+    // ленту), поэтому заголовок ставим сами — один раз, до ShowWindow.
+    UpdateWindowTitle();
 }
 
 void CMainFrame::ShowStartupDiagnostics()

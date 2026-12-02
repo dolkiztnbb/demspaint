@@ -281,7 +281,12 @@ void CPaintView::EnsureDoc(HDC hdc)
 
     m_history.clear();
     m_historyPos = 0;
+    // Стартовый документ — «чистый» (без «*» в заголовке). RememberState ниже
+    // зовёт SetModified(TRUE), поэтому поднимаем флаг заранее: перехода
+    // FALSE→TRUE не будет, уведомления (и SetWindowText) на старте не уйдёт.
+    m_modified = TRUE;
     RememberState();
+    m_modified = FALSE;            // новый несохранённый документ — не «грязный»
 }
 
 void CPaintView::FillWith(COLORREF c)
@@ -430,8 +435,8 @@ void CPaintView::StretchImage(int cx, int cy)
 void CPaintView::SetFilePath(LPCWSTR path)
 {
     m_filePath = (path != NULL) ? path : L"";
-    m_modified = FALSE;
-    NotifyStatus();
+    SetModified(FALSE);
+    NotifyFileStatus();             // путь сменился — размер файла и заголовок
 }
 
 CString CPaintView::FileName() const
@@ -462,7 +467,7 @@ void CPaintView::NewDocument(int cx, int cy)
         CancelText();
     SelectNone();
     m_filePath.Empty();
-    m_modified = FALSE;
+    SetModified(FALSE);
 
     CClientDC dc(this);
     m_size = CSize(cx, cy);
@@ -475,7 +480,7 @@ void CPaintView::NewDocument(int cx, int cy)
     m_history.clear();
     m_historyPos = 0;
     RememberState();
-    m_modified = FALSE;          // RememberState ставит TRUE — сбрасываем
+    SetModified(FALSE);            // RememberState ставит TRUE — сбрасываем
     m_scroll = CPoint(0, 0);
     UpdateScrollBars();
     Invalidate(FALSE);
@@ -511,11 +516,11 @@ bool CPaintView::LoadFromFile(LPCWSTR path)
     memcpy(m_bits, bits.data(), min(bytes, CanvasBytes()));
 
     m_filePath = path;
-    m_modified = FALSE;
+    SetModified(FALSE);
     m_history.clear();
     m_historyPos = 0;
     RememberState();
-    m_modified = FALSE;
+    SetModified(FALSE);
     m_scroll = CPoint(0, 0);
     UpdateScrollBars();
     Invalidate(FALSE);
@@ -538,9 +543,9 @@ bool CPaintView::SaveToFile(LPCWSTR path, int formatType, bool copy)
     if (!copy)
     {
         m_filePath = path;
-        m_modified = FALSE;
+        SetModified(FALSE);
     }
-    NotifyStatus();
+    NotifyFileStatus();            // путь/размер файла могли измениться
     HostLogf(L"файл: сохранён «%s»%s", path, copy ? L" (копия)" : L"");
     return true;
 }
@@ -821,11 +826,31 @@ void CPaintView::NotifyStatus()
                             MAKELONG(PV_EMPTY, PV_EMPTY));
     }
 
-    // Размер файла на диске — как CStatBar::RefreshFileSize. Пустой путь —
-    // «Безымянный», размер неизвестен (полоса пустая, как в оригинале для
-    // несохранённого документа).
+    // Размер файла и заголовок («*имя — Paint») меняются только при операциях
+    // с файлом (открыть/сохранить/создать) и при переходе «грязный»↔«чистый».
+    // Поэтому PVSTATUS_FILE НЕ входит в NotifyStatus: иначе SetWindowText
+    // срабатывал бы на каждой правке холста (RememberState → NotifyStatus) и
+    // ронял UIRibbon при NC-отрисовке окна — UIRibbon.dll+0x8F2CB, чтение по
+    // нулю. Обновляет NotifyFileStatus, её зовут SetFilePath/NewDocument/
+    // LoadFromFile/SaveToFile/SetModified.
+}
+
+void CPaintView::NotifyFileStatus()
+{
+    CWnd* parent = GetParent();
+    if (parent == NULL)
+        return;
     parent->SendMessage(WM_PAINTVIEW_STATUS, PVSTATUS_FILE,
                         reinterpret_cast<LPARAM>(static_cast<LPCWSTR>(m_filePath)));
+}
+
+void CPaintView::SetModified(bool on)
+{
+    const BOOL newVal = on ? TRUE : FALSE;
+    if (newVal == m_modified)
+        return;                     // состояние не сменилось — заголовок тот же
+    m_modified = newVal;
+    NotifyFileStatus();             // «*» перед именем + размер файла
 }
 
 // «Цветность» из диалога 105. При включении ч/б пиксели переводятся по
@@ -2847,7 +2872,7 @@ void CPaintView::PaintAt(CPoint point, BOOL right)
     {
     case TOOL_FILL:
         FloodFill(point, right ? Color2() : Color1());
-        m_dirty = TRUE; m_modified = TRUE; m_modified = TRUE;
+        m_dirty = TRUE; SetModified(TRUE);
         break;
 
     case TOOL_PICKER:
@@ -2881,17 +2906,17 @@ void CPaintView::PaintAt(CPoint point, BOOL right)
 
     case TOOL_ERASER:
         StrokeLine(point, point, Color2(), EraserWidth(), STYLE_SOLID);
-        m_dirty = TRUE; m_modified = TRUE; m_modified = TRUE;
+        m_dirty = TRUE; SetModified(TRUE);
         break;
 
     case TOOL_BRUSH:
         StrokeLine(point, point, right ? Color2() : Color1(), StrokeWidth(), BrushStyle());
-        m_dirty = TRUE; m_modified = TRUE; m_modified = TRUE;
+        m_dirty = TRUE; SetModified(TRUE);
         break;
 
     case TOOL_PENCIL:
         StrokeLine(point, point, right ? Color2() : Color1(), 1, STYLE_SOLID);
-        m_dirty = TRUE; m_modified = TRUE; m_modified = TRUE;
+        m_dirty = TRUE; SetModified(TRUE);
         break;
 
     case TOOL_SHAPE:
@@ -3114,7 +3139,7 @@ void CPaintView::ContinueDraw(CPoint point)
         const CPoint b = ClientToImage(point);
         if (a != b)
             RenderShape(a, b);
-        m_dirty = TRUE; m_modified = TRUE; m_modified = TRUE;
+        m_dirty = TRUE; SetModified(TRUE);
 
         // Стираем только там, где фигура была, и там, где она теперь: два
         // прямоугольника, а не весь холст.
@@ -3153,7 +3178,7 @@ void CPaintView::ContinueDraw(CPoint point)
     }
 
     StrokeLine(from, to, c, w, style);
-    m_dirty = TRUE; m_modified = TRUE;
+    m_dirty = TRUE; SetModified(TRUE);
     m_last = point;
 
     // Как CImgTool рисует прямо в растр и просит перерисовать лишь свою
@@ -3630,7 +3655,9 @@ void CPaintView::RememberState()
     state.size = m_size;
     state.bits.assign(m_bits, m_bits + bytes);
     m_history.push_back(state);
-    m_modified = TRUE;             // любое изменение холста — документ «грязный»
+    SetModified(TRUE);             // правка холста — документ «грязный».
+    // Создание полотна (EnsureDoc/NewDocument/LoadFromFile) сбрасывает флаг
+    // ПОСЛЕ RememberState — см. SetModified(FALSE) там.
     while (m_history.size() > static_cast<size_t>(kHistoryLimit))
         m_history.erase(m_history.begin());
     m_historyPos = m_history.size() - 1;

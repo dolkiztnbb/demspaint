@@ -59,7 +59,10 @@ public:
     bool   SaveToFile(LPCWSTR path, int formatType, bool copy = false);
     // Состояние документа для строки заголовка и запроса «сохранить?».
     bool   IsModified() const { return m_modified != FALSE; }
-    void   SetModified(bool on) { m_modified = on ? TRUE : FALSE; NotifyStatus(); }
+    // Только при смене состояния уведомляет родителя (заголовок «*», размер файла).
+    // НЕ зовёт NotifyStatus — иначе SetWindowText срабатывал бы на каждой правке
+    // и ронял UIRibbon при NC-отрисовке (UIRibbon.dll+0x8F2CB, чтение по нулю).
+    void   SetModified(bool on);
     LPCWSTR FilePath() const { return m_filePath; }
     void   SetFilePath(LPCWSTR path);
     CString FileName() const;        // «Безымянный», если пути нет
@@ -162,6 +165,7 @@ public:
 
     void   UpdateScrollBars();
     void   NotifyStatus();         // отправить в окно значения всех панелей
+    void   NotifyFileStatus();     // только PVSTATUS_FILE: путь/размер/заголовок
 
 protected:
     CRibbonHost* m_ribbon;         // состояние инструмента/цвета/толщины
