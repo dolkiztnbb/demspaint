@@ -13,10 +13,13 @@
 // Заголовок подключается после pch.h (нужны CString и Win32).
 #pragma once
 
+#include <algorithm>
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>      // _TRUNCATE
 #include <wchar.h>
+#include <string>
+#include <vector>
 
 // Запись «как есть» в host.log (UTF-8, дописывание). Никаких исключений,
 // никакой кучи: путь получаем из GetModuleFileNameW в стековый буфер.
@@ -79,8 +82,259 @@ inline void HostLogf(LPCWSTR fmt, ...)
     HostLogLine(text);
 }
 
-// Адрес → «модуль+0xСМЕЩЕНИЕ». Смещение (RVA) — то, что можно найти в
-// MspaintHost.map (Release теперь линкуется с /MAP) или в PDB.
+// ---------------------------------------------------------------------------
+// Символы из MspaintHost.map.
+//
+// /MAP кладёт карту рядом с exe, и фильтр исключений может сам перевести
+// «MspaintHost.exe+0x23D9» в «CPaintHostApp::PumpMessage+0x39» — не нужно
+// пересобирать, разбирать лог утилитой и просить ещё один прогон.
+//
+// Карта читается ОДИН раз на старте (HostLoadMapSymbols из InitInstance):
+// в обработчике исключений выделять память нельзя.
+// ---------------------------------------------------------------------------
+struct HOST_MAP_SYMBOL
+{
+    DWORD_PTR va;        // адрес с учётом Preferred load address
+    size_t    name;      // смещение в g_hostMapNames
+};
+
+inline std::vector<HOST_MAP_SYMBOL> g_hostMapSymbols;
+inline std::wstring g_hostMapNames;
+// Карта посчитана от Preferred load address, а exe грузится по ASLR куда
+// попало: перед поиском адрес надо вернуть в систему карты.
+inline DWORD_PTR g_hostMapBase = 0x140000000;
+inline bool g_hostMapReady = false;
+
+// «?PumpMessage@CPaintHostApp@@QEAAHXZ» → «CPaintHostApp::PumpMessage».
+// Полная расшифровка имён MSVC — это dbghelp, а тут нужен читаемый хвост.
+inline void HostPrettySymbol(const char* mangled, WCHAR* out, size_t capacity)
+{
+    if (out == NULL || capacity == 0)
+        return;
+    out[0] = 0;
+    if (mangled == NULL || *mangled == 0)
+        return;
+
+    const char* p = mangled;
+    char plain[160] = { 0 };
+    if (*p == '?')
+    {
+        ++p;                                   // ведущий «?»
+        if (*p == '?')                         // ??0Foo / ??1Foo / ??_7Foo
+            ++p;
+        const char* nameBegin = p;
+        while (*p != 0 && *p != '@')
+            ++p;
+        const size_t nameLen = static_cast<size_t>(p - nameBegin);
+        if (nameLen == 0 || nameLen >= 80)
+        {
+            strncpy_s(plain, sizeof(plain), mangled, _TRUNCATE);
+        }
+        else if (*p == '@')
+        {
+            const char* classBegin = p + 1;
+            const char* q = classBegin;
+            while (*q != 0 && *q != '@')
+                ++q;
+            const size_t classLen = static_cast<size_t>(q - classBegin);
+            if (classLen > 0 && classLen < 60)
+                sprintf_s(plain, sizeof(plain), "%.*s::%.*s",
+                          static_cast<int>(classLen), classBegin,
+                          static_cast<int>(nameLen), nameBegin);
+            else
+                sprintf_s(plain, sizeof(plain), "%.*s", static_cast<int>(nameLen), nameBegin);
+        }
+        else
+        {
+            sprintf_s(plain, sizeof(plain), "%.*s", static_cast<int>(nameLen), nameBegin);
+        }
+    }
+    else
+    {
+        strncpy_s(plain, sizeof(plain), mangled, _TRUNCATE);
+    }
+
+    ::MultiByteToWideChar(CP_UTF8, 0, plain, -1, out, static_cast<int>(capacity));
+    out[capacity - 1] = 0;
+}
+
+inline bool HostIsHex(char c)
+{
+    return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F');
+}
+
+inline bool HostParseHex(const char* p, const char* end, DWORD_PTR* value)
+{
+    if (p == NULL || p >= end || value == NULL)
+        return false;
+    DWORD_PTR v = 0;
+    bool any = false;
+    while (p < end && HostIsHex(*p))
+    {
+        const char c = *p++;
+        v = (v << 4) | static_cast<DWORD_PTR>(c <= '9' ? c - '0' : (c | 0x20) - 'a' + 10);
+        any = true;
+    }
+    if (!any)
+        return false;
+    *value = v;
+    return true;
+}
+
+// Строка « Preferred load address is 0000000140000000».
+inline void HostParseMapBaseLine(const char* line, const char* end)
+{
+    static const char kText[] = "Preferred load address is ";
+    const size_t length = sizeof(kText) - 1;
+    for (const char* p = line; p + length <= end; ++p)
+    {
+        if (memcmp(p, kText, length) != 0)
+            continue;
+        DWORD_PTR base = 0;
+        if (HostParseHex(p + length, end, &base) && base >= 0x10000)
+            g_hostMapBase = base;
+        return;
+    }
+}
+
+// Одна строка карты: « 0001:0000d2a4  ?StartRibbon@CMainFrame@@QEAAXXZ  14000e2a4 f  MainFrame.obj».
+// Берём только Rva+Base (четвёртое поле) и имя — как tools/map_lookup.py.
+inline void HostParseMapLine(const char* line, const char* end)
+{
+    const char* p = line;
+    while (p < end && (*p == ' ' || *p == '\t'))
+        ++p;
+
+    DWORD_PTR section = 0;
+    if (!HostParseHex(p, end, &section))          // начало строк — 4 hex-цифры секции
+        return;
+    while (p < end && HostIsHex(*p))
+        ++p;
+    if (p >= end || *p != ':')
+        return;
+    ++p;
+    DWORD_PTR offset = 0;
+    if (!HostParseHex(p, end, &offset))
+        return;
+    while (p < end && HostIsHex(*p))
+        ++p;
+    while (p < end && (*p == ' ' || *p == '\t'))
+        ++p;
+
+    const char* nameBegin = p;
+    while (p < end && *p != ' ' && *p != '\t')
+        ++p;
+    const size_t nameLen = static_cast<size_t>(p - nameBegin);
+    if (nameLen == 0 || nameLen >= 200)
+        return;
+
+    while (p < end && (*p == ' ' || *p == '\t'))
+        ++p;
+    DWORD_PTR va = 0;
+    if (!HostParseHex(p, end, &va))
+        return;
+    if (va < 0x10000)                             // это не адрес (например, «Length»)
+        return;
+
+    HOST_MAP_SYMBOL symbol;
+    symbol.va = va;
+    symbol.name = g_hostMapNames.size();
+
+    // Имя в карте не ограничено пробелом справа, поэтому сначала копируем его
+    // в свою строку: HostPrettySymbol ходит до нуля.
+    char nameText[200] = { 0 };
+    memcpy(nameText, nameBegin, nameLen);
+    nameText[nameLen] = 0;
+
+    WCHAR pretty[200] = { 0 };
+    HostPrettySymbol(nameText, pretty, _countof(pretty));
+    g_hostMapNames.append(pretty);
+    g_hostMapNames.push_back(L'\0');
+    g_hostMapSymbols.push_back(symbol);
+}
+
+// Читает MspaintHost.map рядом с exe. Вызывается из InitInstance; ошибки молча.
+inline void HostLoadMapSymbols()
+{
+    if (g_hostMapReady)
+        return;
+    g_hostMapReady = true;
+
+    WCHAR path[MAX_PATH] = { 0 };
+    if (::GetModuleFileNameW(NULL, path, MAX_PATH) == 0)
+        return;
+    WCHAR* slash = wcsrchr(path, L'\\');
+    if (!slash)
+        return;
+    const size_t room = MAX_PATH - static_cast<size_t>(slash - path) - 1;
+    wcscpy_s(slash + 1, room, L"MspaintHost.map");
+
+    const HANDLE h = ::CreateFileW(path, GENERIC_READ, FILE_SHARE_READ, NULL,
+                                   OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (h == INVALID_HANDLE_VALUE)
+        return;
+    LARGE_INTEGER size;
+    if (!::GetFileSizeEx(h, &size) || size.QuadPart <= 0 || size.QuadPart > (32 << 20))
+    {
+        ::CloseHandle(h);
+        return;
+    }
+
+    std::string text;
+    text.resize(static_cast<size_t>(size.QuadPart));
+    DWORD read = 0;
+    const BOOL ok = ::ReadFile(h, &text[0], static_cast<DWORD>(text.size()), &read, NULL);
+    ::CloseHandle(h);
+    if (!ok || read == 0)
+        return;
+    text.resize(read);
+
+    g_hostMapNames.reserve(1 << 20);
+    g_hostMapSymbols.reserve(1 << 14);
+
+    const char* p = text.c_str();
+    const char* end = p + text.size();
+    while (p < end)
+    {
+        const char* lineEnd = p;
+        while (lineEnd < end && *lineEnd != '\n')
+            ++lineEnd;
+        HostParseMapBaseLine(p, lineEnd);
+        HostParseMapLine(p, lineEnd);
+        p = (lineEnd < end) ? lineEnd + 1 : end;
+    }
+
+    std::sort(g_hostMapSymbols.begin(), g_hostMapSymbols.end(),
+              [](const HOST_MAP_SYMBOL& a, const HOST_MAP_SYMBOL& b) { return a.va < b.va; });
+}
+
+// Символ с наибольшим адресом <= va; смещение — в *offset.
+inline const WCHAR* HostSymbolFor(DWORD_PTR va, DWORD_PTR* offset)
+{
+    if (offset != NULL)
+        *offset = 0;
+    if (!g_hostMapReady || g_hostMapSymbols.empty())
+        return NULL;
+
+    size_t lo = 0, hi = g_hostMapSymbols.size();
+    while (lo < hi)
+    {
+        const size_t mid = (lo + hi) / 2;
+        if (g_hostMapSymbols[mid].va <= va)
+            lo = mid + 1;
+        else
+            hi = mid;
+    }
+    if (lo == 0)
+        return NULL;
+    const HOST_MAP_SYMBOL& symbol = g_hostMapSymbols[lo - 1];
+    if (offset != NULL)
+        *offset = va - symbol.va;
+    return g_hostMapNames.c_str() + symbol.name;
+}
+
+// Адрес → «модуль+0xСМЕЩЕНИЕ (функция+0xСМЕЩЕНИЕ)». Смещение (RVA) — то, что
+// можно найти в MspaintHost.map (Release теперь линкуется с /MAP) или в PDB.
 // Всё на стеке: фильтр исключений не имеет права выделять память.
 inline void HostLogAddress(const WCHAR* prefix, const void* address)
 {
@@ -103,9 +357,19 @@ inline void HostLogAddress(const WCHAR* prefix, const void* address)
     const WCHAR* name = wcsrchr(path, L'\\');
     name = (name != NULL) ? name + 1 : path;
 
-    WCHAR buf[MAX_PATH + 128] = { 0 };
-    swprintf_s(buf, L"%s%s+0x%IX (адрес 0x%IX)\r\n", prefix, name,
-               static_cast<size_t>(addr - reinterpret_cast<DWORD_PTR>(module)), addr);
+    const DWORD_PTR rva = addr - reinterpret_cast<DWORD_PTR>(module);
+
+    WCHAR buf[MAX_PATH + 256] = { 0 };
+    DWORD_PTR symbolOffset = 0;
+    const WCHAR* symbol = (module == ::GetModuleHandleW(NULL))
+                              ? HostSymbolFor(g_hostMapBase + rva, &symbolOffset) : NULL;
+    if (symbol != NULL && *symbol != 0)
+        swprintf_s(buf, L"%s%s+0x%IX (%s+0x%IX, адрес 0x%IX)\r\n", prefix, name,
+                   static_cast<size_t>(rva), symbol,
+                   static_cast<size_t>(symbolOffset), addr);
+    else
+        swprintf_s(buf, L"%s%s+0x%IX (адрес 0x%IX)\r\n", prefix, name,
+                   static_cast<size_t>(rva), addr);
     HostLogRaw(buf);
 }
 
@@ -154,6 +418,24 @@ inline void HostLogStep()
         return;
     WCHAR buf[256] = { 0 };
     swprintf_s(buf, L"  последний шаг: %s\r\n", g_hostStep);
+    HostLogRaw(buf);
+}
+
+// Последнее сообщение, которое цикл собирался раздать: заполняется в
+// CPaintHostApp::PreTranslateMessage, печатается обработчиками исключений.
+// По классу окна видно, ЧЬЁ окно не дорисовалось.
+inline HWND g_hostLastMsgHwnd = NULL;
+inline UINT g_hostLastMsgId = 0;
+
+inline void HostLogLastMessage()
+{
+    if (g_hostLastMsgHwnd == NULL)
+        return;
+    WCHAR cls[80] = { 0 };
+    ::GetClassNameW(g_hostLastMsgHwnd, cls, _countof(cls));
+    WCHAR buf[256] = { 0 };
+    swprintf_s(buf, L"  последнее сообщение: 0x%04X → класс \"%s\"\r\n",
+               static_cast<unsigned>(g_hostLastMsgId), cls);
     HostLogRaw(buf);
 }
 
@@ -224,6 +506,7 @@ inline LONG CALLBACK HostVectoredHandler(EXCEPTION_POINTERS* info)
 
     HostLogRaw(L"ИСКЛЮЧЕНИЕ (первый проход, VEH):\r\n");
     HostLogStep();
+    HostLogLastMessage();
     WCHAR buf[256] = { 0 };
     swprintf_s(buf, L"  код 0x%08X, адрес 0x%p, параметров %u\r\n",
                static_cast<unsigned>(rec->ExceptionCode),
@@ -296,6 +579,7 @@ inline LONG WINAPI HostCrashFilter(EXCEPTION_POINTERS* info)
         HostLogRaw(text);
 
         HostLogStep();
+        HostLogLastMessage();
         HostLogAddress(L"КРАХ: где — ", rec->ExceptionAddress);
 
         // Для access violation первый параметр — адрес, к которому обращались.

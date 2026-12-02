@@ -71,6 +71,24 @@ static void HostForeignDispatchFault(const MSG& msg)
     g_hostSehAddr = NULL;
 }
 
+// Самопроверка SEH. Если __except не ловит исключение, то вся защита — цикл
+// сообщений, колбэки ленты, legacy::Startup — не работает вовсе, и знать об
+// этом надо из первой строки лога, а не из очередного разбора падения.
+// Код 0xE0000001 нарочно не аппаратный: VEH его не журналирует, в host.log не
+// остаётся мусора, а тест проверяет ровно то, что нужно, — обход кадров.
+static bool HostSehSelfTest()
+{
+    __try
+    {
+        ::RaiseException(0xE0000001, 0, 0, NULL);
+    }
+    __except (EXCEPTION_EXECUTE_HANDLER)
+    {
+        return true;
+    }
+    return false;
+}
+
 static bool LegacyStartupSeh(LPCWSTR imagePath)
 {
     __try
@@ -106,6 +124,10 @@ BOOL CPaintHostApp::InitInstance()
     // фильтром ставится векторный обработчик — его нельзя переставить, а именно
     // это делает CRT оригинального образа на шаге legacy::Startup.
     HostInstallCrashHandler();
+    HostLoadMapSymbols();          // /MAP: адреса в логе станут именами функций
+
+    HostLogf(L"app: самопроверка SEH — %s",
+             HostSehSelfTest() ? L"ловит" : L"НЕ ЛОВИТ (защита не работает)");
 
     // Какие диагностические переключатели включены — по логу сразу видно, что
     // именно запускали, и не приходится гадать, отчего изменилось поведение.
@@ -231,6 +253,30 @@ BOOL CPaintHostApp::InitInstance()
 
     HostLogf(L"app: окно показано");
     return TRUE;
+}
+
+// Каждое сообщение проходит здесь до DispatchMessage. Запоминаем его (это
+// печатают обработчики исключений) и первые несколько пишем в лог целиком:
+// по классу окна видно, чьё окно не дорисовалось.
+BOOL CPaintHostApp::PreTranslateMessage(MSG* pMsg)
+{
+    if (pMsg != NULL)
+    {
+        g_hostLastMsgHwnd = pMsg->hwnd;
+        g_hostLastMsgId = pMsg->message;
+
+        static int logged = 0;
+        if (logged < 40)
+        {
+            ++logged;
+            WCHAR cls[80] = { 0 };
+            ::GetClassNameW(pMsg->hwnd, cls, static_cast<int>(_countof(cls)));
+            HostLogf(L"цикл: сообщение 0x%04X → класс \"%s\", hwnd 0x%p",
+                     static_cast<unsigned>(pMsg->message), cls,
+                     reinterpret_cast<void*>(pMsg->hwnd));
+        }
+    }
+    return CWinApp::PreTranslateMessage(pMsg);
 }
 
 // Обычный цикл MFC, только под SEH: внутри CWinThread::PumpMessage лежит

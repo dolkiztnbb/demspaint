@@ -2099,6 +2099,12 @@ void CRibbonHost::ApplyModes()
             ++count;
     }
 
+    // Диагностика: режимы переключают разметку целиком, и если набор режимов
+    // не совпадает с тем, что описано в UIFILE, framework может собрать
+    // раскладку с пустыми местами — а потом упасть на их отрисовке.
+    if (HostEnvFlag(L"MSPAINT_RIBBON_NO_MODES"))
+        return;
+
     const HRESULT hr = m_pFramework->SetModes(static_cast<UINT32>(m_modes));
     HostLogf(L"ribbon: SetModes -> 0x%08X, режимов %u (маска 0x%X)",
              static_cast<unsigned>(hr), count, m_modes);
