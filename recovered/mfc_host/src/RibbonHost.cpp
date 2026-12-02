@@ -59,6 +59,12 @@ HRESULT InitStringProp(LPCWSTR text, PROPVARIANT* ppropvar)
 CRibbonHost::CRibbonHost()
     : m_refs(1), m_hwnd(NULL), m_store(NULL), m_pFramework(NULL), m_pRibbon(NULL),
       m_pImageFactory(NULL), m_pWic(NULL),
+      m_toolKind(TOOL_PENCIL), m_brushIndex(0), m_shapeIndex(0),
+      m_outlineIndex(1), m_fillIndex(0), m_widthValue(1),
+      m_strokeColor(RGB(0, 0, 0)), m_fillColor(RGB(255, 255, 255)),
+      m_fillActive(false),
+      m_textBold(false), m_textItalic(false), m_textUnderline(false),
+      m_textStrike(false), m_fontSize(12),
       m_hrCreate(E_FAIL), m_hrInitialize(E_FAIL), m_hrLoadUI(E_FAIL),
       m_hrGetView(E_FAIL),
       m_hModUsed(NULL), m_uifileFound(false), m_uifileSize(0)

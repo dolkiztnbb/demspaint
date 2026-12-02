@@ -24,6 +24,8 @@
 
 #include <string.h>
 #include <stdlib.h>
+// ImgDelayDescr — раскладка секции отложенных импортов (.didat).
+#include <delayimp.h>
 
 namespace legacy {
 namespace {
@@ -545,28 +547,32 @@ bool Image::BindImports()
         for (; lookup->u1.AddressOfData != 0; ++lookup, ++iat)
         {
             FARPROC fn = nullptr;
+            WORD ordinal = 0;
+            const char* byName = nullptr;
             if ((lookup->u1.Ordinal & IMAGE_ORDINAL_FLAG64) != 0)
             {
                 // MFC42u экспортирует всё под NONAME: только по номеру.
-                const WORD ordinal = (WORD)(lookup->u1.Ordinal & 0xFFFF);
+                ordinal = (WORD)(lookup->u1.Ordinal & 0xFFFF);
                 fn = ::GetProcAddress(module,
                         reinterpret_cast<LPCSTR>((ULONG_PTR)ordinal));
             }
             else
             {
-                const IMAGE_IMPORT_BY_NAME* by_name =
+                const IMAGE_IMPORT_BY_NAME* name =
                     (const IMAGE_IMPORT_BY_NAME*)(m_base +
                         (DWORD)lookup->u1.AddressOfData);
-                fn = ::GetProcAddress(module, (LPCSTR)by_name->Name);
+                byName = (const char*)name->Name;
+                fn = ::GetProcAddress(module, byName);
             }
             if (fn == nullptr)
             {
                 WCHAR line[384];
-                swprintf_s(line, L"legacy: %S не отдала символ %s",
-                           dll,
-                           ((lookup->u1.Ordinal & IMAGE_ORDINAL_FLAG64) != 0)
-                               ? L"по ординалу"
-                               : L"по имени");
+                if (byName != nullptr)
+                    swprintf_s(line, L"legacy: %S не отдала символ %S",
+                               dll, byName);
+                else
+                    swprintf_s(line, L"legacy: %S не отдала ординал %u",
+                               dll, (unsigned)ordinal);
                 SetError(line);
                 return false;
             }
@@ -621,14 +627,28 @@ bool Image::BindDelayImports()
         unsigned bound = 0;
         for (; lookup->u1.AddressOfData != 0; ++lookup, ++iat)
         {
-            const IMAGE_IMPORT_BY_NAME* by_name =
-                (const IMAGE_IMPORT_BY_NAME*)(m_base +
-                    (DWORD)lookup->u1.AddressOfData);
-            FARPROC fn = ::GetProcAddress(module, (LPCSTR)by_name->Name);
+            FARPROC fn = nullptr;
+            bool byOrdinal = false;
+            if ((lookup->u1.Ordinal & IMAGE_ORDINAL_FLAG64) != 0)
+            {
+                // Отложенный импорт тоже бывает по ординалу (COMCTL32 и др.).
+                byOrdinal = true;
+                const WORD ordinal = (WORD)(lookup->u1.Ordinal & 0xFFFF);
+                fn = ::GetProcAddress(module,
+                        reinterpret_cast<LPCSTR>((ULONG_PTR)ordinal));
+            }
+            else
+            {
+                const IMAGE_IMPORT_BY_NAME* by_name =
+                    (const IMAGE_IMPORT_BY_NAME*)(m_base +
+                        (DWORD)lookup->u1.AddressOfData);
+                fn = ::GetProcAddress(module, (LPCSTR)by_name->Name);
+            }
             if (fn == nullptr)
             {
                 WCHAR line[256];
-                swprintf_s(line, L"legacy: %S не отдала %S", dll, by_name->Name);
+                swprintf_s(line, L"legacy: %S не отдала символ %s",
+                           dll, byOrdinal ? L"по ординалу" : L"по имени");
                 SetError(line);
                 return false;
             }
@@ -857,7 +877,6 @@ bool FindImage(WCHAR* path, unsigned capacity)
     const WCHAR* names[] = {
         L"mspaint_x64.exe",
         L"symbols\\mspaint_x64.exe",
-        L"..\\..\\..\\symbols\\mspaint_x64.exe",
     };
     for (unsigned i = 0; i < sizeof(names) / sizeof(names[0]); ++i)
     {
@@ -866,6 +885,28 @@ bool FindImage(WCHAR* path, unsigned capacity)
         WCHAR candidate[MAX_PATH] = { 0 };
         wcscpy_s(candidate, module);
         wcscat_s(candidate, names[i]);
+        const DWORD attributes = ::GetFileAttributesW(candidate);
+        if (attributes != INVALID_FILE_ATTRIBUTES)
+        {
+            wcsncpy_s(path, capacity, candidate, _TRUNCATE);
+            return true;
+        }
+    }
+
+    // Сборка лежит глубоко: bin\x64\Release → ... → корень репозитория, где
+    // рядом с recovered\ находится symbols\. Поднимаемся на несколько уровней.
+    WCHAR up[MAX_PATH] = { 0 };
+    for (unsigned depth = 1; depth <= 6; ++depth)
+    {
+        if (wcslen(up) + 3 >= MAX_PATH)
+            break;
+        wcscat_s(up, L"..\\");
+        if (wcslen(module) + wcslen(up) >= room)
+            break;
+        WCHAR candidate[MAX_PATH] = { 0 };
+        wcscpy_s(candidate, module);
+        wcscat_s(candidate, up);
+        wcscat_s(candidate, L"symbols\\mspaint_x64.exe");
         const DWORD attributes = ::GetFileAttributesW(candidate);
         if (attributes != INVALID_FILE_ATTRIBUTES)
         {
