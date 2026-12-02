@@ -7,9 +7,20 @@ MFC), собранная из **настоящих ресурсов** `mspaint.e
 
 ## Что нужно
 
-* Visual Studio 2019 (Platform Toolset **v142**) с компонентом
-  «C++ MFC for latest v142 build tools (x86 & x64)» и Windows 10 SDK;
+* Visual Studio 2022 (набор **v143**) **или** VS 18 Build Tools (набор **v145**);
+  набор выбирается автоматически — `.vcxproj` берёт тот, что установлен;
+* компонент **«C++ MFC для последних средств сборки vNNN (x86 и x64)»** — именно
+  для того набора, который будет использоваться (MSB8041, если не совпадёт);
+* Windows 10/11 SDK (проект использует `10.0`, то есть самый новый установленный);
 * x64.
+
+Переопределить набор вручную:
+
+```bat
+set MSPAINT_TOOLSET=v143
+build.bat
+```
+
 
 ## Сборка и запуск
 
@@ -85,8 +96,8 @@ python tools\rc_check.py recovered\mfc_host\res\mspaint.rc
 ```
 CoCreateInstance(CLSID_UIRibbonFramework)   // uiribbon.dll
 IUIFramework::Initialize(hwnd, this)        // this = IUIApplication + IUICommandHandler
-IUIFramework::CreateUI(hInstance, L"MSPAINT_RIBBON")   // читает ресурс UIFILE
-IUIFramework::GetView(0, IID_IUIRibbon)     // высота ленты
+IUIFramework::LoadUI(hInstance, L"MSPAINT_RIBBON")     // читает ресурс UIFILE
+IUIFramework::GetView(UI_VIEWTYPE_RIBBON, IID_IUIRibbon)   // высота ленты
 ```
 
 Подписи (Label/Keytip/Tooltip) берутся из `STRINGTABLE` по id из разметки, картинки — из
@@ -122,7 +133,7 @@ IUIFramework::GetView(0, IID_IUIRibbon)     // высота ленты
 LOAD_LIBRARY_AS_IMAGE_RESOURCE)`: ни `DllMain`, ни релокации не выполняются, а
 `FindResource`/`LoadString` работают как с настоящим модулем. Дальше:
 
-* `.mun` — модуль для `IUIFramework::CreateUI` и для картинок `IMAGE` (функция хранилища
+* `.mun` — модуль для `IUIFramework::LoadUI` и для картинок `IMAGE` (функция хранилища
   `Find()`; порядок внутри — `.mun`, потом `.mui`, потом свой exe);
 * `.mui` — `AfxSetResourceHandle()`, поэтому меню 113, диалоги 105/113/133, строки и
   акселераторы MFC берёт из него; иконка `IDI_MAIN` грузится явно из своего модуля, её в MUI нет.
@@ -154,7 +165,8 @@ bin\x64\Release\MspaintHost.exe
 
 ```
 mfc_host/
-├── MspaintHost.sln / .vcxproj    решение VS2019 (v142, x64, Unicode, MFC = динамическая)
+├── MspaintHost.sln / .vcxproj    решение x64, Unicode, MFC = динамическая;
+│                                 набор v145, если установлен, иначе v143
 ├── build.bat                     msbuild из командной строки
 ├── src/
 │   ├── pch.h                     afxwin/afxext/afxcmn/afxdlgs

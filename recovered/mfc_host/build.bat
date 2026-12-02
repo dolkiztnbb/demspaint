@@ -1,13 +1,22 @@
 @echo off
-rem Сборка хоста: нужен Visual Studio 2019 (v142) с компонентом
-rem "C++ MFC for latest v142 build tools" и Windows 10 SDK.
+rem Сборка хоста: нужны MFC для выбранного набора (v145 у VS 18 Build Tools,
+rem v143 у VS 2022) и Windows 10/11 SDK. Набор .vcxproj выбирает сам; переопределить:
+rem   set MSPAINT_TOOLSET=v143
 setlocal
+rem Консоль по умолчанию в cp866, а файл сохранён в UTF-8 — иначе русский текст
+rem в echo превращается в кракозябры.
+chcp 65001 >nul
 set ROOT=%~dp0..\..
 set OUT=%~dp0bin\x64\Release
 
+rem Набор инструментов выбирает сам .vcxproj (v145, если установлен, иначе v143).
+rem Переопределить можно так:  set MSPAINT_TOOLSET=v143
+set TOOLSET_ARG=
+if defined MSPAINT_TOOLSET set TOOLSET_ARG=/p:PlatformToolset=%MSPAINT_TOOLSET%
+
 where msbuild >nul 2>nul
 if errorlevel 1 (
-  echo msbuild не найден в PATH. Запустите из "x64 Native Tools Command Prompt for VS 2019".
+  echo msbuild не найден в PATH. Запустите из "x64 Native Tools Command Prompt for VS".
   exit /b 1
 )
 
@@ -35,7 +44,7 @@ echo Не удалось пересобрать ресурсы ^(python^) — б
 
 :build
 echo [3/4] msbuild
-msbuild "%~dp0MspaintHost.sln" /p:Configuration=Release /p:Platform=x64 /m /v:minimal
+msbuild "%~dp0MspaintHost.sln" /p:Configuration=Release /p:Platform=x64 %TOOLSET_ARG% /m /v:minimal
 if errorlevel 1 exit /b 1
 
 rem --- 4. локальные копии .mun/.mui ----------------------------------------------

@@ -94,9 +94,11 @@ void CResourceStore::Init()
 
     // 1. Корни поиска, в порядке приоритета.
     CStringArray roots;
-    const CString env = CString::GetEnvironmentVariable(L"MSPAINT_RES_DIR");
-    if (!env.IsEmpty())
-        roots.Add(env);
+    // CStringT::GetEnvironmentVariable — нестатический метод ATL (читает в себя),
+    // поэтому берём Win32-версию.
+    WCHAR envBuf[MAX_PATH] = { 0 };
+    if (::GetEnvironmentVariableW(L"MSPAINT_RES_DIR", envBuf, MAX_PATH) > 0)
+        roots.Add(CString(envBuf));
     roots.Add(JoinPath(exeDir, L"resources"));
     roots.Add(exeDir);
 
