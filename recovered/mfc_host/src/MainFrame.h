@@ -23,6 +23,11 @@ public:
     // накладывается на заголовок окна.
     void StartRibbon();
 
+    // Взять окна ленты под SEH-защиту (см. HostGuardedProc): исключение из
+    // оконной процедуры чужого окна ядро превращает в фатальное и убивает
+    // процесс, поэтому ловить надо внутри самой процедуры.
+    void GuardRibbonWindows();
+
     // Показать разбор неудачи с лентой. Вызывает приложение уже после
     // ShowWindow: внутри WM_CREATE модальное окно открывать нельзя.
     void ShowStartupDiagnostics();
@@ -61,6 +66,7 @@ protected:
 
     afx_msg int  OnCreate(LPCREATESTRUCT lpCreateStruct);
     afx_msg void OnSize(UINT nType, int cx, int cy);
+    afx_msg void OnTimer(UINT_PTR nIDEvent);
     afx_msg void OnDestroy();
     afx_msg void OnContextMenu(CWnd* pWnd, CPoint point);
     afx_msg LRESULT OnRibbonCommand(WPARAM wParam, LPARAM lParam);

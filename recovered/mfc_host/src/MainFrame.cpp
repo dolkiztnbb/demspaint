@@ -14,6 +14,7 @@ IMPLEMENT_DYNAMIC(CMainFrame, CFrameWnd)
 BEGIN_MESSAGE_MAP(CMainFrame, CFrameWnd)
     ON_WM_CREATE()
     ON_WM_SIZE()
+    ON_WM_TIMER()
     ON_WM_DESTROY()
     ON_WM_CONTEXTMENU()
     ON_MESSAGE(WM_RIBBON_COMMAND, &CMainFrame::OnRibbonCommand)
@@ -318,6 +319,121 @@ static HRESULT RibbonInitSeh(CRibbonHost* host, HWND hwnd, CResourceStore* store
     }
 }
 
+// ---------------------------------------------------------------------------
+// Защита чужих окон ленты.
+//
+// Оконная процедура uiribbon вызывается ЧЕРЕЗ ЯДРО (KiUserCallbackDispatcher):
+// USER32 не просто делает call, а заходит в win32u. Исключение, вышедшее из
+// такой процедуры, ядро превращает в STATUS_FATAL_USER_CALLBACK_EXCEPTION
+// (0xC000041D, «An unhandled exception was encountered during a user
+// callback») и убивает процесс. Ни __except в цикле сообщений, ни
+// SetUnhandledExceptionFilter этого не ловят — обработчик должен быть ВНУТРИ
+// процедуры.
+//
+// Поэтому окна uiribbon подменяются своей процедурой: она зовёт оригинал через
+// DefSubclassProc под SEH. Раньше падало так: лента дорисовывалась, приходил
+// WM_TIMER её панели (класс NUIPane), внутри UIRibbon.dll чтение по нулю — и
+// весь редактор закрывался.
+// ---------------------------------------------------------------------------
+static const UINT_PTR kRibbonGuardId = 0x50414744;      // 'PAGD'
+static const UINT_PTR kRibbonGuardTimerId = 0x50414754; // 'PAGT'
+static int g_guardFaults = 0;
+
+static bool IsRibbonWindowClass(const WCHAR* cls)
+{
+    if (cls == NULL || cls[0] == 0)
+        return false;
+    static const WCHAR* const kPrefixes[] = { L"UIRibbon", L"NetUI", L"NUIPane" };
+    for (size_t i = 0; i < _countof(kPrefixes); ++i)
+    {
+        const size_t length = wcslen(kPrefixes[i]);
+        if (wcsncmp(cls, kPrefixes[i], length) == 0)
+            return true;
+    }
+    return wcscmp(cls, L"UserAdapterWindowClass") == 0;
+}
+
+// Сюда попадаем, только когда чужое окно действительно рухнуло.
+static LRESULT HostGuardedFault(HWND hwnd, UINT msg)
+{
+    ++g_guardFaults;
+
+    WCHAR cls[80] = { 0 };
+    ::GetClassNameW(hwnd, cls, static_cast<int>(_countof(cls)));
+
+    if (g_guardFaults <= 6)
+    {
+        HostLogf(L"чужое окно упало: сообщение 0x%04X, класс \"%s\", hwnd 0x%p",
+                 static_cast<unsigned>(msg), cls, reinterpret_cast<void*>(hwnd));
+        HostLogf(L"  код 0x%08X, адрес 0x%p",
+                 static_cast<unsigned>(g_hostSehCode), g_hostSehAddr);
+        HostLogStep();
+        HostLogAddress(L"чужое окно: падение в ", g_hostSehAddr);
+    }
+
+    // WM_PAINT остался невыполненным — иначе окно попросит перерисовку снова.
+    if (hwnd != NULL && ::IsWindow(hwnd))
+        ::ValidateRect(hwnd, NULL);
+    // Третье падение того же окна — убираем его с экрана: оно уже не жилец.
+    if (g_guardFaults == 3 && hwnd != NULL && ::IsWindow(hwnd))
+    {
+        ::ShowWindow(hwnd, SW_HIDE);
+        HostLogf(L"чужое окно \"%s\" убрано с экрана: падает на каждом сообщении", cls);
+    }
+
+    g_hostSehCode = 0;
+    g_hostSehAddr = NULL;
+    return 0;
+}
+
+#pragma comment(lib, "comctl32.lib")     // SetWindowSubclass / DefSubclassProc
+
+// SUBCLASSPROC (commctrl.h) — шесть параметров, не четыре.
+static LRESULT CALLBACK HostGuardedProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam,
+                                        UINT_PTR /*uIdSubclass*/, DWORD_PTR /*dwRefData*/)
+{
+    __try
+    {
+        return ::DefSubclassProc(hwnd, msg, wParam, lParam);
+    }
+    __except (HostSehFilter(GetExceptionInformation()))
+    {
+        (void)0;
+    }
+    return HostGuardedFault(hwnd, msg);
+}
+
+static BOOL CALLBACK HostGuardEnumProc(HWND hwnd, LPARAM lParam)
+{
+    int* count = reinterpret_cast<int*>(lParam);
+
+    WCHAR cls[80] = { 0 };
+    ::GetClassNameW(hwnd, cls, static_cast<int>(_countof(cls)));
+    if (!IsRibbonWindowClass(cls))
+        return TRUE;
+
+    if (::SetWindowSubclass(hwnd, &HostGuardedProc, kRibbonGuardId, 0) != FALSE)
+    {
+        if (count != NULL)
+            ++*count;
+    }
+    return TRUE;
+}
+
+// Обойти все окна ленты (они дети нашей рамки) и взять их под защиту.
+// Вызывается после LoadUI и ещё несколько раз по таймеру: галереи и всплывающие
+// панели uiribbon создаёт позже.
+void CMainFrame::GuardRibbonWindows()
+{
+    if (!m_ribbonOk || m_hWnd == NULL)
+        return;
+
+    int count = 0;
+    ::EnumChildWindows(m_hWnd, &HostGuardEnumProc, reinterpret_cast<LPARAM>(&count));
+    if (count > 0)
+        HostLogf(L"host: окна ленты под защитой — %d", count);
+}
+
 void CMainFrame::StartRibbon()
 {
     // Аварийный выключатель ленты: MSPAINT_NO_RIBBON=1.
@@ -393,6 +509,11 @@ void CMainFrame::StartRibbon()
     HostLogf(L"host: статус — %s", static_cast<LPCWSTR>(line));
 
     LayoutView();
+
+    // Окна ленты уже созданы — берём их под SEH-защиту и ещё несколько раз
+    // повторяем обход: галереи и всплывающие панели появляются позже.
+    GuardRibbonWindows();
+    ::SetTimer(m_hWnd, kRibbonGuardTimerId, 400, NULL);
 }
 
 void CMainFrame::ShowStartupDiagnostics()
@@ -413,6 +534,20 @@ void CMainFrame::OnDestroy()
         m_pRibbon = NULL;
     }
     CFrameWnd::OnDestroy();
+}
+
+void CMainFrame::OnTimer(UINT_PTR nIDEvent)
+{
+    if (nIDEvent == kRibbonGuardTimerId)
+    {
+        // Первые ~6 секунд после старта: uiribbon создаёт окна не сразу.
+        static int ticks = 0;
+        GuardRibbonWindows();
+        if (++ticks >= 15)
+            ::KillTimer(m_hWnd, kRibbonGuardTimerId);
+        return;
+    }
+    CFrameWnd::OnTimer(nIDEvent);
 }
 
 void CMainFrame::OnSize(UINT nType, int cx, int cy)
