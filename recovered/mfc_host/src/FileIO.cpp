@@ -12,6 +12,14 @@
 #include "FileIO.h"
 #include "HostLog.h"
 
+// GDI+ 1.1: Bitmap::ConvertFormat, PaletteType, DitherType в заголовках Windows
+// SDK скрыты за #if (GDIPVER >= 0x0110); по умолчанию GDIPVER = 0x0100. Без этого
+// MSVC (Windows Kits 10.0.26100.0) не видит ConvertFormat — а он нужен для
+// BMP-подтипов (моно/16/256), как GdipBitmapConvertFormat в оригинальном Paint.
+#ifndef GDIPVER
+#define GDIPVER 0x0110
+#endif
+
 #include <gdiplus.h>
 #pragma comment(lib, "gdiplus.lib")
 
@@ -280,7 +288,7 @@ bool SaveImageFile(LPCWSTR path, HOST_FILE_FORMAT fmt,
             dither = DitherTypeOrdered8x8;
         }
 
-        Status cs = bmp.ConvertFormat(targetFmt, dither, palType, NULL, 0.0f);
+        Status cs = bmp.ConvertFormat(targetFmt, dither, palType, NULL, 0);
         if (cs != Ok)
         {
             HostLogf(L"fileio: ConvertFormat → %d, сохраняем как 32-бит",
@@ -292,7 +300,7 @@ bool SaveImageFile(LPCWSTR path, HOST_FILE_FORMAT fmt,
     {
         // 24-бит BMP — конвертируем в PixelFormat24bppRGB.
         Status cs = bmp.ConvertFormat(PixelFormat24bppRGB, DitherTypeNone,
-                                       PaletteTypeCustom, NULL, 0.0f);
+                                       PaletteTypeCustom, NULL, 0);
         if (cs != Ok)
             HostLogf(L"fileio: ConvertFormat 24bpp → %d", static_cast<int>(cs));
     }
