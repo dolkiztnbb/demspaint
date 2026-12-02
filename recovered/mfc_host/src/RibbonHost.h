@@ -78,10 +78,17 @@ public:
     bool     FillActive() const { return m_fillActive; }
     UINT     BrushIndex() const { return m_brushIndex; }
     UINT     ShapeIndex() const { return m_shapeIndex; }
+    UINT     OutlineIndex() const { return m_outlineIndex; }   // 0 = без контура
+    UINT     FillIndex() const { return m_fillIndex; }         // 0 = без заливки
 
     // Поставить цвет для активного образца (цвет 1 или цвет 2). Нужно диалогу
     // «Изменение цветов»: сам он живёт в главном окне.
     void     SetActiveColor(COLORREF color) { SelectColorValue(color); }
+
+    // Поставить конкретный образец. Нужно пипетке: она берёт цвет из холста и
+    // кладёт его в цвет 1 (левая кнопка) — активный образец тут не при чём.
+    void     SetStrokeColor(COLORREF color);
+    void     SetFillColor(COLORREF color);
 
     // «Кисть, 4 пкс, цвет 1 #000000» — одна строка для строки состояния,
     // чтобы было видно, что выбор в ленте дошёл до хоста.
@@ -141,6 +148,7 @@ private:
     void    InvalidateItems(UINT commandId);
     void    NotifyFrame(UINT commandId);
     void    InvalidateSelection(UINT commandId);
+    void    InvalidateToolButtons();
 
     // Строка из STRINGTABLE без первой строки подсказки: в MUI одна запись
     // хранит «подсказка\nподпись», а ленте нужна вторая половина.

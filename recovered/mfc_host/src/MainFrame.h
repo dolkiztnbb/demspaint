@@ -62,6 +62,8 @@ protected:
     afx_msg void OnHostDialog(UINT nID);
     afx_msg void OnHostAbout();
     afx_msg void OnHostSelectAll();
+    afx_msg void OnHostUndo();
+    afx_msg void OnHostRedo();
     afx_msg void OnHostClear();
     afx_msg void OnHostExit();
     afx_msg void OnHostContextMenuCommand();

@@ -22,6 +22,8 @@
 #define IDM_HOST_EXIT        40012               // закрыть окно
 #define IDM_HOST_CONTEXTMENU 40013               // показать меню 113 как popup
 #define IDM_HOST_RIBBON_INFO 40014               // «Диагностика ленты…»
+#define IDM_HOST_UNDO        40015               // холст: «Отменить»
+#define IDM_HOST_REDO        40016               // холст: «Вернуть»
 
 // Панели строки состояния.
 //

@@ -29,6 +29,8 @@ BEGIN_MESSAGE_MAP(CMainFrame, CFrameWnd)
     ON_COMMAND_RANGE(ID_E120, ID_E12C, &CMainFrame::OnPaintCommand)
     ON_COMMAND_RANGE(IDM_HOST_ATTR, IDM_HOST_ABOUT, &CMainFrame::OnHostDialog)
     ON_COMMAND(IDM_HOST_SELECTALL, &CMainFrame::OnHostSelectAll)
+    ON_COMMAND(IDM_HOST_UNDO, &CMainFrame::OnHostUndo)
+    ON_COMMAND(IDM_HOST_REDO, &CMainFrame::OnHostRedo)
     ON_COMMAND(IDM_HOST_CLEAR, &CMainFrame::OnHostClear)
     ON_COMMAND(IDM_HOST_EXIT, &CMainFrame::OnHostExit)
     ON_COMMAND(IDM_HOST_CONTEXTMENU, &CMainFrame::OnHostContextMenuCommand)
@@ -97,6 +99,9 @@ void CMainFrame::BuildMenuBar()
     CMenu edit;
     if (edit.CreatePopupMenu())
     {
+        edit.AppendMenu(MF_STRING, IDM_HOST_UNDO, _T("Отменить\tCtrl+Z"));
+        edit.AppendMenu(MF_STRING, IDM_HOST_REDO, _T("Вернуть\tCtrl+Y"));
+        edit.AppendMenu(MF_SEPARATOR);
         edit.AppendMenu(MF_STRING, IDM_HOST_SELECTALL, _T("Выделить все"));
         edit.AppendMenu(MF_STRING, IDM_HOST_CLEAR, _T("Очистить"));
         edit.AppendMenu(MF_SEPARATOR);
@@ -143,6 +148,23 @@ void CMainFrame::BuildMenuBar()
 
 BOOL CMainFrame::PreTranslateMessage(MSG* pMsg)
 {
+    // Ctrl+Z / Ctrl+Y — раньше таблицы MUI: там эти клавиши висят на
+    // собственных id Paint (0xE12x), за которыми у нас нет логики, и
+    // TranslateAccelerator «съел» бы их молча.
+    if (pMsg->message == WM_KEYDOWN && ::GetKeyState(VK_CONTROL) < 0)
+    {
+        if (pMsg->wParam == 'Z')
+        {
+            m_view.Undo();
+            return TRUE;
+        }
+        if (pMsg->wParam == 'Y')
+        {
+            m_view.Redo();
+            return TRUE;
+        }
+    }
+
     if (m_hAccel && ::TranslateAccelerator(m_hWnd, m_hAccel, pMsg))
         return TRUE;
     return CFrameWnd::PreTranslateMessage(pMsg);
@@ -218,6 +240,16 @@ void CMainFrame::StartRibbon()
     m_ribbonText = line;
     if (m_status.GetSafeHwnd())
         m_status.Invalidate();
+
+    // С этого момента холст берёт инструмент, цвет и толщину из ленты.
+    // Без этой строки выбор в ленте существовал сам по себе: он запоминался,
+    // показывался в строке состояния, но рисование оставалось чёрным
+    // карандашом на два пикселя.
+    m_view.SetRibbon(m_ribbonOk ? m_pRibbon : NULL);
+
+    // Сразу показать, чем будем рисовать: «Карандаш, 1 пкс, цвет 1 #000000».
+    if (m_ribbonOk && m_pRibbon != NULL)
+        m_cmdText = m_pRibbon->StateText();
     HostLogf(L"host: статус — %s", static_cast<LPCWSTR>(line));
 
     LayoutView();
@@ -325,14 +357,37 @@ LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
             m_pRibbon->SetActiveColor(dialog.GetColor());
     }
 
+    // Команды, которые делает сам холст.
+    switch (commandId)
+    {
+    case 31001:                 // «Отменить» на панели быстрого доступа
+        m_view.Undo();
+        break;
+    case 31002:                 // «Вернуть»
+        m_view.Redo();
+        break;
+    case 21205:                 // «Выделить все»
+        m_view.SelectAll();
+        break;
+    default:
+        break;
+    }
+
     // В строке состояния — состояние, которое лента сейчас показывает.
     // Раньше здесь было «логики нет»; теперь видно, что выбор дошёл до хоста.
     CString text;
     if (m_pRibbon != NULL)
+    {
         text = m_pRibbon->StateText();
+        // 0 приходит от холста: инструмент нажат, но холсту нечего делать.
+        if (commandId == 0)
+            text += _T(" — этот инструмент холст пока не поддерживает");
+    }
     else
+    {
         text.Format(_T("Команда ленты 0x%04X (%u) — лента не создана"),
                     commandId, commandId);
+    }
     m_cmdText = text;
     if (m_status.GetSafeHwnd())
         m_status.Invalidate();
@@ -413,6 +468,16 @@ void CMainFrame::OnHostSelectAll()
 void CMainFrame::OnHostClear()
 {
     m_view.Clear();
+}
+
+void CMainFrame::OnHostUndo()
+{
+    m_view.Undo();
+}
+
+void CMainFrame::OnHostRedo()
+{
+    m_view.Redo();
 }
 
 void CMainFrame::OnHostExit()

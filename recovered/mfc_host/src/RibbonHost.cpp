@@ -126,8 +126,24 @@ const TOOL_BUTTON kToolButtons[] =
 };
 const UINT kToolButtonCount = _countof(kToolButtons);
 
+const UINT kBrushCount   = _countof(kBrushIds);
+const UINT kShapeCount   = _countof(kShapeIds);
+const UINT kOutlineCount = _countof(kOutlineIds);
+const UINT kFillCount    = _countof(kFillIds);
+
 // Команды «Изменение цветов» рядом с палитрой.
 const UINT kCmdEditColors = 21704;
+
+// Какой инструмент включает кнопка. -1 — это не кнопка инструмента.
+int ToolOfCommand(UINT commandId)
+{
+    for (UINT i = 0; i < kToolButtonCount; ++i)
+    {
+        if (kToolButtons[i].id == commandId)
+            return kToolButtons[i].tool;
+    }
+    return -1;
+}
 
 int IndexOfWidth(int pixels)
 {
@@ -432,6 +448,33 @@ IFACEMETHODIMP CRibbonHost::Execute(UINT commandId, UI_EXECUTIONVERB verb,
         return S_OK;        // PREVIEW для галерей игнорируем: состояние меняем
                             // только по окончательному выбору
 
+    // ColorPicker присылает цвет ключом UI_PKEY_Color: VT_UI4 с COLORREF.
+    // Это раньше UI_PKEY_SelectedItem, иначе индекс образца был бы принят
+    // за цвет, а цвет — за индекс.
+    if (key != NULL && IsKey(*key, UI_PKEY_Color))
+    {
+        if (pPropvarValue != NULL && pPropvarValue->vt == VT_UI4)
+        {
+            SelectColorValue(static_cast<COLORREF>(pPropvarValue->ulVal));
+            NotifyFrame(commandId);
+            return S_OK;
+        }
+        if (pCommandExecutionProperties != NULL)
+        {
+            PROPVARIANT value;
+            ::PropVariantInit(&value);
+            if (SUCCEEDED(pCommandExecutionProperties->GetValue(UI_PKEY_Color, &value)) &&
+                value.vt == VT_UI4)
+            {
+                SelectColorValue(static_cast<COLORREF>(value.ulVal));
+                ::PropVariantClear(&value);
+                NotifyFrame(commandId);
+                return S_OK;
+            }
+            ::PropVariantClear(&value);
+        }
+    }
+
     if (key != NULL && IsKey(*key, UI_PKEY_SelectedItem))
     {
         // Галерея сообщает индекс выбранного элемента.
@@ -568,6 +611,16 @@ IFACEMETHODIMP CRibbonHost::UpdateProperty(UINT commandId, REFPROPERTYKEY key,
     // Включённость отвечаем для всех команд, иначе лента серая.
     if (IsKey(key, UI_PKEY_Enabled))
         return InitBoolProp(TRUE, pPropvarNewValue);
+
+    // Кнопки инструментов — тумблеры: нажатым выглядит только выбранный.
+    // Без этого столбик инструментов не показывал, что вообще выбрано:
+    // кнопка нажималась, а подсветка оставалась ни на одной.
+    const int toolOfCommand = ToolOfCommand(commandId);
+    if (toolOfCommand >= 0)
+    {
+        if (IsKey(key, UI_PKEY_BooleanValue))
+            return InitBoolProp(m_toolKind == toolOfCommand, pPropvarNewValue);
+    }
 
     // Содержимое галерей и палитры. Именно этого не хватало: без ItemsSource
     // uiribbon не рисует галерею вообще, сколько бы команд мы ни описывали.
@@ -1018,7 +1071,8 @@ void CRibbonHost::SelectColorIndex(UINT index)
 {
     if (index >= kPaletteCount)
     {
-        // Элемент «Изменение цветов» — диалог открывает главное окно.
+        // Двадцать первый элемент палитры — «Изменение цветов»: диалог
+        // открывает главное окно, здесь только команда.
         NotifyFrame(kCmdEditColors);
         return;
     }
@@ -1047,6 +1101,7 @@ void CRibbonHost::SetTool(int tool, UINT brushIndex)
     InvalidateSelection(21401);
     InvalidateSelection(21500);
     InvalidateSelection(21601);
+    InvalidateToolButtons();
     HostLogf(L"ribbon: инструмент %d, кисть %u, толщина %d",
              m_toolKind, m_brushIndex, m_widthValue);
 }
@@ -1113,6 +1168,34 @@ void CRibbonHost::InvalidateSelection(UINT commandId)
                                          &UI_PKEY_SelectedItem);
 }
 
+// Тумблеры инструментов: перерисовать все шесть, чтобы подсветка уехала
+// с прошлого на новый.
+void CRibbonHost::InvalidateToolButtons()
+{
+    for (UINT i = 0; i < kToolButtonCount; ++i)
+        InvalidateValue(kToolButtons[i].id, UI_PKEY_BooleanValue);
+}
+
+// Пипетка и палитра ставят образец напрямую, не трогая «активный»:
+// в Paint цвет 1 — это цвет левой кнопки, цвет 2 — правой.
+void CRibbonHost::SetStrokeColor(COLORREF color)
+{
+    if (m_strokeColor == color)
+        return;
+    m_strokeColor = color;
+    InvalidateValue(21701, UI_PKEY_Color);
+    NotifyFrame(21701);
+}
+
+void CRibbonHost::SetFillColor(COLORREF color)
+{
+    if (m_fillColor == color)
+        return;
+    m_fillColor = color;
+    InvalidateValue(21701, UI_PKEY_Color);
+    NotifyFrame(21701);
+}
+
 void CRibbonHost::NotifyFrame(UINT commandId)
 {
     if (m_hwnd != NULL)
@@ -1170,5 +1253,27 @@ CString CRibbonHost::StateText() const
                 GetRValue(m_strokeColor), GetGValue(m_strokeColor), GetBValue(m_strokeColor),
                 GetRValue(m_fillColor), GetGValue(m_fillColor), GetBValue(m_fillColor),
                 m_fillActive ? L"активен цвет 2" : L"активен цвет 1");
+
+    // У кисти и фигуры есть ещё выбор в галереях — показываем и его:
+    // иначе непонятно, какая именно кисть из девяти выбрана.
+    if (m_toolKind == TOOL_BRUSH && m_brushIndex < kBrushCount)
+    {
+        const CString name = LabelOf(kBrushIds[m_brushIndex]);
+        if (!name.IsEmpty())
+            text.AppendFormat(L", кисть «%s»", static_cast<LPCWSTR>(name));
+    }
+    else if (m_toolKind == TOOL_SHAPE && m_shapeIndex < kShapeCount)
+    {
+        const CString name = LabelOf(kShapeIds[m_shapeIndex]);
+        if (!name.IsEmpty())
+            text.AppendFormat(L", фигура «%s»", static_cast<LPCWSTR>(name));
+
+        const CString outline = LabelOf(kOutlineIds[m_outlineIndex < kOutlineCount ? m_outlineIndex : 0]);
+        const CString fill = LabelOf(kFillIds[m_fillIndex < kFillCount ? m_fillIndex : 0]);
+        if (!outline.IsEmpty() || !fill.IsEmpty())
+            text.AppendFormat(L", контур «%s», заливка «%s»",
+                              static_cast<LPCWSTR>(outline),
+                              static_cast<LPCWSTR>(fill));
+    }
     return text;
 }
