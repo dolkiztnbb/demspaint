@@ -30,7 +30,9 @@ DLGTEMPLATEEX, RT_MENU, STRINGTABLE, ACCELERATORS), `tools/gui_emit.py` (ген�
 Сама лента (Ribbon) в Windows 10 Paint описана в markup-ресурсе **`MSPAINT_RIBBON`**
 (строка найдена в `mspaint_x64.exe`, вызов `CApplication::Initialize` → `IUIFramework`).
 **Этого ресурса в комплекте нет** — ни в `mspaint.exe`, ни в `mspaint.exe.mui`
-(в exe всего 5 ресурсов: манифест, версия, MUI, две EDP-метки). Поэтому:
+(в exe всего 5 ресурсов: манифест, версия, MUI, две EDP-метки). И быть не должно:
+с Windows 10 1903 разметка ленты и её картинки лежат в нейтральном
+`C:\Windows\SystemResources\mspaint.exe.mun` (см. §5.11 отчёта), которого у нас нет. Поэтому:
 
 * состав вкладок, групп и кнопок восстановлен по таблице строк — идентификаторы
   `0x4E20–0x5F51` идут в порядке объявления в markup, имена инструментов берутся из
