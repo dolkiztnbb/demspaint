@@ -183,6 +183,11 @@ BOOL CMainFrame::PreTranslateMessage(MSG* pMsg)
             ShowImageProperties();              // Ctrl+E — свойства изображения
             return TRUE;
         }
+        if (pMsg->wParam == 'W')
+        {
+            ShowResizeSkew();                   // Ctrl+W — размер и наклон
+            return TRUE;
+        }
     }
 
     // Ctrl+«+»/«-» и Ctrl+колесо — масштаб.
@@ -433,6 +438,24 @@ LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
     case 32012:                 // «Обратить цвета»
         m_view.InvertColors();
         break;
+    case 21212:                 // «Изменить размер» — диалог 113
+        ShowResizeSkew();
+        break;
+    case 21214:                 // «Повернуть на 90° вправо»
+        m_view.Rotate90(TRUE);
+        break;
+    case 21215:                 // «Повернуть на 90° влево»
+        m_view.Rotate90(FALSE);
+        break;
+    case 21216:                 // «Повернуть на 180°»
+        m_view.Rotate180();
+        break;
+    case 21217:                 // «Отразить по вертикали»
+        m_view.FlipImage(TRUE);
+        break;
+    case 21218:                 // «Отразить по горизонтали»
+        m_view.FlipImage(FALSE);
+        break;
     case 20026:                 // «Свойства» в меню приложения
         ShowImageProperties();
         break;
@@ -593,11 +616,8 @@ void CMainFrame::OnHostDialog(UINT nID)
         ShowImageProperties();
         break;
     case IDM_HOST_RESIZE:
-    {
-        CResizeDlg dlg(this);
-        dlg.DoModal();
+        ShowResizeSkew();
         break;
-    }
     case IDM_HOST_PAGESETUP:
     {
         CPageSetupDlg dlg(this);
@@ -745,6 +765,30 @@ void CMainFrame::LaunchPaint3DOrComplain()
     if (!store.LoadString(59502, text) || text.IsEmpty())
         text = _T("Не удалось запустить Paint 3D. Убедитесь, что он установлен.");
     AfxMessageBox(text, MB_OK | MB_ICONINFORMATION);
+}
+
+// Диалог 113 «Изменение размеров и наклона»: процент или точки, «Сохранить
+// пропорции» и два угла наклона. Paint применяет размер и наклон за один шаг.
+void CMainFrame::ShowResizeSkew()
+{
+    CResizeDlg dialog(&m_view, this);
+    if (dialog.DoModal() != IDOK)
+        return;
+
+    const CSize size = dialog.ResultSize();
+    const double skewH = dialog.SkewHorizontal();
+    const double skewV = dialog.SkewVertical();
+    if (size.cx <= 0 || size.cy <= 0)
+        return;
+
+    const CSize before = m_view.ImageSize();
+    if (size != before)
+        m_view.ResizeImage(size.cx, size.cy, true);
+    if (skewH != 0.0 || skewV != 0.0)
+        m_view.SkewImage(skewH, skewV);
+
+    HostLogf(L"host: размер %d x %d -> %d x %d, наклон %.1f / %.1f",
+             before.cx, before.cy, size.cx, size.cy, skewH, skewV);
 }
 
 // Диалог 105 «Свойства изображения» — здесь меняется размер холста (Ctrl+E)

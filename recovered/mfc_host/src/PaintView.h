@@ -43,6 +43,14 @@ public:
     CSize  ImageSize() const { return m_size; }
     void   ResizeImage(int cx, int cy, bool keepContent);
 
+    // Преобразования изображения (группа «Изображение» ленты, 21213-21218).
+    // Поворот меняет и размер полотна, наклон — нет: как в Paint, открывшаяся
+    // площадь заливается цветом 2.
+    void   Rotate90(BOOL clockwise);
+    void   Rotate180();
+    void   FlipImage(BOOL vertical);          // TRUE — по вертикали
+    void   SkewImage(double horizDegrees, double vertDegrees);
+
     // Масштаб. В Paint шаги — 12.5, 25, 50, 100, 200, 400, 800 %.
     double Zoom() const { return m_zoom; }
     void   SetZoom(double zoom, bool keepCenter);
@@ -110,7 +118,14 @@ protected:
     std::vector<BYTE> m_preview;
 
     // история «Отменить»/«Вернуть» — снимки всего изображения
-    std::vector<std::vector<BYTE> > m_history;
+    // Снимок для «Отменить» вместе с размером: поворот и смена размера меняют
+    // полотно, и без размера такой шаг нельзя было бы вернуть.
+    struct HISTORY_STATE
+    {
+        CSize              size;
+        std::vector<BYTE>  bits;
+    };
+    std::vector<HISTORY_STATE> m_history;
     size_t   m_historyPos;
 
     BOOL     m_drawing;
@@ -126,6 +141,7 @@ protected:
 
     // документ
     void EnsureDoc(HDC hdc);
+    bool AllocCanvas(HDC hdc);        // полотно под m_size, историю не трогает
     void DestroyCanvas();
     void FillWith(COLORREF c);
     BYTE* Row(int y) const { return m_bits + static_cast<size_t>(y) * m_size.cx * 4; }

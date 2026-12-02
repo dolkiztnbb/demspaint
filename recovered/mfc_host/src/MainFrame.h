@@ -53,6 +53,7 @@ protected:
     CString RibbonDiagnosticsText() const;
     void ShowContextMenu(CPoint point);
     void ShowImageProperties();          // диалог 105 «Свойства изображения»
+    void ShowResizeSkew();               // диалог 113 «Изменение размеров и наклона»
     void LaunchPaint3DOrComplain();      // 59500/59501 → Paint 3D, иначе строка 59502
     void ShowStatusBar(BOOL show);
 

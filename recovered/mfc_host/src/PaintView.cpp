@@ -163,15 +163,17 @@ BOOL CPaintView::PreCreateWindow(CREATESTRUCT& cs)
     return CView::PreCreateWindow(cs);
 }
 
-// Растр размером с изображение. Строки сверху вниз, 32 бита: пиксель лежит по
+// Полотно под размер m_size. Строки сверху вниз, 32 бита: пиксель лежит по
 // индексу (y * ширина + x) * 4, поэтому заливка, пипетка и выделение читают
 // его напрямую.
-void CPaintView::EnsureDoc(HDC hdc)
+//
+// AllocCanvas не трогает историю: ею пользуются поворот и наклон, которым
+// нельзя терять «Отменить». EnsureDoc — точка создания первого полотна, она
+// историю, наоборот, начинает заново.
+bool CPaintView::AllocCanvas(HDC hdc)
 {
     if (m_size.cx <= 0 || m_size.cy <= 0)
-        return;
-    if (m_bits != NULL)
-        return;
+        return false;
 
     BITMAPINFO bmi;
     ZeroMemory(&bmi, sizeof(bmi));
@@ -191,7 +193,7 @@ void CPaintView::EnsureDoc(HDC hdc)
     if (m_dib == NULL || bits == NULL)
     {
         m_bits = NULL;
-        return;
+        return false;
     }
 
     m_bits = static_cast<BYTE*>(bits);
@@ -204,6 +206,16 @@ void CPaintView::EnsureDoc(HDC hdc)
 
     memset(m_bits, 0xFF, CanvasBytes());          // белое полотно
     m_sel.assign(CanvasBytes() / 4, 0);
+    return true;
+}
+
+void CPaintView::EnsureDoc(HDC hdc)
+{
+    if (m_bits != NULL)
+        return;
+    if (!AllocCanvas(hdc))
+        return;
+
     m_history.clear();
     m_historyPos = 0;
     RememberState();
@@ -239,40 +251,42 @@ void CPaintView::ResizeImage(int cx, int cy, bool keepContent)
     if (cx == m_size.cx && cy == m_size.cy)
         return;
 
-    HBITMAP  oldDib = m_dib;
-    HDC      oldMem = m_mem;
-    BYTE*    oldBits = m_bits;
-    const CSize oldSize = m_size;
+    // Снимок «до» кладём в историю сами: EnsureDoc больше не чистит её, а без
+    // этого «Отменить» после смены размера не вернул бы прежнее полотно.
+    RememberState();
 
-    m_dib = NULL;
+    const CSize oldSize = m_size;
+    std::vector<BYTE> oldBits(keepContent && m_bits != NULL
+                              ? std::vector<BYTE>(m_bits, m_bits + CanvasBytes())
+                              : std::vector<BYTE>());
+
+    if (m_mem != NULL)
+        ::DeleteDC(m_mem);
+    if (m_dib != NULL)
+        ::DeleteObject(m_dib);
     m_mem = NULL;
+    m_dib = NULL;
     m_bits = NULL;
     m_size = CSize(cx, cy);
 
     CClientDC dc(this);
-    EnsureDoc(dc.GetSafeHdc());
-    if (m_bits == NULL)
+    if (!AllocCanvas(dc.GetSafeHdc()))
     {
         // не хватило памяти — откатываемся на прежний размер
         m_size = oldSize;
-        m_dib = oldDib;
-        m_mem = oldMem;
-        m_bits = oldBits;
+        AllocCanvas(dc.GetSafeHdc());
         return;
     }
 
     FillWith(Color2());
-    if (keepContent && oldMem != NULL)
+    if (!oldBits.empty())
     {
         const int w = min(oldSize.cx, cx);
         const int h = min(oldSize.cy, cy);
-        ::BitBlt(m_mem, 0, 0, w, h, oldMem, 0, 0, SRCCOPY);
+        for (int y = 0; y < h; ++y)
+            memcpy(Row(y), &oldBits[static_cast<size_t>(y) * oldSize.cx * 4],
+                   static_cast<size_t>(w) * 4);
     }
-
-    if (oldMem != NULL)
-        ::DeleteDC(oldMem);
-    if (oldDib != NULL)
-        ::DeleteObject(oldDib);
 
     SelectNone();
     m_scroll = CPoint(0, 0);
@@ -2037,6 +2051,174 @@ BOOL CPaintView::OnSetCursor(CWnd* pWnd, UINT nHitTest, UINT message)
     return CView::OnSetCursor(pWnd, nHitTest, message);
 }
 
+// ------------------------------------------------------------- преобразования
+
+void CPaintView::Rotate90(BOOL clockwise)
+{
+    if (m_bits == NULL)
+        return;
+
+    RememberState();                // «Отменить» вернёт полотно до поворота
+
+    const int w = m_size.cx;
+    const int h = m_size.cy;
+    std::vector<BYTE> src(m_bits, m_bits + CanvasBytes());
+
+    if (m_mem != NULL)
+        ::DeleteDC(m_mem);
+    if (m_dib != NULL)
+        ::DeleteObject(m_dib);
+    m_mem = NULL;
+    m_dib = NULL;
+    m_bits = NULL;
+    m_size = CSize(h, w);           // поворот меняет ширину и высоту местами
+
+    CClientDC dc(this);
+    if (!AllocCanvas(dc.GetSafeHdc()))
+        return;
+
+    for (int y = 0; y < h; ++y)
+    {
+        for (int x = 0; x < w; ++x)
+        {
+            const BYTE* s = &src[(static_cast<size_t>(y) * w + x) * 4];
+            const int dx = clockwise ? (h - 1 - y) : y;
+            const int dy = clockwise ? x : (w - 1 - x);
+            memcpy(Row(dy) + dx * 4, s, 4);
+        }
+    }
+
+    SelectNone();
+    m_scroll = CPoint(0, 0);
+    UpdateScrollBars();
+    RememberState();
+    Invalidate(FALSE);
+    NotifyStatus();
+    HostLogf(L"холст: поворот на 90° %s, полотно %d x %d",
+             clockwise ? L"вправо" : L"влево", m_size.cx, m_size.cy);
+}
+
+void CPaintView::Rotate180()
+{
+    if (m_bits == NULL)
+        return;
+    RememberState();
+    const int w = m_size.cx;
+    const int h = m_size.cy;
+    std::vector<BYTE> src(m_bits, m_bits + CanvasBytes());
+    for (int y = 0; y < h; ++y)
+    {
+        for (int x = 0; x < w; ++x)
+        {
+            const BYTE* s = &src[(static_cast<size_t>(y) * w + x) * 4];
+            const int dx = w - 1 - x;
+            const int dy = h - 1 - y;
+            memcpy(Row(dy) + dx * 4, s, 4);
+        }
+    }
+    RememberState();
+    Invalidate(FALSE);
+    NotifyStatus();
+    HostLogf(L"холст: поворот на 180°");
+}
+
+void CPaintView::FlipImage(BOOL vertical)
+{
+    if (m_bits == NULL)
+        return;
+
+    RememberState();
+    const int w = m_size.cx;
+    const int h = m_size.cy;
+
+    if (vertical)
+    {
+        std::vector<BYTE> row(static_cast<size_t>(w) * 4);
+        for (int y = 0; y < h / 2; ++y)
+        {
+            BYTE* top = Row(y);
+            BYTE* bottom = Row(h - 1 - y);
+            memcpy(&row[0], top, row.size());
+            memcpy(top, bottom, row.size());
+            memcpy(bottom, &row[0], row.size());
+        }
+    }
+    else
+    {
+        for (int y = 0; y < h; ++y)
+        {
+            BYTE* row = Row(y);
+            for (int x = 0; x < w / 2; ++x)
+            {
+                BYTE* left = row + x * 4;
+                BYTE* right = row + (w - 1 - x) * 4;
+                BYTE tmp[4];
+                memcpy(tmp, left, 4);
+                memcpy(left, right, 4);
+                memcpy(right, tmp, 4);
+            }
+        }
+    }
+
+    RememberState();
+    Invalidate(FALSE);
+    NotifyStatus();
+    HostLogf(L"холст: отражение по %s", vertical ? L"вертикали" : L"горизонтали");
+}
+
+// Наклон: угол в градусах, как в диалоге 113. Пиксель результата берётся из
+// источника обратным преобразованием, поэтому дырок в картинке не остаётся;
+// что вышло за полотно — заливается цветом 2 (Paint делает так же).
+void CPaintView::SkewImage(double horizDegrees, double vertDegrees)
+{
+    if (m_bits == NULL)
+        return;
+    if (fabs(horizDegrees) < 0.001 && fabs(vertDegrees) < 0.001)
+        return;
+
+    RememberState();
+
+    const int w = m_size.cx;
+    const int h = m_size.cy;
+    const double tanH = tan(horizDegrees * 3.14159265358979 / 180.0);
+    const double tanV = tan(vertDegrees * 3.14159265358979 / 180.0);
+
+    std::vector<BYTE> src(m_bits, m_bits + CanvasBytes());
+    const COLORREF back = Color2();
+    const BYTE bB = GetBValue(back);
+    const BYTE bG = GetGValue(back);
+    const BYTE bR = GetRValue(back);
+
+    for (int y = 0; y < h; ++y)
+    {
+        BYTE* dst = Row(y);
+        for (int x = 0; x < w; ++x)
+        {
+            // Ось наклона — левый нижний угол, как у Paint: верх уезжает вбок.
+            const double sx = x - (h - 1 - y) * tanH;
+            const double sy = y - (w - 1 - x) * tanV;
+            const int ix = static_cast<int>(floor(sx + 0.5));
+            const int iy = static_cast<int>(floor(sy + 0.5));
+
+            BYTE* d = dst + x * 4;
+            if (ix >= 0 && ix < w && iy >= 0 && iy < h)
+                memcpy(d, &src[(static_cast<size_t>(iy) * w + ix) * 4], 4);
+            else
+            {
+                d[0] = bB;
+                d[1] = bG;
+                d[2] = bR;
+                d[3] = 0xFF;
+            }
+        }
+    }
+
+    RememberState();
+    Invalidate(FALSE);
+    NotifyStatus();
+    HostLogf(L"холст: наклон %.1f° / %.1f°", horizDegrees, vertDegrees);
+}
+
 // --------------------------------------------------------------------- история
 
 void CPaintView::RememberState()
@@ -2051,11 +2233,15 @@ void CPaintView::RememberState()
         m_history.erase(m_history.begin() + static_cast<ptrdiff_t>(m_historyPos + 1),
                         m_history.end());
 
-    if (!m_history.empty() && m_history.back().size() == bytes &&
-        memcmp(&m_history.back()[0], m_bits, bytes) == 0)
+    if (!m_history.empty() && m_history.back().size == m_size &&
+        m_history.back().bits.size() == bytes &&
+        memcmp(&m_history.back().bits[0], m_bits, bytes) == 0)
         return;                     // ничего не изменилось — не плодим снимки
 
-    m_history.push_back(std::vector<BYTE>(m_bits, m_bits + bytes));
+    HISTORY_STATE state;
+    state.size = m_size;
+    state.bits.assign(m_bits, m_bits + bytes);
+    m_history.push_back(state);
     while (m_history.size() > static_cast<size_t>(kHistoryLimit))
         m_history.erase(m_history.begin());
     m_historyPos = m_history.size() - 1;
@@ -2066,10 +2252,34 @@ void CPaintView::RestoreState(size_t index)
 {
     if (m_bits == NULL || index >= m_history.size())
         return;
-    const std::vector<BYTE>& state = m_history[index];
-    if (state.size() != CanvasBytes())
+
+    const HISTORY_STATE& state = m_history[index];
+    if (state.bits.empty())
         return;
-    memcpy(m_bits, &state[0], state.size());
+
+    // Шаг с другим размером (поворот, смена размера) — полотно пересоздаётся.
+    if (state.size != m_size)
+    {
+        if (m_mem != NULL)
+            ::DeleteDC(m_mem);
+        if (m_dib != NULL)
+            ::DeleteObject(m_dib);
+        m_mem = NULL;
+        m_dib = NULL;
+        m_bits = NULL;
+        m_size = state.size;
+
+        CClientDC dc(this);
+        if (!AllocCanvas(dc.GetSafeHdc()))
+            return;
+        SelectNone();
+        m_scroll = CPoint(0, 0);
+        UpdateScrollBars();
+    }
+
+    if (state.bits.size() != CanvasBytes())
+        return;
+    memcpy(m_bits, &state.bits[0], state.bits.size());
 }
 
 BOOL CPaintView::CanUndo() const

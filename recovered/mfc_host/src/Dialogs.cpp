@@ -163,8 +163,22 @@ void CAttrDlg::OnOK()
 
 IMPLEMENT_DYNAMIC(CResizeDlg, CDialog)
 BEGIN_MESSAGE_MAP(CResizeDlg, CDialog)
+    ON_BN_CLICKED(IDC_RSZ_PERCENT, &CResizeDlg::OnModeChanged)
+    ON_BN_CLICKED(IDC_RSZ_PIXELS, &CResizeDlg::OnModeChanged)
+    ON_BN_CLICKED(IDC_RSZ_KEEP, &CResizeDlg::OnKeepChanged)
+    ON_EN_CHANGE(IDC_RSZ_WIDTH, &CResizeDlg::OnWidthChanged)
+    ON_EN_CHANGE(IDC_RSZ_HEIGHT, &CResizeDlg::OnHeightChanged)
 END_MESSAGE_MAP()
-CResizeDlg::CResizeDlg(CWnd* pParent) : CDialog(IDD_RESIZE, pParent) {}
+
+CResizeDlg::CResizeDlg(CPaintView* view, CWnd* pParent)
+    : CDialog(IDD_RESIZE, pParent)
+    , m_view(view)
+    , m_resultSize(0, 0)
+    , m_skewH(0.0)
+    , m_skewV(0.0)
+    , m_loading(false)
+{
+}
 
 INT_PTR CResizeDlg::DoModal()
 {
@@ -174,6 +188,171 @@ INT_PTR CResizeDlg::DoModal()
         return IDCANCEL;
     }
     return CDialog::DoModal();
+}
+
+bool CResizeDlg::PercentMode() const
+{
+    return IsDlgButtonChecked(IDC_RSZ_PERCENT) == BST_CHECKED;
+}
+
+double CResizeDlg::ReadValue(int id) const
+{
+    CString text;
+    GetDlgItemText(id, text);
+    text.Replace(_T(','), _T('.'));
+    return _tcstod(text, NULL);
+}
+
+// Поля заполняются так, как их открывает Paint: проценты (100 / 100) и
+// нулевой наклон, а размеры в точках — по текущему изображению.
+void CResizeDlg::FillFields()
+{
+    const CSize size = (m_view != NULL) ? m_view->ImageSize() : CSize(640, 480);
+    CString text;
+
+    if (PercentMode())
+    {
+        text.Format(_T("%d"), 100);
+        SetDlgItemText(IDC_RSZ_WIDTH, text);
+        SetDlgItemText(IDC_RSZ_HEIGHT, text);
+    }
+    else
+    {
+        text.Format(_T("%d"), size.cx);
+        SetDlgItemText(IDC_RSZ_WIDTH, text);
+        text.Format(_T("%d"), size.cy);
+        SetDlgItemText(IDC_RSZ_HEIGHT, text);
+    }
+
+    SetDlgItemText(IDC_RSZ_SKEWH, _T("0"));
+    SetDlgItemText(IDC_RSZ_SKEWV, _T("0"));
+}
+
+BOOL CResizeDlg::OnInitDialog()
+{
+    CDialog::OnInitDialog();
+
+    m_loading = true;
+    CheckRadioButton(IDC_RSZ_PERCENT, IDC_RSZ_PIXELS, IDC_RSZ_PERCENT);
+    CheckDlgButton(IDC_RSZ_KEEP, BST_CHECKED);      // «Сохранить пропорции» включён
+    FillFields();
+    m_loading = false;
+    return TRUE;
+}
+
+void CResizeDlg::OnModeChanged()
+{
+    if (m_loading)
+        return;
+    m_loading = true;
+    FillFields();
+    m_loading = false;
+}
+
+void CResizeDlg::OnKeepChanged()
+{
+    // Флажок сам ничего не пересчитывает — он только разрешает пересчёт.
+    OnWidthChanged();
+}
+
+void CResizeDlg::OnWidthChanged()
+{
+    if (m_loading || IsDlgButtonChecked(IDC_RSZ_KEEP) != BST_CHECKED)
+        return;
+    SyncFromWidth();
+}
+
+void CResizeDlg::OnHeightChanged()
+{
+    if (m_loading || IsDlgButtonChecked(IDC_RSZ_KEEP) != BST_CHECKED)
+        return;
+    SyncFromHeight();
+}
+
+void CResizeDlg::SyncFromWidth()
+{
+    const double value = ReadValue(IDC_RSZ_WIDTH);
+    if (value <= 0.0)
+        return;
+
+    // Пропорции берутся по текущему изображению, а не по прошлому вводу.
+    const CSize size = (m_view != NULL) ? m_view->ImageSize() : CSize(640, 480);
+    if (size.cx <= 0 || size.cy <= 0)
+        return;
+
+    const double other = (PercentMode())
+        ? value                                   // проценты: оба поля равны
+        : value * size.cy / size.cx;
+    CString text;
+    text.Format(_T("%.0f"), other);
+
+    m_loading = true;
+    SetDlgItemText(IDC_RSZ_HEIGHT, text);
+    m_loading = false;
+}
+
+void CResizeDlg::SyncFromHeight()
+{
+    const double value = ReadValue(IDC_RSZ_HEIGHT);
+    if (value <= 0.0)
+        return;
+
+    const CSize size = (m_view != NULL) ? m_view->ImageSize() : CSize(640, 480);
+    if (size.cx <= 0 || size.cy <= 0)
+        return;
+
+    const double other = (PercentMode())
+        ? value
+        : value * size.cx / size.cy;
+    CString text;
+    text.Format(_T("%.0f"), other);
+
+    m_loading = true;
+    SetDlgItemText(IDC_RSZ_WIDTH, text);
+    m_loading = false;
+}
+
+void CResizeDlg::OnOK()
+{
+    const CSize size = (m_view != NULL) ? m_view->ImageSize() : CSize(640, 480);
+    const double width = ReadValue(IDC_RSZ_WIDTH);
+    const double height = ReadValue(IDC_RSZ_HEIGHT);
+
+    double cx = 0.0;
+    double cy = 0.0;
+    if (PercentMode())
+    {
+        cx = size.cx * width / 100.0;
+        cy = size.cy * height / 100.0;
+    }
+    else
+    {
+        cx = width;
+        cy = height;
+    }
+
+    int pixelsX = static_cast<int>(floor(cx + 0.5));
+    int pixelsY = static_cast<int>(floor(cy + 0.5));
+    if (pixelsX < 1 || pixelsY < 1)
+    {
+        // Строка 2299 — то же сообщение, что и в свойствах изображения.
+        CString text;
+        CResourceStore& store = theApp.Store();
+        if (!store.LoadString(2299, text) || text.IsEmpty())
+            text = _T("Каждый из размеров рисунка должен быть не менее 1 точки.");
+        AfxMessageBox(text, MB_OK | MB_ICONINFORMATION);
+        return;
+    }
+
+    m_resultSize = CSize(pixelsX, pixelsY);
+    m_skewH = ReadValue(IDC_RSZ_SKEWH);
+    m_skewV = ReadValue(IDC_RSZ_SKEWV);
+    if (m_skewH > 89.0) m_skewH = 89.0;
+    if (m_skewH < -89.0) m_skewH = -89.0;
+    if (m_skewV > 89.0) m_skewV = 89.0;
+    if (m_skewV < -89.0) m_skewV = -89.0;
+
+    CDialog::OnOK();
 }
 
 IMPLEMENT_DYNAMIC(CPageSetupDlg, CDialog)
