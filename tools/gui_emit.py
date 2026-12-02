@@ -100,7 +100,11 @@ def ctl_style(cls, st):
 
 
 def esc(s):
-    return s.replace('\\', '\\\\').replace('"', '\\"').replace('\r\n', '\\n') \
+    # Кавычку внутри строки rc.exe понимает только как "" (удвоение), а не как
+    # C-style \" — на \" он выдаёт «error RC2104: undefined keyword or key name»
+    # и обрывает разбор .rc. Порядок важен: сначала удваиваем косые черты,
+    # иначе появятся лишние экранирования.
+    return s.replace('\\', '\\\\').replace('"', '""').replace('\r\n', '\\n') \
             .replace('\n', '\\n').replace('\t', '\\t')
 
 

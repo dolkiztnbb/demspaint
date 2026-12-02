@@ -8,7 +8,9 @@
   * дубликат «id + тип» — `rc.exe` падает с RC1114/RC1010;
   * неизвестный тип ресурса (опечатка вроде `RESTYPE`);
   * незакрытый `BEGIN`/`END`;
-  * непарные кавычки, `#include` на отсутствующий файл;
+  * непарные кавычки и C-style \" — rc.exe понимает кавычку внутри
+    строки только как "" (удвоение), на \" падает с RC2104;
+  * `#include` на отсутствующий файл;
   * `.rc` не в UTF-16LE без BOM — `rc.exe` прочитает кириллицу как ANSI.
 
     python3 tools/rc_check.py recovered/mfc_host/res/mspaint.rc
@@ -52,13 +54,40 @@ def strip_comments(text):
     return re.sub(r'//[^\n]*', '', text)
 
 
+def escaped_quotes(text):
+    r"""Строки с \" — то, на чём rc.exe останавливается (RC2104).
+
+    Внутри строкового литерала rc.exe поддерживает \\, \n, \t, но не \":
+    он считает кавычку концом строки, и остаток текста уходит в разбор как
+    ключевые слова. Кавычка записывается удвоением: две кавычки подряд в
+    начале и в конце дают одну кавычку в готовом ресурсе.
+    """
+    hits = []
+    for n, line in enumerate(text.splitlines(), 1):
+        i = 0
+        while i < len(line) - 1:
+            if line[i] == '\\':
+                if line[i + 1] == '"':
+                    hits.append((n, line.strip()[:70]))
+                    break
+                i += 2              # \\ — литеральная косая, пара целиком
+            else:
+                i += 1
+    return hits
+
+
 def check(path, include_dirs=()):
     text, enc, raw = read_rc(path)
     base = os.path.dirname(os.path.abspath(path))
     body = strip_comments(text)
     lines = body.splitlines()
 
-    errors, warnings = [], []
+    quote_errors = [
+        'строка %d: \\" — rc.exe понимает кавычку внутри строки только '
+        'как "" (RC2104): %s' % (n, snippet)
+        for n, snippet in escaped_quotes(body)]
+
+    errors, warnings = list(quote_errors), []
     seen = collections.Counter()
     by_type = collections.Counter()
     bytes_by_type = collections.Counter()
