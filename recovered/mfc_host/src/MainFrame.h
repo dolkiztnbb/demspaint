@@ -63,6 +63,7 @@ protected:
     afx_msg LRESULT OnRibbonResize(WPARAM wParam, LPARAM lParam);
     afx_msg LRESULT OnPaintViewStatus(WPARAM wParam, LPARAM lParam);
     afx_msg LRESULT OnPaintViewSetZoom(WPARAM wParam, LPARAM lParam);
+    afx_msg LRESULT OnPaintViewZoomStep(WPARAM wParam, LPARAM lParam);
     afx_msg void OnPaintCommand(UINT nID);
     afx_msg void OnHostDialog(UINT nID);
     afx_msg void OnHostAbout();

@@ -207,7 +207,8 @@ CRibbonHost::CRibbonHost()
       m_textStrike(false), m_fontSize(12),
       m_hrCreate(E_FAIL), m_hrInitialize(E_FAIL), m_hrLoadUI(E_FAIL),
       m_hrGetView(E_FAIL),
-      m_hModUsed(NULL), m_uifileFound(false), m_uifileSize(0)
+      m_hModUsed(NULL), m_uifileFound(false), m_uifileSize(0),
+      m_labelLogLeft(40)
 {
 }
 
@@ -622,9 +623,32 @@ IFACEMETHODIMP CRibbonHost::Execute(UINT commandId, UI_EXECUTIONVERB verb,
     return S_OK;
 }
 
+// Обёртка над UpdatePropertyImpl: пишет в host.log первые 40 запросов подписи.
+// По ним видно, спрашивает ли лента подпись группы (21100 «Буфер обмена»)
+// вообще, и что мы на это ответили. Без этого «почему кнопка называется
+// Clipboard, а не Буфер обмена» не выяснить: при отказе uiribbon показывает
+// Name из .bml, и отличить его от нашей строки снаружи невозможно.
 IFACEMETHODIMP CRibbonHost::UpdateProperty(UINT commandId, REFPROPERTYKEY key,
-                                           const PROPVARIANT* /*pPropvarCurrentValue*/,
+                                           const PROPVARIANT* pPropvarCurrentValue,
                                            PROPVARIANT* pPropvarNewValue)
+{
+    const HRESULT hr = UpdatePropertyImpl(commandId, key, pPropvarCurrentValue, pPropvarNewValue);
+    if (IsKey(key, UI_PKEY_Label) && m_labelLogLeft > 0)
+    {
+        --m_labelLogLeft;
+        CString text;
+        if (pPropvarNewValue != NULL && pPropvarNewValue->vt == VT_LPWSTR &&
+            pPropvarNewValue->pwszVal != NULL)
+            text = pPropvarNewValue->pwszVal;
+        HostLogf(L"ribbon: Label(%u) -> 0x%08X \"%s\"", commandId,
+                 static_cast<unsigned>(hr), static_cast<LPCWSTR>(text));
+    }
+    return hr;
+}
+
+HRESULT CRibbonHost::UpdatePropertyImpl(UINT commandId, REFPROPERTYKEY key,
+                                        const PROPVARIANT* /*pPropvarCurrentValue*/,
+                                        PROPVARIANT* pPropvarNewValue)
 {
     if (!pPropvarNewValue)
         return E_POINTER;
@@ -918,7 +942,7 @@ bool CRibbonHost::BuildGallery(UINT commandId, std::vector<GALLERY_ENTRY>& items
         return true;
     }
 
-    if (commandId == 21500)                     // Фигуры
+    if (commandId == 21501 || commandId == 21500)   // Фигуры (21501 — галерея, 21500 — группа)
     {
         for (UINT i = 0; i < _countof(kShapeIds); ++i)
         {

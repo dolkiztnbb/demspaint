@@ -15,6 +15,9 @@ class CRibbonHost;
 // Строка состояния двигает ползунок — холсту надо поставить масштаб.
 #define WM_PAINTVIEW_SETZOOM (WM_APP + 42)
 
+// Кнопки «−»/«+» строки состояния: wParam = -1 (мельче) или +1 (крупнее).
+#define WM_PAINTVIEW_ZOOMSTEP (WM_APP + 43)
+
 #define PV_EMPTY 0x7FFF          // «значения нет» (курсор вне холста, выделения нет)
 
 // Холст хоста.

@@ -123,6 +123,11 @@ public:
     IFACEMETHODIMP Execute(UINT commandId, UI_EXECUTIONVERB verb,
                            const PROPERTYKEY* key, const PROPVARIANT* pPropvarValue,
                            IUISimplePropertySet* pCommandExecutionProperties);
+    HRESULT UpdatePropertyImpl(UINT commandId, REFPROPERTYKEY key,
+                               const PROPVARIANT* pPropvarCurrentValue,
+                               PROPVARIANT* pPropvarNewValue);
+    int m_labelLogLeft;
+
     IFACEMETHODIMP UpdateProperty(UINT commandId, REFPROPERTYKEY key,
                                   const PROPVARIANT* pPropvarCurrentValue,
                                   PROPVARIANT* pPropvarNewValue);

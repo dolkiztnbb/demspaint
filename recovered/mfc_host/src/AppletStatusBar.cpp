@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "AppletStatusBar.h"
-#include "PaintView.h"      // WM_PAINTVIEW_SETZOOM
+#include "PaintView.h"      // WM_PAINTVIEW_SETZOOM, WM_PAINTVIEW_ZOOMSTEP
+#include "HostLog.h"
 
 #include <cmath>
 
@@ -14,6 +15,10 @@ namespace
 const double kZoomSteps[] = { 0.125, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0 };
 const int kZoomStepsCount = static_cast<int>(_countof(kZoomSteps));
 const int kDefaultZoomStep = 3;                 // 100 %
+
+// Ширины панелей 0–3; панель 4 растягивается, панель 5 упирается в правый край.
+const int kPaneWidths[4] = { 90, 120, 130, 130 };
+const int kZoomPaneWidth = 210;
 }
 
 IMPLEMENT_DYNAMIC(CAppletStatusBar, CStatusBar)
@@ -21,6 +26,8 @@ IMPLEMENT_DYNAMIC(CAppletStatusBar, CStatusBar)
 BEGIN_MESSAGE_MAP(CAppletStatusBar, CStatusBar)
     ON_WM_SIZE()
     ON_WM_HSCROLL()
+    ON_BN_CLICKED(IDC_ZOOM_OUT, &CAppletStatusBar::OnZoomOut)
+    ON_BN_CLICKED(IDC_ZOOM_IN, &CAppletStatusBar::OnZoomIn)
 END_MESSAGE_MAP()
 
 CAppletStatusBar::CAppletStatusBar()
@@ -34,43 +41,44 @@ BOOL CAppletStatusBar::CreateStatus(CWnd* parent, CResourceStore* store)
 {
     m_store = store;
 
-    static const UINT indicators[APPLET_STATUSBAR_PANES] =
-    {
-        ID_INDICATOR_CURSOR,
-        ID_INDICATOR_SELECT,
-        ID_INDICATOR_IMAGE,
-        ID_INDICATOR_FILESIZE,
-        ID_INDICATOR_SPACER,
-        ID_INDICATOR_ZOOM
-    };
-
     if (!CStatusBar::Create(parent))
+    {
+        HostLogf(L"status: CStatusBar::Create -> FALSE, GetLastError=%lu",
+                 static_cast<unsigned long>(::GetLastError()));
         return FALSE;
-    if (!SetIndicators(indicators, APPLET_STATUSBAR_PANES))
-        return FALSE;
+    }
+    HostLogf(L"status: окно строки состояния создано, hwnd=%p", GetSafeHwnd());
+
+    LoadStrings();
 
     // Высота как у CStatBar: (dpi / 96) * 26. SB_SETMINHEIGHT — сообщение
     // самого контрола состояния, поэтому оно работает и без обёртки MFC.
     CClientDC dc(this);
     const int dpiY = dc.GetDeviceCaps(LOGPIXELSY);
-    SendMessage(SB_SETMINHEIGHT, static_cast<WPARAM>(MulDiv(26, dpiY > 0 ? dpiY : 96, 96)), 0);
+    SendMessage(SB_SETMINHEIGHT,
+                static_cast<WPARAM>(MulDiv(26, dpiY > 0 ? dpiY : 96, 96)), 0);
 
-    LoadStrings();
     PlacePanes();
 
-    // Ползунок масштаба (CAppletZoomControl) и подпись процентов.
+    // Панель 5: подпись процентов, «−», ползунок, «+» (CAppletZoomControl).
     CRect rcEmpty(0, 0, 120, 20);
+    m_label.Create(_T("100%"), WS_CHILD | WS_VISIBLE | SS_CENTER | SS_CENTERIMAGE,
+                   rcEmpty, this, IDC_ZOOM_LABEL);
+    m_zoomOut.Create(_T("\u2212"), WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON | BS_FLAT,
+                     rcEmpty, this, IDC_ZOOM_OUT);
+    m_zoomIn.Create(_T("+"), WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON | BS_FLAT,
+                    rcEmpty, this, IDC_ZOOM_IN);
     m_slider.Create(WS_CHILD | WS_VISIBLE | TBS_HORZ | TBS_NOTICKS | TBS_AUTOTICKS,
                     rcEmpty, this, IDC_ZOOM_SLIDER);
     m_slider.SetRange(0, kZoomStepsCount - 1, TRUE);
     m_slider.SetPos(kDefaultZoomStep);
     m_slider.SetTic(kDefaultZoomStep);
 
-    m_label.Create(_T("100%"), WS_CHILD | WS_VISIBLE | SS_CENTER | SS_CENTERIMAGE,
-                   rcEmpty, this);
-
     SetZoom(1.0);
     LayoutZoomControl();
+
+    HostLogf(L"status: панелей %d, ползунок и подпись созданы",
+             APPLET_STATUSBAR_PANES);
     return TRUE;
 }
 
@@ -117,23 +125,64 @@ CString CAppletStatusBar::PercentText(double zoom) const
     if (fabs(percent - floor(percent + 0.5)) < 0.01)
         number.Format(_T("%d"), static_cast<int>(floor(percent + 0.5)));
     else
-        number.Format(_T("%.1f"), percent / 1.0);
+        number.Format(_T("%.1f"), percent);
 
     CString text = m_fmtPercent.IsEmpty() ? CString(_T("%s%%")) : m_fmtPercent;
     text.Replace(_T("%s"), number);
     return text;
 }
 
+// Панели ставятся прямо в контрол: правые края в точках клиента, последняя
+// панель — до правого края окна (там же рисуется «уголок» размера).
 void CAppletStatusBar::PlacePanes()
 {
-    // Ширины подобраны по содержимому: «X, Y», «W × H пкс», «W × H пкс»,
-    // размер файла, растяжка и место под ползунок.
-    SetPaneInfo(0, ID_INDICATOR_CURSOR, SBPS_NORMAL, 90);
-    SetPaneInfo(1, ID_INDICATOR_SELECT, SBPS_NORMAL, 120);
-    SetPaneInfo(2, ID_INDICATOR_IMAGE, SBPS_NORMAL, 130);
-    SetPaneInfo(3, ID_INDICATOR_FILESIZE, SBPS_NORMAL, 130);
-    SetPaneInfo(4, ID_INDICATOR_SPACER, SBPS_STRETCH, 0);
-    SetPaneInfo(5, ID_INDICATOR_ZOOM, SBPS_NORMAL, 190);
+    if (!GetSafeHwnd())
+        return;
+
+    CRect rc;
+    GetClientRect(&rc);
+    int width = rc.Width();
+    if (width < 120)
+        width = 120;
+
+    int parts[APPLET_STATUSBAR_PANES];
+    int edge = 0;
+    for (int i = 0; i < 4; ++i)
+    {
+        edge += kPaneWidths[i];
+        parts[i] = edge;
+    }
+    parts[4] = width - kZoomPaneWidth;
+    if (parts[4] < parts[3] + 20)
+        parts[4] = parts[3] + 20;
+    parts[5] = width;
+
+    const LRESULT ok = SendMessage(SB_SETPARTS, APPLET_STATUSBAR_PANES,
+                                   reinterpret_cast<LPARAM>(parts));
+    if (ok == FALSE)
+        HostLogf(L"status: SB_SETPARTS -> FALSE, GetLastError=%lu",
+                 static_cast<unsigned long>(::GetLastError()));
+
+    for (int i = 0; i < APPLET_STATUSBAR_PANES; ++i)
+        SendText(i);
+}
+
+void CAppletStatusBar::SendText(int pane)
+{
+    if (!GetSafeHwnd() || pane < 0 || pane >= APPLET_STATUSBAR_PANES)
+        return;
+    const CString& text = m_text[pane];
+    SendMessage(SB_SETTEXT, static_cast<WPARAM>(pane),
+                reinterpret_cast<LPARAM>(static_cast<LPCTSTR>(text)));
+}
+
+bool CAppletStatusBar::PaneRect(int pane, CRect& rc) const
+{
+    rc.SetRectEmpty();
+    if (!GetSafeHwnd())
+        return false;
+    return ::SendMessage(GetSafeHwnd(), SB_GETRECT, static_cast<WPARAM>(pane),
+                         reinterpret_cast<LPARAM>(&rc)) != FALSE;
 }
 
 void CAppletStatusBar::LayoutZoomControl()
@@ -142,56 +191,74 @@ void CAppletStatusBar::LayoutZoomControl()
         return;
 
     CRect pane;
-    GetItemRect(APPLET_STATUSBAR_PANES - 1, &pane);
-    if (pane.IsRectEmpty())
+    if (!PaneRect(APPLET_STATUSBAR_PANES - 1, pane))
     {
         m_label.ShowWindow(SW_HIDE);
         m_slider.ShowWindow(SW_HIDE);
         return;
     }
 
-    pane.DeflateRect(2, 2);
-    const int labelWidth = 46;
+    pane.DeflateRect(3, 3);
 
-    CRect rcLabel(pane.left, pane.top, pane.left + labelWidth, pane.bottom);
-    CRect rcSlider(pane.left + labelWidth + 2, pane.top, pane.right, pane.bottom);
-    if (rcSlider.Width() < 20)
-        rcSlider.right = rcSlider.left + 20;
+    const int labelWidth = 44;
+    const int buttonWidth = 20;
+    int x = pane.left;
+
+    CRect rcLabel(x, pane.top, x + labelWidth, pane.bottom);
+    x = rcLabel.right;
+
+    CRect rcOut(x, pane.top, x + buttonWidth, pane.bottom);
+    x = rcOut.right;
+
+    CRect rcIn(pane.right - buttonWidth, pane.top, pane.right, pane.bottom);
+
+    CRect rcSlider(x + 2, pane.top + 2, rcIn.left - 2, pane.bottom - 2);
+    if (rcSlider.Width() < 24)
+        rcSlider.right = rcSlider.left + 24;
 
     m_label.MoveWindow(&rcLabel);
+    m_zoomOut.MoveWindow(&rcOut);
     m_slider.MoveWindow(&rcSlider);
+    m_zoomIn.MoveWindow(&rcIn);
+
+    if (m_zoomVisible)
+    {
+        m_label.ShowWindow(SW_SHOW);
+        m_zoomOut.ShowWindow(SW_SHOW);
+        m_slider.ShowWindow(SW_SHOW);
+        m_zoomIn.ShowWindow(SW_SHOW);
+    }
 }
 
 void CAppletStatusBar::OnSize(UINT nType, int cx, int cy)
 {
     CStatusBar::OnSize(nType, cx, cy);
+    PlacePanes();
     LayoutZoomControl();
 }
 
 void CAppletStatusBar::SetCursorPos(int x, int y, bool valid)
 {
-    CString text;
-    if (valid)
-        text = PanelText(x, y, m_fmtComma);
-    SetPaneText(0, text);
+    m_text[0] = valid ? PanelText(x, y, m_fmtComma) : CString();
+    SendText(0);
 }
 
 void CAppletStatusBar::SetSelectionSize(CSize size, bool valid)
 {
-    CString text;
-    if (valid)
-        text = PanelText(size.cx, size.cy, m_fmtTimes);
-    SetPaneText(1, text);
+    m_text[1] = valid ? PanelText(size.cx, size.cy, m_fmtTimes) : CString();
+    SendText(1);
 }
 
 void CAppletStatusBar::SetImageSize(CSize size)
 {
-    SetPaneText(2, PanelText(size.cx, size.cy, m_fmtTimes));
+    m_text[2] = PanelText(size.cx, size.cy, m_fmtTimes);
+    SendText(2);
 }
 
 void CAppletStatusBar::SetFileSizeText(const CString& text)
 {
-    SetPaneText(3, text);
+    m_text[3] = text;
+    SendText(3);
 }
 
 void CAppletStatusBar::SetZoom(double zoom)
@@ -224,8 +291,10 @@ void CAppletStatusBar::SetZoom(double zoom)
 void CAppletStatusBar::ShowZoomControl(bool show)
 {
     m_zoomVisible = show;
-    m_slider.ShowWindow(show ? SW_SHOW : SW_HIDE);
     m_label.ShowWindow(show ? SW_SHOW : SW_HIDE);
+    m_zoomOut.ShowWindow(show ? SW_SHOW : SW_HIDE);
+    m_slider.ShowWindow(show ? SW_SHOW : SW_HIDE);
+    m_zoomIn.ShowWindow(show ? SW_SHOW : SW_HIDE);
 }
 
 void CAppletStatusBar::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
@@ -249,4 +318,18 @@ void CAppletStatusBar::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar
         return;
     }
     CWnd::OnHScroll(nSBCode, nPos, pScrollBar);
+}
+
+void CAppletStatusBar::OnZoomOut()
+{
+    CWnd* parent = GetParent();
+    if (parent != NULL)
+        parent->PostMessage(WM_PAINTVIEW_ZOOMSTEP, static_cast<WPARAM>(-1), 0);
+}
+
+void CAppletStatusBar::OnZoomIn()
+{
+    CWnd* parent = GetParent();
+    if (parent != NULL)
+        parent->PostMessage(WM_PAINTVIEW_ZOOMSTEP, static_cast<WPARAM>(1), 0);
 }

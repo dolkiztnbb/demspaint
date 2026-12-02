@@ -19,6 +19,7 @@ BEGIN_MESSAGE_MAP(CMainFrame, CFrameWnd)
     ON_MESSAGE(WM_RIBBON_RESIZE, &CMainFrame::OnRibbonResize)
     ON_MESSAGE(WM_PAINTVIEW_STATUS, &CMainFrame::OnPaintViewStatus)
     ON_MESSAGE(WM_PAINTVIEW_SETZOOM, &CMainFrame::OnPaintViewSetZoom)
+    ON_MESSAGE(WM_PAINTVIEW_ZOOMSTEP, &CMainFrame::OnPaintViewZoomStep)
     ON_COMMAND_RANGE(ID_E120, ID_E12C, &CMainFrame::OnPaintCommand)
     ON_COMMAND_RANGE(IDM_HOST_ATTR, IDM_HOST_ABOUT, &CMainFrame::OnHostDialog)
     ON_COMMAND(IDM_HOST_SELECTALL, &CMainFrame::OnHostSelectAll)
@@ -240,7 +241,8 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
     }
     else
     {
-        HostLogf(L"host: строка состояния создана (6 панелей, как CStatBar)");
+        HostLogf(L"host: строка состояния создана (6 панелей, как CStatBar, "
+                 L"ползунок масштаба и «−»/«+»)");
     }
 
     CResourceStore& store = theApp.Store();
@@ -630,8 +632,8 @@ void CMainFrame::OnHostAbout()
 LRESULT CMainFrame::OnPaintViewStatus(WPARAM wParam, LPARAM lParam)
 {
     // Холст создаётся раньше строки состояния (CFrameWnd::OnCreate сначала
-    // зовёт OnCreateClient), поэтому сообщения могут прийти до SetIndicators —
-    // у панели ещё нет окна, и SetPaneText в отладке ругается ASSERT'ом.
+    // зовёт OnCreateClient), поэтому сообщения могут прийти раньше, чем у
+    // полосы появится окно и панели.
     if (!m_status.GetSafeHwnd())
         return 0;
 
@@ -662,6 +664,16 @@ LRESULT CMainFrame::OnPaintViewStatus(WPARAM wParam, LPARAM lParam)
 LRESULT CMainFrame::OnPaintViewSetZoom(WPARAM /*wParam*/, LPARAM lParam)
 {
     m_view.SetZoom(static_cast<int>(lParam) / 1000.0, true);
+    return 0;
+}
+
+// «−» и «+» рядом с ползунком масштаба — шаг по пресетам, как в Paint.
+LRESULT CMainFrame::OnPaintViewZoomStep(WPARAM wParam, LPARAM /*lParam*/)
+{
+    if (static_cast<int>(wParam) < 0)
+        m_view.ZoomOut();
+    else
+        m_view.ZoomIn();
     return 0;
 }
 

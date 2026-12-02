@@ -10,11 +10,17 @@
 //   2 — размер изображения                      (SetXYPanelText(…, 2, cx, cy, " × "))
 //   3 — размер файла на диске                   (RefreshFileSize)
 //   4 — растяжка
-//   5 — управление масштабом: проценты и ползунок (CAppletZoomControl)
+//   5 — управление масштабом: проценты, «−»/«+» и ползунок (CAppletZoomControl)
 //
 // Текст собирается по строке 50130 «%1%2%3%4%5»: число, разделитель, число,
 // разделитель-пробел и единицы (50047 «пкс»). Разделители — 50043 « × » для
 // размеров и 50044 «, » для координат. Проценты — 50119 «%s%%».
+//
+// Панели ставятся напрямую сообщениями SB_SETPARTS/SB_SETTEXT, а не через
+// CStatusBar::SetIndicators: у MFC своё зеркало панелей (m_pData), и в релизе
+// SetIndicators вернул FALSE (GetLastError=0), после чего полоса осталась
+// пустой — окно есть, панелей нет. У самого контрола (msctls_statusbar32)
+// панели при этом ставятся нормально, чем и пользуемся.
 
 #include "ResourceStore.h"
 
@@ -27,6 +33,8 @@
 
 #define IDC_ZOOM_SLIDER       0x7F0A
 #define IDC_ZOOM_LABEL        0x7F0B
+#define IDC_ZOOM_OUT          0x7F0C
+#define IDC_ZOOM_IN           0x7F0D
 
 // Сколько панелей — столько и id: у Paint ровно шесть.
 #define APPLET_STATUSBAR_PANES 6
@@ -59,8 +67,12 @@ protected:
     CResourceStore* m_store;
     CSliderCtrl     m_slider;
     CStatic         m_label;
+    CButton         m_zoomOut;
+    CButton         m_zoomIn;
     bool            m_zoomVisible;
     double          m_zoom;
+
+    CString m_text[APPLET_STATUSBAR_PANES];   // текст каждой панели
 
     CString m_fmtTimes;     // 50043 « × »
     CString m_fmtComma;     // 50044 «, »
@@ -71,11 +83,15 @@ protected:
     void LoadStrings();
     CString PanelText(int x, int y, const CString& sep) const;
     CString PercentText(double zoom) const;
+    void PlacePanes();          // SB_SETPARTS под текущую ширину
+    void SendText(int pane);    // SB_SETTEXT одной панели
+    bool PaneRect(int pane, CRect& rc) const;   // SB_GETRECT
     void LayoutZoomControl();
-    void PlacePanes();
 
     afx_msg void OnSize(UINT nType, int cx, int cy);
     afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
+    afx_msg void OnZoomOut();
+    afx_msg void OnZoomIn();
 
     DECLARE_MESSAGE_MAP()
 };
