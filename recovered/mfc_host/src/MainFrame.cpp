@@ -284,13 +284,90 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 // Лента создаётся здесь, а не в OnCreate: к этому моменту окно уже с меню,
 // показано и имеет настоящий размер. uiribbon ставит своё окно по клиентской
 // области на момент Initialize, поэтому создавать ленту раньше меню нельзя.
+// Создание ленты под защитой SEH.
+//
+// uiribbon.dll — чужой код: если он падает внутри LoadUI или в ответ на наши
+// UpdateProperty, без этого приложения просто нет («MspaintHost.exe has
+// stopped working»). Здесь исключение ловится, пишется в host.log с адресом, а
+// приложение продолжает работать без ленты — с меню и холстом.
+//
+// Функция нарочно без объектов с деструкторами: при /EHsc компилятор запрещает
+// __try в функции, которой нужна раскрутка стека (C2712).
+static DWORD  g_ribbonCrashCode = 0;
+static void*  g_ribbonCrashAddr = NULL;
+
+static int RibbonSehFilter(EXCEPTION_POINTERS* info)
+{
+    if (info != NULL && info->ExceptionRecord != NULL)
+    {
+        g_ribbonCrashCode = info->ExceptionRecord->ExceptionCode;
+        g_ribbonCrashAddr = info->ExceptionRecord->ExceptionAddress;
+    }
+    return EXCEPTION_EXECUTE_HANDLER;
+}
+
+static HRESULT RibbonInitSeh(CRibbonHost* host, HWND hwnd, CResourceStore* store)
+{
+    __try
+    {
+        return host->Init(hwnd, store);
+    }
+    __except (RibbonSehFilter(GetExceptionInformation()))
+    {
+        return E_FAIL;
+    }
+}
+
 void CMainFrame::StartRibbon()
 {
+    // Аварийный выключатель ленты: MSPAINT_NO_RIBBON=1.
+    // Нужен, чтобы отделить «падает приложение» от «падает лента»: с ним окно,
+    // меню и холст работают как обычно, а uiribbon не трогается вовсе.
+    {
+        WCHAR flag[16] = { 0 };
+        if (::GetEnvironmentVariableW(L"MSPAINT_NO_RIBBON", flag, _countof(flag)) > 0 &&
+            flag[0] != L'0')
+        {
+            m_ribbonText = _T("Лента отключена (MSPAINT_NO_RIBBON)");
+            m_view.SetRibbon(NULL);
+            m_view.NotifyStatus();
+            HostLogf(L"host: лента не создаётся — задана переменная MSPAINT_NO_RIBBON");
+            LayoutView();
+            return;
+        }
+    }
+
     CResourceStore& store = theApp.Store();
 
     m_pRibbon = new CRibbonHost();
-    const HRESULT hr = m_pRibbon->Init(m_hWnd, &store);
+    HostLogf(L"host: создаю ленту");
+    const HRESULT hr = RibbonInitSeh(m_pRibbon, m_hWnd, &store);
     m_ribbonOk = SUCCEEDED(hr);
+    HostLogf(L"host: Init ленты вернул 0x%08X", static_cast<unsigned>(hr));
+
+    if (g_ribbonCrashCode != 0)
+    {
+        CString where;
+        WCHAR buf[64] = { 0 };
+        swprintf_s(buf, L"лента упала: код 0x%08X, адрес 0x%p",
+                   static_cast<unsigned>(g_ribbonCrashCode), g_ribbonCrashAddr);
+        where = buf;
+        HostLogf(L"host: %s", static_cast<LPCWSTR>(where));
+        HostLogAddress(L"host: лента упала в ", g_ribbonCrashAddr);
+        m_ribbonCrashText = where;
+
+        // Лента не годится — работаем без неё, чтобы окно, меню и холст
+        // остались рабочими. Объект нарочно НЕ освобождаем: Release() вызывает
+        // IUIFramework::Destroy(), то есть снова заходим в uiribbon после его
+        // падения. Утечка нескольких килобайт на один запуск дешевле второго
+        // исключения.
+        m_pRibbon = NULL;
+        m_view.SetRibbon(NULL);
+        m_ribbonText = where;
+        m_view.NotifyStatus();
+        LayoutView();
+        return;
+    }
 
     CString line;
     if (m_ribbonOk)
@@ -320,7 +397,11 @@ void CMainFrame::StartRibbon()
 
 void CMainFrame::ShowStartupDiagnostics()
 {
-    if (!m_ribbonOk)
+    // Модальное окно диагностики — только когда лента должна была быть, но не
+    // создалась. Если ленту выключили переменной или она упала (тогда причина
+    // уже в host.log), окно не мешаем показывать.
+    if (!m_ribbonOk && m_ribbonCrashText.IsEmpty() &&
+        m_ribbonText != _T("Лента отключена (MSPAINT_NO_RIBBON)"))
         ShowRibbonDiagnostics();
 }
 

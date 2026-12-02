@@ -920,11 +920,38 @@ IFACEMETHODIMP CRibbonHost::Execute(UINT commandId, UI_EXECUTIONVERB verb,
 // вообще, и что мы на это ответили. Без этого «почему кнопка называется
 // Clipboard, а не Буфер обмена» не выяснить: при отказе uiribbon показывает
 // Name из .bml, и отличить его от нашей строки снаружи невозможно.
+// Трассировка каждого вопроса ленты — только по MSPAINT_LOG_RIBBON=1.
+// При падении внутри uiribbon последняя строка в host.log показывает, на каком
+// именно commandId + свойстве процесс умер.
+static bool RibbonTraceEnabled()
+{
+    static int state = -1;      // -1 — не спрашивали, 0 — выкл., 1 — вкл.
+    if (state < 0)
+    {
+        WCHAR flag[8] = { 0 };
+        state = (::GetEnvironmentVariableW(L"MSPAINT_LOG_RIBBON", flag,
+                                           _countof(flag)) > 0 && flag[0] != L'0')
+                    ? 1 : 0;
+    }
+    return state == 1;
+}
+
 IFACEMETHODIMP CRibbonHost::UpdateProperty(UINT commandId, REFPROPERTYKEY key,
                                            const PROPVARIANT* pPropvarCurrentValue,
                                            PROPVARIANT* pPropvarNewValue)
 {
+    if (RibbonTraceEnabled())
+        HostLogf(L"ribbon: UpdateProperty %u, ключ %08lX-%04X-%04X-%02X%02X…, pid %u",
+                 commandId, static_cast<unsigned long>(key.fmtid.Data1),
+                 key.fmtid.Data2, key.fmtid.Data3,
+                 static_cast<unsigned>(key.fmtid.Data4[0]),
+                 static_cast<unsigned>(key.fmtid.Data4[1]),
+                 static_cast<unsigned>(key.pid));
+
     const HRESULT hr = UpdatePropertyImpl(commandId, key, pPropvarCurrentValue, pPropvarNewValue);
+
+    if (RibbonTraceEnabled())
+        HostLogf(L"ribbon:   -> HRESULT 0x%08X", static_cast<unsigned>(hr));
     if (IsKey(key, UI_PKEY_Label) && m_labelLogLeft > 0)
     {
         --m_labelLogLeft;

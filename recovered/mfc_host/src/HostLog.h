@@ -78,9 +78,40 @@ inline void HostLogf(LPCWSTR fmt, ...)
     HostLogLine(text);
 }
 
+// Адрес → «модуль+0xСМЕЩЕНИЕ». Смещение (RVA) — то, что можно найти в
+// MspaintHost.map (Release теперь линкуется с /MAP) или в PDB.
+// Всё на стеке: фильтр исключений не имеет права выделять память.
+inline void HostLogAddress(const WCHAR* prefix, const void* address)
+{
+    const DWORD_PTR addr = reinterpret_cast<DWORD_PTR>(address);
+
+    HMODULE module = NULL;
+    if (::GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS |
+                             GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                             reinterpret_cast<LPCWSTR>(address), &module) == 0 ||
+        module == NULL)
+    {
+        WCHAR buf[128] = { 0 };
+        swprintf_s(buf, L"%s0x%IX (модуль не определён)\r\n", prefix, addr);
+        HostLogRaw(buf);
+        return;
+    }
+
+    WCHAR path[MAX_PATH] = { 0 };
+    ::GetModuleFileNameW(module, path, MAX_PATH);
+    const WCHAR* name = wcsrchr(path, L'\\');
+    name = (name != NULL) ? name + 1 : path;
+
+    WCHAR buf[MAX_PATH + 128] = { 0 };
+    swprintf_s(buf, L"%s%s+0x%IX (адрес 0x%IX)\r\n", prefix, name,
+               static_cast<size_t>(addr - reinterpret_cast<DWORD_PTR>(module)), addr);
+    HostLogRaw(buf);
+}
+
 // Фильтр необработанных исключений: без него «окно не открылось и процесс
-// закрылся» не оставляет вообще ничего. Пишем код и адрес исключения в лог и
-// завершаемся.
+// закрылся» не оставляет вообще ничего. Пишем код, адрес, модуль со смещением
+// и стек вызовов (RtlCaptureStackBackTrace есть в kernel32, кучи не трогает),
+// затем завершаемся.
 inline LONG WINAPI HostCrashFilter(EXCEPTION_POINTERS* info)
 {
     WCHAR text[512] = { 0 };
@@ -93,12 +124,37 @@ inline LONG WINAPI HostCrashFilter(EXCEPTION_POINTERS* info)
                    reinterpret_cast<void*>(rec->ExceptionAddress),
                    static_cast<unsigned>(rec->ExceptionFlags),
                    static_cast<unsigned>(rec->NumberParameters));
+        HostLogRaw(text);
+
+        HostLogAddress(L"КРАХ: где — ", rec->ExceptionAddress);
+
+        // Для access violation первый параметр — адрес, к которому обращались.
+        if (rec->ExceptionCode == EXCEPTION_ACCESS_VIOLATION &&
+            rec->NumberParameters >= 2)
+        {
+            WCHAR buf[256] = { 0 };
+            swprintf_s(buf, L"КРАХ: обращение %s к адресу 0x%IX\r\n",
+                       rec->ExceptionInformation[0] ? L"на запись" : L"на чтение",
+                       static_cast<size_t>(rec->ExceptionInformation[1]));
+            HostLogRaw(buf);
+        }
     }
     else
     {
         wcscpy_s(text, L"КРАХ: EXCEPTION_POINTERS == NULL\r\n");
+        HostLogRaw(text);
     }
-    HostLogRaw(text);
+
+    void* frames[32];
+    const USHORT count = ::CaptureStackBackTrace(0, static_cast<ULONG>(_countof(frames)),
+                                                frames, NULL);
+    WCHAR buf[128] = { 0 };
+    swprintf_s(buf, L"КРАХ: стек, кадров %u (сверху вниз вызывающий → вызываемый)\r\n",
+               static_cast<unsigned>(count));
+    HostLogRaw(buf);
+    for (USHORT i = 0; i < count; ++i)
+        HostLogAddress(L"  стек: ", frames[i]);
+
     HostLogRaw(L"КРАХ: процесс завершается\r\n");
     return EXCEPTION_EXECUTE_HANDLER;
 }

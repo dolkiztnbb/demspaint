@@ -93,6 +93,12 @@
       <SubSystem>Windows</SubSystem>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
+      <!-- Карта символов и PDB и в Release: в host.log фильтр исключений
+           пишет «модуль+смещение», и по карте видно, в какой функции это было
+           (tools/map_lookup.py берёт RVA и печатает функцию). -->
+      <GenerateMapFile>true</GenerateMapFile>
+      <MapFileName>$(OutDir)MspaintHost.map</MapFileName>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
     <Manifest>
       <AdditionalManifestFiles>$(ProjectDir)res\MspaintHost.manifest;%(AdditionalManifestFiles)</AdditionalManifestFiles>

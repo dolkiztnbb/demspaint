@@ -40,6 +40,7 @@ protected:
 
     CString m_storeText;     // откуда взяты .mun/.mui (для диалога диагностики)
     CString m_ribbonText;    // состояние ленты
+    CString m_ribbonCrashText;   // текст падения ленты (если она упала при создании)
     BOOL    m_ribbonOk;      // лента загрузилась (для иконки в диалоге)
     CRect   m_lastLayout;    // последний прямоугольник холста (чтобы не
                              // писать в лог на каждый WM_SIZE при перетаскивании)
