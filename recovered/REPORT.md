@@ -180,7 +180,7 @@ make strict                                      # то же без -fpermissive
 | `STRING` | 102 таблицы | **596 строк** — все подписи, подсказки и названия инструментов |
 | `ACCELERATOR` | 38 | Ctrl+N/O/S/P/V/C/X/A/E/G/R, Ctrl+Shift+N, F-клавиши |
 | `BITMAP` | 0 | в 19041-сборке растров в MUI нет |
-| `HTML` | 1 | XML-таблица шрифтов Ribbon Framework (50410) |
+| `HTML` | 1 | XML-таблица шрифтов rich edit (50410: 116 языков → `fontFace`/`size`; это не справка) |
 | `MESSAGETABLE`/`VERSION`/`MUI` | 3 | служебные |
 
 Диалоги разобраны из `DLGTEMPLATEEX` целиком: координаты в DLU, стили `WS_*`/`DS_*`/`BS_*`/`SS_*`,
