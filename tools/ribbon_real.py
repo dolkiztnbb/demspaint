@@ -68,6 +68,27 @@ IMAGES = {"SmallImages": "small", "LargeImages": "large",
 DPI_NAME = {0x60: 96, 0x78: 120, 0x90: 144, 0xC0: 192}
 
 
+def dib_to_png(blob):
+    """BITMAP-ресурс (DIB, без BMP-заголовка) -> PNG. Нужен Pillow; без него — None."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return None
+    import io
+    import struct as _struct
+    header_size, = _struct.unpack_from("<I", blob, 0)
+    # достраиваем обычный BMP: заголовок файла + DIB как есть
+    bmp = b"BM" + _struct.pack("<IHHI", 14 + len(blob), 0, 0, 14 + header_size) + blob
+    try:
+        img = Image.open(io.BytesIO(bmp))
+        img.load()
+    except Exception:
+        return None
+    out = io.BytesIO()
+    img.save(out, format="PNG")
+    return out.getvalue()
+
+
 def ref_id(node):
     for child in node.get("children", []):
         if child["k"] == "prop" and child["b"] in ([1, 0, 2], [1, 0, 3], [1, 0, 4]):
@@ -496,14 +517,27 @@ def main(argv=None):
     img_dir = os.path.join(args.out, "images")
     os.makedirs(img_dir, exist_ok=True)
 
-    # картинки: сначала все, на которые ссылаются команды
+    # картинки: сначала все, на которые ссылаются команды. Часть команд ссылается
+    # не на ресурс IMAGE (готовый PNG), а на обычный BITMAP (DIB) — таких в .mun
+    # одиннадцать (38001…38011), их конвертируем в PNG.
+    bitmaps = {name: pe.read(rva, size) for rtype, name, lang, rva, size in pe.resources() if rtype == "BITMAP"}
+
+    def as_png(image_id):
+        blob = find("IMAGE", image_id)
+        if blob:
+            return blob
+        dib = bitmaps.get(image_id)
+        if dib:
+            return dib_to_png(dib)
+        return None
+
     pngs = {}
     for cmd in commands.values():
         for size in cmd["images"].values():
             for image_id in size.values():
                 if image_id in pngs:
                     continue
-                blob = find("IMAGE", image_id)
+                blob = as_png(image_id)
                 if blob:
                     pngs[image_id] = blob
 
@@ -511,6 +545,8 @@ def main(argv=None):
     for rtype, name, lang, rva, size in pe.resources():
         if rtype == "IMAGE":
             all_images[name] = pe.read(rva, size)
+    for image_id, blob in pngs.items():          # BITMAP'ы, на которые ссылаются команды
+        all_images.setdefault(image_id, blob)
 
     if not args.no_images:
         for image_id, blob in all_images.items():
