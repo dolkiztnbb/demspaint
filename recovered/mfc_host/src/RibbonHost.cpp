@@ -399,42 +399,6 @@ HRESULT CRibbonHost::Init(HWND hwnd, CResourceStore* store)
     if (FAILED(hr))
         return hr;
 
-    // Режимы. В разметке Paint их ровно два: ApplicationModes "0" (бит 0x1) и
-    // "1" (бит 0x2); вкладки «Главная»/«Вид» и их группы помечены
-    // ApplicationModes = 2, то есть живут в режиме "1". Ставим маску 0x2.
-    //
-    // Ставить режимы надо ДО LoadUI. Если позвать SetModes, когда разметка уже
-    // загружена, framework запускает ПЕРЕХОД между режимами, и его первый кадр
-    // снимается с панели, у которой снимка ещё нет: следующий WM_TIMER панели
-    // NUIPane разыменовывает NULL — UIRibbon.dll+0x8F2CB, чтение по нулю. На
-    // этом падало с любой маской (0x2 и 0xA) и в любой момент после LoadUI;
-    // без вызова SetModes и до LoadUI не падает. Менять режим до LoadUI не на
-    // чем переходить, поэтому перехода нет.
-    m_modes = 0x2;                  // режим "1" — вкладки «Главная» и «Вид»
-    {
-        // Ручная проверка без пересборки: MSPAINT_RIBBON_MODES=0x3 включит оба
-        // объявленных режима, 0x1 — только «нулевой».
-        WCHAR modes[16] = { 0 };
-        if (::GetEnvironmentVariableW(L"MSPAINT_RIBBON_MODES", modes,
-                                      _countof(modes)) > 0)
-        {
-            const UINT requested = static_cast<UINT>(wcstoul(modes, NULL, 0));
-            m_modes = requested & 0xFu;     // за пределы известных битов не пускаем
-        }
-    }
-
-    // MSPAINT_RIBBON_MODES_LATE=1 — прежнее поведение (SetModes после LoadUI):
-    // оставлено, чтобы сравнить причины, если падение вернётся.
-    if (HostEnvFlag(L"MSPAINT_RIBBON_MODES_LATE"))
-    {
-        m_modesPending = true;
-        HostLogf(L"ribbon: режим отложен до первого кадра (маска 0x%X)", m_modes);
-    }
-    else
-    {
-        ApplyModes();               // до LoadUI: перехода режимов не будет
-    }
-
     // Ресурс: тип UIFILE, имя MSPAINT_RIBBON (21 724 Б из mspaint.exe.mun).
     //
     // Модуль выбираем ДО создания ленты, по наличию ресурса, и LoadUI вызываем
@@ -488,6 +452,54 @@ HRESULT CRibbonHost::Init(HWND hwnd, CResourceStore* store)
     m_hrGetView = hr;
     HostLogf(L"ribbon: GetView -> 0x%08X, высота %u пикс.", static_cast<unsigned>(hr),
              m_pRibbon ? Height() : 0u);
+
+    // Режимы ленты — ровно как в CPBFrame::InitRibbonUI (0x14003b198):
+    //
+    //   DAT_1400de920 = DAT_1400de920 & 0xfffffffb | 2;   // маска = (маска & ~4) | 2
+    //   CPBApp::SetRibbonMode(&theApp, (DAT_1400deb7c != 0) + 3);
+    //   DAT_1400deabe = 1;
+    //   InvalidateUICommand(framework, 0x54c5 /* 21701 */, 4 /* PROPERTY */,
+    //                       &UI_PKEY_ItemsSource);
+    //
+    // То есть: бит 1 ставится напрямую в маску, затем SetRibbonMode(3) добавляет
+    // бит 3 и гасит парный бит 4 — итог 0xA. Вкладки «Главная» (21000) и «Вид»
+    // (22000) в .bml помечены ApplicationModes = 2, поэтому без бита 1 их не
+    // видно; это и была пустая полоса ленты.
+    //
+    // Порядок важен: и маску, и SetRibbonMode оригинал ставит ПОСЛЕ LoadUI.
+    // Вызывать SetModes раньше бессмысленно (переключать нечего), а позже —
+    // когда окно уже показано — framework запускает переход между режимами,
+    // и его отрисовка падает. У Paint InitRibbonUI выполняется из
+    // CPBFrame::OnCreate, то есть до первого показа окна; так же теперь и у нас
+    // (StartRibbon вызывается до ShowWindow).
+    m_modes = (m_modes & ~0x4u) | 0x2u;
+
+    // Ручной перебор без пересборки: MSPAINT_RIBBON_MODES=<hex> задаёт маску
+    // целиком и заменяет собой SetRibbonMode(3). Нужен, чтобы проверять
+    // версии «дело в маске» на одном и том же exe.
+    WCHAR modes[16] = { 0 };
+    const DWORD modesLen = ::GetEnvironmentVariableW(L"MSPAINT_RIBBON_MODES",
+                                                     modes, _countof(modes));
+    if (modesLen > 0 && modesLen < _countof(modes))
+    {
+        m_modes = static_cast<UINT>(wcstoul(modes, NULL, 0)) & 0xFu;
+        ApplyModes();
+    }
+    else if (HostEnvFlag(L"MSPAINT_RIBBON_MODES_LATE"))
+    {
+        // Старый эксперимент: режимы уже после первого кадра (таймер рамки).
+        // Оставлен как выключатель — по умолчанию выключен.
+        m_modes |= (1u << 3);
+        m_modes &= ~(1u << (3 ^ 1));
+        m_modesPending = true;
+        HostLogf(L"ribbon: режимы отложены до первого кадра (маска 0x%X)", m_modes);
+    }
+    else
+    {
+        // SetRibbonMode(3): |= 0x8, &= ~0x10 → маска 0xA, ровно как в Paint.
+        // m_hrLoadUI != 0 — аналог DAT_1400deabe = 1 («лента поднята»).
+        SetRibbonMode(3);
+    }
 
     // Список шрифтов нужен панели «Шрифт» (контекстная вкладка «Текст»).
     EnsureFontFamilies();

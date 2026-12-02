@@ -132,13 +132,17 @@ BOOL CPaintHostApp::InitInstance()
     // Какие диагностические переключатели включены — по логу сразу видно, что
     // именно запускали, и не приходится гадать, отчего изменилось поведение.
     HostLogf(L"app: переключатели — NO_RIBBON=%d, NO_LEGACY=%d, LOG_RIBBON=%d, "
-             L"NO_IMAGES=%d, NO_QAT=%d, NO_COLLECTIONS=%d",
+             L"NO_IMAGES=%d, NO_QAT=%d, NO_COLLECTIONS=%d, NO_MODES=%d, "
+             L"MODES_LATE=%d, WINDOW_GUARD=%d",
              HostEnvFlag(L"MSPAINT_NO_RIBBON") ? 1 : 0,
              HostEnvFlag(L"MSPAINT_NO_LEGACY") ? 1 : 0,
              HostEnvFlag(L"MSPAINT_LOG_RIBBON") ? 1 : 0,
              HostEnvFlag(L"MSPAINT_RIBBON_NO_IMAGES") ? 1 : 0,
              HostEnvFlag(L"MSPAINT_RIBBON_NO_QAT") ? 1 : 0,
-             HostEnvFlag(L"MSPAINT_RIBBON_NO_COLLECTIONS") ? 1 : 0);
+             HostEnvFlag(L"MSPAINT_RIBBON_NO_COLLECTIONS") ? 1 : 0,
+             HostEnvFlag(L"MSPAINT_RIBBON_NO_MODES") ? 1 : 0,
+             HostEnvFlag(L"MSPAINT_RIBBON_MODES_LATE") ? 1 : 0,
+             HostEnvFlag(L"MSPAINT_WINDOW_GUARD") ? 1 : 0);
 
     INITCOMMONCONTROLSEX icc = { sizeof(icc), ICC_WIN95_CLASSES | ICC_STANDARD_CLASSES };
     ::InitCommonControlsEx(&icc);
@@ -192,12 +196,19 @@ BOOL CPaintHostApp::InitInstance()
     HostLogf(L"app: окно создано");
 
     m_pMainWnd = pFrame;
+
+    // Лента — до первого показа окна, как в оригинале: CPBFrame::OnCreate
+    // (0x140039f00) вызывает CreateRibbonBar и сразу за ним InitRibbonUI, а
+    // ShowWindow случается позже, уже из CWinApp::Run. Порядок существенен:
+    // IUIFramework::SetModes, вызванный при видимом окне, запускает переход
+    // между режимами и падает в отрисовке NUIPane; на скрытом окне
+    // анимировать нечего. Меню при этом уже стоит (его ставит CreateHost), так
+    // что клиентская область на момент Initialize окончательная и лента
+    // встаёт под строку меню, а не поверх неё.
+    pFrame->StartRibbon();
+
     pFrame->ShowWindow(SW_SHOW);
     pFrame->UpdateWindow();
-
-    // Лента — после меню и после ShowWindow: uiribbon ставит своё окно по
-    // клиентской области на момент Initialize, а меню сдвигает её вниз.
-    pFrame->StartRibbon();
 
     // Разбор неудачи с лентой показываем только теперь: внутри WM_CREATE
     // модальное окно открывать нельзя, а окна ещё нет.
