@@ -457,11 +457,31 @@ HRESULT CRibbonHost::Init(HWND hwnd, CResourceStore* store)
     //   *(uint *)(app + 0x180) = 2;      // бит 1 = режим 1, «обычный вид»
     //   CPBApp::SetRibbonMode(app, 3);   // ещё и режим 3
     // Без SetModes лента не показывает ни «Главную», ни «Вид»: у этих вкладок
-    // и у всех их групп в разметке стоит ApplicationModes = 2 (бит 1), а при
-    // пустом наборе режимов framework считает их неактивными. Отсюда и была
-    // картина «одна контекстная вкладка, остальных нет».
-    m_modes = 0x2;
-    SetRibbonMode(3);
+    // и у всех их групп в разметке стоит ApplicationModes = 2 (бит 1 = режим
+    // "1"), а при пустом наборе режимов framework считает их неактивными.
+    // Отсюда и была картина «одна контекстная вкладка, остальных нет».
+    //
+    // ВАЖНО: режимов в разметке Paint ровно два — "0" (бит 0x1) и "1" (бит
+    // 0x2); см. recovered/ribbon/real/props.md, ключ ApplicationModes:
+    // "0" → 0x1, "1" → 0x2, "0,1" → 0x3. Ставить бит вне разметки нельзя:
+    // режим, в котором не видно ни одного элемента, framework всё равно
+    // собирает, и его отрисовка падает — UIRibbon.dll+0x8F2CB, WM_TIMER панели
+    // NUIPane, чтение по нулю. Проверено: с маской 0xA (биты 1 и 3, «режим 3»
+    // из ничего) процесс падал сразу после первого кадра ленты, с
+    // MSPAINT_RIBBON_NO_MODES=1 — работал.
+    m_modes = 0x2;                  // режим "1" — вкладки «Главная» и «Вид»
+    {
+        // Ручная проверка без пересборки: MSPAINT_RIBBON_MODES=0x3 включит оба
+        // объявленных режима, 0x1 — только «нулевой».
+        WCHAR modes[16] = { 0 };
+        if (::GetEnvironmentVariableW(L"MSPAINT_RIBBON_MODES", modes,
+                                      _countof(modes)) > 0)
+        {
+            const UINT requested = static_cast<UINT>(wcstoul(modes, NULL, 0));
+            m_modes = requested & 0xFu;     // за пределы известных битов не пускаем
+        }
+    }
+    ApplyModes();
 
     // Список шрифтов нужен панели «Шрифт» (контекстная вкладка «Текст»).
     EnsureFontFamilies();
@@ -2070,18 +2090,15 @@ void CRibbonHost::EnsureFontFamilies()
 }
 
 // CPBApp::SetRibbonMode (0x140043bd4): ставит бит режима и гасит бит парного
-// режима (1↔2 и 3↔4), затем отдаёт маску в IUIFramework::SetModes.
+// режима, затем отдаёт маску в IUIFramework::SetModes.
 void CRibbonHost::SetRibbonMode(int mode)
 {
-    m_modes |= (1u << (mode & 0x1F));
-    if (mode == 1)
-        m_modes &= ~0x4u;         // режим 2 выключен
-    else if (mode == 2)
-        m_modes &= ~0x2u;         // режим 1 выключен
-    else if (mode == 3)
-        m_modes &= ~0x10u;        // режим 4 выключен
-    else if (mode == 4)
-        m_modes &= ~0x8u;         // режим 3 выключен
+    // Нумерация с нуля, как в разметке: "0" → бит 0x1, "1" → бит 0x2.
+    // Режимы идут парами взаимоисключающих вариантов: 0↔1 и 2↔3.
+    if (mode < 0 || mode > 3)
+        return;                   // за пределами объявленных режимов — не ставим
+    m_modes |= (1u << mode);
+    m_modes &= ~(1u << (mode ^ 1));     // парный режим выключен
     ApplyModes();
 }
 

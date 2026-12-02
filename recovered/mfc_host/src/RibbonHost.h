@@ -184,10 +184,11 @@ private:
     void    EnsureFontFamilies();
 
     // Режимы ленты (IUIFramework::SetModes). В оригинале это
-    // CPBApp::SetRibbonMode (0x140043bd4): маска `1 << режим`, где режим 1 —
-    // обычный вид (вкладки «Главная»/«Вид» помечены ApplicationModes = 2,
-    // то есть бит 1), 2 — предпросмотр печати, 3/4 — наборы, между которыми
-    // Paint переключается в InitRibbonUI.
+    // CPBApp::SetRibbonMode (0x140043bd4): маска `1 << режим`, нумерация с нуля
+    // — как в разметке (ApplicationModes: "0" → 0x1, "1" → 0x2, "0,1" → 0x3).
+    // Вкладки «Главная»/«Вид» помечены ApplicationModes = 2, то есть живут в
+    // режиме "1". Бит вне объявленных режимов ставить нельзя — framework
+    // собирает пустой режим и падает на его отрисовке (см. Init).
     void    SetRibbonMode(int mode);
     void    ApplyModes();
     IUIImage* SwatchImage(COLORREF color);   // образец палитры, нарисованный GDI
