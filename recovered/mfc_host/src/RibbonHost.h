@@ -34,6 +34,11 @@
 // объявлениях: Paint отдаёт/принимает состояние шрифта именно им.
 struct IPropertyStore;
 
+// Фабрика WIC (wincodec.h) — тоже только указатель (m_pWic). Включаем заголовок
+// явно: в SDK он подтягивался транзитивно, но полагаться на это нельзя —
+// без него тип неизвестен и класс считается некорректным.
+#include <wincodec.h>
+
 #include "ribbon_cmds.h"      // таблица id команд (сгенерирована из разметки)
 #include "ResourceStore.h"    // откуда брать UIFILE/IMAGE/строки
 #include "RibbonGallery.h"    // IUICollection/IUISimplePropertySet для галерей
