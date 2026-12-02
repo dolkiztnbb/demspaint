@@ -339,24 +339,37 @@ static const UINT_PTR kRibbonGuardId = 0x50414744;      // 'PAGD'
 static const UINT_PTR kRibbonGuardTimerId = 0x50414754; // 'PAGT'
 static int g_guardFaults = 0;
 
-static bool IsRibbonWindowClass(const WCHAR* cls)
+// Чужое окно — то, чей класс зарегистрирован НЕ нашим модулем. Так попадают и
+// окна uiribbon (UIRibbonCommandBar, NUIPane, NetUI*), и служебные окна ATL
+// (UserAdapterWindowClass), и всё, что framework создаст позже; окна MFC
+// (классы «Afx:…») при этом не трогаются.
+static bool IsForeignWindowClass(HWND hwnd)
 {
-    if (cls == NULL || cls[0] == 0)
+    if (hwnd == NULL || ::IsWindow(hwnd) == FALSE)
         return false;
-    static const WCHAR* const kPrefixes[] = { L"UIRibbon", L"NetUI", L"NUIPane" };
-    for (size_t i = 0; i < _countof(kPrefixes); ++i)
-    {
-        const size_t length = wcslen(kPrefixes[i]);
-        if (wcsncmp(cls, kPrefixes[i], length) == 0)
-            return true;
-    }
-    return wcscmp(cls, L"UserAdapterWindowClass") == 0;
+
+    // GCLP_HMODULE — модуль, который регистрировал класс.
+    const HMODULE owner = reinterpret_cast<HMODULE>(::GetClassLongPtr(hwnd, GCLP_HMODULE));
+    if (owner == NULL)
+        return true;                 // системный класс: своего модуля у него нет
+    return owner != ::GetModuleHandleW(NULL);
 }
 
 // Сюда попадаем, только когда чужое окно действительно рухнуло.
 static LRESULT HostGuardedFault(HWND hwnd, UINT msg)
 {
     ++g_guardFaults;
+
+    // Считаем падения ПО ОКНУ: прятать надо то, которое падает снова и снова,
+    // а не первое попавшееся третье.
+    static HWND lastHwnd = NULL;
+    static int  sameHwnd = 0;
+    if (hwnd != lastHwnd)
+    {
+        lastHwnd = hwnd;
+        sameHwnd = 0;
+    }
+    ++sameHwnd;
 
     WCHAR cls[80] = { 0 };
     ::GetClassNameW(hwnd, cls, static_cast<int>(_countof(cls)));
@@ -375,7 +388,7 @@ static LRESULT HostGuardedFault(HWND hwnd, UINT msg)
     if (hwnd != NULL && ::IsWindow(hwnd))
         ::ValidateRect(hwnd, NULL);
     // Третье падение того же окна — убираем его с экрана: оно уже не жилец.
-    if (g_guardFaults == 3 && hwnd != NULL && ::IsWindow(hwnd))
+    if (sameHwnd == 3 && hwnd != NULL && ::IsWindow(hwnd))
     {
         ::ShowWindow(hwnd, SW_HIDE);
         HostLogf(L"чужое окно \"%s\" убрано с экрана: падает на каждом сообщении", cls);
@@ -403,20 +416,31 @@ static LRESULT CALLBACK HostGuardedProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
     return HostGuardedFault(hwnd, msg);
 }
 
-static BOOL CALLBACK HostGuardEnumProc(HWND hwnd, LPARAM lParam)
+static void HostGuardOne(HWND hwnd, int* count)
 {
-    int* count = reinterpret_cast<int*>(lParam);
-
-    WCHAR cls[80] = { 0 };
-    ::GetClassNameW(hwnd, cls, static_cast<int>(_countof(cls)));
-    if (!IsRibbonWindowClass(cls))
-        return TRUE;
-
+    if (!IsForeignWindowClass(hwnd))
+        return;
     if (::SetWindowSubclass(hwnd, &HostGuardedProc, kRibbonGuardId, 0) != FALSE)
     {
         if (count != NULL)
             ++*count;
     }
+}
+
+// Дети: EnumChildWindows обходит всех потомков сам, поэтому обработчик простой.
+static BOOL CALLBACK HostGuardChildProc(HWND hwnd, LPARAM lParam)
+{
+    HostGuardOne(hwnd, reinterpret_cast<int*>(lParam));
+    return TRUE;
+}
+
+// Окна верхнего уровня нашей нити: галереи и всплывающие панели uiribbon —
+// это WS_POPUP, детьми рамки они не являются.
+static BOOL CALLBACK HostGuardThreadProc(HWND hwnd, LPARAM lParam)
+{
+    int* count = reinterpret_cast<int*>(lParam);
+    HostGuardOne(hwnd, count);
+    ::EnumChildWindows(hwnd, &HostGuardChildProc, lParam);
     return TRUE;
 }
 
@@ -429,9 +453,10 @@ void CMainFrame::GuardRibbonWindows()
         return;
 
     int count = 0;
-    ::EnumChildWindows(m_hWnd, &HostGuardEnumProc, reinterpret_cast<LPARAM>(&count));
+    ::EnumThreadWindows(::GetCurrentThreadId(), &HostGuardThreadProc,
+                        reinterpret_cast<LPARAM>(&count));
     if (count > 0)
-        HostLogf(L"host: окна ленты под защитой — %d", count);
+        HostLogf(L"host: чужие окна под защитой — %d", count);
 }
 
 void CMainFrame::StartRibbon()
