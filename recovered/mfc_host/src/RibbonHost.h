@@ -28,9 +28,11 @@
 #endif
 
 #include <map>
+#include <vector>
 
 #include "ribbon_cmds.h"      // таблица id команд (сгенерирована из разметки)
 #include "ResourceStore.h"    // откуда брать UIFILE/IMAGE/строки
+#include "RibbonGallery.h"    // IUICollection/IUISimplePropertySet для галерей
 
 // Уведомления окну от ленты.
 #define WM_RIBBON_COMMAND  (WM_APP + 21)   // WPARAM = id команды
@@ -50,6 +52,14 @@ public:
 
     UINT    Height() const;                // высота ленты в пикселях
     bool    IsActive() const { return m_pFramework != NULL; }
+
+    // Состояние, которое лента показывает и меняет. Холст забирает его после
+    // каждой команды (см. CMainFrame::OnRibbonCommand) — так кисть и цвет на
+    // экране совпадают с выделением в ленте.
+    COLORREF StrokeColor() const { return m_strokeColor; }
+    COLORREF FillColor() const { return m_fillColor; }
+    int      WidthValue() const { return m_widthValue; }
+    int      ToolKind() const { return m_toolKind; }
 
     // Что именно ответила система на каждом шаге: HRESULT-ы, модуль, из
     // которого взяли UIFILE, его размер. Идёт в host.log и в диалог
@@ -78,11 +88,41 @@ public:
                                   PROPVARIANT* pPropvarNewValue);
 
 private:
+    // Виды инструментов: какие из них умеют рисовать и какую таблицу толщин
+    // показывает галерея 21601.
+    enum ToolKind
+    {
+        TOOL_NONE = 0,
+        TOOL_PENCIL,
+        TOOL_FILL,
+        TOOL_TEXT,
+        TOOL_ERASER,
+        TOOL_PICKER,
+        TOOL_ZOOM,
+        TOOL_BRUSH
+    };
+
     const RIBBON_COMMAND* Find(UINT commandId) const;
     HBITMAP LoadImageFromResource(UINT imageId);
     IUIImage* GetImage(UINT imageId);
     HRESULT InitText(UINT stringId, PROPVARIANT* ppropvar);
     HRESULT InitImageProp(UINT imageId, PROPVARIANT* ppropvar);
+
+    // Галереи: наполнение, выбранный элемент, реакция на выбор.
+    bool    BuildGallery(UINT commandId, std::vector<GALLERY_ENTRY>& items);
+    HRESULT CreateCollection(UINT commandId, IUICollection** ppCollection);
+    CGalleryItem* MakeItem(const GALLERY_ENTRY& entry);
+    UINT    SelectedIndex(UINT commandId) const;
+    void    SelectGalleryItem(UINT commandId, UINT index);
+    void    SelectColorIndex(UINT index);
+    void    SelectColorValue(COLORREF color);
+    void    SetTool(int tool, UINT brushIndex = 0);
+    void    UpdateWidthForTool();
+    const std::vector<UINT>& WidthValues() const;
+    void    EnsureFontFamilies();
+    void    InvalidateValue(UINT commandId, const PROPERTYKEY& key);
+    void    InvalidateItems(UINT commandId);
+    void    NotifyFrame(UINT commandId);
 
     LONG                m_refs;
     HWND                m_hwnd;
@@ -93,6 +133,24 @@ private:
     IWICImagingFactory* m_pWic;
     std::map<UINT, IUIImage*> m_images;    // id IMAGE -> картинка для ленты
     std::map<UINT, HBITMAP>   m_bitmaps;   // чтобы было что удалять в Destroy()
+
+    // Текущее состояние Paint, которое показывает лента.
+    int      m_toolKind;         // ToolKind
+    UINT     m_brushIndex;       // 0..8 — элемент галереи 21401 (id 651…659)
+    UINT     m_shapeIndex;       // 0..22 — элемент галереи 21501 (id 701…723)
+    UINT     m_outlineIndex;     // 0..6  — элемент галереи 21502 (id 50301…)
+    UINT     m_fillIndex;        // 0..6  — элемент галереи 21503 (id 50351…)
+    int      m_widthValue;       // толщина в пикселях
+    COLORREF m_strokeColor;      // цвет 1
+    COLORREF m_fillColor;        // цвет 2
+    bool     m_fillActive;       // активен «Цвет 2», иначе «Цвет 1»
+    bool     m_textBold;
+    bool     m_textItalic;
+    bool     m_textUnderline;
+    bool     m_textStrike;
+    CString  m_fontFamily;
+    int      m_fontSize;
+    std::vector<CString> m_fontFamilies;
 
     // Диагностика последней попытки загрузки (см. Diagnostic()).
     HRESULT   m_hrCreate;
