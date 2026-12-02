@@ -391,6 +391,16 @@ LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
 {
     const UINT commandId = static_cast<UINT>(wParam);
 
+    // Инструмент «Текст»: смена инструмента фиксирует надпись в рисунке (так
+    // же поступает Paint), а начертание из ленты сразу применяется к вводу.
+    if (m_view.IsTextEditing() && commandId >= 21300 && commandId < 21400 &&
+        commandId != 21303)
+        m_view.CommitText();
+    if (m_pRibbon != NULL)
+        m_view.SetTextFont(m_pRibbon->TextPointSize(), m_pRibbon->TextBold(),
+                           m_pRibbon->TextItalic(), m_pRibbon->TextUnderline(),
+                           m_pRibbon->TextStrike());
+
     // «Изменение цветов» из палитры: диалог показывает сама рамка, потому что
     // лента не должна открывать модальные окна внутри своего вызова.
     if (commandId == 21704 && m_pRibbon != NULL)

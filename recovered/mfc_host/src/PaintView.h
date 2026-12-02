@@ -82,6 +82,21 @@ public:
     BOOL   IsMonochrome() const { return m_monochrome; }
     void   SetMonochrome(BOOL on);
 
+    // ---- текст (21303): свой редактор поверх холста, как в Paint ----
+    // Надпись рисуется прямо по изображению (без промежуточного контрола),
+    // рамка с восемью ручками тянется мышью, каретка мигает по таймеру.
+    BOOL   IsTextEditing() const { return m_textEditing; }
+    void   StartText(CPoint imagePoint);
+    void   CommitText();                    // нарисовать надпись в растр
+    void   CancelText();                    // выбросить, не рисуя
+    void   SetTextFont(int pointSize, bool bold, bool italic, bool underline, bool strike);
+    void   TextOnLButtonDown(CPoint point);
+    void   TextOnMouseMove(CPoint point);
+    void   TextOnLButtonUp();
+    BOOL   TextOnKey(UINT nChar, UINT /*nFlags*/);
+    BOOL   TextOnChar(UINT ch);
+    void   DrawTextOverlay(CDC* pDC);
+
     void   UpdateScrollBars();
     void   NotifyStatus();         // отправить в окно значения всех панелей
 
@@ -134,6 +149,23 @@ protected:
     BOOL     m_shapeDrag;
     BOOL     m_dirty;
     BOOL     m_monochrome;         // «черно-белое» из диалога 105
+
+    // текст (21303)
+    BOOL     m_textEditing;
+    CRect    m_textRect;           // рамка надписи в точках изображения
+    CString  m_text;
+    int      m_caret;              // позиция каретки в m_text
+    BOOL     m_caretOn;
+    UINT_PTR m_caretTimer;
+    int      m_textDrag;           // 0 — не тянем, 1..8 — ручка рамки
+    CPoint   m_textDragPoint;
+    CRect    m_textDragStart;
+    LOGFONT  m_textFont;           // гарнитура; высота считается по кеглю
+    int      m_textPointSize;
+    BOOL     m_textBold;
+    BOOL     m_textItalic;
+    BOOL     m_textUnderline;
+    BOOL     m_textStrike;
     CPoint   m_start;
     CPoint   m_last;
     CRect    m_dirtyRect;
@@ -219,6 +251,9 @@ protected:
     afx_msg void OnRButtonUp(UINT nFlags, CPoint point);
     afx_msg void OnMouseMove(UINT nFlags, CPoint point);
     afx_msg void OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags);
+    afx_msg void OnChar(UINT nChar, UINT nRepCnt, UINT nFlags);
+    afx_msg void OnTimer(UINT_PTR nIDEvent);
+    afx_msg void OnDestroy();
     afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
     afx_msg void OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
     afx_msg BOOL OnMouseWheel(UINT nFlags, short zDelta, CPoint pt);

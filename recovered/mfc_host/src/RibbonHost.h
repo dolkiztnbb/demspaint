@@ -137,6 +137,14 @@ public:
     // Вызывает рамка по PVSTATUS_HISTORY от холста.
     void    SetHistoryState(bool canUndo, bool canRedo);
 
+    // Начертание надписи для инструмента «Текст»: кегль и стили берутся из
+    // ленты (группа «Текст», команды 50001-50006).
+    int     TextPointSize() const { return m_fontSize; }
+    bool    TextBold() const { return m_textBold; }
+    bool    TextItalic() const { return m_textItalic; }
+    bool    TextUnderline() const { return m_textUnderline; }
+    bool    TextStrike() const { return m_textStrike; }
+
 private:
     const RIBBON_COMMAND* Find(UINT commandId) const;
     HBITMAP LoadImageFromResource(UINT imageId);

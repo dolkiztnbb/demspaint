@@ -90,6 +90,9 @@ BEGIN_MESSAGE_MAP(CPaintView, CView)
     ON_WM_RBUTTONUP()
     ON_WM_MOUSEMOVE()
     ON_WM_KEYDOWN()
+    ON_WM_CHAR()
+    ON_WM_TIMER()
+    ON_WM_DESTROY()
     ON_WM_HSCROLL()
     ON_WM_VSCROLL()
     ON_WM_MOUSEWHEEL()
@@ -117,11 +120,23 @@ CPaintView::CPaintView()
     , m_shapeDrag(FALSE)
     , m_dirty(FALSE)
     , m_monochrome(FALSE)
+    , m_textEditing(FALSE)
+    , m_caret(0)
+    , m_caretOn(FALSE)
+    , m_caretTimer(0)
+    , m_textDrag(0)
+    , m_textPointSize(12)
+    , m_textBold(FALSE)
+    , m_textItalic(FALSE)
+    , m_textUnderline(FALSE)
+    , m_textStrike(FALSE)
     , m_rng(0x2545F491u)
 {
     // Новое изображение в Paint — 640 × 480 точек.
     m_size = CSize(640, 480);
     m_selBox.SetRectEmpty();
+    m_textRect.SetRectEmpty();      // гарнитура текста грузится при первом вводе
+    ZeroMemory(&m_textFont, sizeof(m_textFont));
     m_resizeStartDoc = m_size;
 }
 
@@ -1796,10 +1811,8 @@ void CPaintView::BeginDraw(CPoint point, BOOL right)
 
     if (tool == TOOL_TEXT)
     {
-        // Сказать об этом честно: иначе нажатие выглядит как поломка.
-        CWnd* parent = GetParent();
-        if (parent != NULL)
-            parent->PostMessage(WM_RIBBON_COMMAND, 0, 0);
+        // Свой редактор поверх холста: рамка, каретка, ввод с клавиатуры.
+        TextOnLButtonDown(point);
         return;
     }
 
@@ -1980,6 +1993,11 @@ void CPaintView::OnLButtonDown(UINT /*nFlags*/, CPoint point)
 
 void CPaintView::OnLButtonUp(UINT /*nFlags*/, CPoint point)
 {
+    if (m_textDrag != 0)
+    {
+        TextOnLButtonUp();
+        return;
+    }
     EndDraw(point, FALSE);
 }
 
@@ -2009,11 +2027,17 @@ void CPaintView::OnMouseMove(UINT /*nFlags*/, CPoint point)
                                 MAKELONG(PV_EMPTY, PV_EMPTY));
     }
 
+    if (m_textEditing)
+        TextOnMouseMove(point);
+
     ContinueDraw(point);
 }
 
 void CPaintView::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 {
+    if (TextOnKey(nChar, nFlags))
+        return;
+
     if (nChar == VK_DELETE)
     {
         DeleteSelection();
@@ -2433,6 +2457,7 @@ void CPaintView::OnDraw(CDC* pDC)
     if (m_selActive)
         DrawMarquee(pDC);
 
+    DrawTextOverlay(pDC);           // надпись «Текст» рисуется поверх рисунка
     DrawHandles(pDC);
 }
 

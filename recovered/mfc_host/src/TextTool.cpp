@@ -1,0 +1,578 @@
+// TextTool.cpp — инструмент «Текст» (21303) в хосте Paint.
+//
+// Почему свой редактор, а не CEdit: в Paint надпись лежит прямо на рисунке —
+// видно и картинку под ней, и то, как буквы ложатся в изображение. Оконный
+// контрол закрыл бы полотно белым прямоугольником. Поэтому ввод идёт в холст
+// (WM_CHAR/WM_KEYDOWN), текст рисуется поверх картинки, а по завершении
+// впечатывается в растр тем же GDI-шрифтом.
+//
+// Что повторяет поведение оригинала:
+//   * щелчок инструментом «Текст» ставит рамку в точку щелчка;
+//   * рамка тянется восемью ручками (как выделение в Paint);
+//   * Enter — перевод строки, Esc — отмена, Backspace/Delete/стрелки/Home/End;
+//   * щелчок вне рамки или смена инструмента фиксируют надпись в рисунке;
+//   * кегль и начертание берутся из ленты (50001-50006, «Текст»).
+#include "pch.h"
+#include "PaintView.h"
+#include "HostLog.h"
+
+#include <cmath>
+
+namespace {
+
+const UINT_PTR kCaretTimerId = 7;
+const int      kHandleSize   = 6;      // сторона квадратика-ручки, экранных точек
+
+// Шрифт в координатах изображения (96 dpi) или экрана (с учётом масштаба).
+HFONT MakeTextFont(const LOGFONT& base, int pointSize, bool bold, bool italic,
+                   bool underline, bool strike, double scalePercent)
+{
+    LOGFONTW logfont;
+    ZeroMemory(&logfont, sizeof(logfont));
+    logfont = base;
+
+    // Кегль задан в точках, GDI ждёт высоту в пикселях: pt * dpi / 72.
+    const int height = -MulDiv(pointSize, static_cast<int>(96.0 * scalePercent + 0.5), 72);
+    logfont.lfHeight = height;
+    logfont.lfWeight = bold ? FW_BOLD : FW_NORMAL;
+    logfont.lfItalic = italic ? 1 : 0;
+    logfont.lfUnderline = underline ? 1 : 0;
+    logfont.lfStrikeOut = strike ? 1 : 0;
+    logfont.lfCharSet = DEFAULT_CHARSET;
+    logfont.lfQuality = CLEARTYPE_QUALITY;
+
+    return ::CreateFontIndirectW(&logfont);
+}
+
+// В растр уходит текст с \r\n, а DrawText понимает \n.
+CString ForDrawText(const CString& text)
+{
+    CString out(text);
+    out.Replace(_T("\r\n"), _T("\n"));
+    return out;
+}
+
+// Положение каретки в тексте: строка и столбец.
+void CaretLineAndColumn(const CString& text, int caret, int& line, int& column)
+{
+    line = 0;
+    column = 0;
+    const int limit = min(caret, text.GetLength());
+    for (int i = 0; i < limit; ++i)
+    {
+        if (text[i] == _T('\n'))
+        {
+            ++line;
+            column = 0;
+        }
+        else if (text[i] != _T('\r'))
+        {
+            ++column;
+        }
+    }
+}
+
+} // namespace
+
+void CPaintView::SetTextFont(int pointSize, bool bold, bool italic, bool underline, bool strike)
+{
+    if (pointSize > 0)
+        m_textPointSize = pointSize;
+    m_textBold = bold ? TRUE : FALSE;
+    m_textItalic = italic ? TRUE : FALSE;
+    m_textUnderline = underline ? TRUE : FALSE;
+    m_textStrike = strike ? TRUE : FALSE;
+
+    if (m_textEditing)
+        Invalidate(FALSE);          // надпись сразу перерисовывается новым шрифтом
+}
+
+void CPaintView::StartText(CPoint imagePoint)
+{
+    if (m_bits == NULL)
+        return;
+
+    // Гарнитура по умолчанию — системный шрифт интерфейса, как в Paint, пока
+    // в ленте не выбран другой (галерея шрифтов хоста пока пуста).
+    if (m_textFont.lfFaceName[0] == 0)
+    {
+        NONCLIENTMETRICSW ncm;
+        ZeroMemory(&ncm, sizeof(ncm));
+        ncm.cbSize = sizeof(ncm);
+        if (::SystemParametersInfoW(SPI_GETNONCLIENTMETRICS, sizeof(ncm), &ncm, 0))
+            m_textFont = ncm.lfMessageFont;
+        else
+            lstrcpynW(m_textFont.lfFaceName, L"Segoe UI", LF_FACESIZE);
+        m_textFont.lfCharSet = DEFAULT_CHARSET;
+    }
+
+    m_text.Empty();
+    m_caret = 0;
+    m_caretOn = TRUE;
+
+    // Стартовый размер рамки — как у Paint: примерно восемь символов в ширину
+    // и одна строка в высоту.
+    const int fontHeight = MulDiv(m_textPointSize, 96, 72);
+    int width = fontHeight * 5;
+    {
+        CClientDC dc(this);
+        HFONT font = MakeTextFont(m_textFont, m_textPointSize, m_textBold != FALSE,
+                                  m_textItalic != FALSE, m_textUnderline != FALSE,
+                                  m_textStrike != FALSE, m_zoom);
+        if (font != NULL)
+        {
+            HGDIOBJ old = ::SelectObject(dc.GetSafeHdc(), font);
+            CSize extent = dc.GetTextExtent(_T("Abcdefgh"));
+            ::SelectObject(dc.GetSafeHdc(), old);
+            ::DeleteObject(font);
+            if (extent.cx > 0)
+                width = extent.cx;
+        }
+    }
+
+    m_textRect.SetRect(imagePoint.x, imagePoint.y,
+                       imagePoint.x + max(8, static_cast<int>(width / m_zoom)),
+                       imagePoint.y + max(8, static_cast<int>((fontHeight * 1.5) / m_zoom)));
+
+    // Рамка не должна уезжать за пределы рисунка.
+    if (m_textRect.right > m_size.cx)
+        m_textRect.OffsetRect(m_size.cx - m_textRect.right, 0);
+    if (m_textRect.bottom > m_size.cy)
+        m_textRect.OffsetRect(0, m_size.cy - m_textRect.bottom);
+    if (m_textRect.left < 0)
+        m_textRect.OffsetRect(-m_textRect.left, 0);
+    if (m_textRect.top < 0)
+        m_textRect.OffsetRect(0, -m_textRect.top);
+
+    m_textEditing = TRUE;
+    m_textDrag = 0;
+
+    SetFocus();
+    if (m_caretTimer != 0)
+        KillTimer(kCaretTimerId);
+    m_caretTimer = SetTimer(kCaretTimerId, ::GetCaretBlinkTime(), NULL);
+
+    Invalidate(FALSE);
+    HostLogf(L"текст: рамка %d,%d %d x %d, кегль %d",
+             m_textRect.left, m_textRect.top, m_textRect.Width(), m_textRect.Height(),
+             m_textPointSize);
+}
+
+void CPaintView::CommitText()
+{
+    if (!m_textEditing)
+        return;
+
+    m_textEditing = FALSE;
+    if (m_caretTimer != 0)
+    {
+        KillTimer(kCaretTimerId);
+        m_caretTimer = 0;
+    }
+
+    if (!m_text.IsEmpty() && m_bits != NULL && m_mem != NULL)
+    {
+        RememberState();            // «Отменить» снимет надпись целиком
+
+        HFONT font = MakeTextFont(m_textFont, m_textPointSize, m_textBold != FALSE,
+                                  m_textItalic != FALSE, m_textUnderline != FALSE,
+                                  m_textStrike != FALSE, 1.0);
+        if (font != NULL)
+        {
+            HGDIOBJ old = ::SelectObject(m_mem, font);
+            const int oldBk = ::SetBkMode(m_mem, TRANSPARENT);
+            const COLORREF oldColor = ::SetTextColor(m_mem, m_color);
+
+            CRect rc = m_textRect;
+            const CString text = ForDrawText(m_text);
+            ::DrawTextW(m_mem, text, text.GetLength(), &rc,
+                        DT_LEFT | DT_TOP | DT_WORDBREAK | DT_NOPREFIX | DT_EDITCONTROL);
+
+            ::SetTextColor(m_mem, oldColor);
+            ::SetBkMode(m_mem, oldBk);
+            ::SelectObject(m_mem, old);
+            ::DeleteObject(font);
+        }
+
+        RememberState();
+        HostLogf(L"текст: надпись зафиксирована, символов %d", m_text.GetLength());
+    }
+
+    m_text.Empty();
+    m_caret = 0;
+    m_caretOn = FALSE;
+    Invalidate(FALSE);
+    NotifyStatus();
+}
+
+void CPaintView::CancelText()
+{
+    if (!m_textEditing)
+        return;
+
+    m_textEditing = FALSE;
+    if (m_caretTimer != 0)
+    {
+        KillTimer(kCaretTimerId);
+        m_caretTimer = 0;
+    }
+    m_text.Empty();
+    m_caret = 0;
+    m_caretOn = FALSE;
+    Invalidate(FALSE);
+    HostLogf(L"текст: ввод отменён");
+}
+
+// Ручки рамки: 1..8 по часовой стрелке от левого верхнего угла, 0 — мимо.
+static int TextHandleAt(CDC& dc, const CRect& screenRect, CPoint point)
+{
+    const int half = kHandleSize / 2 + 2;
+    const int xs[3] = { screenRect.left, (screenRect.left + screenRect.right) / 2,
+                        screenRect.right };
+    const int ys[3] = { screenRect.top, (screenRect.top + screenRect.bottom) / 2,
+                        screenRect.bottom };
+
+    static const int map[3][3] = { { 1, 2, 3 }, { 8, 0, 4 }, { 7, 6, 5 } };
+    for (int row = 0; row < 3; ++row)
+    {
+        for (int col = 0; col < 3; ++col)
+        {
+            CRect box(xs[col] - half, ys[row] - half, xs[col] + half, ys[row] + half);
+            if (box.PtInRect(point))
+                return map[row][col];
+        }
+    }
+    (void)dc;
+    return 0;
+}
+
+void CPaintView::TextOnLButtonDown(CPoint point)
+{
+    if (m_textEditing)
+    {
+        CClientDC dc(this);
+        const CRect screen(ImageToClient(CPoint(m_textRect.left, m_textRect.top)),
+                           ImageToClient(CPoint(m_textRect.right, m_textRect.bottom)));
+        const int handle = TextHandleAt(dc, screen, point);
+        if (handle != 0)
+        {
+            m_textDrag = handle;
+            m_textDragStart = m_textRect;
+            m_textDragPoint = ClientToImage(point);
+            SetCapture();
+            return;
+        }
+        if (screen.PtInRect(point))
+        {
+            // Внутри рамки — продолжаем ввод (каретка в конец надписи).
+            m_caret = m_text.GetLength();
+            return;
+        }
+        CommitText();               // щелчок вне рамки фиксирует надпись
+    }
+
+    StartText(ClientToImage(point));
+}
+
+void CPaintView::TextOnMouseMove(CPoint point)
+{
+    if (!m_textEditing)
+        return;
+
+    if (m_textDrag != 0)
+    {
+        const CPoint p = ClientToImage(point);
+        CRect rc = m_textDragStart;
+        const int dx = p.x - m_textDragPoint.x;
+        const int dy = p.y - m_textDragPoint.y;
+
+        // 1 верх-лево, 2 верх, 3 верх-право, 4 право, 5 низ-право, 6 низ, 7 низ-лево, 8 лево
+        if (m_textDrag == 1 || m_textDrag == 7 || m_textDrag == 8)
+            rc.left += dx;
+        if (m_textDrag == 3 || m_textDrag == 4 || m_textDrag == 5)
+            rc.right += dx;
+        if (m_textDrag == 1 || m_textDrag == 2 || m_textDrag == 3)
+            rc.top += dy;
+        if (m_textDrag == 5 || m_textDrag == 6 || m_textDrag == 7)
+            rc.bottom += dy;
+
+        if (rc.Width() < 8)
+        {
+            if (rc.left > rc.right - 8) rc.left = rc.right - 8;
+        }
+        if (rc.Height() < 8)
+        {
+            if (rc.top > rc.bottom - 8) rc.top = rc.bottom - 8;
+        }
+
+        m_textRect = rc;
+        Invalidate(FALSE);
+        return;
+    }
+
+    // Курсор над ручкой рамки — как у выделения.
+    CClientDC dc(this);
+    const CRect screen(ImageToClient(CPoint(m_textRect.left, m_textRect.top)),
+                       ImageToClient(CPoint(m_textRect.right, m_textRect.bottom)));
+    switch (TextHandleAt(dc, screen, point))
+    {
+    case 1: case 5: ::SetCursor(::LoadCursor(NULL, IDC_SIZENWSE)); break;
+    case 3: case 7: ::SetCursor(::LoadCursor(NULL, IDC_SIZENESW)); break;
+    case 2: case 6: ::SetCursor(::LoadCursor(NULL, IDC_SIZENS));   break;
+    case 4: case 8: ::SetCursor(::LoadCursor(NULL, IDC_SIZEWE));   break;
+    default:
+        ::SetCursor(::LoadCursor(NULL, IDC_IBEAM));
+        break;
+    }
+}
+
+void CPaintView::TextOnLButtonUp()
+{
+    if (m_textDrag != 0)
+    {
+        m_textDrag = 0;
+        if (::GetCapture() == m_hWnd)
+            ::ReleaseCapture();
+        m_caret = m_text.GetLength();
+        Invalidate(FALSE);
+    }
+}
+
+BOOL CPaintView::TextOnChar(UINT ch)
+{
+    if (!m_textEditing)
+        return FALSE;
+
+    // Enter приходит и как VK_RETURN (OnKeyDown), и как WM_CHAR '\r'.
+    if (ch == _T('\r') || ch == _T('\n') || ch == _T('\b') || ch == 27)
+        return TRUE;
+
+    if (ch >= 32)
+    {
+        CString front = m_text.Left(m_caret);
+        CString back = m_text.Mid(m_caret);
+        front += static_cast<TCHAR>(ch);
+        m_text = front + back;
+        ++m_caret;
+        m_caretOn = TRUE;
+        Invalidate(FALSE);
+    }
+    return TRUE;
+}
+
+BOOL CPaintView::TextOnKey(UINT nChar, UINT /*nFlags*/)
+{
+    if (!m_textEditing)
+        return FALSE;
+
+    switch (nChar)
+    {
+    case VK_ESCAPE:
+        CancelText();
+        return TRUE;
+
+    case VK_RETURN:
+    {
+        CString front = m_text.Left(m_caret);
+        CString back = m_text.Mid(m_caret);
+        front += _T("\r\n");
+        m_text = front + back;
+        m_caret += 2;
+        m_caretOn = TRUE;
+        Invalidate(FALSE);
+        return TRUE;
+    }
+
+    case VK_BACK:
+        if (m_caret > 0)
+        {
+            int remove = (m_caret >= 2 && m_text[m_caret - 1] == _T('\n') &&
+                          m_text[m_caret - 2] == _T('\r')) ? 2 : 1;
+            m_text = m_text.Left(m_caret - remove) + m_text.Mid(m_caret);
+            m_caret -= remove;
+            m_caretOn = TRUE;
+            Invalidate(FALSE);
+        }
+        return TRUE;
+
+    case VK_DELETE:
+        if (m_caret < m_text.GetLength())
+        {
+            int remove = (m_caret + 1 < m_text.GetLength() && m_text[m_caret] == _T('\r') &&
+                          m_text[m_caret + 1] == _T('\n')) ? 2 : 1;
+            m_text = m_text.Left(m_caret) + m_text.Mid(m_caret + remove);
+            Invalidate(FALSE);
+        }
+        return TRUE;
+
+    case VK_LEFT:
+        if (m_caret > 0)
+            --m_caret;
+        m_caretOn = TRUE;
+        Invalidate(FALSE);
+        return TRUE;
+
+    case VK_RIGHT:
+        if (m_caret < m_text.GetLength())
+            ++m_caret;
+        m_caretOn = TRUE;
+        Invalidate(FALSE);
+        return TRUE;
+
+    case VK_HOME:
+    case VK_UP:
+        m_caret = 0;
+        m_caretOn = TRUE;
+        Invalidate(FALSE);
+        return TRUE;
+
+    case VK_END:
+    case VK_DOWN:
+        m_caret = m_text.GetLength();
+        m_caretOn = TRUE;
+        Invalidate(FALSE);
+        return TRUE;
+
+    case VK_TAB:
+        return TRUE;                // в Paint табуляция в надписи не работает
+
+    default:
+        break;
+    }
+
+    return FALSE;
+}
+
+// Мигание каретки: таймер 530 мс, как у системной каретки.
+void CPaintView::OnTimer(UINT_PTR nIDEvent)
+{
+    if (nIDEvent == kCaretTimerId && m_textEditing)
+    {
+        m_caretOn = m_caretOn ? FALSE : TRUE;
+        Invalidate(FALSE);
+        return;
+    }
+    CView::OnTimer(nIDEvent);
+}
+
+void CPaintView::OnChar(UINT nChar, UINT nRepCnt, UINT nFlags)
+{
+    if (TextOnChar(nChar))
+        return;
+    CView::OnChar(nChar, nRepCnt, nFlags);
+}
+
+void CPaintView::OnDestroy()
+{
+    CancelText();
+    CView::OnDestroy();
+}
+
+// Надпись поверх холста: сам текст цветом 1, пунктирная рамка и восемь ручек.
+void CPaintView::DrawTextOverlay(CDC* pDC)
+{
+    if (!m_textEditing || pDC == NULL)
+        return;
+
+    const CPoint tl = ImageToClient(CPoint(m_textRect.left, m_textRect.top));
+    const CPoint br = ImageToClient(CPoint(m_textRect.right, m_textRect.bottom));
+    const CRect screen(tl, br);
+
+    HFONT font = MakeTextFont(m_textFont, m_textPointSize, m_textBold != FALSE,
+                              m_textItalic != FALSE, m_textUnderline != FALSE,
+                              m_textStrike != FALSE, m_zoom);
+    HGDIOBJ oldFont = NULL;
+    if (font != NULL)
+        oldFont = ::SelectObject(pDC->GetSafeHdc(), font);
+
+    const int oldBk = pDC->SetBkMode(TRANSPARENT);
+    const COLORREF oldColor = pDC->SetTextColor(m_color);
+
+    CRect rcText(screen);
+    if (!m_text.IsEmpty())
+    {
+        const CString text = ForDrawText(m_text);
+        pDC->DrawText(text, &rcText, DT_LEFT | DT_TOP | DT_WORDBREAK | DT_NOPREFIX);
+        rcText = CRect(screen);     // DrawText сдвигает прямоугольник
+    }
+
+    // Каретка: вертикальная черта в позиции m_caret.
+    if (m_caretOn)
+    {
+        int line = 0;
+        int column = 0;
+        CaretLineAndColumn(m_text, m_caret, line, column);
+
+        int lineHeight = MulDiv(m_textPointSize, static_cast<int>(96.0 * m_zoom + 0.5), 72);
+        if (lineHeight < 8)
+            lineHeight = 8;
+
+        CString lineBefore = m_text;
+        lineBefore.Replace(_T("\r\n"), _T("\n"));
+
+        // Ширина части строки до каретки.
+        CString prefix;
+        {
+            int seenLine = 0;
+            for (int i = 0; i < m_caret && i < lineBefore.GetLength(); ++i)
+            {
+                const TCHAR c = lineBefore[i];
+                if (c == _T('\n'))
+                {
+                    ++seenLine;
+                    if (seenLine > line)
+                        break;
+                    continue;
+                }
+                if (seenLine == line)
+                    prefix += c;
+            }
+        }
+
+        CSize extent(0, 0);
+        if (!prefix.IsEmpty())
+            extent = pDC->GetTextExtent(prefix);
+
+        const int caretX = screen.left + extent.cx;
+        const int caretY = screen.top + line * lineHeight;
+        pDC->MoveTo(caretX, caretY);
+        pDC->LineTo(caretX, caretY + lineHeight);
+    }
+
+    pDC->SetTextColor(oldColor);
+    pDC->SetBkMode(oldBk);
+    if (oldFont != NULL)
+        ::SelectObject(pDC->GetSafeHdc(), oldFont);
+    if (font != NULL)
+        ::DeleteObject(font);
+
+    // Пунктирная рамка: Paint показывает именно такую, а не сплошную.
+    CPen pen(PS_DOT, 1, RGB(0, 0, 0));
+    CPen* oldPen = pDC->SelectObject(&pen);
+    CBrush* oldBrush = static_cast<CBrush*>(pDC->SelectStockObject(NULL_BRUSH));
+    pDC->Rectangle(screen);
+    pDC->SelectObject(oldBrush);
+    pDC->SelectObject(oldPen);
+
+    // Ручки — маленькие белые квадратики с чёрной обводкой.
+    CBrush handleBrush(RGB(255, 255, 255));
+    CBrush* prevBrush = pDC->SelectObject(&handleBrush);
+    CPen handlePen(PS_SOLID, 1, RGB(0, 0, 0));
+    CPen* prevPen = pDC->SelectObject(&handlePen);
+
+    const int xs[3] = { screen.left, (screen.left + screen.right) / 2, screen.right };
+    const int ys[3] = { screen.top, (screen.top + screen.bottom) / 2, screen.bottom };
+    for (int row = 0; row < 3; ++row)
+    {
+        for (int col = 0; col < 3; ++col)
+        {
+            if (row == 1 && col == 1)
+                continue;           // в центре ручки нет
+            pDC->Rectangle(xs[col] - kHandleSize / 2, ys[row] - kHandleSize / 2,
+                           xs[col] + kHandleSize / 2 + 1, ys[row] + kHandleSize / 2 + 1);
+        }
+    }
+
+    pDC->SelectObject(prevPen);
+    pDC->SelectObject(prevBrush);
+}
