@@ -2,6 +2,7 @@
 #include "PaintHostApp.h"
 #include "MainFrame.h"
 #include "HostLog.h"
+#include "LegacyRuntime.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -89,6 +90,15 @@ BOOL CPaintHostApp::InitInstance()
     // модальное окно открывать нельзя, а окна ещё нет.
     pFrame->ShowStartupDiagnostics();
 
+    // Оригинальный рантайм: тот же образ, тот же heap msvcrt, те же 79
+    // статических инициализаторов. Ничего в GUI от него не зависит — если
+    // образа нет рядом с exe, хост работает как раньше, только в логе будет
+    // строка, что оригинальный код не поднялся.
+    if (legacy::Startup(NULL))
+        HostLogf(L"app: оригинальный рантайм поднят");
+    else
+        HostLogf(L"app: оригинальный рантайм не поднялся — см. строки legacy: выше");
+
     HostLogf(L"app: окно показано");
     return TRUE;
 }
@@ -96,6 +106,7 @@ BOOL CPaintHostApp::InitInstance()
 int CPaintHostApp::ExitInstance()
 {
     HostLogf(L"app: ExitInstance (нормальное завершение)");
+    legacy::Shutdown();
     m_store.Shutdown();
     return CWinApp::ExitInstance();
 }
