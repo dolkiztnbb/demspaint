@@ -10,6 +10,12 @@
 bool HostGuardOffFlag();
 bool HostWindowGuardEnabled();
 
+// Взять под защиту ровно то окно, которому уйдёт сообщение. Вызывается из
+// цикла сообщений (CPaintHostApp::PreTranslateMessage) перед DispatchMessage:
+// uiribbon пересоздаёт свои окна, и обход по таймеру опаздывает к первому
+// WM_TIMER новой панели.
+void HostGuardWindow(HWND hwnd);
+
 class CMainFrame : public CFrameWnd
 {
     DECLARE_DYNAMIC(CMainFrame)

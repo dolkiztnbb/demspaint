@@ -276,6 +276,12 @@ BOOL CPaintHostApp::PreTranslateMessage(MSG* pMsg)
         g_hostLastMsgHwnd = pMsg->hwnd;
         g_hostLastMsgId = pMsg->message;
 
+        // Главное здесь: окно под защитой ДО того, как ему уйдёт сообщение.
+        // Обход по таймеру (см. GuardRibbonWindows) опаздывает — uiribbon
+        // пересоздаёт панели, и первый WM_TIMER новой NUIPane приходит раньше
+        // очередного тика.
+        HostGuardWindow(pMsg->hwnd);
+
         static int logged = 0;
         if (logged < 40)
         {

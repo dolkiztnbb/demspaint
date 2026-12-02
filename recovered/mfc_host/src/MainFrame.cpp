@@ -379,6 +379,15 @@ static bool IsOwnWindow(HWND hwnd)
         if (g_ownWindows[i] != NULL && g_ownWindows[i] == hwnd)
             return true;
     }
+
+    // Наши же дети: ползунок и подпись масштаба в строке состояния, служебные
+    // окна холста. Их код под нашим контролем, и глотать там исключения
+    // незачем — а подменённая процедура мешала бы отлаживать свои ошибки.
+    // Окна ленты детьми холста и строки состояния не являются.
+    if (g_ownWindows[1] != NULL && ::IsChild(g_ownWindows[1], hwnd))
+        return true;
+    if (g_ownWindows[2] != NULL && ::IsChild(g_ownWindows[2], hwnd))
+        return true;
     return false;
 }
 
@@ -493,7 +502,20 @@ static void HostGuardOne(HWND hwnd, int* count)
     if (!known)
     {
         if (g_guardCount >= static_cast<int>(_countof(g_guard)))
-            return;
+        {
+            // uiribbon пересоздаёт свои окна, и таблица постепенно заполняется
+            // записями об уже уничтоженных. Выбрасываем те, чей hwnd больше не
+            // окно, и только потом отказываемся брать новое.
+            int kept = 0;
+            for (int i = 0; i < g_guardCount; ++i)
+            {
+                if (::IsWindow(g_guard[i].hwnd))
+                    g_guard[kept++] = g_guard[i];
+            }
+            g_guardCount = kept;
+            if (g_guardCount >= static_cast<int>(_countof(g_guard)))
+                return;
+        }
         g_guard[g_guardCount].hwnd = hwnd;
         g_guard[g_guardCount].previous = current;
         ++g_guardCount;
@@ -535,6 +557,41 @@ bool HostGuardOffFlag()
 bool HostWindowGuardEnabled()
 {
     return !HostGuardOffFlag();
+}
+
+// Защита включена по умолчанию и снимается только выключателем; g_guardActive
+// говорит, что лента уже создана и сторож вообще имеет смысл.
+static bool g_guardActive = false;
+
+// Взять одно окно под защиту — ровно то окно, которому сейчас уйдёт сообщение.
+//
+// Это главный путь защиты, а не обход по таймеру. uiribbon пересоздаёт свои
+// окна (в логе видно, как UIRibbonWorkPane 0x15414C0 превращается в 0xA60E46),
+// и первое же WM_TIMER новой панели NUIPane успевает прийти раньше, чем
+// 60-миллисекундный таймер рамки её заметит: обход опаздывал, исключение
+// выходило из оконной процедуры уже НЕ нашей, и процесс закрывался
+// (host-9.log). Проверка перед DispatchMessage стоит один GetWindowLongPtr.
+void HostGuardWindow(HWND hwnd)
+{
+    if (!g_guardActive || hwnd == NULL || IsOwnWindow(hwnd))
+        return;
+    if (::IsWindow(hwnd) == FALSE)
+        return;
+
+    const WNDPROC current = reinterpret_cast<WNDPROC>(
+        ::GetWindowLongPtrW(hwnd, GWLP_WNDPROC));
+    if (current == &HostGuardedProc)
+        return;                       // уже наш, самый частый случай
+
+    HostGuardOne(hwnd, NULL);
+
+    if (g_guardFaults == 0 && g_guardCount <= 40)
+    {
+        WCHAR cls[80] = { 0 };
+        ::GetClassNameW(hwnd, cls, static_cast<int>(_countof(cls)));
+        HostLogf(L"host: под защиту (перед сообщением) — \"%s\", hwnd 0x%p", cls,
+                 reinterpret_cast<void*>(hwnd));
+    }
 }
 
 // Обойти все чужие окна нити и взять их под защиту. Вызывается после LoadUI и
@@ -639,7 +696,10 @@ void CMainFrame::StartRibbon()
     //
     // Выключить можно: MSPAINT_WINDOW_GUARD=0.
     if (HostWindowGuardEnabled())
+    {
+        g_guardActive = true;
         GuardRibbonWindows();
+    }
     ::SetTimer(m_hWnd, kRibbonGuardTimerId, 60, NULL);
 }
 
