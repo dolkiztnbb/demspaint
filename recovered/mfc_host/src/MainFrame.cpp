@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "MainFrame.h"
 #include "Dialogs.h"
+#include "Paint3D.h"
 #include "PaintHostApp.h"
 #include "HostLog.h"
 
@@ -435,6 +436,10 @@ LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
     case 20026:                 // «Свойства» в меню приложения
         ShowImageProperties();
         break;
+    case 59500:                 // «Изменить с помощью Paint 3D»
+    case 59501:                 // «Открыть Paint 3D»
+        LaunchPaint3DOrComplain();
+        break;
     default:
         break;
     }
@@ -631,6 +636,15 @@ void CMainFrame::OnHostAbout()
 
 LRESULT CMainFrame::OnPaintViewStatus(WPARAM wParam, LPARAM lParam)
 {
+    // История приходит и до создания полосы, а нужна ленте, не ей — поэтому
+    // обрабатывается раньше проверки окна строки состояния.
+    if (wParam == PVSTATUS_HISTORY)
+    {
+        if (m_pRibbon)
+            m_pRibbon->SetHistoryState(LOWORD(lParam) != 0, HIWORD(lParam) != 0);
+        return 0;
+    }
+
     // Холст создаётся раньше строки состояния (CFrameWnd::OnCreate сначала
     // зовёт OnCreateClient), поэтому сообщения могут прийти раньше, чем у
     // полосы появится окно и панели.
@@ -719,12 +733,32 @@ void CMainFrame::OnUpdateZoomOut(CCmdUI* pCmdUI)
     pCmdUI->Enable(m_view.Zoom() > 0.125);
 }
 
-// Диалог 105 «Свойства изображения» — здесь меняется размер холста (Ctrl+E).
+// Paint 3D: запуск через диспетчер активации, при отказе — строка 59502 из
+// MUI («Не удалось запустить Paint 3D. Убедитесь, что он установлен.»).
+void CMainFrame::LaunchPaint3DOrComplain()
+{
+    if (LaunchPaint3D(m_hWnd, NULL))
+        return;
+
+    CString text;
+    CResourceStore& store = theApp.Store();
+    if (!store.LoadString(59502, text) || text.IsEmpty())
+        text = _T("Не удалось запустить Paint 3D. Убедитесь, что он установлен.");
+    AfxMessageBox(text, MB_OK | MB_ICONINFORMATION);
+}
+
+// Диалог 105 «Свойства изображения» — здесь меняется размер холста (Ctrl+E)
+// и цветность изображения (группа «Цветность» того же диалога).
 void CMainFrame::ShowImageProperties()
 {
     CAttrDlg dialog(&m_view, this);
     if (dialog.DoModal() != IDOK)
         return;
+
+    // «Цветность» — отдельная кнопка в том же диалоге. Порядок как в Paint:
+    // сначала размер, потом перевод в ч/б (он сам кладёт шаг в историю).
+    if (dialog.ResultMonochrome() != m_view.IsMonochrome())
+        m_view.SetMonochrome(dialog.ResultMonochrome());
 
     const CSize size = dialog.Result();
     const CSize before = m_view.ImageSize();

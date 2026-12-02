@@ -15,6 +15,7 @@
 #include "pch.h"
 #include "RibbonHost.h"
 #include "HostLog.h"
+#include "gallery_items.h"   // состав галерей из декомпиляции
 
 // INITGUID и <uiribbon.h> — в RibbonHost.h (GUID/PKEY определяются на месте).
 #include <wincodec.h>
@@ -205,6 +206,7 @@ CRibbonHost::CRibbonHost()
       m_fillActive(false),
       m_textBold(false), m_textItalic(false), m_textUnderline(false),
       m_textStrike(false), m_fontSize(12),
+      m_canUndo(false), m_canRedo(false),
       m_hrCreate(E_FAIL), m_hrInitialize(E_FAIL), m_hrLoadUI(E_FAIL),
       m_hrGetView(E_FAIL),
       m_hModUsed(NULL), m_uifileFound(false), m_uifileSize(0),
@@ -653,9 +655,15 @@ HRESULT CRibbonHost::UpdatePropertyImpl(UINT commandId, REFPROPERTYKEY key,
     if (!pPropvarNewValue)
         return E_POINTER;
 
-    // Включённость отвечаем для всех команд, иначе лента серая.
+    // Включённость: по умолчанию включено, но «Отменить»/«Вернуть» — по истории.
     if (IsKey(key, UI_PKEY_Enabled))
+    {
+        if (commandId == 31001)
+            return InitBoolProp(m_canUndo ? TRUE : FALSE, pPropvarNewValue);
+        if (commandId == 31002)
+            return InitBoolProp(m_canRedo ? TRUE : FALSE, pPropvarNewValue);
         return InitBoolProp(TRUE, pPropvarNewValue);
+    }
 
     // Кнопки инструментов — тумблеры: нажатым выглядит только выбранный.
     // Без этого столбик инструментов не показывал, что вообще выбрано:
@@ -920,9 +928,34 @@ HBITMAP CRibbonHost::LoadImageFromResource(UINT imageId)
 
 // ------------------------------------------------------------- элементы ленты
 
+void CRibbonHost::SetHistoryState(bool canUndo, bool canRedo)
+{
+    if (canUndo == m_canUndo && canRedo == m_canRedo)
+        return;
+    m_canUndo = canUndo;
+    m_canRedo = canRedo;
+    if (!m_pFramework)
+        return;
+    m_pFramework->InvalidateUICommand(31001, UI_INVALIDATIONS_STATE, NULL);
+    m_pFramework->InvalidateUICommand(31002, UI_INVALIDATIONS_STATE, NULL);
+    HostLogf(L"ribbon: история — отмена %s, возврат %s",
+             canUndo ? L"есть" : L"нет", canRedo ? L"есть" : L"нет");
+}
+
 CGalleryItem* CRibbonHost::MakeItem(const GALLERY_ENTRY& entry)
 {
-    return new CGalleryItem(entry);
+    CGalleryItem* item = new CGalleryItem(entry);
+    if (entry.imageId)
+    {
+        // Картинка одна на все элементы (кэш в m_images), SetImage берёт AddRef.
+        IUIImage* image = GetImage(entry.imageId);
+        if (image)
+            item->SetImage(image);
+        else
+            HostLogf(L"ribbon: картинка %u для \"%s\" не найдена", entry.imageId,
+                     static_cast<LPCWSTR>(entry.label));
+    }
+    return item;
 }
 
 bool CRibbonHost::BuildGallery(UINT commandId, std::vector<GALLERY_ENTRY>& items)
@@ -936,6 +969,9 @@ bool CRibbonHost::BuildGallery(UINT commandId, std::vector<GALLERY_ENTRY>& items
             GALLERY_ENTRY entry;
             entry.labelId = kBrushIds[i];
             entry.label = LabelOf(kBrushIds[i]);
+            // Кисти: картинки из таблицы CPaintToolGallerySite (96 dpi).
+            if (i < _countof(g_brushGalleryItems))
+                entry.imageId = g_brushGalleryItems[i].images[0];
             entry.value = i;
             items.push_back(entry);
         }
@@ -949,6 +985,9 @@ bool CRibbonHost::BuildGallery(UINT commandId, std::vector<GALLERY_ENTRY>& items
             GALLERY_ENTRY entry;
             entry.labelId = kShapeIds[i];
             entry.label = LabelOf(kShapeIds[i]);
+            // Фигуры: картинки из таблицы CPaintToolGallerySite (96 dpi).
+            if (i < _countof(g_shapeGalleryItems))
+                entry.imageId = g_shapeGalleryItems[i].images[0];
             entry.value = i;
             items.push_back(entry);
         }
@@ -958,16 +997,55 @@ bool CRibbonHost::BuildGallery(UINT commandId, std::vector<GALLERY_ENTRY>& items
     if (commandId == 21502 || commandId == 21503)   // Контур и Заливка
     {
         const UINT* ids = (commandId == 21502) ? kOutlineIds : kFillIds;
+        const GALLERY_ITEM_DEF* defs = (commandId == 21502) ? g_outlineGalleryItems
+                                                           : g_fillGalleryItems;
         const UINT count = _countof(kOutlineIds);
         for (UINT i = 0; i < count; ++i)
         {
             GALLERY_ENTRY entry;
             entry.labelId = ids[i];
             entry.label = LabelOf(ids[i]);
+            // Контур и заливка: картинки из таблицы CShapeModesGallery (96 dpi).
+            if (i < _countof(g_outlineGalleryItems))
+                entry.imageId = defs[i].images[0];
             entry.value = i;
             items.push_back(entry);
         }
         return true;
+    }
+
+    if (commandId == 31000)                     // Панель быстрого доступа
+    {
+        // Разметка описывает элемент Qat (31000) с коллекцией кнопок: состав
+        // взят из structure.json (children[4].children[0]) — это те же команды,
+        // что Paint кладёт на панель по умолчанию.
+        static const UINT kQatCommands[] =
+        {
+            20002,      // Создать
+            20003,      // Открыть
+            20004,      // Сохранить
+            20014,      // Печать
+            20017,      // Предварительный просмотр (тумблер)
+            20019,      // Отправить по электронной почте
+            31001,      // Отменить
+            31002       // Вернуть
+        };
+        for (UINT i = 0; i < _countof(kQatCommands); ++i)
+        {
+            const RIBBON_COMMAND* cmd = Find(kQatCommands[i]);
+            if (cmd == NULL)
+                continue;
+            GALLERY_ENTRY entry;
+            entry.commandId = cmd->id;
+            entry.commandType = (cmd->id == 20017) ? UI_COMMANDTYPE_BOOLEAN
+                                                   : UI_COMMANDTYPE_ACTION;
+            entry.labelId = cmd->label;
+            entry.label = LabelOf(cmd->label);
+            entry.imageId = cmd->imageLarge ? cmd->imageLarge : cmd->imageSmall;
+            entry.value = i;
+            items.push_back(entry);
+        }
+        return !items.empty();
     }
 
     if (commandId == 21601)                     // Толщина

@@ -33,6 +33,7 @@ CAttrDlg::CAttrDlg(CPaintView* view, CWnd* pParent)
     : CDialog(IDD_ATTR, pParent)
     , m_view(view)
     , m_result(0, 0)
+    , m_resultMonochrome(FALSE)
 {
 }
 
@@ -96,6 +97,12 @@ BOOL CAttrDlg::OnInitDialog()
     const CSize size = m_view ? m_view->ImageSize() : CSize(640, 480);
     ShowSize(size);
 
+    // Цветность: в шаблоне две радиокнопки 1079 «черно-белое» и
+    // 1080 «цветное» — отмечаем ту, что соответствует изображению.
+    const BOOL mono = (m_view != NULL) ? m_view->IsMonochrome() : FALSE;
+    CheckRadioButton(IDC_ATTR_MONO, IDC_ATTR_COLOR,
+                     mono ? IDC_ATTR_MONO : IDC_ATTR_COLOR);
+
     SetDlgItemText(IDC_ATTR_DATE, _T("\u2014"));
     SetDlgItemText(IDC_ATTR_DISKSIZE, _T("\u2014"));
 
@@ -150,6 +157,7 @@ void CAttrDlg::OnOK()
     }
 
     m_result = CSize(cx, cy);
+    m_resultMonochrome = (IsDlgButtonChecked(IDC_ATTR_MONO) == BST_CHECKED) ? TRUE : FALSE;
     CDialog::OnOK();
 }
 

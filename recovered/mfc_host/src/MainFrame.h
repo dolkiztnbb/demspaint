@@ -52,7 +52,8 @@ protected:
     void ShowRibbonDiagnostics();    // «Справка -> Диагностика ленты…»
     CString RibbonDiagnosticsText() const;
     void ShowContextMenu(CPoint point);
-    void ShowImageProperties();      // диалог 105 «Свойства изображения»
+    void ShowImageProperties();          // диалог 105 «Свойства изображения»
+    void LaunchPaint3DOrComplain();      // 59500/59501 → Paint 3D, иначе строка 59502
     void ShowStatusBar(BOOL show);
 
     afx_msg int  OnCreate(LPCREATESTRUCT lpCreateStruct);

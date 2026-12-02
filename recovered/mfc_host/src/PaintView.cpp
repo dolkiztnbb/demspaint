@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "PaintView.h"
 #include "RibbonHost.h"
+#include "HostLog.h"
 
 #include <algorithm>
 #include <cmath>
@@ -115,6 +116,7 @@ CPaintView::CPaintView()
     , m_started(FALSE)
     , m_shapeDrag(FALSE)
     , m_dirty(FALSE)
+    , m_monochrome(FALSE)
     , m_rng(0x2545F491u)
 {
     // Новое изображение в Paint — 640 × 480 точек.
@@ -536,6 +538,9 @@ void CPaintView::NotifyStatus()
                         MAKELONG(static_cast<WORD>(m_size.cx), static_cast<WORD>(m_size.cy)));
     parent->SendMessage(WM_PAINTVIEW_STATUS, PVSTATUS_ZOOM,
                         static_cast<LPARAM>(m_zoom * 1000.0));
+    // «Отменить»/«Вернуть» на ленте включаются по истории, а не всегда.
+    parent->SendMessage(WM_PAINTVIEW_STATUS, PVSTATUS_HISTORY,
+                        MAKELONG(CanUndo() ? 1 : 0, CanRedo() ? 1 : 0));
 
     if (m_selActive)
     {
@@ -548,6 +553,33 @@ void CPaintView::NotifyStatus()
         parent->SendMessage(WM_PAINTVIEW_STATUS, PVSTATUS_SELECTION,
                             MAKELONG(PV_EMPTY, PV_EMPTY));
     }
+}
+
+// «Цветность» из диалога 105. При включении ч/б пиксели переводятся по
+// яркости (порог 128) — так же поступает Paint, когда переводит растр в
+// 1-битный вид: остаются только чёрный и белый, серых оттенков нет.
+void CPaintView::SetMonochrome(BOOL on)
+{
+    if (on == m_monochrome)
+        return;
+    m_monochrome = on;
+
+    if (!on || m_bits == NULL)
+        return;                     // обратно в цветное: пиксели не трогаем
+
+    RememberState();
+    const int count = m_size.cx * m_size.cy;
+    for (int i = 0; i < count; ++i)
+    {
+        BYTE* p = m_bits + static_cast<size_t>(i) * 4;
+        const int luma = (299 * p[2] + 587 * p[1] + 114 * p[0]) / 1000;
+        const BYTE value = (luma >= 128) ? 0xFF : 0x00;
+        p[0] = p[1] = p[2] = value;
+        p[3] = 0xFF;
+    }
+    Invalidate(FALSE);
+    NotifyStatus();
+    HostLogf(L"холст: изображение переведено в чёрно-белое");
 }
 
 void CPaintView::Blend(int x, int y, COLORREF c, int alpha)
@@ -2027,6 +2059,7 @@ void CPaintView::RememberState()
     while (m_history.size() > static_cast<size_t>(kHistoryLimit))
         m_history.erase(m_history.begin());
     m_historyPos = m_history.size() - 1;
+    NotifyStatus();                 // лента: «Отменить» стала доступна
 }
 
 void CPaintView::RestoreState(size_t index)
@@ -2056,6 +2089,7 @@ void CPaintView::Undo()
     --m_historyPos;
     RestoreState(m_historyPos);
     Invalidate(FALSE);
+    NotifyStatus();
 }
 
 void CPaintView::Redo()
@@ -2065,6 +2099,7 @@ void CPaintView::Redo()
     ++m_historyPos;
     RestoreState(m_historyPos);
     Invalidate(FALSE);
+    NotifyStatus();
 }
 
 // ------------------------------------------------------------------- отрисовка

@@ -132,6 +132,11 @@ public:
                                   const PROPVARIANT* pPropvarCurrentValue,
                                   PROPVARIANT* pPropvarNewValue);
 
+    // Состояние истории: лента спрашивает UI_PKEY_Enabled у «Отменить» (31001)
+    // и «Вернуть» (31002), и Paint отвечает по своей истории, а не «всегда да».
+    // Вызывает рамка по PVSTATUS_HISTORY от холста.
+    void    SetHistoryState(bool canUndo, bool canRedo);
+
 private:
     const RIBBON_COMMAND* Find(UINT commandId) const;
     HBITMAP LoadImageFromResource(UINT imageId);
@@ -162,6 +167,8 @@ private:
     CString LabelOf(UINT stringId) const;
     void    LogGalleryRequest(UINT commandId);
 
+    bool                m_canUndo;
+    bool                m_canRedo;
     LONG                m_refs;
     HWND                m_hwnd;
     CResourceStore*     m_store;

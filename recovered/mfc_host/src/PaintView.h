@@ -11,6 +11,7 @@ class CRibbonHost;
 #define PVSTATUS_SELECTION   1   // MAKELONG(cx, cy)
 #define PVSTATUS_IMAGE       2   // MAKELONG(cx, cy)
 #define PVSTATUS_ZOOM        3   // (int)(масштаб * 1000)
+#define PVSTATUS_HISTORY     4   // MAKELONG(canUndo, canRedo) — состояние 31001/31002
 
 // Строка состояния двигает ползунок — холсту надо поставить масштаб.
 #define WM_PAINTVIEW_SETZOOM (WM_APP + 42)
@@ -67,6 +68,12 @@ public:
     BOOL   CanUndo() const;
     BOOL   CanRedo() const;
 
+    // Цветность изображения: диалог 105 «Цветность — черно-белое/цветное».
+    // Paint хранит её в самом файле (1 или 24 бита), у нас растр всегда 32,
+    // поэтому режим — отдельный флаг, а перевод в ч/б меняет пиксели.
+    BOOL   IsMonochrome() const { return m_monochrome; }
+    void   SetMonochrome(BOOL on);
+
     void   UpdateScrollBars();
     void   NotifyStatus();         // отправить в окно значения всех панелей
 
@@ -111,6 +118,7 @@ protected:
     BOOL     m_started;            // рисование началось (для правой — после сдвига)
     BOOL     m_shapeDrag;
     BOOL     m_dirty;
+    BOOL     m_monochrome;         // «черно-белое» из диалога 105
     CPoint   m_start;
     CPoint   m_last;
     CRect    m_dirtyRect;

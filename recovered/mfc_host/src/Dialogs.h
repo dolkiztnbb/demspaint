@@ -19,6 +19,9 @@ public:
     // Размер в точках, если пользователь нажал «ОК».
     CSize Result() const { return m_result; }
 
+    // «Цветность» из того же диалога: TRUE — «черно-белое», FALSE — «цветное».
+    BOOL  ResultMonochrome() const { return m_resultMonochrome; }
+
     // Шаблон диалога лежит в mspaint.exe.mui; если .mui не нашёлся, шаблона
     // нет вовсе — тогда возвращаем IDCANCEL, а причину пишем в host.log
     // (иначе CDialog упадёт внутри CreateDlgIndirect).
@@ -27,6 +30,7 @@ public:
 protected:
     CPaintView* m_view;
     CSize       m_result;
+    BOOL        m_resultMonochrome;
 
     // ID контролов из шаблона диалога (resource.h их не описывает):
     // 264/266 — поля ширины и высоты, 1028/1029/1030 — дюймы/см/точки,
@@ -41,6 +45,8 @@ protected:
         IDC_ATTR_DATE = 1071,
         IDC_ATTR_DISKSIZE = 1072,
         IDC_ATTR_DPI = 1073,
+        IDC_ATTR_MONO = 1079,           // «черно-белое»
+        IDC_ATTR_COLOR = 1080,          // «цветное»
         IDC_ATTR_DEFAULT = 280
     };
 

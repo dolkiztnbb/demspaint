@@ -112,6 +112,7 @@
     <ClCompile Include="src\RibbonGallery.cpp" />
     <ClCompile Include="src\ResourceStore.cpp" />
     <ClCompile Include="src\LegacyRuntime.cpp" />
+    <ClCompile Include="src\Paint3D.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\pch.h" />
@@ -121,6 +122,7 @@
     <ClInclude Include="src\PaintView.h" />
     <ClInclude Include="src\AppletStatusBar.h" />
     <ClInclude Include="src\Dialogs.h" />
+    <ClInclude Include="src\Paint3D.h" />
     <ClInclude Include="src\RibbonHost.h" />
     <ClInclude Include="src\RibbonGallery.h" />
     <ClInclude Include="src\ResourceStore.h" />
