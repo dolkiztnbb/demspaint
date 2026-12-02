@@ -1,6 +1,7 @@
 // RibbonGallery.cpp — COM-объекты галерей ленты.
 #include "pch.h"
 #include "RibbonGallery.h"
+#include "HostLog.h"     // «последний шаг» для host.log
 
 namespace {
 
@@ -87,6 +88,7 @@ IFACEMETHODIMP_(ULONG) CGalleryItem::Release()
 
 IFACEMETHODIMP CGalleryItem::GetValue(REFPROPERTYKEY key, PROPVARIANT* ppropvar)
 {
+    HostSetStepf(L"лента: элемент галереи, pid %u", static_cast<unsigned>(key.pid));
     if (!ppropvar)
         return E_POINTER;
     ::PropVariantInit(ppropvar);
