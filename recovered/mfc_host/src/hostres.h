@@ -59,7 +59,7 @@ struct HOST_PAGE_SETUP
 // Версия сборки хоста. Пишется в host.log первой строкой и показывается в
 // «О программе»: по одному host.log видно, какой именно код запущен (при
 // сборке старой ветки строка другая, и это сразу заметно).
-#define HOST_BUILD_TAG  L"2026-12-02 build21: WH_CALLWNDPROC хук — переподстановка защиты при каждом SendMessage (включая модальный цикл перемещения окна и NC-отрисовку); SEH DefWindowProc (build19); заголовок при смене состояния (build18); файловый ввод-вывод (build17); RichEdit/прозрачное выделение/растяжение (build16); образцы кнопок GDI+ (build15); таймеры под SEH (build14)"
+#define HOST_BUILD_TAG  L"2026-12-02 build22: рамка под защитой HostGuardedProc — UIRibbon сабклассит WNDPROC рамки (atlthunk), IsOwnWindow её исключал и краш не ловился; WH_CALLWNDPROC хук (build21); SEH DefWindowProc (build19); заголовок при смене состояния (build18); файловый ввод-вывод (build17); RichEdit/прозрачное выделение/растяжение (build16); образцы кнопок GDI+ (build15); таймеры под SEH (build14)"
 
 // Иконка хоста: mspaint.ico в res/host.rc. В MUI её нет, поэтому id живёт здесь,
 // а не в сгенерированном resource.h (его перезаписывает tools/gui_emit.py).

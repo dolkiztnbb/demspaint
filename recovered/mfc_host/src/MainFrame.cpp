@@ -375,14 +375,20 @@ static HWND g_ownWindows[4] = { NULL, NULL, NULL, NULL };
 
 static bool IsOwnWindow(HWND hwnd)
 {
-    for (int i = 0; i < static_cast<int>(_countof(g_ownWindows)); ++i)
+    // g_ownWindows[0] — рамка — НЕ исключаем: UIRibbon сабклассит её WNDPROC
+    // (atlthunk) и рисует QAT в неклиентской области. При перемещении окна
+    // NC-перерисовка рамки зовёт UIRibbon, который падает (UIRibbon.dll+0x8F2CB,
+    // чтение по нулю) — и без HostGuardedProc на рамке это падение не ловится
+    // ни PumpMessage, ни DefWindowProc, ни WH_CALLWNDPROC (IsOwnWindow→skip).
+    // Поэтому рамку берём под защиту, как окна ленты.
+    for (int i = 1; i < static_cast<int>(_countof(g_ownWindows)); ++i)
     {
         if (g_ownWindows[i] != NULL && g_ownWindows[i] == hwnd)
             return true;
     }
 
     // Наши же дети: ползунок и подпись масштаба в строке состояния, служебные
-    // окна холста. Их код под нашим контролем, и глотать там исключения
+    // окна холста. Их код под нашим контроллем, и глотать там исключения
     // незачем — а подменённая процедура мешала бы отлаживать свои ошибки.
     // Окна ленты детьми холста и строки состояния не являются.
     if (g_ownWindows[1] != NULL && ::IsChild(g_ownWindows[1], hwnd))
