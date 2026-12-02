@@ -355,7 +355,7 @@ int CALLBACK CollectFontProc(const LOGFONTW* logfont, const TEXTMETRICW*,
 } // namespace
 
 CRibbonHost::CRibbonHost()
-    : m_refs(1), m_hwnd(NULL), m_store(NULL), m_pFramework(NULL), m_pRibbon(NULL),
+    : m_hwnd(NULL), m_store(NULL), m_pFramework(NULL), m_pRibbon(NULL),
       m_pImageFactory(NULL), m_pWic(NULL),
       m_toolKind(TOOL_PENCIL), m_brushIndex(0), m_shapeIndex(0),
       m_outlineIndex(1), m_fillIndex(0), m_widthValue(1),
@@ -365,6 +365,8 @@ CRibbonHost::CRibbonHost()
       m_textStrike(false), m_textTransparent(false), m_transparentSelection(false), m_fontSize(12),
       m_gdiplusToken(0), m_gdiplusStarted(false), m_monochrome(false),
       m_canUndo(false), m_canRedo(false),
+      m_callbackDepth(0), m_inFlush(false),
+      m_refs(1),
       m_hrCreate(E_FAIL), m_hrInitialize(E_FAIL), m_hrLoadUI(E_FAIL),
       m_hrGetView(E_FAIL),
       m_hModUsed(NULL), m_uifileFound(false), m_uifileSize(0), m_modes(0),
@@ -1082,8 +1084,12 @@ IFACEMETHODIMP CRibbonHost::Execute(UINT commandId, UI_EXECUTIONVERB verb,
                                     const PROPVARIANT* pPropvarValue,
                                     IUISimplePropertySet* pCommandExecutionProperties)
 {
+    // Инвалидации, накопленные внутри колбэка, применяются только после
+    // возврата из него — см. QueueInvalidation.
+    BeginCallback();
     const HRESULT hr = ExecuteSeh(this, commandId, verb, key, pPropvarValue,
                                   pCommandExecutionProperties);
+    EndCallback();
     if (g_hostSehCode != 0)
     {
         HostLogf(L"лента: наш Execute упал (%u) — код 0x%08X, адрес 0x%p",
@@ -1110,8 +1116,10 @@ IFACEMETHODIMP CRibbonHost::UpdateProperty(UINT commandId, REFPROPERTYKEY key,
                  static_cast<unsigned>(key.fmtid.Data4[1]),
                  static_cast<unsigned>(key.pid));
 
+    BeginCallback();
     const HRESULT hr = UpdatePropertySeh(this, commandId, key, pPropvarCurrentValue,
-                                         pPropvarNewValue);
+                                        pPropvarNewValue);
+    EndCallback();
 
     if (g_hostSehCode != 0)
     {
@@ -1237,9 +1245,7 @@ bool CRibbonHost::ApplyFontStore(IPropertyStore* store)
         HostLogf(L"ribbon: начертание Ж=%d К=%d Ч=%d З=%d",
                  m_textBold ? 1 : 0, m_textItalic ? 1 : 0,
                  m_textUnderline ? 1 : 0, m_textStrike ? 1 : 0);
-        if (m_pFramework != NULL)
-            m_pFramework->InvalidateUICommand(23101, UI_INVALIDATIONS_PROPERTY,
-                                              &UI_PKEY_FontProperties);
+        QueueInvalidation(23101, UI_INVALIDATIONS_PROPERTY, &UI_PKEY_FontProperties);
         NotifyFrame(23101);
     }
     return changed;
@@ -1921,8 +1927,8 @@ void CRibbonHost::SetHistoryState(bool canUndo, bool canRedo)
     m_canRedo = canRedo;
     if (!m_pFramework)
         return;
-    m_pFramework->InvalidateUICommand(31001, UI_INVALIDATIONS_STATE, NULL);
-    m_pFramework->InvalidateUICommand(31002, UI_INVALIDATIONS_STATE, NULL);
+    QueueInvalidation(31001, UI_INVALIDATIONS_STATE, NULL);
+    QueueInvalidation(31002, UI_INVALIDATIONS_STATE, NULL);
     HostLogf(L"ribbon: история — отмена %s, возврат %s",
              canUndo ? L"есть" : L"нет", canRedo ? L"есть" : L"нет");
 }
@@ -2301,11 +2307,7 @@ void CRibbonHost::SetTool(int tool, UINT brushIndex)
     InvalidateToolButtons();
 
     // Контекстная вкладка «Текст» появляется и исчезает вместе с инструментом.
-    if (m_pFramework != NULL)
-    {
-        m_pFramework->InvalidateUICommand(23000, UI_INVALIDATIONS_PROPERTY,
-                                          &UI_PKEY_ContextAvailable);
-    }
+    QueueInvalidation(23000, UI_INVALIDATIONS_PROPERTY, &UI_PKEY_ContextAvailable);
 
     HostLogf(L"ribbon: инструмент %d, кисть %u, толщина %d",
              m_toolKind, m_brushIndex, m_widthValue);
@@ -2410,22 +2412,108 @@ void CRibbonHost::ApplyModes()
 
 void CRibbonHost::InvalidateValue(UINT commandId, const PROPERTYKEY& key)
 {
-    if (m_pFramework != NULL)
-        m_pFramework->InvalidateUICommand(commandId, UI_INVALIDATIONS_VALUE, &key);
+    QueueInvalidation(commandId, UI_INVALIDATIONS_VALUE, &key);
 }
 
 void CRibbonHost::InvalidateItems(UINT commandId)
 {
-    if (m_pFramework != NULL)
-        m_pFramework->InvalidateUICommand(commandId, UI_INVALIDATIONS_PROPERTY,
-                                         &UI_PKEY_ItemsSource);
+    QueueInvalidation(commandId, UI_INVALIDATIONS_PROPERTY, &UI_PKEY_ItemsSource);
 }
 
 void CRibbonHost::InvalidateSelection(UINT commandId)
 {
-    if (m_pFramework != NULL)
-        m_pFramework->InvalidateUICommand(commandId, UI_INVALIDATIONS_VALUE,
-                                         &UI_PKEY_SelectedItem);
+    QueueInvalidation(commandId, UI_INVALIDATIONS_VALUE, &UI_PKEY_SelectedItem);
+}
+
+// Отложенная инвалидация: внутри колбэка framework (m_callbackDepth > 0)
+// звать InvalidateUICommand нельзя — MSDN по IUICommandHandler::UpdateProperty:
+// «This method should be allowed to return before any subsequent calls to the
+// Ribbon framework are made». Нарушение даёт падение на UIRibbon.dll+0x8F2CB
+// (обработка собственного сообщения COfficeSpaceUser::OnUpdate, чтение по нулю)
+// при первом клике по вкладке: framework обходит кэш инвалидаций, в который мы
+// успели записать запись, пока он ещё держал его недособранным.
+void CRibbonHost::QueueInvalidation(UINT commandId, UI_INVALIDATIONS flags,
+                                    const PROPERTYKEY* key)
+{
+    if (m_pFramework == NULL)
+        return;
+
+    if (m_callbackDepth == 0)
+    {
+        // Обычный путь: не внутри колбэка — применяем сразу.
+        m_pFramework->InvalidateUICommand(commandId, flags, key);
+        return;
+    }
+
+    DEFERRED_INVALIDATION entry;
+    entry.commandId = commandId;
+    entry.flags = flags;
+    entry.hasKey = (key != NULL);
+    if (key != NULL)
+        entry.key = *key;
+    else
+        ::ZeroMemory(&entry.key, sizeof(entry.key));
+
+    // Одинаковые записи не копим: клик по тумблеру зовёт InvalidateValue
+    // дважды (кнопка + связанная), а также NotifyFrame успевает сходить
+    // в главное окно и обратно.
+    for (size_t i = 0; i < m_deferred.size(); ++i)
+    {
+        const DEFERRED_INVALIDATION& have = m_deferred[i];
+        if (have.commandId != entry.commandId || have.flags != entry.flags ||
+            have.hasKey != entry.hasKey)
+            continue;
+        if (!entry.hasKey || ::memcmp(&have.key, &entry.key, sizeof(entry.key)) == 0)
+            return;
+    }
+
+    m_deferred.push_back(entry);
+}
+
+void CRibbonHost::EndCallback()
+{
+    if (m_callbackDepth > 0)
+        --m_callbackDepth;
+
+    // Применять накопленное ПРЯМО ЗДЕСЬ нельзя: EndCallback вызывается из
+    // нашего же колбэка, то есть мы всё ещё внутри вызова Ribbon framework.
+    // MSDN требует дать методу вернуться. Поэтому только просим главное окно
+    // применить очередь после возврата в цикл сообщений
+    // (WM_RIBBON_FLUSH_INVALIDATIONS).
+    if (m_callbackDepth == 0 && !m_deferred.empty() && m_hwnd != NULL)
+        ::PostMessageW(m_hwnd, WM_RIBBON_FLUSH_INVALIDATIONS, 0, 0);
+}
+
+void CRibbonHost::FlushDeferredInvalidations()
+{
+    if (m_inFlush || m_pFramework == NULL || m_deferred.empty())
+        return;
+
+    m_inFlush = true;
+    // framework может синхронно ответить UpdateProperty прямо здесь, поэтому
+    // очередь забираем себе: новая, накопленная во время flush, применится
+    // следующим заходом.
+    std::vector<DEFERRED_INVALIDATION> pending;
+    pending.swap(m_deferred);
+
+    for (size_t i = 0; i < pending.size(); ++i)
+    {
+        const DEFERRED_INVALIDATION& entry = pending[i];
+        m_pFramework->InvalidateUICommand(entry.commandId, entry.flags,
+                                          entry.hasKey ? &entry.key : NULL);
+    }
+
+    // В лог — только первые несколько применений: клик по тумблеру даёт
+    // пачку инвалидаций, и лог бы утонул.
+    static int loggedFlushes = 0;
+    if (loggedFlushes < 20)
+    {
+        ++loggedFlushes;
+        HostLogf(L"ribbon: применено отложенных инвалидаций — %u",
+                 static_cast<unsigned>(pending.size()));
+    }
+
+    m_inFlush = false;
 }
 
 // Тумблеры инструментов: перерисовать все шесть, чтобы подсветка уехала

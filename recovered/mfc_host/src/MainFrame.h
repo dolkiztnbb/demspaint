@@ -111,6 +111,7 @@ protected:
     afx_msg void OnContextMenu(CWnd* pWnd, CPoint point);
     afx_msg LRESULT OnRibbonCommand(WPARAM wParam, LPARAM lParam);
     afx_msg LRESULT OnRibbonResize(WPARAM wParam, LPARAM lParam);
+    afx_msg LRESULT OnRibbonFlushInvalidations(WPARAM wParam, LPARAM lParam);
     afx_msg LRESULT OnPaintViewStatus(WPARAM wParam, LPARAM lParam);
     afx_msg LRESULT OnPaintViewSetZoom(WPARAM wParam, LPARAM lParam);
     afx_msg LRESULT OnPaintViewZoomStep(WPARAM wParam, LPARAM lParam);

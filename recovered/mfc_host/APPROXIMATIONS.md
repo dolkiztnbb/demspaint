@@ -531,6 +531,23 @@ ribbon: начертание Ж=1 К=0 Ч=0 З=0
 при переключении на любой инструмент (21301…21306) и на сами инструменты
 выделения (21203/21204).
 
+**DPI-осведомлённость.** Манифест настоящего Paint (`MANIFEST` в
+`symbols/mspaint_x64.exe`) объявляет `<dpiAware>true</dpiAware>` в
+`<application xmlns="urn:schemas-microsoft-com:asm.v3">`. Хост объявляет то же
+самое (`res/MspaintHost.manifest`) — без этого процесс считается DPI-unaware,
+а UIRibbon считает геометрию полосы вкладок и панели быстрого доступа из DPI
+окна. Это паритет с оригиналом, а не приближение: PerMonitorV2 в Paint 19041
+нет, там ровно `true` (system DPI aware).
+
+**Отложенные инвалидации ленты.** Требование Ribbon Framework, а не отличие от
+оригинала: `IUICommandHandler::UpdateProperty` документирован как «метод должен
+успеть вернуться, прежде чем framework позовут снова», поэтому
+`InvalidateUICommand` из колбэка — ошибка. Хост копит такие вызовы в
+`CRibbonHost::m_deferred` и применяет по `WM_RIBBON_FLUSH_INVALIDATIONS` из
+цикла сообщений. Оригинал структурно делает так же: его `CApplication` зовёт
+`InvalidateUICommand` из `CPBFrame::UpdateRibbon` (посторонний путь, не из
+колбэка), а не из `XRibbonApplication::Execute`.
+
 ---
 
 Полная перепись «функция хоста ↔ функция оригинала» со статусами и адресами —

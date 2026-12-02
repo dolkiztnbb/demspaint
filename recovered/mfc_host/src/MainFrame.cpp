@@ -20,6 +20,7 @@ BEGIN_MESSAGE_MAP(CMainFrame, CFrameWnd)
     ON_WM_CONTEXTMENU()
     ON_MESSAGE(WM_RIBBON_COMMAND, &CMainFrame::OnRibbonCommand)
     ON_MESSAGE(WM_RIBBON_RESIZE, &CMainFrame::OnRibbonResize)
+    ON_MESSAGE(WM_RIBBON_FLUSH_INVALIDATIONS, &CMainFrame::OnRibbonFlushInvalidations)
     ON_MESSAGE(WM_PAINTVIEW_STATUS, &CMainFrame::OnPaintViewStatus)
     ON_MESSAGE(WM_PAINTVIEW_SETZOOM, &CMainFrame::OnPaintViewSetZoom)
     ON_MESSAGE(WM_PAINTVIEW_ZOOMSTEP, &CMainFrame::OnPaintViewZoomStep)
@@ -1340,6 +1341,17 @@ LRESULT CMainFrame::OnRibbonResize(WPARAM /*wParam*/, LPARAM /*lParam*/)
 {
     // Лента меняет высоту, когда её свернули/развернули (Ctrl+F1).
     LayoutView();
+    return 0;
+}
+
+// Колбэк ленты накопил инвалидации, а применять их внутри вызова Ribbon
+// framework нельзя (MSDN по IUICommandHandler::UpdateProperty: метод должен
+// успеть вернуться, прежде чем framework снова позовут). Приходим сюда уже
+// из главного цикла сообщений — можно звать InvalidateUICommand.
+LRESULT CMainFrame::OnRibbonFlushInvalidations(WPARAM /*wParam*/, LPARAM /*lParam*/)
+{
+    if (m_pRibbon != NULL)
+        m_pRibbon->FlushDeferredInvalidations();
     return 0;
 }
 

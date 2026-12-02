@@ -29,6 +29,7 @@
 
 #include <map>
 #include <vector>
+#include <string.h>     // memcmp — сравнение PROPERTYKEY в очереди инвалидаций
 
 // Интерфейс набора свойств (propsys.h). Нужен только как указатель в
 // объявлениях: Paint отдаёт/принимает состояние шрифта именно им.
@@ -69,6 +70,9 @@ enum RIBBON_TOOL
 // Уведомления окну от ленты.
 #define WM_RIBBON_COMMAND  (WM_APP + 21)   // WPARAM = id команды
 #define WM_RIBBON_RESIZE   (WM_APP + 22)   // высота ленты изменилась
+#define WM_RIBBON_FLUSH_INVALIDATIONS (WM_APP + 23)
+// ^ колбэк framework накопил инвалидации; применить их можно только после
+//   возврата — вне вызова Ribbon framework (см. QueueInvalidation).
 
 class CRibbonHost : public IUIApplication, public IUICommandHandler
 {
@@ -185,6 +189,12 @@ public:
     // разыменовывает в WM_TIMER панели NUIPane (UIRibbon.dll+0x8F2CB).
     void    ApplyPendingModes();
 
+    // Применить инвалидации, накопленные внутри колбэков framework. Зовётся
+    // главным окном по WM_RIBBON_FLUSH_INVALIDATIONS, то есть уже из цикла
+    // сообщений — вне вызова Ribbon framework, как требует MSDN.
+    void    FlushDeferredInvalidations();
+    UINT    DeferredCount() const { return static_cast<UINT>(m_deferred.size()); }
+
 private:
     const RIBBON_COMMAND* Find(UINT commandId) const;
     HBITMAP LoadImageFromResource(UINT imageId);
@@ -240,6 +250,30 @@ private:
     void    InvalidateSelection(UINT commandId);
     void    InvalidateToolButtons();
 
+    // Отложенные инвалидации.
+    //
+    // IUICommandHandler::UpdateProperty/Execute документированы так: «This
+    // method should be allowed to return before any subsequent calls to the
+    // Ribbon framework are made». Звать InvalidateUICommand ИЗНУТРИ колбэка
+    // нельзя: framework в этот момент ещё держит свои структуры, вложенная
+    // инвалидация попадает в его кэш в несогласованном состоянии, и при
+    // обработке собственного сообщения (COfficeSpaceUser::OnUpdate,
+    // UIRibbon.dll+0x8F2CB) он читает по нулю.
+    //
+    // Поэтому из колбэков инвалидации только КОПЯТСЯ (QueueInvalidation), а
+    // применяются после возврата, уже из цикла сообщений — по
+    // WM_RIBBON_FLUSH_INVALIDATIONS (см. RibbonHost.cpp/MainFrame.cpp).
+    struct DEFERRED_INVALIDATION
+    {
+        UINT        commandId;
+        UI_INVALIDATIONS flags;
+        bool        hasKey;
+        PROPERTYKEY key;
+    };
+    void BeginCallback()   { ++m_callbackDepth; }
+    void EndCallback();               // просит окно применить накопленное
+    void QueueInvalidation(UINT commandId, UI_INVALIDATIONS flags, const PROPERTYKEY* key);
+
     // Строка из STRINGTABLE без первой строки подсказки: в MUI одна запись
     // хранит «подсказка\nподпись», а ленте нужна вторая половина.
     CString LabelOf(UINT stringId) const;
@@ -247,6 +281,14 @@ private:
 
     bool                m_canUndo;
     bool                m_canRedo;
+
+    // Очередь отложенных инвалидаций: объявлена здесь, рядом с прочими
+    // полями состояния, чтобы порядок инициализации в конструкторе совпадал
+    // с порядком объявления (MSVC C5038).
+    std::vector<DEFERRED_INVALIDATION> m_deferred;
+    int  m_callbackDepth;             // >0 — мы внутри колбэка framework
+    bool m_inFlush;                   // защита от рекурсии при самом flush
+
     LONG                m_refs;
     HWND                m_hwnd;
     CResourceStore*     m_store;
