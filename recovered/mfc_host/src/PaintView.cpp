@@ -8,6 +8,22 @@
 #include <cstddef>
 #include <vector>
 
+// Команды «Вырезать/Копировать/Вставить/Удалить» — стандартные id MFC
+// (afxres.h). Дублируем на случай, если заголовок не подтянулся: в дампе они
+// видны как TextToolProcessed(0xe122/0xe123/0xe125).
+#ifndef ID_EDIT_CUT
+#define ID_EDIT_CUT     0xE123
+#endif
+#ifndef ID_EDIT_COPY
+#define ID_EDIT_COPY    0xE122
+#endif
+#ifndef ID_EDIT_PASTE
+#define ID_EDIT_PASTE   0xE125
+#endif
+#ifndef ID_EDIT_CLEAR
+#define ID_EDIT_CLEAR   0xE120
+#endif
+
 #ifdef _DEBUG
 #define new DEBUG_NEW
 #endif
@@ -97,6 +113,13 @@ BEGIN_MESSAGE_MAP(CPaintView, CView)
     ON_WM_VSCROLL()
     ON_WM_MOUSEWHEEL()
     ON_WM_SETCURSOR()
+    // Id-ы стандартные MFC: в дампе CmdCopy/CmdCut/CmdPaste вызываются через
+    // TextToolProcessed(0xe122/0xe123/0xe125) — это и есть ID_EDIT_COPY,
+    // ID_EDIT_CUT, ID_EDIT_PASTE.
+    ON_COMMAND(ID_EDIT_COPY,  &CPaintView::OnEditCopy)
+    ON_COMMAND(ID_EDIT_CUT,   &CPaintView::OnEditCut)
+    ON_COMMAND(ID_EDIT_PASTE, &CPaintView::OnEditPaste)
+    ON_COMMAND(ID_EDIT_CLEAR, &CPaintView::OnEditClear)
 END_MESSAGE_MAP()
 
 CPaintView::CPaintView()
@@ -1837,6 +1860,416 @@ void CPaintView::DeleteSelection()
     RememberState();
     Invalidate(FALSE);
 }
+
+// --------------------------------------------------------------------------
+// Буфер обмена — CImgWnd::CmdCopy (0x14001c994), CmdCut (0x14001ce2c),
+// CmdPaste (0x14001cfac), CmdClear (0x14002ce14).
+//
+// Оригинал кладёт картинку в OLE-объект: CmdCopy создаёт CBitmapObj, копирует
+// туда раст через CopyBMAndPal (0x14001c768), заворачивает в CPBSrvrItem и
+// вызывает COleServerItem::CopyToClipboard — тот сам публикует CF_BITMAP,
+// CF_DIB, CF_METAFILEPICT, CF_PALETTE и OLE-форматы. OLE-сервером мы не
+// являемся, поэтому публикуем CF_DIB (его читают все) и CF_BITMAP (его
+// предпочитают старые программы).
+// --------------------------------------------------------------------------
+
+HGLOBAL CPaintView::CreateDibFromRect(const CRect& rcIn) const
+{
+    if (m_bits == NULL)
+        return NULL;
+
+    CRect rc = rcIn;
+    rc.IntersectRect(rc, CRect(0, 0, m_size.cx, m_size.cy));
+    const int cx = rc.Width();
+    const int cy = rc.Height();
+    if (cx <= 0 || cy <= 0)
+        return NULL;
+
+    // 32 бита, BI_RGB, высота положительная — строки снизу вверх, как в
+    // CF_DIB по соглашению (DibFromBitmap в оригинале делает то же).
+    const DWORD pixels = static_cast<DWORD>(cx) * cy;
+    const DWORD image = pixels * 4;
+    HGLOBAL hMem = ::GlobalAlloc(GMEM_MOVEABLE | GMEM_ZEROINIT,
+                                 sizeof(BITMAPINFOHEADER) + image);
+    if (hMem == NULL)
+        return NULL;
+
+    BYTE* base = static_cast<BYTE*>(::GlobalLock(hMem));
+    if (base == NULL)
+    {
+        ::GlobalFree(hMem);
+        return NULL;
+    }
+
+    BITMAPINFOHEADER* bi = reinterpret_cast<BITMAPINFOHEADER*>(base);
+    bi->biSize        = sizeof(BITMAPINFOHEADER);
+    bi->biWidth       = cx;
+    bi->biHeight      = cy;
+    bi->biPlanes      = 1;
+    bi->biBitCount    = 32;
+    bi->biCompression = BI_RGB;
+    bi->biSizeImage   = image;
+
+    BYTE* dst = base + sizeof(BITMAPINFOHEADER);
+    for (int y = 0; y < cy; ++y)
+    {
+        const BYTE* src = Row(rc.bottom - 1 - y) + static_cast<size_t>(rc.left) * 4;
+        memcpy(dst + static_cast<size_t>(y) * cx * 4, src, static_cast<size_t>(cx) * 4);
+    }
+    // Альфы в CF_DIB нет: в Paint все пиксели непрозрачные.
+    for (DWORD i = 0; i < pixels; ++i)
+        dst[i * 4 + 3] = 255;
+
+    ::GlobalUnlock(hMem);
+    return hMem;
+}
+
+void CPaintView::CmdCopy()
+{
+    // TextToolProcessed(0xe122): пока идёт правка надписи, Ctrl+C обслуживает
+    // само поле ввода.
+    if (m_textEditing)
+    {
+        TextClipboardCopy(false);
+        return;
+    }
+
+    if (m_bits == NULL)
+        return;
+
+    // CopyBMAndPal: есть выделение — копируется `_rcDragBrush`, иначе всё
+    // полотно (SetRect(0, 0, width, height)).
+    const CRect rc = m_selActive ? m_selBox : CRect(0, 0, m_size.cx, m_size.cy);
+
+    HGLOBAL hDib = CreateDibFromRect(rc);
+    if (hDib == NULL)
+        return;
+
+    if (!::OpenClipboard())
+    {
+        ::GlobalFree(hDib);
+        HostLogf(L"буфер: OpenClipboard не удался (ошибка %lu)", ::GetLastError());
+        return;
+    }
+
+    ::EmptyClipboard();
+
+    if (::SetClipboardData(CF_DIB, hDib) == NULL)
+    {
+        ::GlobalFree(hDib);
+        ::CloseClipboard();
+        HostLogf(L"буфер: SetClipboardData(CF_DIB) не удался (ошибка %lu)",
+                 ::GetLastError());
+        return;
+    }
+
+    // Копия HBITMAP: DDB того же размера. Её читают программы, которые не
+    // умеют CF_DIB (COleServerItem в оригинале тоже её публикует).
+    HDC dc = ::CreateCompatibleDC(NULL);
+    if (dc != NULL)
+    {
+        BITMAPINFO bmi;
+        memset(&bmi, 0, sizeof(bmi));
+        bmi.bmiHeader.biSize        = sizeof(BITMAPINFOHEADER);
+        bmi.bmiHeader.biWidth       = rc.Width();
+        bmi.bmiHeader.biHeight      = rc.Height();
+        bmi.bmiHeader.biPlanes      = 1;
+        bmi.bmiHeader.biBitCount    = 32;
+        bmi.bmiHeader.biCompression = BI_RGB;
+
+        void* bits = NULL;
+        HBITMAP bmp = ::CreateDIBSection(dc, &bmi, DIB_RGB_COLORS, &bits, NULL, 0);
+        if (bmp != NULL && bits != NULL)
+        {
+            // Перекладываем пиксели из нашего растра (сверху вниз).
+            BYTE* dst = static_cast<BYTE*>(bits);
+            for (int y = 0; y < rc.Height(); ++y)
+                memcpy(dst + static_cast<size_t>(y) * rc.Width() * 4,
+                       Row(rc.top + y) + static_cast<size_t>(rc.left) * 4,
+                       static_cast<size_t>(rc.Width()) * 4);
+
+            if (::SetClipboardData(CF_BITMAP, bmp) == NULL)
+                ::DeleteObject(bmp);        // не приняли — объект наш
+        }
+        else if (bmp != NULL)
+        {
+            ::DeleteObject(bmp);
+        }
+        ::DeleteDC(dc);
+    }
+
+    ::CloseClipboard();
+    HostLogf(L"буфер: скопировано %d x %d (%s)", rc.Width(), rc.Height(),
+             m_selActive ? L"выделение" : L"всё изображение");
+}
+
+void CPaintView::CmdClear()
+{
+    // CmdClear (0x14002ce14): залить выделение цветом 2. Пиксели меняются —
+    // шаг отмены пишет DeleteSelection.
+    if (!m_selActive)
+        return;
+    DeleteSelection();
+}
+
+void CPaintView::CmdCut()
+{
+    if (m_textEditing)
+    {
+        TextClipboardCopy(true);
+        return;
+    }
+
+    if (m_bits == NULL)
+        return;
+
+    // CmdCut: рамки нет — просто копия всего полотна, без стирания
+    // (`DAT_1400dd930 == 0` в дампе). Есть — CmdCopy, затем CmdClear.
+    if (!m_selActive)
+    {
+        CmdCopy();
+        return;
+    }
+
+    CmdCopy();
+    CmdClear();
+}
+
+bool CPaintView::PasteImageFromClipboard()
+{
+    if (m_bits == NULL)
+        return false;
+
+    if (!::OpenClipboard())
+    {
+        HostLogf(L"буфер: OpenClipboard не удался (ошибка %lu)", ::GetLastError());
+        return false;
+    }
+
+    bool ok = false;
+
+    // PasteImageClip перебирает форматы: сначала CF_DIB, потом CF_BITMAP,
+    // потом CF_METAFILEPICT. Метaфайл не поддержан — документируется в
+    // APPROXIMATIONS.md.
+    if (HGLOBAL hMem = static_cast<HGLOBAL>(::GetClipboardData(CF_DIB)))
+    {
+        const size_t size = ::GlobalSize(hMem);
+        const BYTE* p = static_cast<const BYTE*>(::GlobalLock(hMem));
+        if (p != NULL)
+        {
+            if (size > sizeof(BITMAPCOREHEADER))
+            {
+                const DWORD headerSize = *reinterpret_cast<const DWORD*>(p);
+                BITMAPINFOHEADER converted;
+                const BITMAPINFO* bmi = reinterpret_cast<const BITMAPINFO*>(p);
+                const void* bitsPtr = NULL;
+                if (headerSize == sizeof(BITMAPCOREHEADER))
+                {
+                    // Древний BITMAPCOREHEADER — приводим к новому заголовку.
+                    const BITMAPCOREHEADER* bc =
+                        reinterpret_cast<const BITMAPCOREHEADER*>(p);
+                    memset(&converted, 0, sizeof(converted));
+                    converted.biSize        = sizeof(BITMAPINFOHEADER);
+                    converted.biWidth       = static_cast<LONG>(bc->bcWidth);
+                    converted.biHeight      = static_cast<LONG>(bc->bcHeight);
+                    converted.biPlanes      = bc->bcPlanes;
+                    converted.biBitCount    = bc->bcBitCount;
+                    converted.biCompression = BI_RGB;
+                    bmi = reinterpret_cast<const BITMAPINFO*>(&converted);
+                    const size_t offset = sizeof(BITMAPCOREHEADER);
+                    if (bc->bcBitCount <= 8)
+                    {
+                        const size_t colors = static_cast<size_t>(1) << bc->bcBitCount;
+                        bitsPtr = p + offset + colors * sizeof(RGBTRIPLE);
+                    }
+                    else
+                    {
+                        bitsPtr = p + offset;
+                    }
+                    ok = PasteDibToCanvas(
+                        reinterpret_cast<const BITMAPINFO*>(&converted), bitsPtr,
+                        size - offset);
+                }
+                else if (headerSize >= sizeof(BITMAPINFOHEADER) && headerSize <= size)
+                {
+                    const size_t colors =
+                        (bmi->bmiHeader.biBitCount <= 8)
+                            ? (static_cast<size_t>(1) << bmi->bmiHeader.biBitCount)
+                            : 0;
+                    const size_t offset = headerSize + colors * sizeof(RGBQUAD);
+                    if (offset < size)
+                    {
+                        bitsPtr = p + offset;
+                        ok = PasteDibToCanvas(bmi, bitsPtr, size - offset);
+                    }
+                }
+            }
+            ::GlobalUnlock(hMem);
+        }
+    }
+
+    if (!ok)
+    {
+        if (HBITMAP hbm = static_cast<HBITMAP>(::GetClipboardData(CF_BITMAP)))
+        {
+            BITMAP bm;
+            if (::GetObject(hbm, sizeof(bm), &bm) == sizeof(bm) &&
+                bm.bmWidth > 0 && bm.bmHeight > 0 && bm.bmBitsPixel > 0)
+            {
+                BITMAPINFO bmi;
+                memset(&bmi, 0, sizeof(bmi));
+                bmi.bmiHeader.biSize        = sizeof(BITMAPINFOHEADER);
+                bmi.bmiHeader.biWidth       = bm.bmWidth;
+                bmi.bmiHeader.biHeight      = bm.bmHeight;
+                bmi.bmiHeader.biPlanes      = 1;
+                bmi.bmiHeader.biBitCount    = 32;
+                bmi.bmiHeader.biCompression = BI_RGB;
+
+                std::vector<BYTE> pixels(
+                    static_cast<size_t>(bm.bmWidth) * bm.bmHeight * 4, 0);
+                HDC dc = ::CreateCompatibleDC(NULL);
+                if (dc != NULL)
+                {
+                    if (::GetDIBits(dc, hbm, 0, bm.bmHeight, &pixels[0], &bmi,
+                                    DIB_RGB_COLORS) != 0)
+                        ok = PasteDibToCanvas(
+                            &bmi, &pixels[0],
+                            pixels.size());
+                    ::DeleteDC(dc);
+                }
+            }
+        }
+    }
+
+    ::CloseClipboard();
+    return ok;
+}
+
+bool CPaintView::PasteDibToCanvas(const BITMAPINFO* bmi, const void* bits, size_t bytes)
+{
+    (void)bytes;
+    if (m_bits == NULL || bmi == NULL || bits == NULL)
+        return false;
+
+    const BITMAPINFOHEADER& bi = bmi->bmiHeader;
+    const int srcW = static_cast<int>(bi.biWidth);
+    const int srcH = (bi.biHeight < 0) ? static_cast<int>(-bi.biHeight)
+                                       : static_cast<int>(bi.biHeight);
+    if (srcW <= 0 || srcH <= 0 || bi.biPlanes != 1 || bi.biBitCount == 0)
+        return false;
+
+    // Кладём присланное в собственный DIBSection сверху вниз: SetDIBitsToDevice
+    // сам разберётся и с палитрой, и с RLE, и с перевёрнутыми строками.
+    BITMAPINFO dstInfo;
+    memset(&dstInfo, 0, sizeof(dstInfo));
+    dstInfo.bmiHeader.biSize        = sizeof(BITMAPINFOHEADER);
+    dstInfo.bmiHeader.biWidth       = srcW;
+    dstInfo.bmiHeader.biHeight      = -srcH;          // сверху вниз
+    dstInfo.bmiHeader.biPlanes      = 1;
+    dstInfo.bmiHeader.biBitCount    = 32;
+    dstInfo.bmiHeader.biCompression = BI_RGB;
+
+    void* dstBits = NULL;
+    HDC dc = ::CreateCompatibleDC(NULL);
+    if (dc == NULL)
+        return false;
+    HBITMAP bmp = ::CreateDIBSection(dc, &dstInfo, DIB_RGB_COLORS, &dstBits, NULL, 0);
+    if (bmp == NULL || dstBits == NULL)
+    {
+        if (bmp != NULL)
+            ::DeleteObject(bmp);
+        ::DeleteDC(dc);
+        return false;
+    }
+
+    HGDIOBJ old = ::SelectObject(dc, bmp);
+    const int lines = ::SetDIBitsToDevice(dc, 0, 0, srcW, srcH, 0, 0, 0, srcH,
+                                          const_cast<void*>(bits), bmi,
+                                          DIB_RGB_COLORS);
+    ::SelectObject(dc, old);
+    ::DeleteDC(dc);
+
+    if (lines == 0)
+    {
+        ::DeleteObject(bmp);
+        return false;
+    }
+
+    // Куда класть: PasteImageClip ставит рамку в левый верхний угол видимой
+    // части (OffsetRect на -this->0xb0/-this->0xb4 = прокрутка), а если
+    // картинка больше полотна — поджимает к нему (CheckPastedSize → 6).
+    const int docW = static_cast<int>(m_size.cx);
+    const int docH = static_cast<int>(m_size.cy);
+    const int cx = min(srcW, docW);
+    const int cy = min(srcH, docH);
+    if (cx <= 0 || cy <= 0)
+    {
+        ::DeleteObject(bmp);
+        return false;
+    }
+
+    const CPoint view = ClientToImage(CPoint(0, 0));
+    const int left = max(0, min(view.x, docW - cx));
+    const int top  = max(0, min(view.y, docH - cy));
+
+    for (int y = 0; y < cy; ++y)
+    {
+        const BYTE* src = static_cast<const BYTE*>(dstBits) +
+                          static_cast<size_t>(y) * srcW * 4;
+        BYTE* dst = Row(top + y) + static_cast<size_t>(left) * 4;
+        for (int x = 0; x < cx; ++x)
+        {
+            dst[x * 4 + 0] = src[x * 4 + 0];
+            dst[x * 4 + 1] = src[x * 4 + 1];
+            dst[x * 4 + 2] = src[x * 4 + 2];
+            dst[x * 4 + 3] = 255;               // буфер прозрачности не несёт
+        }
+    }
+    ::DeleteObject(bmp);
+
+    // Дальше как в CmdPaste: снять старую рамку и поставить новую на
+    // вставленное, выбрав инструмент «Выделение» (CImgTool::Select(0x259)).
+    if (m_selActive)
+        SelectNone();
+    if (m_ribbon != NULL)
+        m_ribbon->SetTool(TOOL_SELECT);     // CImgTool::Select(0x259)
+    SelectionFromRect(CRect(left, top, left + cx, top + cy));
+
+    // SetUndo в CmdPaste — шаг отмены сразу после вставки.
+    RememberState();
+    Invalidate(FALSE);
+    HostLogf(L"буфер: вставлено %d x %d в точку %d,%d", cx, cy, left, top);
+    return true;
+}
+
+void CPaintView::CmdPaste()
+{
+    if (m_textEditing)
+    {
+        TextClipboardPaste();
+        return;
+    }
+
+    // CmdPaste: CommitSelection(1), HideBrush, EraseTracker, SetUndo — то есть
+    // прежнее выделение фиксируется, а не висит.
+    if (m_selMove)
+        EndSelectionDrag();
+    if (m_selActive)
+        SelectNone();
+
+    if (!PasteImageFromClipboard())
+    {
+        // PasteImageClipOperation: LoadString(0xe000)/LoadString(0x98d) и
+        // MessageBox — «Не удалось вставить изображение из буфера обмена».
+        AfxMessageBox(_T("Не удалось вставить изображение из буфера обмена."),
+                      MB_ICONINFORMATION);
+    }
+}
+
+void CPaintView::OnEditCopy()  { CmdCopy(); }
+void CPaintView::OnEditCut()   { CmdCut(); }
+void CPaintView::OnEditPaste() { CmdPaste(); }
+void CPaintView::OnEditClear() { CmdClear(); }
 
 void CPaintView::CropToSelection()
 {

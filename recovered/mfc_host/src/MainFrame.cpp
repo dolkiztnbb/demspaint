@@ -178,6 +178,24 @@ BOOL CMainFrame::PreTranslateMessage(MSG* pMsg)
             m_view.SelectAll();                 // Ctrl+A, как в Paint
             return TRUE;
         }
+        // Ctrl+C / Ctrl+X / Ctrl+V. Акселераторы MUI висят на id 0xE122…
+        // 0xE125, но надёжнее обработать здесь: в режиме правки надписи
+        // команду забирает сам инструмент «Текст» (TextToolProcessed).
+        if (pMsg->wParam == 'C')
+        {
+            m_view.CmdCopy();
+            return TRUE;
+        }
+        if (pMsg->wParam == 'X')
+        {
+            m_view.CmdCut();
+            return TRUE;
+        }
+        if (pMsg->wParam == 'V')
+        {
+            m_view.CmdPaste();
+            return TRUE;
+        }
         if (pMsg->wParam == 'E')
         {
             ShowImageProperties();              // Ctrl+E — свойства изображения
@@ -424,6 +442,23 @@ LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
     case 31002:                 // «Вернуть»
         m_view.Redo();
         break;
+    // Группа «Буфер обмена» (21100). Подписи из mspaint.exe.mui:
+    // 21101/21102 «Вставить», 21103 «Вставить из», 21104 «Вырезать»,
+    // 21105 «Копировать». В оригинале это CPBView::OnUpdateEditPaste и
+    // CImgWnd::CmdPaste/CmdCut/CmdCopy.
+    case 21101:
+    case 21102:                 // «Вставить»
+        m_view.CmdPaste();
+        break;
+    case 21103:                 // «Вставить из» — нужен диалог открытия файла
+        HostLogf(L"host: «Вставить из» пока не поддержано (нет загрузки файлов)");
+        break;
+    case 21104:                 // «Вырезать»
+        m_view.CmdCut();
+        break;
+    case 21105:                 // «Копировать»
+        m_view.CmdCopy();
+        break;
     case 21205:                 // «Выделить все»
         m_view.SelectAll();
         break;
@@ -527,6 +562,15 @@ void CMainFrame::OnPaintCommand(UINT nID)
         break;
     case ID_E120:                        // «Очистить выделение»
         m_view.Clear();
+        break;
+    case ID_E122:                        // «Копировать» — ID_EDIT_COPY
+        m_view.CmdCopy();
+        break;
+    case ID_E123:                        // «Вырезать» — ID_EDIT_CUT
+        m_view.CmdCut();
+        break;
+    case ID_E125:                        // «Вставить» — ID_EDIT_PASTE
+        m_view.CmdPaste();
         break;
     default:
         // Раньше здесь был MessageBox, но акселераторы MUI висят на этих же id

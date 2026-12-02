@@ -112,6 +112,7 @@ RIBBON = 'Лента'
 TEXT = 'Текст'
 PRINT = 'Печать'
 SHELL = 'Меню, диалоги, статус-бар'
+CLIP = 'Буфер обмена'
 
 CURATED = [
     # ---- холст: отрисовка ----
@@ -173,6 +174,20 @@ CURATED = [
      '113 строк: ModifySelectionArea + перерисовка рамки; Shift — пропорции полотна (SetIntProp 0x20d)', 'приближено'),
     ('CImgWnd', 'EndResizeOperation', 'CPaintView::EndDraw', SEL,
      'завершение перетаскивания стороны выделения', 'портировано'),
+    ('CImgWnd', 'CmdCopy', 'CPaintView::CmdCopy', CLIP,
+     '91 строка: выделение или всё полотно → CBitmapObj → CF_DIB/CF_BITMAP в буфер', 'приближено'),
+    ('CImgWnd', 'CmdCut', 'CPaintView::CmdCut', CLIP,
+     '26 строк: CmdCopy + CmdClear; без выделения — только копия', 'портировано'),
+    ('CImgWnd', 'CmdPaste', 'CPaintView::CmdPaste', CLIP,
+     '71 строка: снять рамку, SetUndo, затем PasteImageClip', 'портировано'),
+    ('CImgWnd', 'PasteImageClip', 'CPaintView::PasteDibToCanvas', CLIP,
+     '383 строки: CF_DIB → CF_BITMAP → CF_METAFILEPICT, поджатие к полотну, MakeBrush и рамка', 'приближено'),
+    ('CImgWnd', 'CopyBMAndPal', 'CPaintView::CreateDibFromRect', CLIP,
+     '79 строк: прямоугольник выделения либо всё полотно', 'портировано'),
+    ('CImgWnd', 'CopyDC', 'CPaintView::CreateDibFromRect', CLIP,
+     '83 строки: копия растра в HBITMAP + палитра; у нас сразу CF_DIB 32 бита', 'приближено'),
+    ('CImgWnd', 'CmdClear', 'CPaintView::CmdClear', CLIP,
+     '84 строки: залить выделение цветом 2', 'портировано'),
     ('CImgWnd', 'ZoomedInDP', 'CPaintView::OnLButtonDown', TOOLS,
      '296 строк: главный диспетчер мыши — HitTest рамки, курсоры, SelectionDragHandler, привязка к сетке, вызовы инструмента по 0x200/0x201/0x202/0x400', 'приближено'),
     # ---- выделение: перенос ----
@@ -527,7 +542,9 @@ def main():
             fh.write(text)
         print('записано %s: %d строк, %d КБ' % (OUT, text.count('\n'), len(text) // 1024))
     else:
-        done = len(host_of)
+        # Считаем строки переписи, а не уникальные пары: две функции оригинала
+        # (CopyBMAndPal и CopyDC) может закрывать одна хоставая.
+        done = sum(1 for c, n, _h, _g, _d, _s in CURATED if (c, n) in idx)
         print('функций в дампе: %d' % len(orig))
         print('записей в переписи: %d, из них нашли оригинал: %d' % (len(CURATED), done))
         print('классов в приложении: %d' % len(APPENDIX_CLASSES))

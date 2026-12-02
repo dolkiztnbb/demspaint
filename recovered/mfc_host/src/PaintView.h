@@ -64,6 +64,17 @@ public:
     bool   HasSelection() const { return m_selActive; }
     CSize  SelectionSize() const;
     void   SelectAll();
+    // Буфер обмена. В оригинале это CImgWnd::CmdCopy/CmdCut/CmdPaste
+    // (0x14001c994 / 0x14001ce2c / 0x14001cfac) и CmdClear (0x14002ce14).
+    void   CmdCopy();
+    void   CmdCut();
+    void   CmdPaste();
+    void   CmdClear();
+
+    afx_msg void OnEditCopy();
+    afx_msg void OnEditCut();
+    afx_msg void OnEditPaste();
+    afx_msg void OnEditClear();
     void   SelectNone();
     void   InvertSelection();
     void   DeleteSelection();      // залить выделение цветом 2
@@ -311,6 +322,18 @@ protected:
 
     // история
     void RememberState();
+
+    // CF_DIB из прямоугольника растра (аналог CImgWnd::CopyBMAndPal
+    // 0x14001c768 + CopyDC 0x14001d160: в оригинале HBITMAP кладётся в
+    // OLE-объект CPBSrvrItem, у нас — прямо в CF_DIB).
+    HGLOBAL CreateDibFromRect(const CRect& rc) const;
+    // Вставка из буфера — CImgWnd::PasteImageClip (0x14001d72c).
+    bool PasteImageFromClipboard();
+    bool PasteDibToCanvas(const BITMAPINFO* bmi, const void* bits, size_t bytes);
+    // Текст в режиме правки: TextToolProcessed(0xe122/0xe123/0xe125) в оригинале
+    // отдаёт Ctrl+C/X/V самому полю ввода.
+    void TextClipboardCopy(bool cut);
+    void TextClipboardPaste();
     void RestoreState(size_t index);
     size_t CanvasBytes() const;
 

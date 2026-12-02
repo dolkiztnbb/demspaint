@@ -18,7 +18,7 @@
 * **нет** — в хосте отсутствует, хотя в оригинале есть.
 
 Всего в дампе **3417** функций в 55 единицах трансляции; перепись покрывает
-99 записей вручную и 38 классов в приложении.
+106 записей вручную и 38 классов в приложении.
 
 ## 1. Соответствие классов
 
@@ -171,9 +171,6 @@
 
 | оригинал | строк | зачем |
 |---|---:|---|
-| `CImgWnd::CmdCopy` (0x14001c994) | 91 | «Копировать» через CBitmapObj и буфер обмена OLE |
-| `CImgWnd::CmdPaste` (0x14001cfac) | 71 | «Вставить»: PasteImageClip 383 строки, масштаб и положение |
-| `CImgWnd::CmdCut` (0x14001ce2c) | 26 | «Вырезать»: копия + очистка выделения |
 | `CImgWnd::CmdFlipBshH` (0x14002d0f0) | 147 | отражение (у нас FlipImage по растру, в оригинале CImgBrush) |
 | `CImgWnd::PrepareForBrushChange` (0x1400291ec) | 38 | подготовка кисти при смене толщины/цвета |
 | `CImgWnd::ShowBrush` (0x14002e030) | 67 | показ кисти-курсора (в т.ч. для ластика) |
@@ -190,22 +187,22 @@
 
 ### CImgWnd — 120 функций (холст: рисование, масштаб, прокрутка, выделение, буфер обмена)
 
-Перенесено по переписи: **38**. Остальное — ниже; столбец «зовёт» показывает, на что опирается функция.
+Перенесено по переписи: **44**. Остальное — ниже; столбец «зовёт» показывает, на что опирается функция.
 
 | адрес | функция | строк | зовёт | в хосте |
 |---|---|---:|---|---|
 | `0x140014930` | MoveBrush | 49 | GetActiveView | — |
 | `0x14001c730` | OnDestroyClipboard | 8 |  | — |
-| `0x14001c768` | CopyBMAndPal | 79 | FromHandle, SelectPalette, Attach | — |
-| `0x14001c994` | CmdCopy | 91 | CBitmapObj, GetActiveView, CopyToClipboard | — |
+| `0x14001c768` | CopyBMAndPal | 79 | FromHandle, SelectPalette, Attach | `CPaintView::CreateDibFromRect` |
+| `0x14001c994` | CmdCopy | 91 | CBitmapObj, GetActiveView, CopyToClipboard | `CPaintView::CmdCopy` |
 | `0x14001cb9c` | CmdCrop | 94 | SetSizeProp, GetActiveView, BeginUndo | `CPaintView::CropToSelection` |
-| `0x14001ce2c` | CmdCut | 26 | AFX_EXCEPTION_LINK | — |
+| `0x14001ce2c` | CmdCut | 26 | AFX_EXCEPTION_LINK | `CPaintView::CmdCut` |
 | `0x14001cec8` | PasteImageClipOperation | 27 | ClearEnterpriseAndSetCurrentApplicationMode, CString, LoadStringW | — |
-| `0x14001cfac` | CmdPaste | 71 | SetApplicationEnterpriseMode | — |
-| `0x14001d160` | CopyDC | 83 | Attach, CDC, SelectGdiObject | — |
+| `0x14001cfac` | CmdPaste | 71 | SetApplicationEnterpriseMode | `CPaintView::CmdPaste` |
+| `0x14001d160` | CopyDC | 83 | Attach, CDC, SelectGdiObject | `CPaintView::CreateDibFromRect` |
 | `0x14001d4bc` | IsSelectionAvailable | 36 | IsKindOf, GetWindowTextLengthW | — |
 | `0x14001d5c0` | IsShapeSelectionAvailable | 6 |  | — |
-| `0x14001d72c` | PasteImageClip | 383 | BeginWaitCursor, Attach, CDC | — |
+| `0x14001d72c` | PasteImageClip | 383 | BeginWaitCursor, Attach, CDC | `CPaintView::PasteDibToCanvas` |
 | `0x14001e2ac` | PasteImageFile | 167 | Attach, CDC, FromHandle | — |
 | `0x14001f8e0` | ImageToClient | 40 |  | `CPaintView::ImageToClient` |
 | `0x14001fc28` | ImageToClient | 87 | CanShowPanel, ClientToImage, ShowBrush | `CPaintView::ImageToClient` |
@@ -287,7 +284,7 @@
 | `0x14002c05c` | DrawGrid | 204 | SelectObject | `CPaintView::DrawPixelGrid` |
 | `0x14002c764` | MoveBrush | 18 |  | — |
 | `0x14002c7fc` | MakeBrush | 210 | AFX_EXCEPTION_LINK, CBrush, Attach | `CPaintView::EraserWidth` |
-| `0x14002ce14` | CmdClear | 84 |  | `CPaintView::Clear` |
+| `0x14002ce14` | CmdClear | 84 |  | `CPaintView::CmdClear` |
 | `0x14002d0f0` | CmdFlipBshH | 147 | SelectPalette, SetStretchBltMode | — |
 | `0x14002d5a8` | CmdFlipBshV | 147 | SelectPalette, SetStretchBltMode | — |
 | `0x14002da58` | CmdDoubleBsh | 37 | SetSize | — |

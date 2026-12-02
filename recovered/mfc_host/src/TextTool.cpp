@@ -375,6 +375,107 @@ BOOL CPaintView::TextOnChar(UINT ch)
     return TRUE;
 }
 
+// Буфер обмена в режиме правки надписи.
+//
+// В оригинале CImgWnd::CmdCopy/CmdCut/CmdPaste сначала спрашивают
+// TextToolProcessed(0xe122/0xe123/0xe125) — если надпись редактируется,
+// команду исполняет само поле ввода (у нас — этот код). Полноценного
+// RichEdit у нас нет, поэтому копируется весь текст надписи, а не выделенный
+// кусок; вставка идёт в позицию каретки.
+void CPaintView::TextClipboardCopy(bool cut)
+{
+    if (!m_textEditing)
+        return;
+
+    if (!::OpenClipboard())
+    {
+        HostLogf(L"текст: OpenClipboard не удался (ошибка %lu)", ::GetLastError());
+        return;
+    }
+    ::EmptyClipboard();
+
+    const int len = m_text.GetLength();
+    HGLOBAL hMem = ::GlobalAlloc(GMEM_MOVEABLE, (len + 1) * sizeof(WCHAR));
+    if (hMem != NULL)
+    {
+        WCHAR* p = static_cast<WCHAR*>(::GlobalLock(hMem));
+        if (p != NULL)
+        {
+            memcpy(p, static_cast<LPCWSTR>(m_text), (len + 1) * sizeof(WCHAR));
+            ::GlobalUnlock(hMem);
+            if (::SetClipboardData(CF_UNICODETEXT, hMem) == NULL)
+                ::GlobalFree(hMem);
+        }
+        else
+        {
+            ::GlobalFree(hMem);
+        }
+    }
+    ::CloseClipboard();
+
+    if (cut && len > 0)
+    {
+        m_text.Empty();
+        m_caret = 0;
+        m_caretOn = TRUE;
+        Invalidate(FALSE);
+    }
+    HostLogf(L"текст: %s %d символов в буфер обмена", cut ? L"вырезано" : L"скопировано",
+             len);
+}
+
+void CPaintView::TextClipboardPaste()
+{
+    if (!m_textEditing)
+        return;
+
+    CString add;
+    if (::OpenClipboard())
+    {
+        if (HGLOBAL hMem = static_cast<HGLOBAL>(::GetClipboardData(CF_UNICODETEXT)))
+        {
+            const WCHAR* p = static_cast<const WCHAR*>(::GlobalLock(hMem));
+            if (p != NULL)
+            {
+                add = p;
+                ::GlobalUnlock(hMem);
+            }
+        }
+        else if (HGLOBAL hAnsi = static_cast<HGLOBAL>(::GetClipboardData(CF_TEXT)))
+        {
+            const char* p = static_cast<const char*>(::GlobalLock(hAnsi));
+            if (p != NULL)
+            {
+                add = CString(p);           // CF_TEXT — в кодировке ANSI
+                ::GlobalUnlock(hAnsi);
+            }
+        }
+        ::CloseClipboard();
+    }
+
+    if (add.IsEmpty())
+        return;
+
+    // Надпись хранит переводы строк как \r\n — приводим чужой текст к тому же.
+    CString fixed;
+    for (int i = 0; i < add.GetLength(); ++i)
+    {
+        const TCHAR ch = add[i];
+        if (ch == _T('\r'))
+            continue;
+        if (ch == _T('\n'))
+            fixed += _T("\r\n");
+        else
+            fixed += ch;
+    }
+
+    m_text = m_text.Left(m_caret) + fixed + m_text.Mid(m_caret);
+    m_caret += fixed.GetLength();
+    m_caretOn = TRUE;
+    Invalidate(FALSE);
+    HostLogf(L"текст: вставлено %d символов из буфера обмена", fixed.GetLength());
+}
+
 BOOL CPaintView::TextOnKey(UINT nChar, UINT /*nFlags*/)
 {
     if (!m_textEditing)
