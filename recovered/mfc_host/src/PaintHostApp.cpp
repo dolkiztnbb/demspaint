@@ -133,7 +133,7 @@ BOOL CPaintHostApp::InitInstance()
     // именно запускали, и не приходится гадать, отчего изменилось поведение.
     HostLogf(L"app: переключатели — NO_RIBBON=%d, NO_LEGACY=%d, LOG_RIBBON=%d, "
              L"NO_IMAGES=%d, NO_QAT=%d, NO_COLLECTIONS=%d, NO_MODES=%d, "
-             L"MODES_LATE=%d, WINDOW_GUARD=%d",
+             L"MODES_LATE=%d, GUARD_OFF=%d",
              HostEnvFlag(L"MSPAINT_NO_RIBBON") ? 1 : 0,
              HostEnvFlag(L"MSPAINT_NO_LEGACY") ? 1 : 0,
              HostEnvFlag(L"MSPAINT_LOG_RIBBON") ? 1 : 0,
@@ -142,7 +142,7 @@ BOOL CPaintHostApp::InitInstance()
              HostEnvFlag(L"MSPAINT_RIBBON_NO_COLLECTIONS") ? 1 : 0,
              HostEnvFlag(L"MSPAINT_RIBBON_NO_MODES") ? 1 : 0,
              HostEnvFlag(L"MSPAINT_RIBBON_MODES_LATE") ? 1 : 0,
-             HostEnvFlag(L"MSPAINT_WINDOW_GUARD") ? 1 : 0);
+             HostGuardOffFlag() ? 1 : 0);
 
     INITCOMMONCONTROLSEX icc = { sizeof(icc), ICC_WIN95_CLASSES | ICC_STANDARD_CLASSES };
     ::InitCommonControlsEx(&icc);

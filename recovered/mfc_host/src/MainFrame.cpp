@@ -382,21 +382,32 @@ static bool IsOwnWindow(HWND hwnd)
     return false;
 }
 
+// Пары «окно + сообщение», которые уже валили процесс. Повторно отдавать их
+// оригинальной процедуре нельзя: WM_TIMER панели NUIPane падает одинаково при
+// каждом срабатывании (UIRibbon.dll+0x8F2CB, чтение по нулю), и без этого
+// списка мы бы ловили одно и то же исключение по 16 раз в секунду.
+struct HOST_GUARD_SKIP
+{
+    HWND hwnd;
+    UINT msg;
+};
+static HOST_GUARD_SKIP g_guardSkip[32];
+static int g_guardSkipCount = 0;
+
+static bool HostGuardShouldSkip(HWND hwnd, UINT msg)
+{
+    for (int i = 0; i < g_guardSkipCount; ++i)
+    {
+        if (g_guardSkip[i].hwnd == hwnd && g_guardSkip[i].msg == msg)
+            return true;
+    }
+    return false;
+}
+
 // Сюда попадаем, только когда чужое окно действительно рухнуло.
 static LRESULT HostGuardedFault(HWND hwnd, UINT msg)
 {
     ++g_guardFaults;
-
-    // Считаем падения ПО ОКНУ: прятать надо то, которое падает снова и снова,
-    // а не первое попавшееся третье.
-    static HWND lastHwnd = NULL;
-    static int  sameHwnd = 0;
-    if (hwnd != lastHwnd)
-    {
-        lastHwnd = hwnd;
-        sameHwnd = 0;
-    }
-    ++sameHwnd;
 
     WCHAR cls[80] = { 0 };
     ::GetClassNameW(hwnd, cls, static_cast<int>(_countof(cls)));
@@ -414,11 +425,21 @@ static LRESULT HostGuardedFault(HWND hwnd, UINT msg)
     // WM_PAINT остался невыполненным — иначе окно попросит перерисовку снова.
     if (hwnd != NULL && ::IsWindow(hwnd))
         ::ValidateRect(hwnd, NULL);
-    // Одно и то же окно падает третий раз — убираем его с экрана.
-    if (sameHwnd == 3 && hwnd != NULL && ::IsWindow(hwnd))
+
+    // Раньше третье падение прятало окно (ShowWindow(SW_HIDE)). Для ленты это
+    // неверно: спрятанное окно — это и есть «лента не видна». Поэтому окно
+    // оставляем на месте, а само сообщение больше не отдаём: именно оно
+    // падает. Лента остаётся нарисованной, теряется только анимация таймера.
+    if (hwnd != NULL && !HostGuardShouldSkip(hwnd, msg))
     {
-        ::ShowWindow(hwnd, SW_HIDE);
-        HostLogf(L"чужое окно \"%s\" убрано с экрана: падает на каждом сообщении", cls);
+        if (g_guardSkipCount < static_cast<int>(_countof(g_guardSkip)))
+        {
+            g_guardSkip[g_guardSkipCount].hwnd = hwnd;
+            g_guardSkip[g_guardSkipCount].msg = msg;
+            ++g_guardSkipCount;
+            HostLogf(L"чужое окно \"%s\": сообщение 0x%04X больше не отдаём "
+                     L"(окно оставляем на экране)", cls, static_cast<unsigned>(msg));
+        }
     }
 
     g_hostSehCode = 0;
@@ -430,6 +451,9 @@ static LRESULT CALLBACK HostGuardedProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 {
     if (msg == WM_PAINT)
         ::InterlockedIncrement(&g_ribbonPaints);
+
+    if (msg != WM_PAINT && msg != WM_NCPAINT && HostGuardShouldSkip(hwnd, msg))
+        return 0;                     // это сообщение уже валило процесс
 
     const WNDPROC previous = HostGuardPrevious(hwnd);
     if (previous == NULL || previous == &HostGuardedProc)
@@ -495,6 +519,22 @@ static BOOL CALLBACK HostGuardThreadProc(HWND hwnd, LPARAM lParam)
     HostGuardOne(hwnd, count);
     ::EnumChildWindows(hwnd, &HostGuardChildProc, lParam);
     return TRUE;
+}
+
+// Защита включена по умолчанию: без неё первый же WM_TIMER панели NUIPane
+// закрывает процесс (UIRibbon.dll+0x8F2CB). Выключатель — MSPAINT_WINDOW_GUARD=0,
+// он нужен, только чтобы проверить «падает ли что-то ещё, кроме ленты».
+bool HostGuardOffFlag()
+{
+    WCHAR flag[16] = { 0 };
+    if (::GetEnvironmentVariableW(L"MSPAINT_WINDOW_GUARD", flag, _countof(flag)) > 0)
+        return flag[0] == L'0';
+    return false;
+}
+
+bool HostWindowGuardEnabled()
+{
+    return !HostGuardOffFlag();
 }
 
 // Обойти все чужие окна нити и взять их под защиту. Вызывается после LoadUI и
@@ -592,13 +632,13 @@ void CMainFrame::StartRibbon()
 
     LayoutView();
 
-    // Окна ленты уже созданы — берём их под SEH-защиту и ещё несколько раз
-    // повторяем обход: галереи и всплывающие панели появляются позже.
-    // Подмена оконных процедур нужна была, пока падал SetModes. Теперь причина
-    // устранена (режимы ставятся до LoadUI), а обёртка над КАЖДЫМ окном ленты —
-    // лишний риск: лента может просто перестать рисоваться. Поэтому только по
-    // переключателю MSPAINT_WINDOW_GUARD=1.
-    if (HostEnvFlag(L"MSPAINT_WINDOW_GUARD"))
+    // Окна ленты уже созданы — сразу берём их под SEH-защиту (до ShowWindow,
+    // иначе таймер NUIPane успевает сработать и унести процесс), а потом ещё
+    // несколько раз повторяем обход: галереи и всплывающие панели uiribbon
+    // создаёт позже.
+    //
+    // Выключить можно: MSPAINT_WINDOW_GUARD=0.
+    if (HostWindowGuardEnabled())
         GuardRibbonWindows();
     ::SetTimer(m_hWnd, kRibbonGuardTimerId, 60, NULL);
 }
@@ -676,18 +716,23 @@ void CMainFrame::OnTimer(UINT_PTR nIDEvent)
         static int ticks = 0;
         ++ticks;
 
-        if (HostEnvFlag(L"MSPAINT_WINDOW_GUARD"))
+        if (HostWindowGuardEnabled())
             GuardRibbonWindows();
 
         // Режимы, отложенные до первого кадра (только с MSPAINT_RIBBON_MODES_LATE).
         if (m_pRibbon != NULL && ticks >= 10)
             RibbonModesSeh(m_pRibbon);
 
-        // Разовая опись окон через секунду после старта: видно, есть ли окно
-        // ленты, какого оно размера и не скрыто ли — иначе «ленты нет» не
-        // отличить от «лента есть, но пустая».
-        if (ticks == 16)
+        // Опись окон: сразу после показа (2-й тик, ~120 мс) и через секунду
+        // (16-й). Первая показывает, что успело появиться до таймера панели,
+        // вторая — что осталось после него. Плюс счётчик кадров: если лента
+        // больше не перерисовывается, её WM_PAINT перестали отдавать.
+        if (ticks == 2 || ticks == 16)
+        {
+            HostLogf(L"host: кадров ленты — %ld, падений в чужих окнах — %d",
+                     static_cast<long>(g_ribbonPaints), g_guardFaults);
             DumpRibbonWindows();
+        }
 
         if (ticks >= 20)
             ::KillTimer(m_hWnd, kRibbonGuardTimerId);

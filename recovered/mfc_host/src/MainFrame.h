@@ -4,6 +4,12 @@
 #include "RibbonHost.h"
 #include "AppletStatusBar.h"
 
+// Защита чужих окон включена по умолчанию; MSPAINT_WINDOW_GUARD=0 её выключает.
+// Объявлено здесь, потому что значение печатается в строке переключателей при
+// старте (PaintHostApp.cpp), а сама защита живёт в MainFrame.cpp.
+bool HostGuardOffFlag();
+bool HostWindowGuardEnabled();
+
 class CMainFrame : public CFrameWnd
 {
     DECLARE_DYNAMIC(CMainFrame)
