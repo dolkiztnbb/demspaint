@@ -25,6 +25,8 @@ IMPLEMENT_DYNAMIC(CAppletStatusBar, CStatusBar)
 
 BEGIN_MESSAGE_MAP(CAppletStatusBar, CStatusBar)
     ON_WM_SIZE()
+    ON_WM_PAINT()
+    ON_WM_DRAWITEM()
     ON_WM_HSCROLL()
     ON_BN_CLICKED(IDC_ZOOM_OUT, &CAppletStatusBar::OnZoomOut)
     ON_BN_CLICKED(IDC_ZOOM_IN, &CAppletStatusBar::OnZoomIn)
@@ -64,9 +66,9 @@ BOOL CAppletStatusBar::CreateStatus(CWnd* parent, CResourceStore* store)
     CRect rcEmpty(0, 0, 120, 20);
     m_label.Create(_T("100%"), WS_CHILD | WS_VISIBLE | SS_CENTER | SS_CENTERIMAGE,
                    rcEmpty, this, IDC_ZOOM_LABEL);
-    m_zoomOut.Create(_T("\u2212"), WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON | BS_FLAT,
+    m_zoomOut.Create(_T("\u2212"), WS_CHILD | WS_VISIBLE | BS_OWNERDRAW,
                      rcEmpty, this, IDC_ZOOM_OUT);
-    m_zoomIn.Create(_T("+"), WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON | BS_FLAT,
+    m_zoomIn.Create(_T("+"), WS_CHILD | WS_VISIBLE | BS_OWNERDRAW,
                     rcEmpty, this, IDC_ZOOM_IN);
     m_slider.Create(WS_CHILD | WS_VISIBLE | TBS_HORZ | TBS_NOTICKS | TBS_AUTOTICKS,
                     rcEmpty, this, IDC_ZOOM_SLIDER);
@@ -157,6 +159,12 @@ void CAppletStatusBar::PlacePanes()
         parts[4] = parts[3] + 20;
     parts[5] = width;
 
+    // Уголок размера справа (SBARS_SIZEGRIP): у Paint он есть, рисует его сам
+    // контрол, если стиль выставлен.
+    const LONG_PTR style = ::GetWindowLongPtr(m_hWnd, GWL_STYLE);
+    if ((style & SBARS_SIZEGRIP) == 0)
+        ::SetWindowLongPtr(m_hWnd, GWL_STYLE, style | SBARS_SIZEGRIP);
+
     const LRESULT ok = SendMessage(SB_SETPARTS, APPLET_STATUSBAR_PANES,
                                    reinterpret_cast<LPARAM>(parts));
     if (ok == FALSE)
@@ -171,9 +179,147 @@ void CAppletStatusBar::SendText(int pane)
 {
     if (!GetSafeHwnd() || pane < 0 || pane >= APPLET_STATUSBAR_PANES)
         return;
+
+    // Панели 0–2 начинаются со значка, который рисует OnPaint. Место под него
+    // освобождаем отступом: текст ставит сам контрол, сдвинуть его мы не можем.
     const CString& text = m_text[pane];
+    CString shown = text;
+#if APPLET_STATUSBAR_ICONS
+    if (pane <= 2 && !text.IsEmpty())
+        shown = CString(_T("   ")) + text;
+#endif
     SendMessage(SB_SETTEXT, static_cast<WPARAM>(pane),
-                reinterpret_cast<LPARAM>(static_cast<LPCTSTR>(text)));
+                reinterpret_cast<LPARAM>(static_cast<LPCTSTR>(shown)));
+}
+
+int CAppletStatusBar::IconSize() const
+{
+    CClientDC dc(const_cast<CAppletStatusBar*>(this));
+    const int dpiY = dc.GetDeviceCaps(LOGPIXELSY);
+    return MulDiv(12, dpiY > 0 ? dpiY : 96, 96);
+}
+
+// Контрол рисует панели сам; поверх — значки ⌖ / ▭ / ⧉ в освобождённом отступе.
+void CAppletStatusBar::OnPaint()
+{
+    Default();
+#if APPLET_STATUSBAR_ICONS
+    CClientDC dc(this);
+    DrawPaneIcons(&dc);
+#endif
+}
+
+void CAppletStatusBar::DrawPaneIcons(CDC* pDC)
+{
+    const int size = IconSize();
+    const COLORREF color = ::GetSysColor(COLOR_BTNTEXT);
+
+    CPen pen(PS_SOLID, 1, color);
+    CPen* pOldPen = pDC->SelectObject(&pen);
+    CBrush brush(color);
+    CBrush* pOldBrush = pDC->SelectObject(&brush);
+
+    const int oldMode = pDC->SetBkMode(TRANSPARENT);
+    const COLORREF oldColor = pDC->SetTextColor(color);
+
+    for (int pane = 0; pane <= 2; ++pane)
+    {
+        if (m_text[pane].IsEmpty())
+            continue;                       // панель пустая — место под значок не нужно
+
+        CRect rc;
+        if (!PaneRect(pane, rc))
+            continue;
+
+        const int cx = rc.left + 6;
+        const int cy = rc.CenterPoint().y;
+        const int half = size / 2;
+
+        if (pane == 0)
+        {
+            // Курсор: перекрестие со стрелками на концах.
+            pDC->MoveTo(cx - half, cy); pDC->LineTo(cx + half, cy);
+            pDC->MoveTo(cx, cy - half); pDC->LineTo(cx, cy + half);
+            pDC->MoveTo(cx - half, cy); pDC->LineTo(cx - half + 3, cy - 3);
+            pDC->MoveTo(cx - half, cy); pDC->LineTo(cx - half + 3, cy + 3);
+            pDC->MoveTo(cx + half, cy); pDC->LineTo(cx + half - 3, cy - 3);
+            pDC->MoveTo(cx + half, cy); pDC->LineTo(cx + half - 3, cy + 3);
+            pDC->MoveTo(cx, cy - half); pDC->LineTo(cx - 3, cy - half + 3);
+            pDC->MoveTo(cx, cy - half); pDC->LineTo(cx + 3, cy - half + 3);
+            pDC->MoveTo(cx, cy + half); pDC->LineTo(cx - 3, cy + half - 3);
+            pDC->MoveTo(cx, cy + half); pDC->LineTo(cx + 3, cy + half - 3);
+        }
+        else if (pane == 1)
+        {
+            // Выделение: пунктирный прямоугольник.
+            CPen dash(PS_DOT, 1, color);
+            pDC->SelectObject(&dash);
+            pDC->SelectStockObject(NULL_BRUSH);
+            pDC->Rectangle(cx - half, cy - half + 1, cx + half, cy + half - 1);
+            pDC->SelectObject(&pen);
+            pDC->SelectObject(&brush);
+        }
+        else
+        {
+            // Изображение: рамка с «листом» внутри.
+            pDC->SelectStockObject(NULL_BRUSH);
+            pDC->Rectangle(cx - half, cy - half + 1, cx + half, cy + half - 1);
+            pDC->MoveTo(cx - half + 2, cy + half - 3);
+            pDC->LineTo(cx + half - 2, cy + half - 3);
+            pDC->SelectObject(&brush);
+        }
+    }
+
+    pDC->SetTextColor(oldColor);
+    pDC->SetBkMode(oldMode);
+    pDC->SelectObject(pOldBrush);
+    pDC->SelectObject(pOldPen);
+}
+
+// Кнопки «−» и «+» — круглые, как у ползунка масштаба в Paint.
+void CAppletStatusBar::OnDrawItem(int nIDCtl, LPDRAWITEMSTRUCT lpDrawItemStruct)
+{
+    if (nIDCtl != IDC_ZOOM_OUT && nIDCtl != IDC_ZOOM_IN)
+        return;             // своих ownerdraw-элементов у полосы больше нет
+
+    CDC* pDC = CDC::FromHandle(lpDrawItemStruct->hDC);
+    CRect rc = lpDrawItemStruct->rcItem;
+
+    const bool pressed = (lpDrawItemStruct->itemState & ODS_SELECTED) != 0;
+    const bool disabled = (lpDrawItemStruct->itemState & ODS_DISABLED) != 0;
+
+    pDC->FillSolidRect(&rc, ::GetSysColor(COLOR_BTNFACE));
+
+    CBrush fill(pressed ? ::GetSysColor(COLOR_BTNSHADOW) : ::GetSysColor(COLOR_BTNFACE));
+    CPen border(PS_SOLID, 1, disabled ? ::GetSysColor(COLOR_GRAYTEXT)
+                                      : ::GetSysColor(COLOR_BTNTEXT));
+    CBrush* pOldBrush = pDC->SelectObject(&fill);
+    CPen* pOldPen = pDC->SelectObject(&border);
+
+    const int d = min(rc.Width(), rc.Height()) - 2;
+    const CRect circle(rc.left + (rc.Width() - d) / 2, rc.top + (rc.Height() - d) / 2,
+                       rc.left + (rc.Width() - d) / 2 + d, rc.top + (rc.Height() - d) / 2 + d);
+    pDC->Ellipse(&circle);
+
+    const COLORREF penColor = disabled ? ::GetSysColor(COLOR_GRAYTEXT)
+                                       : (pressed ? ::GetSysColor(COLOR_BTNHIGHLIGHT)
+                                                  : ::GetSysColor(COLOR_WINDOWTEXT));
+    pDC->SelectObject(&border);
+    CPen glyph(PS_SOLID, 1, penColor);
+    pDC->SelectObject(&glyph);
+
+    const CPoint c = circle.CenterPoint();
+    const int r = d / 4;
+    pDC->MoveTo(c.x - r, c.y);
+    pDC->LineTo(c.x + r + 1, c.y);
+    if (nIDCtl == IDC_ZOOM_IN)
+    {
+        pDC->MoveTo(c.x, c.y - r);
+        pDC->LineTo(c.x, c.y + r + 1);
+    }
+
+    pDC->SelectObject(pOldPen);
+    pDC->SelectObject(pOldBrush);
 }
 
 bool CAppletStatusBar::PaneRect(int pane, CRect& rc) const

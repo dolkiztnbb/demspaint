@@ -39,6 +39,12 @@
 // Сколько панелей — столько и id: у Paint ровно шесть.
 #define APPLET_STATUSBAR_PANES 6
 
+// Значки первых трёх панелей (⌖, ▭, ⧉ на снимке Paint). В 10.0.19041 ресурсов
+// на них нет: в MUI 113 ресурсов и ни одного BITMAP/ICON, в .mun 33 BITMAP и
+// ни один не подходит, в 596 строках MUI нет ни одного символьного глифа, а
+// CStatBar::Refresh ставит панели простым текстом. Поэтому значки рисует хост.
+#define APPLET_STATUSBAR_ICONS 1
+
 class CAppletStatusBar : public CStatusBar
 {
     DECLARE_DYNAMIC(CAppletStatusBar)
@@ -88,10 +94,15 @@ protected:
     bool PaneRect(int pane, CRect& rc) const;   // SB_GETRECT
     void LayoutZoomControl();
 
+    void DrawPaneIcons(CDC* pDC);
+    int  IconSize() const;
+
     afx_msg void OnSize(UINT nType, int cx, int cy);
+    afx_msg void OnPaint();
     afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
     afx_msg void OnZoomOut();
     afx_msg void OnZoomIn();
+    afx_msg void OnDrawItem(int nIDCtl, LPDRAWITEMSTRUCT lpDrawItemStruct);
 
     DECLARE_MESSAGE_MAP()
 };
