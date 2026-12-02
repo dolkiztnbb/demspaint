@@ -59,7 +59,7 @@ struct HOST_PAGE_SETUP
 // Версия сборки хоста. Пишется в host.log первой строкой и показывается в
 // «О программе»: по одному host.log видно, какой именно код запущен (при
 // сборке старой ветки строка другая, и это сразу заметно).
-#define HOST_BUILD_TAG  L"2026-12-01 build12: состояние шрифта через UI_PKEY_FontProperties (FontControl 23101), как CFontSite"
+#define HOST_BUILD_TAG  L"2026-12-01 build13: кадр без мерцания (буфер + кэш фона + инвалидация rcPaint), рамка и ручки как CTracker, перенос выделения"
 
 // Иконка хоста: mspaint.ico в res/host.rc. В MUI её нет, поэтому id живёт здесь,
 // а не в сгенерированном resource.h (его перезаписывает tools/gui_emit.py).

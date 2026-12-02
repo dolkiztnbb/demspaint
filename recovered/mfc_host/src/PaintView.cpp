@@ -106,11 +106,22 @@ CPaintView::CPaintView()
     , m_dib(NULL)
     , m_bits(NULL)
     , m_mem(NULL)
+    , m_frameMem(NULL)
+    , m_frameBmp(NULL)
+    , m_frameOld(NULL)
+    , m_bgMem(NULL)
+    , m_bgBmp(NULL)
+    , m_bgOld(NULL)
+    , m_bgZoom(0.0)
+    , m_antsBrush(NULL)
     , m_zoom(1.0)
     , m_scroll(0, 0)
     , m_inScrollBars(false)
     , m_selActive(false)
     , m_selDrag(false)
+    , m_selMove(false)
+    , m_selMoveDX(0)
+    , m_selMoveDY(0)
     , m_handle(0)
     , m_resizeDrag(false)
     , m_historyPos(0)
@@ -149,6 +160,8 @@ CPaintView::~CPaintView()
 
 void CPaintView::DestroyCanvas()
 {
+    DestroyBuffers();
+
     if (m_mem != NULL)
     {
         ::DeleteDC(m_mem);
@@ -1359,7 +1372,7 @@ void CPaintView::ClearSelectionMask()
 
 // Маска — то же, что делает Paint: бит на точку изображения. Поэтому и
 // «обратить», и произвольная область, и «обрезать» работают одним механизмом.
-void CPaintView::SelectionFromRect(const CRect& rcIn)
+void CPaintView::SelectionFromRect(const CRect& rcIn, bool quiet)
 {
     if (m_bits == NULL)
         return;
@@ -1372,7 +1385,8 @@ void CPaintView::SelectionFromRect(const CRect& rcIn)
     if (rc.IsRectEmpty())
     {
         NotifyStatus();
-        Invalidate(FALSE);
+        if (!quiet)
+            Invalidate(FALSE);
         return;
     }
 
@@ -1384,7 +1398,90 @@ void CPaintView::SelectionFromRect(const CRect& rcIn)
     m_selIsRect = true;
     m_selBox = rc;
     NotifyStatus();
-    Invalidate(FALSE);
+    if (!quiet)
+        Invalidate(FALSE);
+}
+
+// Перенос содержимого выделения.
+//
+// В Paint нажатие внутри готовой рамки не начинает новое выделение, а
+// поднимает пиксели: CImgTool::BeginDrag копирует область во временный растр,
+// заливает освободившееся место цветом 2 и таскает копию за курсором, а на
+// экран выводит только два прямоугольника — старый и новый (EraseTracker /
+// DrawTracker). Здесь то же самое, без лишних перерисовок холста.
+void CPaintView::BeginMoveSelection(CPoint imagePoint)
+{
+    if (!m_selActive || m_bits == NULL || m_sel.empty())
+        return;
+
+    const size_t bytes = CanvasBytes();
+
+    m_selMove = true;
+    m_selMoveFrom = imagePoint;
+    m_selMoveBox = m_selBox;
+    m_selMoveDX = 0;
+    m_selMoveDY = 0;
+    m_selMask0 = m_sel;
+    m_selMoveLift.assign(m_bits, m_bits + bytes);
+
+    // На месте поднятого в Paint остаётся цвет 2.
+    const COLORREF bg = Color2();
+    for (int y = m_selBox.top; y < m_selBox.bottom; ++y)
+    {
+        for (int x = m_selBox.left; x < m_selBox.right; ++x)
+        {
+            if (m_selMask0[static_cast<size_t>(y) * m_size.cx + x])
+                SetPixelOpaque(x, y, bg);
+        }
+    }
+    m_selMoveBase.assign(m_bits, m_bits + bytes);
+
+    SetCapture();
+    m_drawing = TRUE;
+    m_started = TRUE;
+    InvalidateDocRect(m_selBox, 8);
+}
+
+void CPaintView::MoveSelectionTo(CPoint imagePoint)
+{
+    if (!m_selMove || m_selMoveBase.empty() || m_bits == NULL)
+        return;
+
+    const int dx = imagePoint.x - m_selMoveFrom.x;
+    const int dy = imagePoint.y - m_selMoveFrom.y;
+    if (dx == m_selMoveDX && dy == m_selMoveDY)
+        return;
+
+    const CRect oldBox = m_selBox;
+
+    // База (уже без содержимого) + поднятый кусок со сдвигом.
+    memcpy(m_bits, &m_selMoveBase[0], CanvasBytes());
+    memset(&m_sel[0], 0, m_sel.size());
+
+    for (int y = m_selMoveBox.top; y < m_selMoveBox.bottom; ++y)
+    {
+        for (int x = m_selMoveBox.left; x < m_selMoveBox.right; ++x)
+        {
+            if (!m_selMask0[static_cast<size_t>(y) * m_size.cx + x])
+                continue;
+            const int nx = x + dx;
+            const int ny = y + dy;
+            if (nx < 0 || ny < 0 || nx >= m_size.cx || ny >= m_size.cy)
+                continue;
+            memcpy(Row(ny) + nx * 4,
+                   &m_selMoveLift[(static_cast<size_t>(y) * m_size.cx + x) * 4], 4);
+            m_sel[static_cast<size_t>(ny) * m_size.cx + nx] = 1;
+        }
+    }
+
+    m_selBox = CRect(m_selMoveBox.left + dx, m_selMoveBox.top + dy,
+                     m_selMoveBox.right + dx, m_selMoveBox.bottom + dy);
+    m_selMoveDX = dx;
+    m_selMoveDY = dy;
+
+    CRect damage(m_selBox);
+    damage.UnionRect(damage, oldBox);
+    InvalidateDocRect(damage, 10);
 }
 
 void CPaintView::SelectionFromPolygon(const std::vector<CPoint>& pts)
@@ -1553,60 +1650,157 @@ void CPaintView::CropToSelection()
     NotifyStatus();
 }
 
-void CPaintView::DrawMarquee(CDC* pDC)
+// --- «муравьиная дорожка» и ручки: CTracker ---
+//
+// В оригинале рамка выделения — не линия, а четыре PatBlt'а узорной кистью:
+// CTracker::DrawBorder (0x14006265c) делает SetTextColor(GetSysColor(5)),
+// SetBkColor(GetSysColor(13)) — то есть COLOR_WINDOWTEXT и COLOR_HIGHLIGHT —
+// и красит стороны с отступом 5/2 и длиной W-10 / H-10, поэтому углы
+// остаются свободными под ручки. Кисть строит InitTrackers (0x1400620c4):
+// CreateBitmap(8,8,1,1,&DAT_1400dcb68) + CreatePatternBrush.
+// Узор в этой сборке — строки 0x0F,0x00,… (четыре пикселя «текстом», четыре
+// «фоном»), вторая кисть 0x55,0xAA — для перетаскивания.
+HBRUSH CPaintView::AntsBrush()
 {
-    if (!m_selActive || m_bits == NULL)
+    if (m_antsBrush != NULL)
+        return m_antsBrush;
+
+    static const BYTE kAnts[8] = { 0x0F, 0x00, 0x0F, 0x00, 0x0F, 0x00, 0x0F, 0x00 };
+    HBITMAP bmp = ::CreateBitmap(8, 8, 1, 1, kAnts);
+    if (bmp != NULL)
+    {
+        m_antsBrush = ::CreatePatternBrush(bmp);
+        ::DeleteObject(bmp);
+    }
+    return m_antsBrush;
+}
+
+// AdjustTrackerRect (0x14002e4c8): прямоугольник изображения умножается на
+// масштаб, раздувается на 2 и сдвигается right/bottom на 1 — так стороны не
+// наезжают на сами пиксели выделения.
+CRect CPaintView::TrackerRect(const CRect& rcDoc) const
+{
+    const CPoint tl = ImageToClient(CPoint(rcDoc.left, rcDoc.top));
+    const CPoint br = ImageToClient(CPoint(rcDoc.right, rcDoc.bottom));
+    CRect rc(tl.x, tl.y, br.x, br.y);
+    rc.InflateRect(2, 2);
+    rc.right += 1;
+    rc.bottom += 1;
+    return rc;
+}
+
+void CPaintView::DrawTrackerBorder(CDC* pDC, const CRect& rc)
+{
+    HBRUSH brush = AntsBrush();
+    if (brush == NULL || pDC == NULL)
         return;
 
-    CPen black(PS_SOLID, 1, RGB(0, 0, 0));
-    CPen white(PS_SOLID, 1, RGB(255, 255, 255));
-    CPen* pOldPen = pDC->SelectObject(&black);
-    int oldMode = pDC->SetBkMode(TRANSPARENT);
+    HDC hdc = pDC->GetSafeHdc();
+    const COLORREF oldText = ::SetTextColor(hdc, ::GetSysColor(COLOR_WINDOWTEXT));
+    const COLORREF oldBk = ::SetBkColor(hdc, ::GetSysColor(COLOR_HIGHLIGHT));
+    HBRUSH oldBrush = static_cast<HBRUSH>(::SelectObject(hdc, brush));
+
+    const int w = rc.Width();
+    const int h = rc.Height();
+    // Порядок и координаты — как в декомпиляции DrawBorder.
+    ::PatBlt(hdc, rc.left + 5, rc.top + 2,    w - 10, 1, PATCOPY);
+    ::PatBlt(hdc, rc.left + 5, rc.bottom - 3, w - 10, 1, PATCOPY);
+    ::PatBlt(hdc, rc.right - 3, rc.top + 5,   1, h - 10, PATCOPY);
+    ::PatBlt(hdc, rc.left + 2,  rc.top + 5,   1, h - 10, PATCOPY);
+
+    ::SelectObject(hdc, oldBrush);
+    ::SetTextColor(hdc, oldText);
+    ::SetBkColor(hdc, oldBk);
+}
+
+// CTracker::DrawHandles (0x1400627f8): квадратики 5x5 в восьми точках —
+// четыре угла и четыре середины сторон. Маска EDGES: биты 0..3 — середины
+// (лево, верх, право, низ), биты 4..7 — углы (ЛВ, ПВ, ПН, ЛН).
+void CPaintView::DrawTrackerHandles(CDC* pDC, const CRect& rc, UINT mask)
+{
+    if (pDC == NULL || mask == 0)
+        return;
+
+    const int x = rc.right - 5;
+    const int y = rc.bottom - 5;
+    const int mx = (rc.Width() + 1) / 2 - 2 + rc.left;
+    const int my = (rc.Height() + 1) / 2 - 2 + rc.top;
+
+    CPoint pts[8];
+    int count = 0;
+    if (mask & 0x10) pts[count++] = CPoint(rc.left, rc.top);      // левый верх
+    if (mask & 0x02) pts[count++] = CPoint(mx, rc.top);           // верх
+    if (mask & 0x20) pts[count++] = CPoint(x, rc.top);            // правый верх
+    if (mask & 0x04) pts[count++] = CPoint(x, my);                // право
+    if (mask & 0x80) pts[count++] = CPoint(x, y);                 // правый низ
+    if (mask & 0x08) pts[count++] = CPoint(mx, y);                // низ
+    if (mask & 0x40) pts[count++] = CPoint(rc.left, y);           // левый низ
+    if (mask & 0x01) pts[count++] = CPoint(rc.left, my);          // лево
+    if (count == 0)
+        return;
+
+    // Ручка Paint — 5x5 пикселей: тёмная рамка и светлая середина
+    // (ресурс BITMAP 0x1f55/0x1f56 из mspaint.exe.mun, тот же размер).
+    CBrush light(::GetSysColor(COLOR_WINDOW));
+    CPen dark(PS_SOLID, 1, ::GetSysColor(COLOR_WINDOWTEXT));
+    CBrush* pOldBrush = pDC->SelectObject(&light);
+    CPen* pOldPen = pDC->SelectObject(&dark);
+    for (int i = 0; i < count; ++i)
+        pDC->Rectangle(pts[i].x, pts[i].y, pts[i].x + 5, pts[i].y + 5);
+    pDC->SelectObject(pOldPen);
+    pDC->SelectObject(pOldBrush);
+}
+
+void CPaintView::DrawMarquee(CDC* pDC)
+{
+    if (!m_selActive || m_bits == NULL || pDC == NULL)
+        return;
+
+    const CRect tracker = TrackerRect(m_selBox);
+    DrawTrackerBorder(pDC, tracker);
 
     if (m_selIsRect)
     {
-        // Прямоугольник: рамка по краю выделения (белая + чёрная, чтобы
-        // читалась и на тёмном, и на светлом).
-        const CPoint tl = ImageToClient(CPoint(m_selBox.left, m_selBox.top));
-        const CPoint br = ImageToClient(CPoint(m_selBox.right, m_selBox.bottom));
-        pDC->SelectObject(&white);
-        pDC->MoveTo(tl.x, tl.y); pDC->LineTo(br.x - 1, tl.y);
-        pDC->LineTo(br.x - 1, br.y - 1); pDC->LineTo(tl.x, br.y - 1);
-        pDC->LineTo(tl.x, tl.y);
-        pDC->SelectObject(&black);
-        pDC->MoveTo(tl.x, tl.y); pDC->LineTo(br.x - 1, tl.y);
-        pDC->LineTo(br.x - 1, br.y - 1); pDC->LineTo(tl.x, br.y - 1);
-        pDC->LineTo(tl.x, tl.y);
+        // Восемь ручек, как только выделение отпущено: пока тянем — только
+        // рамка, иначе ручки прыгают под курсором.
+        DrawTrackerHandles(pDC, tracker, (m_selDrag || m_selMove) ? 0u : 0xFFu);
+        return;
     }
-    else
+
+    // Произвольная область: той же кистью по краю маски, по одному пикселю
+    // на точку изображения (при масштабе — растянуто), как CTracker рисует
+    // границу маски «муравьями».
+    HBRUSH brush = AntsBrush();
+    if (brush == NULL)
+        return;
+    HDC hdc = pDC->GetSafeHdc();
+    const COLORREF oldText = ::SetTextColor(hdc, ::GetSysColor(COLOR_WINDOWTEXT));
+    const COLORREF oldBk = ::SetBkColor(hdc, ::GetSysColor(COLOR_HIGHLIGHT));
+    HBRUSH oldBrush = static_cast<HBRUSH>(::SelectObject(hdc, brush));
+    const int step = max(1, static_cast<int>(m_zoom + 0.5));
+
+    for (int y = m_selBox.top; y < m_selBox.bottom; ++y)
     {
-        // Произвольная область: пунктир по границе маски — «муравьиная дорожка».
-        for (int y = m_selBox.top; y < m_selBox.bottom; ++y)
+        for (int x = m_selBox.left; x < m_selBox.right; ++x)
         {
-            for (int x = m_selBox.left; x < m_selBox.right; ++x)
-            {
-                if (!m_sel[static_cast<size_t>(y) * m_size.cx + x])
-                    continue;
-                const bool edge =
-                    x == 0 || y == 0 || x + 1 >= m_size.cx || y + 1 >= m_size.cy ||
-                    !m_sel[static_cast<size_t>(y) * m_size.cx + x - 1] ||
-                    !m_sel[static_cast<size_t>(y) * m_size.cx + x + 1] ||
-                    !m_sel[static_cast<size_t>(y - 1) * m_size.cx + x] ||
-                    !m_sel[static_cast<size_t>(y + 1) * m_size.cx + x];
-                if (!edge)
-                    continue;
-                if (((x + y) / 4) % 2 != 0)
-                    continue;
-                const CPoint tl = ImageToClient(CPoint(x, y));
-                pDC->SelectObject(&black);
-                pDC->MoveTo(tl.x, tl.y);
-                pDC->LineTo(tl.x + max(1, static_cast<int>(m_zoom)), tl.y);
-            }
+            if (!m_sel[static_cast<size_t>(y) * m_size.cx + x])
+                continue;
+            const bool edge =
+                x == 0 || y == 0 || x + 1 >= m_size.cx || y + 1 >= m_size.cy ||
+                !m_sel[static_cast<size_t>(y) * m_size.cx + x - 1] ||
+                !m_sel[static_cast<size_t>(y) * m_size.cx + x + 1] ||
+                !m_sel[static_cast<size_t>(y - 1) * m_size.cx + x] ||
+                !m_sel[static_cast<size_t>(y + 1) * m_size.cx + x];
+            if (!edge)
+                continue;
+            const CPoint tl = ImageToClient(CPoint(x, y));
+            ::PatBlt(hdc, tl.x, tl.y, step, step, PATCOPY);
         }
     }
 
-    pDC->SetBkMode(oldMode);
-    pDC->SelectObject(pOldPen);
+    ::SelectObject(hdc, oldBrush);
+    ::SetTextColor(hdc, oldText);
+    ::SetBkColor(hdc, oldBk);
 }
 
 // -------------------------------------------------------- ручки изменения размера
@@ -1634,22 +1828,29 @@ int CPaintView::HitHandle(CPoint p) const
     return 0;
 }
 
-void CPaintView::DrawHandles(CDC* pDC)
+// Ручки самого полотна. В DrawTracker (0x14002e2d4) для текущего окна
+// изображения берётся GetImageRect + InflateRect(5,5), а маска ручек — 0xc,
+// то есть правая и нижняя середины; угол добавлен нами, потому что тянуть
+// за него удобнее и HitHandle его и так понимает.
+void CPaintView::DrawCanvasHandles(CDC* pDC)
 {
     const CRect r = ImageRectOnScreen();
-    const CPoint pts[3] =
-    {
-        CPoint(r.right, r.CenterPoint().y),
-        CPoint(r.CenterPoint().x, r.bottom),
-        CPoint(r.right, r.bottom)
-    };
+    CRect tracker(r.left, r.top, r.right + 1, r.bottom + 1);
+    tracker.InflateRect(5, 5);
 
-    CBrush brush(RGB(255, 255, 255));
-    CPen pen(PS_SOLID, 1, RGB(120, 120, 120));
+    CPoint pts[3] =
+    {
+        CPoint(tracker.right - 5, (tracker.top + tracker.bottom) / 2 - 2),
+        CPoint((tracker.left + tracker.right) / 2 - 2, tracker.bottom - 5),
+        CPoint(tracker.right - 5, tracker.bottom - 5)
+    };
+    // DrawHandles ждёт левый верхний угол квадратика.
+    CBrush brush(::GetSysColor(COLOR_WINDOW));
+    CPen pen(PS_SOLID, 1, ::GetSysColor(COLOR_WINDOWTEXT));
     CBrush* pOldBrush = pDC->SelectObject(&brush);
     CPen* pOldPen = pDC->SelectObject(&pen);
     for (int i = 0; i < 3; ++i)
-        pDC->Rectangle(pts[i].x - 3, pts[i].y - 3, pts[i].x + 4, pts[i].y + 4);
+        pDC->Rectangle(pts[i].x, pts[i].y, pts[i].x + 5, pts[i].y + 5);
     pDC->SelectObject(pOldPen);
     pDC->SelectObject(pOldBrush);
 }
@@ -1779,6 +1980,7 @@ void CPaintView::BeginDraw(CPoint point, BOOL right)
     m_dirty = FALSE;
     m_started = FALSE;
     m_selDrag = false;
+    m_selMove = false;
     m_resizeDrag = false;
 
     // 1. Ручки изменения размера полотна — раньше любых инструментов.
@@ -1802,6 +2004,18 @@ void CPaintView::BeginDraw(CPoint point, BOOL right)
     // 2. Выделение отдельным инструментом, как в Paint («Выделить» 21202).
     if (!right && (tool == TOOL_SELECT || tool == TOOL_SELECT_FREE))
     {
+        const CPoint img = ClientToImage(point);
+
+        // Клик внутри готового выделения — не новое выделение, а перенос
+        // содержимого: так ведёт себя Paint (CImgTool::HitTest возвращает
+        // CTracker::INSIDE — и начинается перетаскивание).
+        if (m_selActive && InImage(img) &&
+            m_sel[static_cast<size_t>(img.y) * m_size.cx + img.x] != 0)
+        {
+            BeginMoveSelection(img);
+            return;
+        }
+
         m_selStart = ClientToImage(point);
         m_selPts.clear();
         m_selDrag = true;
@@ -1830,6 +2044,12 @@ void CPaintView::BeginDraw(CPoint point, BOOL right)
     {
         PaintAt(ClientToImage(point), right);
         m_started = TRUE;
+        if (m_dirty)
+        {
+            const CPoint img = ClientToImage(point);
+            const int grow = max(StrokeWidth(), 1) + 4;
+            InvalidateDocRect(CRect(img.x - grow, img.y - grow, img.x + grow, img.y + grow));
+        }
     }
 }
 
@@ -1854,16 +2074,32 @@ void CPaintView::ContinueDraw(CPoint point)
         return;
     }
 
-    // Тянем выделение.
+    // Тащим поднятое содержимое выделения.
+    if (m_selMove)
+    {
+        MoveSelectionTo(ClientToImage(point));
+        return;
+    }
+
+    // Тянем выделение. Перерисовываем не всё окно, а объединение прежней и
+    // новой рамки: CTracker именно так и живёт — стирает старый прямоугольник
+    // и рисует новый (EraseTracker/DrawTracker).
     if (m_selDrag)
     {
         const CPoint p = ClientToImage(point);
         if (Tool() == TOOL_SELECT_FREE)
             m_selPts.push_back(p);
 
+        const CRect oldBox = m_selBox;
+
         CRect box(min(m_selStart.x, p.x), min(m_selStart.y, p.y),
                   max(m_selStart.x, p.x) + 1, max(m_selStart.y, p.y) + 1);
-        SelectionFromRect(box);
+        SelectionFromRect(box, true);
+
+        CRect damage(m_selBox);
+        if (!oldBox.IsRectEmpty())
+            damage.UnionRect(damage, oldBox);
+        InvalidateDocRect(damage, 8);
         return;
     }
 
@@ -1886,8 +2122,16 @@ void CPaintView::ContinueDraw(CPoint point)
         if (a != b)
             RenderShape(a, b);
         m_dirty = TRUE;
+
+        // Стираем только там, где фигура была, и там, где она теперь: два
+        // прямоугольника, а не весь холст.
+        const CPoint prev = ClientToImage(m_last);
+        CRect damage(min(a.x, b.x), min(a.y, b.y), max(a.x, b.x) + 1, max(a.y, b.y) + 1);
+        CRect before(min(a.x, prev.x), min(a.y, prev.y),
+                     max(a.x, prev.x) + 1, max(a.y, prev.y) + 1);
+        damage.UnionRect(damage, before);
+        InvalidateDocRect(damage, StrokeWidth() + 4);
         m_last = point;
-        Invalidate(FALSE);          // фигуру рисуем поверх всего полотна
         return;
     }
 
@@ -1918,7 +2162,13 @@ void CPaintView::ContinueDraw(CPoint point)
     StrokeLine(from, to, c, w, style);
     m_dirty = TRUE;
     m_last = point;
-    Invalidate(FALSE);
+
+    // Как CImgTool рисует прямо в растр и просит перерисовать лишь свою
+    // полосу: инвалидируем прямоугольник отрезка с запасом на толщину.
+    const int grow = max(w, 1) / 2 + 3;
+    CRect damage(min(from.x, to.x) - grow, min(from.y, to.y) - grow,
+                 max(from.x, to.x) + grow + 1, max(from.y, to.y) + grow + 1);
+    InvalidateDocRect(damage);
 }
 
 void CPaintView::EndDraw(CPoint point, BOOL right)
@@ -1939,6 +2189,22 @@ void CPaintView::EndDraw(CPoint point, BOOL right)
         m_drawing = FALSE;
         m_started = FALSE;
         RememberState();
+        NotifyStatus();
+        Invalidate(FALSE);
+        return;
+    }
+
+    if (m_selMove)
+    {
+        m_selMove = false;
+        m_selMoveBase.clear();
+        m_selMoveLift.clear();
+        m_selMask0.clear();
+        if (GetCapture() == this)
+            ReleaseCapture();
+        m_drawing = FALSE;
+        m_started = FALSE;
+        RememberState();            // перенос — один шаг «Отменить»
         NotifyStatus();
         Invalidate(FALSE);
         return;
@@ -2481,46 +2747,229 @@ void CPaintView::DrawCanvasShadow(CDC* pDC, const CRect& image)
     }
 }
 
+// --------------------------------------------------------- кадр без мерцания
+//
+// Почему в оригинале не мигает: CPBView::OnDraw (0x140049660) кладёт рисунок
+// только в испорченный прямоугольник (CDC::m_ps.rcPaint), а фон с тенью
+// рисует вообще другое окно — CWindowDecorator::DrawViewBackground
+// (0x140064920). У нас и фон, и полотно, и рамка живут в одном окне, поэтому:
+//   1) кадр целиком собирается в неэкранном DC и выводится одним BitBlt —
+//      промежуточные состояния (залитый фон, ещё без полотна) на экран не
+//      попадают;
+//   2) градиент фона и тень полотна считаются один раз и лежат в кэше
+//      (пересчёт — только при смене размера окна, масштаба или полотна);
+//   3) инвалидация идёт по прямоугольнику изображения (InvalidateDocRect),
+//      а не всего клиента — как rcPaint в Paint.
+void CPaintView::DestroyBuffers()
+{
+    if (m_frameMem != NULL)
+    {
+        if (m_frameOld != NULL)
+            ::SelectObject(m_frameMem, m_frameOld);
+        ::DeleteDC(m_frameMem);
+        m_frameMem = NULL;
+        m_frameOld = NULL;
+    }
+    if (m_frameBmp != NULL)
+    {
+        ::DeleteObject(m_frameBmp);
+        m_frameBmp = NULL;
+    }
+    if (m_bgMem != NULL)
+    {
+        if (m_bgOld != NULL)
+            ::SelectObject(m_bgMem, m_bgOld);
+        ::DeleteDC(m_bgMem);
+        m_bgMem = NULL;
+        m_bgOld = NULL;
+    }
+    if (m_bgBmp != NULL)
+    {
+        ::DeleteObject(m_bgBmp);
+        m_bgBmp = NULL;
+    }
+    if (m_antsBrush != NULL)
+    {
+        ::DeleteObject(m_antsBrush);
+        m_antsBrush = NULL;
+    }
+    m_frameSize = CSize(0, 0);
+    m_bgSize = CSize(0, 0);
+    m_bgImage.SetRectEmpty();
+    m_bgZoom = 0.0;
+}
+
+bool CPaintView::EnsureFrame(CDC* pDC)
+{
+    CRect rc;
+    GetClientRect(&rc);
+    const int w = max(1, rc.Width());
+    const int h = max(1, rc.Height());
+
+    if (m_frameMem != NULL && m_frameSize.cx == w && m_frameSize.cy == h)
+        return true;
+
+    if (m_frameMem != NULL)
+    {
+        if (m_frameOld != NULL)
+            ::SelectObject(m_frameMem, m_frameOld);
+        ::DeleteDC(m_frameMem);
+        m_frameMem = NULL;
+        m_frameOld = NULL;
+    }
+    if (m_frameBmp != NULL)
+    {
+        ::DeleteObject(m_frameBmp);
+        m_frameBmp = NULL;
+    }
+
+    HDC ref = pDC->GetSafeHdc();
+    m_frameMem = ::CreateCompatibleDC(ref);
+    m_frameBmp = ::CreateCompatibleBitmap(ref, w, h);
+    if (m_frameMem == NULL || m_frameBmp == NULL)
+    {
+        if (m_frameMem != NULL)
+            ::DeleteDC(m_frameMem);
+        m_frameMem = NULL;
+        if (m_frameBmp != NULL)
+            ::DeleteObject(m_frameBmp);
+        m_frameBmp = NULL;
+        return false;
+    }
+    m_frameOld = ::SelectObject(m_frameMem, m_frameBmp);
+    m_frameSize = CSize(w, h);
+    HostLogf(L"холст: буфер кадра %dx%d (32 бита, вывод одним BitBlt)", w, h);
+    return true;
+}
+
+// Кэш фона: градиент рабочей области плюс тень полотна. Пересчитывается
+// только когда изменился размер окна, положение полотна или масштаб.
+void CPaintView::DrawFrame(CDC* dc)
+{
+    CRect rc;
+    GetClientRect(&rc);
+    const int w = rc.Width();
+    const int h = rc.Height();
+    if (w <= 0 || h <= 0)
+        return;
+
+    const CRect image = (m_bits != NULL) ? ImageRectOnScreen() : CRect(0, 0, 0, 0);
+
+    const bool bgStale = (m_bgMem == NULL || m_bgSize.cx != w || m_bgSize.cy != h ||
+                          m_bgImage != image || m_bgZoom != m_zoom);
+    if (bgStale)
+    {
+        if (m_bgMem != NULL)
+        {
+            if (m_bgOld != NULL)
+                ::SelectObject(m_bgMem, m_bgOld);
+            ::DeleteDC(m_bgMem);
+            m_bgMem = NULL;
+            m_bgOld = NULL;
+        }
+        if (m_bgBmp != NULL)
+        {
+            ::DeleteObject(m_bgBmp);
+            m_bgBmp = NULL;
+        }
+
+        HDC ref = dc->GetSafeHdc();
+        m_bgMem = ::CreateCompatibleDC(ref);
+        m_bgBmp = ::CreateCompatibleBitmap(ref, w, h);
+        if (m_bgMem != NULL && m_bgBmp != NULL)
+        {
+            m_bgOld = ::SelectObject(m_bgMem, m_bgBmp);
+            CDC* bg = CDC::FromHandle(m_bgMem);
+            bg->FillSolidRect(0, 0, w, h, BackgroundAt(0, w, h));   // чтобы не было мусора
+            DrawViewBackground(bg, CRect(0, 0, w, h));
+            if (m_bits != NULL)
+                DrawCanvasShadow(bg, image);
+            m_bgSize = CSize(w, h);
+            m_bgImage = image;
+            m_bgZoom = m_zoom;
+            HostLogf(L"холст: кэш фона %dx%d, полотно %d,%d %dx%d, масштаб %d%%",
+                     w, h, image.left, image.top, image.Width(), image.Height(),
+                     static_cast<int>(m_zoom * 100.0 + 0.5));
+        }
+        else
+        {
+            if (m_bgMem != NULL)
+            {
+                ::DeleteDC(m_bgMem);
+                m_bgMem = NULL;
+            }
+            if (m_bgBmp != NULL)
+            {
+                ::DeleteObject(m_bgBmp);
+                m_bgBmp = NULL;
+            }
+            m_bgSize = CSize(0, 0);
+        }
+    }
+
+    if (m_bgMem != NULL)
+        dc->BitBlt(0, 0, w, h, CDC::FromHandle(m_bgMem), 0, 0, SRCCOPY);
+    else
+        DrawViewBackground(dc, rc);
+
+    if (m_bits == NULL || m_mem == NULL)
+        return;
+
+    CDC* src = CDC::FromHandle(m_mem);
+    if (m_zoom == 1.0)
+        dc->BitBlt(image.left, image.top, m_size.cx, m_size.cy, src, 0, 0, SRCCOPY);
+    else
+    {
+        dc->SetStretchBltMode(COLORONCOLOR);
+        dc->StretchBlt(image.left, image.top, image.Width(), image.Height(), src,
+                       0, 0, m_size.cx, m_size.cy, SRCCOPY);
+    }
+
+    // Тонкая рамка полотна: без неё белый лист сливается со светлым низом
+    // градиента, и непонятно, где кончается изображение.
+    dc->Draw3dRect(CRect(image.left - 1, image.top - 1, image.right + 1, image.bottom + 1),
+                   RGB(112, 112, 112), RGB(112, 112, 112));
+
+    DrawPixelGrid(dc, image);        // сетка при 400 % и больше, как в Paint
+    if (m_selActive)
+        DrawMarquee(dc);
+    DrawTextOverlay(dc);             // надпись «Текст» рисуется поверх рисунка
+    DrawCanvasHandles(dc);
+}
+
 void CPaintView::OnDraw(CDC* pDC)
 {
     EnsureDoc(pDC->GetSafeHdc());
 
     CRect rc;
     GetClientRect(&rc);
-    // Вокруг полотна — тот же фон, что рисует CWindowDecorator в Paint:
-    // вертикальный градиент, а не COLOR_APPWORKSPACE.
-    DrawViewBackground(pDC, rc);
-
-    if (m_bits == NULL || m_mem == NULL)
+    if (rc.IsRectEmpty())
         return;
 
-    const CRect dst = ImageRectOnScreen();
-    DrawCanvasShadow(pDC, dst);
-
-    CDC* src = CDC::FromHandle(m_mem);
-    if (m_zoom == 1.0)
+    // Не хватило GDI-объектов под буфер — рисуем напрямую, как раньше:
+    // пусть лучше мерцает, чем не рисует вовсе.
+    if (!EnsureFrame(pDC))
     {
-        pDC->BitBlt(dst.left, dst.top, m_size.cx, m_size.cy, src, 0, 0, SRCCOPY);
-    }
-    else
-    {
-        pDC->SetStretchBltMode(COLORONCOLOR);
-        pDC->StretchBlt(dst.left, dst.top, dst.Width(), dst.Height(), src,
-                        0, 0, m_size.cx, m_size.cy, SRCCOPY);
+        DrawFrame(pDC);
+        return;
     }
 
-    // Тонкая рамка полотна: без неё белый лист сливается со светлым низом
-    // градиента, и непонятно, где кончается изображение.
-    pDC->Draw3dRect(CRect(dst.left - 1, dst.top - 1, dst.right + 1, dst.bottom + 1),
-                    RGB(112, 112, 112), RGB(112, 112, 112));
+    CDC* frame = CDC::FromHandle(m_frameMem);
+    DrawFrame(frame);
+    pDC->BitBlt(0, 0, rc.Width(), rc.Height(), frame, 0, 0, SRCCOPY);
+}
 
-    DrawPixelGrid(pDC, dst);        // сетка при 400 % и больше, как в Paint
+// Перевод прямоугольника изображения в клиентский и инвалидация только его.
+// Грубо говоря, это наш rcPaint: Paint перерисовывает ровно то, что испортил.
+void CPaintView::InvalidateDocRect(const CRect& rcDoc, int margin)
+{
+    if (m_bits == NULL || rcDoc.IsRectEmpty())
+        return;
 
-    if (m_selActive)
-        DrawMarquee(pDC);
-
-    DrawTextOverlay(pDC);           // надпись «Текст» рисуется поверх рисунка
-    DrawHandles(pDC);
+    const CPoint tl = ImageToClient(CPoint(rcDoc.left, rcDoc.top));
+    const CPoint br = ImageToClient(CPoint(rcDoc.right, rcDoc.bottom));
+    CRect rc(tl.x - margin, tl.y - margin, br.x + margin, br.y + margin);
+    InvalidateRect(&rc, FALSE);
 }
 
 BOOL CPaintView::OnEraseBkgnd(CDC* /*pDC*/)

@@ -119,6 +119,26 @@ protected:
     CSize    m_size;               // размер изображения (документа)
     HDC      m_mem;
 
+    // ---- кадр и кэш фона (см. DestroyBuffers в PaintView.cpp) ----
+    // Настоящий Paint рисует только испорченный прямоугольник
+    // (CPBView::OnDraw берёт CDC::m_ps.rcPaint), а фон и тень полотна у него
+    // вообще в отдельном окне-декораторе. У нас всё в одном окне, поэтому
+    // кадр собирается в памяти и выводится одним BitBlt, а градиент с тенью
+    // лежат в кэше.
+    HDC      m_frameMem;
+    HBITMAP  m_frameBmp;
+    HGDIOBJ  m_frameOld;
+    CSize    m_frameSize;
+
+    HDC      m_bgMem;
+    HBITMAP  m_bgBmp;
+    HGDIOBJ  m_bgOld;
+    CSize    m_bgSize;
+    CRect    m_bgImage;            // для какого положения полотна построен кэш
+    double   m_bgZoom;
+
+    HBRUSH   m_antsBrush;          // узорная кисть «муравьиной дорожки» 8x8
+
     double   m_zoom;               // 1.0 = 100 %
     CPoint   m_scroll;             // прокрутка в пикселях экрана
     bool     m_inScrollBars;       // защита от повторного входа UpdateScrollBars
@@ -129,6 +149,19 @@ protected:
     bool     m_selActive;
     bool     m_selIsRect;          // прямоугольник: рамку рисуем линией
     bool     m_selDrag;
+
+    // Перенос содержимого выделения (в Paint: нажали внутри рамки и тащим).
+    // m_selMoveBase — растр с уже стёртым выделением, m_selMoveLift — сам
+    // поднятый кусок, m_selMask0 — маска до переноса.
+    bool     m_selMove;
+    CRect    m_selMoveBox;
+    CPoint   m_selMoveFrom;
+    int      m_selMoveDX;
+    int      m_selMoveDY;
+    std::vector<BYTE> m_selMoveBase;
+    std::vector<BYTE> m_selMoveLift;
+    std::vector<BYTE> m_selMask0;
+
     CPoint   m_selStart;
     std::vector<CPoint> m_selPts;  // точки «произвольной области»
 
@@ -224,19 +257,35 @@ protected:
     void OutlinePolygon(const std::vector<CPoint>& pts, COLORREF c, int width, int style);
 
     // выделение
-    void SelectionFromRect(const CRect& rc);
+    // quiet = true — маску обновить, но не перерисовывать всё окно: во время
+    // протяжки выделения рисуем только испорченную рамку (см. ContinueDraw).
+    void SelectionFromRect(const CRect& rc, bool quiet = false);
+    void BeginMoveSelection(CPoint imagePoint);
+    void MoveSelectionTo(CPoint imagePoint);
     void SelectionFromPolygon(const std::vector<CPoint>& pts);
     void RecalcSelectionBox();
     void ClearSelectionMask();
     void DrawMarquee(CDC* pDC);
+    void DrawCanvasHandles(CDC* pDC);
     void DrawViewBackground(CDC* pDC, const CRect& rc);
     void DrawCanvasShadow(CDC* pDC, const CRect& image);
     COLORREF BackgroundAt(int y, int cx, int cy) const;
     void DrawPixelGrid(CDC* pDC, const CRect& dst);
 
+    // отрисовка без мерцания
+    bool  EnsureFrame(CDC* pDC);
+    void  DestroyBuffers();
+    void  DrawFrame(CDC* dc);
+    CRect TrackerRect(const CRect& rcDoc) const;   // AdjustTrackerRect
+    void  DrawTrackerBorder(CDC* pDC, const CRect& rc);
+    void  DrawTrackerHandles(CDC* pDC, const CRect& rc, UINT mask);
+    HBRUSH AntsBrush();
+    // Инвалидация только изменившейся области изображения — как rcPaint
+    // в CPBView::OnDraw. margin расширяет прямоугольник под ручки и рамку.
+    void  InvalidateDocRect(const CRect& rcDoc, int margin = 3);
+
     // ручки
     int  HitHandle(CPoint client) const;
-    void DrawHandles(CDC* pDC);
     CRect ImageRectOnScreen() const;
 
     // мышь
