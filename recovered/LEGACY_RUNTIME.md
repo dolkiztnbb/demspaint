@@ -93,7 +93,7 @@ security cookie | `/GS`-функции читают её раньше всего
 ## Как проверить на своей машине
 
 ```
-msbuild MspaintHost.sln /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v145 /m /v:minimal
+msbuild MspaintHost.sln /p:Configuration=Release /p:Platform=x64 /m /v:minimal
 python3 tools/import_parity.py build\Release\MspaintHost.exe
 ```
 

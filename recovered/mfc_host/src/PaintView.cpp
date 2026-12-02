@@ -2081,38 +2081,43 @@ bool CPaintView::PasteImageFromClipboard()
             if (size > sizeof(BITMAPCOREHEADER))
             {
                 const DWORD headerSize = *reinterpret_cast<const DWORD*>(p);
-                BITMAPINFOHEADER converted;
-                const BITMAPINFO* bmi = reinterpret_cast<const BITMAPINFO*>(p);
                 const void* bitsPtr = NULL;
                 if (headerSize == sizeof(BITMAPCOREHEADER))
                 {
-                    // Древний BITMAPCOREHEADER — приводим к новому заголовку.
+                    // Древний BITMAPCOREHEADER: ширина/высота — WORD, палитра —
+                    // RGBTRIPLE. Приводим заголовок и палитру к BITMAPINFO.
                     const BITMAPCOREHEADER* bc =
                         reinterpret_cast<const BITMAPCOREHEADER*>(p);
-                    memset(&converted, 0, sizeof(converted));
-                    converted.biSize        = sizeof(BITMAPINFOHEADER);
-                    converted.biWidth       = static_cast<LONG>(bc->bcWidth);
-                    converted.biHeight      = static_cast<LONG>(bc->bcHeight);
-                    converted.biPlanes      = bc->bcPlanes;
-                    converted.biBitCount    = bc->bcBitCount;
-                    converted.biCompression = BI_RGB;
-                    bmi = reinterpret_cast<const BITMAPINFO*>(&converted);
+                    const int bpp = bc->bcBitCount;
+                    const size_t colors =
+                        (bpp <= 8) ? (static_cast<size_t>(1) << bpp) : 0;
+
+                    std::vector<BYTE> info(sizeof(BITMAPINFOHEADER) +
+                                           colors * sizeof(RGBQUAD), 0);
+                    BITMAPINFO* bi = reinterpret_cast<BITMAPINFO*>(&info[0]);
+                    bi->bmiHeader.biSize        = sizeof(BITMAPINFOHEADER);
+                    bi->bmiHeader.biWidth       = static_cast<LONG>(bc->bcWidth);
+                    bi->bmiHeader.biHeight      = static_cast<LONG>(bc->bcHeight);
+                    bi->bmiHeader.biPlanes      = bc->bcPlanes;
+                    bi->bmiHeader.biBitCount    = static_cast<WORD>(bpp);
+                    bi->bmiHeader.biCompression = BI_RGB;
+
                     const size_t offset = sizeof(BITMAPCOREHEADER);
-                    if (bc->bcBitCount <= 8)
+                    const RGBTRIPLE* tri =
+                        reinterpret_cast<const RGBTRIPLE*>(p + offset);
+                    for (size_t i = 0; i < colors; ++i)
                     {
-                        const size_t colors = static_cast<size_t>(1) << bc->bcBitCount;
-                        bitsPtr = p + offset + colors * sizeof(RGBTRIPLE);
+                        bi->bmiColors[i].rgbRed   = tri[i].rgbtRed;
+                        bi->bmiColors[i].rgbGreen = tri[i].rgbtGreen;
+                        bi->bmiColors[i].rgbBlue  = tri[i].rgbtBlue;
                     }
-                    else
-                    {
-                        bitsPtr = p + offset;
-                    }
-                    ok = PasteDibToCanvas(
-                        reinterpret_cast<const BITMAPINFO*>(&converted), bitsPtr,
-                        size - offset);
+
+                    bitsPtr = p + offset + colors * sizeof(RGBTRIPLE);
+                    ok = PasteDibToCanvas(bi, bitsPtr, size - offset);
                 }
                 else if (headerSize >= sizeof(BITMAPINFOHEADER) && headerSize <= size)
                 {
+                    const BITMAPINFO* bmi = reinterpret_cast<const BITMAPINFO*>(p);
                     const size_t colors =
                         (bmi->bmiHeader.biBitCount <= 8)
                             ? (static_cast<size_t>(1) << bmi->bmiHeader.biBitCount)
@@ -2134,7 +2139,7 @@ bool CPaintView::PasteImageFromClipboard()
         if (HBITMAP hbm = static_cast<HBITMAP>(::GetClipboardData(CF_BITMAP)))
         {
             BITMAP bm;
-            if (::GetObject(hbm, sizeof(bm), &bm) == sizeof(bm) &&
+            if (::GetObject(hbm, sizeof(bm), &bm) == static_cast<int>(sizeof(bm)) &&
                 bm.bmWidth > 0 && bm.bmHeight > 0 && bm.bmBitsPixel > 0)
             {
                 BITMAPINFO bmi;
@@ -2651,8 +2656,15 @@ void CPaintView::BeginDraw(CPoint point, BOOL right)
     m_selMove = false;
     m_resizeDrag = false;
 
-    // 1. Ручки изменения размера полотна — раньше любых инструментов.
-    if (!right)
+    const int tool = Tool();
+
+    // 1. Ручки изменения размера полотна — раньше любых инструментов, кроме
+    // готового выделения: если рамка прижата к краю, ручки полотна под ней не
+    // видны, и тянуть надо рамку (у CImgWnd порядок тот же — ZoomedInDP сначала
+    // спрашивает CTracker::HitTest).
+    const bool selectionTakesHandles =
+        m_selActive && (tool == TOOL_SELECT || tool == TOOL_SELECT_FREE);
+    if (!right && !selectionTakesHandles)
     {
         const int handle = HitHandle(point);
         if (handle != 0)
@@ -2666,8 +2678,6 @@ void CPaintView::BeginDraw(CPoint point, BOOL right)
             return;
         }
     }
-
-    const int tool = Tool();
 
     // 2. Выделение отдельным инструментом, как в Paint («Выделить» 21202).
     if (!right && (tool == TOOL_SELECT || tool == TOOL_SELECT_FREE))

@@ -139,5 +139,20 @@
   </ItemGroup>
   <ItemGroup>
   </ItemGroup>
+  <!-- Понятная ошибка вместо MSB8020. Частая путаница:
+       v141 — это VS 2017 (отдельный компонент, обычно не установлен);
+       v170 — вообще не набор, а ИМЯ ПАПКИ MSBuild у VS 2022
+              (...\MSBuild\Microsoft\VC\v170\), поэтому MSBuild его не находит;
+       у VS 2022 набор называется v143, у VS 2026 — v145;
+       у VS 2019 — v142. Параметр /p:PlatformToolset можно не передавать вовсе:
+       выше .vcxproj сам выбирает установленный набор. -->
+  <Target Name="PB_CheckToolset" BeforeTargets="PrepareForBuild">
+    <ItemGroup Condition="'$(VCTargetsPath)'!=''">
+      <_PB_InstalledToolset
+          Include="$([System.IO.Directory]::GetDirectories('$(VCTargetsPath)\Platforms\$(Platform)\PlatformToolsets'))" />
+    </ItemGroup>
+    <Error Condition="'$(VCTargetsPath)'!='' and !Exists('$(VCTargetsPath)\Platforms\$(Platform)\PlatformToolsets\$(PlatformToolset)\Toolset.props')"
+           Text="Набор инструментов '$(PlatformToolset)' не установлен. Установленные наборы: @(_PB_InstalledToolset->'%(Filename)', ', '). Самые частые ошибки: v141 — это VS 2017, v170 — не набор, а имя папки MSBuild у VS 2022; у VS 2022 набор называется v143, у VS 2026 — v145. Запустите без /p:PlatformToolset — .vcxproj выберет установленный набор сам." />
+  </Target>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

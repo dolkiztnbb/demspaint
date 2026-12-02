@@ -44,8 +44,24 @@ echo Не удалось пересобрать ресурсы ^(python^) — б
 
 :build
 echo [3/4] msbuild
+if defined MSPAINT_TOOLSET (
+  echo    набор инструментов задан вручную: %MSPAINT_TOOLSET%
+) else (
+  echo    набор инструментов: выберет .vcxproj ^(v145, если установлен, иначе v143^)
+)
 msbuild "%~dp0MspaintHost.sln" /p:Configuration=Release /p:Platform=x64 %TOOLSET_ARG% /m /v:minimal
-if errorlevel 1 exit /b 1
+if errorlevel 1 (
+  echo.
+  echo Сборка не удалась. Частые причины:
+  echo   MSB8020 - не тот набор инструментов. v141 - это VS 2017, v170 - не набор,
+  echo             а имя папки MSBuild у VS 2022; у VS 2022 набор v143, у VS 2026 v145.
+  echo             Уберите /p:PlatformToolset (или "set MSPAINT_TOOLSET=") - проект
+  echo             выберет установленный набор сам.
+  echo   MSB8041 - в Visual Studio Installer нет MFC для этого набора: нужен компонент
+  echo             "C++ MFC для последних средств сборки vNNN ^(x86 и x64^)".
+  echo   MSB8036 - нет Windows 10/11 SDK.
+  exit /b 1
+)
 
 rem --- 4. локальные копии .mun/.mui ----------------------------------------------
 rem Хост ищет ресурсы в порядке: %MSPAINT_RES_DIR% -> .\resources -> каталог exe ->
