@@ -364,19 +364,22 @@ static WNDPROC HostGuardPrevious(HWND hwnd)
     return NULL;
 }
 
-// Чужое окно — то, чей класс зарегистрирован НЕ нашим модулем. Так попадают и
-// окна uiribbon (UIRibbonCommandBar, NUIPane, NetUI*), и служебные окна ATL
-// (UserAdapterWindowClass), и всё, что framework создаст позже; окна MFC
-// (классы «Afx:…») при этом не трогаются.
-static bool IsForeignWindowClass(HWND hwnd)
-{
-    if (hwnd == NULL || ::IsWindow(hwnd) == FALSE)
-        return false;
+// Что защищаем: все окна нашей нити, КРОМЕ наших собственных (рамка, холст,
+// строка состояния) — их код под нашим контролем, и глотать там исключения
+// незачем. Опираться на модуль класса нельзя: у ATL-окон uiribbon
+// GCLP_HMODULE указывает на наш exe (ATL регистрирует класс «на процесс»),
+// и именно окна ленты выпадали из защиты — в стеке падения нашей процедуры не
+// было вовсе, хотя «под защитой» числилось 17 окон.
+static HWND g_ownWindows[4] = { NULL, NULL, NULL, NULL };
 
-    const HMODULE owner = reinterpret_cast<HMODULE>(::GetClassLongPtr(hwnd, GCLP_HMODULE));
-    if (owner == NULL)
-        return true;                 // системный класс: своего модуля у него нет
-    return owner != ::GetModuleHandleW(NULL);
+static bool IsOwnWindow(HWND hwnd)
+{
+    for (int i = 0; i < static_cast<int>(_countof(g_ownWindows)); ++i)
+    {
+        if (g_ownWindows[i] != NULL && g_ownWindows[i] == hwnd)
+            return true;
+    }
+    return false;
 }
 
 // Сюда попадаем, только когда чужое окно действительно рухнуло.
@@ -444,7 +447,7 @@ static LRESULT CALLBACK HostGuardedProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 
 static void HostGuardOne(HWND hwnd, int* count)
 {
-    if (!IsForeignWindowClass(hwnd))
+    if (hwnd == NULL || ::IsWindow(hwnd) == FALSE || IsOwnWindow(hwnd))
         return;
 
     const WNDPROC current = reinterpret_cast<WNDPROC>(
@@ -501,11 +504,16 @@ void CMainFrame::GuardRibbonWindows()
     if (!m_ribbonOk || m_hWnd == NULL)
         return;
 
+    g_ownWindows[0] = m_hWnd;
+    g_ownWindows[1] = m_view.GetSafeHwnd();
+    g_ownWindows[2] = m_status.GetSafeHwnd();
+    g_ownWindows[3] = NULL;
+
     int count = 0;
     ::EnumThreadWindows(::GetCurrentThreadId(), &HostGuardThreadProc,
                         reinterpret_cast<LPARAM>(&count));
     if (count > 0)
-        HostLogf(L"host: чужие окна под защитой — %d", count);
+        HostLogf(L"host: окна под защитой — %d", count);
 }
 
 void CMainFrame::StartRibbon()

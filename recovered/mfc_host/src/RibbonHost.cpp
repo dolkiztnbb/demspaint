@@ -399,6 +399,42 @@ HRESULT CRibbonHost::Init(HWND hwnd, CResourceStore* store)
     if (FAILED(hr))
         return hr;
 
+    // Режимы. В разметке Paint их ровно два: ApplicationModes "0" (бит 0x1) и
+    // "1" (бит 0x2); вкладки «Главная»/«Вид» и их группы помечены
+    // ApplicationModes = 2, то есть живут в режиме "1". Ставим маску 0x2.
+    //
+    // Ставить режимы надо ДО LoadUI. Если позвать SetModes, когда разметка уже
+    // загружена, framework запускает ПЕРЕХОД между режимами, и его первый кадр
+    // снимается с панели, у которой снимка ещё нет: следующий WM_TIMER панели
+    // NUIPane разыменовывает NULL — UIRibbon.dll+0x8F2CB, чтение по нулю. На
+    // этом падало с любой маской (0x2 и 0xA) и в любой момент после LoadUI;
+    // без вызова SetModes и до LoadUI не падает. Менять режим до LoadUI не на
+    // чем переходить, поэтому перехода нет.
+    m_modes = 0x2;                  // режим "1" — вкладки «Главная» и «Вид»
+    {
+        // Ручная проверка без пересборки: MSPAINT_RIBBON_MODES=0x3 включит оба
+        // объявленных режима, 0x1 — только «нулевой».
+        WCHAR modes[16] = { 0 };
+        if (::GetEnvironmentVariableW(L"MSPAINT_RIBBON_MODES", modes,
+                                      _countof(modes)) > 0)
+        {
+            const UINT requested = static_cast<UINT>(wcstoul(modes, NULL, 0));
+            m_modes = requested & 0xFu;     // за пределы известных битов не пускаем
+        }
+    }
+
+    // MSPAINT_RIBBON_MODES_LATE=1 — прежнее поведение (SetModes после LoadUI):
+    // оставлено, чтобы сравнить причины, если падение вернётся.
+    if (HostEnvFlag(L"MSPAINT_RIBBON_MODES_LATE"))
+    {
+        m_modesPending = true;
+        HostLogf(L"ribbon: режим отложен до первого кадра (маска 0x%X)", m_modes);
+    }
+    else
+    {
+        ApplyModes();               // до LoadUI: перехода режимов не будет
+    }
+
     // Ресурс: тип UIFILE, имя MSPAINT_RIBBON (21 724 Б из mspaint.exe.mun).
     //
     // Модуль выбираем ДО создания ленты, по наличию ресурса, и LoadUI вызываем
@@ -452,39 +488,6 @@ HRESULT CRibbonHost::Init(HWND hwnd, CResourceStore* store)
     m_hrGetView = hr;
     HostLogf(L"ribbon: GetView -> 0x%08X, высота %u пикс.", static_cast<unsigned>(hr),
              m_pRibbon ? Height() : 0u);
-
-    // Режимы ленты. В оригинале CPBApp::InitRibbonUI делает ровно это:
-    //   *(uint *)(app + 0x180) = 0;      // маска
-    //   *(uint *)(app + 0x180) = 2;      // бит 1 = режим 1, «обычный вид»
-    //   CPBApp::SetRibbonMode(app, 3);   // ещё и режим 3
-    // Без SetModes лента не показывает ни «Главную», ни «Вид»: у этих вкладок
-    // и у всех их групп в разметке стоит ApplicationModes = 2 (бит 1 = режим
-    // "1"), а при пустом наборе режимов framework считает их неактивными.
-    // Отсюда и была картина «одна контекстная вкладка, остальных нет».
-    //
-    // ВАЖНО: режимов в разметке Paint ровно два — "0" (бит 0x1) и "1" (бит
-    // 0x2); см. recovered/ribbon/real/props.md, ключ ApplicationModes:
-    // "0" → 0x1, "1" → 0x2, "0,1" → 0x3. Ставить бит вне разметки нельзя:
-    // режим, в котором не видно ни одного элемента, framework всё равно
-    // собирает, и его отрисовка падает — UIRibbon.dll+0x8F2CB, WM_TIMER панели
-    // NUIPane, чтение по нулю. Проверено: с маской 0xA (биты 1 и 3, «режим 3»
-    // из ничего) процесс падал сразу после первого кадра ленты, с
-    // MSPAINT_RIBBON_NO_MODES=1 — работал.
-    m_modes = 0x2;                  // режим "1" — вкладки «Главная» и «Вид»
-    {
-        // Ручная проверка без пересборки: MSPAINT_RIBBON_MODES=0x3 включит оба
-        // объявленных режима, 0x1 — только «нулевой».
-        WCHAR modes[16] = { 0 };
-        if (::GetEnvironmentVariableW(L"MSPAINT_RIBBON_MODES", modes,
-                                      _countof(modes)) > 0)
-        {
-            const UINT requested = static_cast<UINT>(wcstoul(modes, NULL, 0));
-            m_modes = requested & 0xFu;     // за пределы известных битов не пускаем
-        }
-    }
-    // Отдать режимы СЕЙЧАС нельзя: лента ещё ни разу не рисовалась.
-    m_modesPending = true;
-    HostLogf(L"ribbon: режимы отложены до первого кадра ленты (маска 0x%X)", m_modes);
 
     // Список шрифтов нужен панели «Шрифт» (контекстная вкладка «Текст»).
     EnsureFontFamilies();
@@ -2133,9 +2136,13 @@ void CRibbonHost::ApplyModes()
     if (HostEnvFlag(L"MSPAINT_RIBBON_NO_MODES"))
         return;
 
+    // Порядок важен: до LoadUI перехода режимов не существует, после — он
+    // есть, и его отрисовка падает. Пишем в лог, когда именно позвали.
+    const bool afterLoadUI = SUCCEEDED(m_hrLoadUI);
     const HRESULT hr = m_pFramework->SetModes(static_cast<UINT32>(m_modes));
-    HostLogf(L"ribbon: SetModes -> 0x%08X, режимов %u (маска 0x%X)",
-             static_cast<unsigned>(hr), count, m_modes);
+    HostLogf(L"ribbon: SetModes -> 0x%08X, режимов %u (маска 0x%X), после LoadUI: %s",
+             static_cast<unsigned>(hr), count, m_modes,
+             afterLoadUI ? L"да" : L"нет");
 }
 
 void CRibbonHost::InvalidateValue(UINT commandId, const PROPERTYKEY& key)
