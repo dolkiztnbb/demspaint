@@ -891,6 +891,7 @@ cut -d, -f5 recovered/mspaint/functions.csv | sort | uniq -c | sort -rn | head -
 | `ribbon_model.py` | модель ленты из STRINGTABLE MUI → `ribbon.json`, `ribbon.xml` (uicc), HTML-превью |
 | `gui_emit.py` | генерация `mspaint.rc` + `resource.h` и самодостаточного HTML-превью интерфейса |
 | `pe_imports.py` | таблицы импорта/delay-импорта и экспорта любого PE (`imports()`, `delay_imports()`, `exports()`) |
+| `pe_pdburl.py` | отладочный каталог PE: GUID/age из записи CodeView → точный адрес PDB на сервере символов Microsoft; `--check` сверяет локальный PDB с exe |
 | `import_map.py` | склейка импортов exe с экспортами и PDB MFC42u → `recovered/imports/*` (ординалы → имена) |
 | `apply_imports.py` | привязка дерева к настоящим импортам: `__ext_X` → `X`, генерация `imports.h`, откат конфликтующих имён |
 | `pe_data.py` | выгрузка `.rdata`/`.data`: таблицы указателей на код, `CRuntimeClass` (имя класса + `sizeof`), строки |
