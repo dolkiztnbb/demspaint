@@ -817,7 +817,9 @@ python3 tools/rc_from_mun.py symbols/mspaint.exe.mun --out recovered/mfc_host/re
 что каждый файл ресурса существует относительно каталога `.rc`, что нет дубликатов «id + тип»
 (`rc.exe` на них падает), что нет опечаток в типе (`UIFILE`/`IMAGE` — не ключевые слова `rc.exe`,
 они уходят как строковые типы, это ожидаемо), что `BEGIN`/`END` сбалансированы и кодировка та,
-которую ждёт `rc.exe` для кириллицы. На текущем `.rc`: **943 ресурса, 0 ошибок**.
+которую ждёт `rc.exe` для кириллицы. Отдельно ловится `\"`: кавычку внутри строки `rc.exe`
+принимает только как `""` (удвоение), на C-style `\"` он останавливается с RC2104 —
+именно так и упала первая сборка хоста на строке 36082. На текущем `.rc`: **943 ресурса, 0 ошибок**.
 
 **Сторона кода.** Добавлен `recovered/mfc_host/src/RibbonHost.cpp` — прямой аналог
 `CPBFrame::InitRibbonUI`: `CoCreateInstance(CLSID_UIRibbonFramework)` → `Initialize(hwnd, this)` →
@@ -976,7 +978,7 @@ cut -d, -f5 recovered/mspaint/functions.csv | sort | uniq -c | sort -rn | head -
 | `ribbon_model.py` | модель ленты из STRINGTABLE MUI → `ribbon.json`, `ribbon.xml` (uicc), HTML-превью |
 | `gui_emit.py` | генерация `mspaint.rc` + `resource.h` и самодостаточного HTML-превью интерфейса; подключает `rc_from_mun.py` для ресурсов `.mun` |
 | `rc_from_mun.py` | `mspaint.exe.mun` → файлы ресурсов + строки `.rc` (`UIFILE`, 799 `IMAGE`, 33 `BITMAP` c `BITMAPFILEHEADER`, `HTML` из MUI) и `manifest.tsv` с sha256; `--emit-header` пишет `src/ribbon_cmds.h` |
-| `rc_check.py` | проверка `.rc` без `rc.exe`: кодировка, `#include`, существование файлов, дубликаты «id + тип», `BEGIN`/`END` |
+| `rc_check.py` | проверка `.rc` без `rc.exe`: кодировка, `#include`, существование файлов, дубликаты «id + тип», `BEGIN`/`END`, `\"` вместо `""` (RC2104) |
 | `res_probe.py` | цепочка поиска `.mun`/`.mui` в хосте (`%MSPAINT_RES_DIR%` → `resources` → каталог exe → Windows → встроенные): что нашлось, что внутри, версия, предупреждение о разных сборках |
 | `pe_imports.py` | таблицы импорта/delay-импорта и экспорта любого PE (`imports()`, `delay_imports()`, `exports()`) |
 | `pe_pdburl.py` | отладочный каталог PE: GUID/age из записи CodeView → точный адрес PDB на сервере символов Microsoft; `--check` сверяет локальный PDB с exe |
