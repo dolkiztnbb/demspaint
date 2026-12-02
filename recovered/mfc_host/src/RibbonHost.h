@@ -5,7 +5,7 @@
 //   CoCreateInstance(CLSID_UIRibbonFramework)
 //   -> Initialize(hwnd, IUIApplication*)         // объект CApplication у Paint
 //   -> LoadUI(hInstance, L"MSPAINT_RIBBON")      // читает ресурс UIFILE
-//   -> LoadUI(hInstance, L"MSPAINT_RIBBON")
+//   -> GetView(UI_VIEWTYPE_RIBBON, IID_IUIRibbon)
 //
 // Разметка — настоящая: UIFILE MSPAINT_RIBBON (21 724 Б) из mspaint.exe.mun,
 // картинки — 799 ресурсов IMAGE оттуда же (их же грузит Paint через WIC).
@@ -48,8 +48,13 @@ public:
     HRESULT Init(HWND hwnd, CResourceStore* store);
     void    Destroy();
 
-    UINT    Height();                      // высота ленты в пикселях
+    UINT    Height() const;                // высота ленты в пикселях
     bool    IsActive() const { return m_pFramework != NULL; }
+
+    // Что именно ответила система на каждом шаге: HRESULT-ы, модуль, из
+    // которого взяли UIFILE, его размер. Идёт в host.log и в диалог
+    // «Диагностика ленты» — иначе причину «ленты нет» не видно.
+    CString Diagnostic() const;
 
     // IUnknown
     IFACEMETHODIMP QueryInterface(REFIID riid, void** ppv);
@@ -88,4 +93,14 @@ private:
     IWICImagingFactory* m_pWic;
     std::map<UINT, IUIImage*> m_images;    // id IMAGE -> картинка для ленты
     std::map<UINT, HBITMAP>   m_bitmaps;   // чтобы было что удалять в Destroy()
+
+    // Диагностика последней попытки загрузки (см. Diagnostic()).
+    HRESULT   m_hrCreate;
+    HRESULT   m_hrInitialize;
+    HRESULT   m_hrLoadUI;
+    HRESULT   m_hrLoadUISelf;     // повторная попытка со своим exe, S_FALSE — не пробовали
+    HRESULT   m_hrGetView;
+    HINSTANCE m_hModUsed;         // модуль, из которого читали UIFILE
+    bool      m_uifileFound;      // FindResource(L"UIFILE") нашёл ресурс
+    DWORD     m_uifileSize;
 };

@@ -14,6 +14,7 @@
 // если ресурса IMAGE нет. Здесь тот же путь.
 #include "pch.h"
 #include "RibbonHost.h"
+#include "HostLog.h"
 
 // INITGUID и <uiribbon.h> — в RibbonHost.h (GUID/PKEY определяются на месте).
 #include <wincodec.h>
@@ -57,7 +58,10 @@ HRESULT InitStringProp(LPCWSTR text, PROPVARIANT* ppropvar)
 
 CRibbonHost::CRibbonHost()
     : m_refs(1), m_hwnd(NULL), m_store(NULL), m_pFramework(NULL), m_pRibbon(NULL),
-      m_pImageFactory(NULL), m_pWic(NULL)
+      m_pImageFactory(NULL), m_pWic(NULL),
+      m_hrCreate(E_FAIL), m_hrInitialize(E_FAIL), m_hrLoadUI(E_FAIL),
+      m_hrLoadUISelf(S_FALSE), m_hrGetView(E_FAIL),
+      m_hModUsed(NULL), m_uifileFound(false), m_uifileSize(0)
 {
 }
 
@@ -71,20 +75,63 @@ HRESULT CRibbonHost::Init(HWND hwnd, CResourceStore* store)
     m_hwnd = hwnd;
     m_store = store;
 
+    HostLogf(L"ribbon: Init, hwnd=0x%p, store=%s",
+             reinterpret_cast<void*>(hwnd),
+             store ? static_cast<LPCWSTR>(store->Summary()) : L"(нет)");
+
     HRESULT hr = ::CoCreateInstance(CLSID_UIRibbonFramework, NULL, CLSCTX_INPROC_SERVER,
                                     IID_PPV_ARGS(&m_pFramework));
+    m_hrCreate = hr;
+    HostLogf(L"ribbon: CoCreateInstance(CLSID_UIRibbonFramework) -> 0x%08X",
+             static_cast<unsigned>(hr));
     if (FAILED(hr))
         return hr;
 
     hr = m_pFramework->Initialize(hwnd, static_cast<IUIApplication*>(this));
+    m_hrInitialize = hr;
+    HostLogf(L"ribbon: IUIFramework::Initialize -> 0x%08X", static_cast<unsigned>(hr));
     if (FAILED(hr))
         return hr;
 
     // Ресурс: тип UIFILE, имя MSPAINT_RIBBON (21 724 Б из mspaint.exe.mun).
     // Модуль берём у хранилища: если рядом с exe (или по MSPAINT_RES_DIR) лежит
     // свой mspaint.exe.mun, разметка придёт из него, а не из встроенной копии.
-    HINSTANCE hMod = m_store ? m_store->RibbonModule() : AfxGetInstanceHandle();
-    hr = m_pFramework->LoadUI(hMod, L"MSPAINT_RIBBON");
+    m_hModUsed = m_store ? m_store->RibbonModule() : AfxGetInstanceHandle();
+
+    // Проверяем ресурс сами: если FindResource не нашёл UIFILE, LoadUI вернёт
+    // ошибку по причине «нет ресурса», а не «плохая разметка» — это разные вещи.
+    const HRSRC hUifile = ::FindResourceW(m_hModUsed, L"MSPAINT_RIBBON", L"UIFILE");
+    m_uifileFound = hUifile != NULL;
+    m_uifileSize = hUifile ? ::SizeofResource(m_hModUsed, hUifile) : 0;
+
+    WCHAR modPath[MAX_PATH] = { 0 };
+    ::GetModuleFileNameW(m_hModUsed, modPath, MAX_PATH);
+    HostLogf(L"ribbon: модуль \"%s\", UIFILE MSPAINT_RIBBON: %s, %lu байт",
+             modPath, m_uifileFound ? L"найден" : L"НЕ найден",
+             static_cast<unsigned long>(m_uifileSize));
+
+    hr = m_pFramework->LoadUI(m_hModUsed, L"MSPAINT_RIBBON");
+    m_hrLoadUI = hr;
+    HostLogf(L"ribbon: LoadUI(%s) -> 0x%08X", modPath, static_cast<unsigned>(hr));
+
+    // Откат: если разметку не приняли из внешнего .mun (он открыт как datafile,
+    // без DllMain и релокаций), пробуем свой exe — там та же разметка лежит
+    // вкомпилированной из res\mspaint.rc.
+    if (FAILED(hr) && m_hModUsed != AfxGetInstanceHandle())
+    {
+        m_hModUsed = AfxGetInstanceHandle();
+        ::GetModuleFileNameW(m_hModUsed, modPath, MAX_PATH);
+        const HRSRC hSelf = ::FindResourceW(m_hModUsed, L"MSPAINT_RIBBON", L"UIFILE");
+        m_uifileFound = hSelf != NULL;
+        m_uifileSize = hSelf ? ::SizeofResource(m_hModUsed, hSelf) : 0;
+        m_hrLoadUISelf = m_pFramework->LoadUI(m_hModUsed, L"MSPAINT_RIBBON");
+        HostLogf(L"ribbon: откат на свой exe \"%s\" (UIFILE: %s, %lu байт) -> 0x%08X",
+                 modPath, m_uifileFound ? L"найден" : L"НЕ найден",
+                 static_cast<unsigned long>(m_uifileSize),
+                 static_cast<unsigned>(m_hrLoadUISelf));
+        if (SUCCEEDED(m_hrLoadUISelf))
+            hr = m_hrLoadUISelf;
+    }
     if (FAILED(hr))
         return hr;
 
@@ -93,6 +140,9 @@ HRESULT CRibbonHost::Init(HWND hwnd, CResourceStore* store)
     hr = m_pFramework->GetView(UI_VIEWTYPE_RIBBON, IID_PPV_ARGS(&m_pRibbon));
     if (FAILED(hr))
         hr = m_pFramework->GetView(0, IID_PPV_ARGS(&m_pRibbon));
+    m_hrGetView = hr;
+    HostLogf(L"ribbon: GetView -> 0x%08X, высота %u пикс.", static_cast<unsigned>(hr),
+             m_pRibbon ? Height() : 0u);
     return hr;
 }
 
@@ -121,7 +171,43 @@ void CRibbonHost::Destroy()
     if (m_pWic)          { m_pWic->Release();          m_pWic = NULL; }
 }
 
-UINT CRibbonHost::Height()
+// Короткий разбор для диалога «Диагностика ленты»: по нему видно, на каком шаге
+// всё остановилось. Полная версия с путями — в host.log.
+CString CRibbonHost::Diagnostic() const
+{
+    CString s, line;
+    if (!m_pFramework)
+        return L"Лента не создана: CoCreateInstance не удался.\r\n";
+
+    line.Format(L"  CoCreateInstance: 0x%08X\r\n", static_cast<unsigned>(m_hrCreate));
+    s += line;
+    line.Format(L"  Initialize:       0x%08X\r\n", static_cast<unsigned>(m_hrInitialize));
+    s += line;
+    line.Format(L"  LoadUI:           0x%08X\r\n", static_cast<unsigned>(m_hrLoadUI));
+    s += line;
+    if (m_hrLoadUISelf != S_FALSE)
+    {
+        line.Format(L"  LoadUI (свой exe): 0x%08X\r\n", static_cast<unsigned>(m_hrLoadUISelf));
+        s += line;
+    }
+    line.Format(L"  GetView:          0x%08X\r\n", static_cast<unsigned>(m_hrGetView));
+    s += line;
+
+    WCHAR modPath[MAX_PATH] = { 0 };
+    if (m_hModUsed)
+        ::GetModuleFileNameW(m_hModUsed, modPath, MAX_PATH);
+    line.Format(L"  Модуль разметки: %s\r\n", modPath[0] ? modPath : L"(нет)");
+    s += line;
+    line.Format(L"  UIFILE MSPAINT_RIBBON: %s, %lu байт\r\n",
+                m_uifileFound ? L"найден" : L"НЕ найден",
+                static_cast<unsigned long>(m_uifileSize));
+    s += line;
+    line.Format(L"  Высота ленты: %u пикс.\r\n", m_pRibbon ? Height() : 0u);
+    s += line;
+    return s;
+}
+
+UINT CRibbonHost::Height() const
 {
     UINT height = 0;
     if (m_pRibbon)

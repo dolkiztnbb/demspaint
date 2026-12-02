@@ -131,9 +131,15 @@ void CPaintView::OnMouseMove(UINT /*nFlags*/, CPoint point)
     m_last = point;
 }
 
-void CPaintView::OnRButtonDown(UINT /*nFlags*/, CPoint /*point*/)
+// Правая кнопка — контекстное меню Paint (ресурс 113 из .mui), а не заливка:
+// заливка мышью в Paint живёт в инструменте, а меню по правой кнопке — это
+// как раз то, что в .mui восстановлено и работает. «Очистить» есть в «Правка».
+void CPaintView::OnRButtonDown(UINT /*nFlags*/, CPoint point)
 {
-    Clear();
+    ClientToScreen(&point);
+    GetParent()->SendMessage(WM_CONTEXTMENU, reinterpret_cast<WPARAM>(m_hWnd),
+                             MAKELPARAM(static_cast<WORD>(point.x),
+                                        static_cast<WORD>(point.y)));
 }
 
 void CPaintView::SelectAll()
