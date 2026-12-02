@@ -5,6 +5,10 @@
 #include "HostLog.h"
 
 #include <cmath>
+#include <vector>
+
+// DeviceCapabilities/GetDefaultPrinter — список бумаги принтера (диалог 133).
+#pragma comment(lib, "winspool.lib")
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -358,7 +362,12 @@ void CResizeDlg::OnOK()
 IMPLEMENT_DYNAMIC(CPageSetupDlg, CDialog)
 BEGIN_MESSAGE_MAP(CPageSetupDlg, CDialog)
 END_MESSAGE_MAP()
-CPageSetupDlg::CPageSetupDlg(CWnd* pParent) : CDialog(IDD_PAGESETUP, pParent) {}
+
+CPageSetupDlg::CPageSetupDlg(const HOST_PAGE_SETUP& setup, CWnd* pParent)
+    : CDialog(IDD_PAGESETUP, pParent)
+    , m_setup(setup)
+{
+}
 
 INT_PTR CPageSetupDlg::DoModal()
 {
@@ -368,4 +377,132 @@ INT_PTR CPageSetupDlg::DoModal()
         return IDCANCEL;
     }
     return CDialog::DoModal();
+}
+
+// Списки бумаги и подачи — из драйвера принтера по умолчанию, как в Paint:
+// DC_PAPERNAMES/DC_PAPERS и DC_BINNAMES/DC_BINS.
+void CPageSetupDlg::FillPrinterCombos()
+{
+    CComboBox* paper = static_cast<CComboBox*>(GetDlgItem(IDC_PS_PAPER));
+    CComboBox* source = static_cast<CComboBox*>(GetDlgItem(IDC_PS_SOURCE));
+
+    DWORD length = 0;
+    ::GetDefaultPrinterW(NULL, &length);
+    CString device;
+    if (length > 0)
+    {
+        std::vector<wchar_t> buffer(length + 1, 0);
+        if (::GetDefaultPrinterW(&buffer[0], &length))
+            device = &buffer[0];
+    }
+    if (device.IsEmpty())
+        return;
+
+    if (paper != NULL)
+    {
+        const int count = ::DeviceCapabilitiesW(device, NULL, DC_PAPERNAMES, NULL, NULL);
+        if (count > 0)
+        {
+            std::vector<wchar_t> names(static_cast<size_t>(count) * 64, 0);
+            std::vector<WORD> ids(static_cast<size_t>(count), 0);
+            if (::DeviceCapabilitiesW(device, NULL, DC_PAPERNAMES, &names[0], NULL) == count &&
+                ::DeviceCapabilitiesW(device, NULL, DC_PAPERS, reinterpret_cast<LPWSTR>(&ids[0]),
+                                      NULL) == count)
+            {
+                for (int i = 0; i < count; ++i)
+                {
+                    const int index = paper->AddString(&names[static_cast<size_t>(i) * 64]);
+                    if (index >= 0)
+                    {
+                        paper->SetItemData(index, ids[static_cast<size_t>(i)]);
+                        if (m_setup.paperSize > 0 &&
+                            ids[static_cast<size_t>(i)] == static_cast<WORD>(m_setup.paperSize))
+                            paper->SetCurSel(index);
+                    }
+                }
+            }
+        }
+    }
+
+    if (source != NULL)
+    {
+        const int count = ::DeviceCapabilitiesW(device, NULL, DC_BINNAMES, NULL, NULL);
+        if (count > 0)
+        {
+            std::vector<wchar_t> names(static_cast<size_t>(count) * 24, 0);
+            std::vector<WORD> ids(static_cast<size_t>(count), 0);
+            if (::DeviceCapabilitiesW(device, NULL, DC_BINNAMES, &names[0], NULL) == count &&
+                ::DeviceCapabilitiesW(device, NULL, DC_BINS, reinterpret_cast<LPWSTR>(&ids[0]),
+                                      NULL) == count)
+            {
+                for (int i = 0; i < count; ++i)
+                {
+                    const int index = source->AddString(&names[static_cast<size_t>(i) * 24]);
+                    if (index >= 0)
+                    {
+                        source->SetItemData(index, ids[static_cast<size_t>(i)]);
+                        if (m_setup.paperSource > 0 &&
+                            ids[static_cast<size_t>(i)] == static_cast<WORD>(m_setup.paperSource))
+                            source->SetCurSel(index);
+                    }
+                }
+            }
+        }
+    }
+}
+
+BOOL CPageSetupDlg::OnInitDialog()
+{
+    CDialog::OnInitDialog();
+
+    CheckRadioButton(IDC_PS_PORTRAIT, IDC_PS_LANDSCAPE,
+                     m_setup.orientation == DMORIENT_LANDSCAPE ? IDC_PS_LANDSCAPE
+                                                              : IDC_PS_PORTRAIT);
+
+    CString text;
+    text.Format(_T("%d"), m_setup.marginLeft);
+    SetDlgItemText(IDC_PS_LEFT, text);
+    text.Format(_T("%d"), m_setup.marginTop);
+    SetDlgItemText(IDC_PS_TOP, text);
+    text.Format(_T("%d"), m_setup.marginRight);
+    SetDlgItemText(IDC_PS_RIGHT, text);
+    text.Format(_T("%d"), m_setup.marginBottom);
+    SetDlgItemText(IDC_PS_BOTTOM, text);
+
+    CheckDlgButton(IDC_PS_CENTER_H, m_setup.centerHorizontally ? BST_CHECKED : BST_UNCHECKED);
+    CheckDlgButton(IDC_PS_CENTER_V, m_setup.centerVertically ? BST_CHECKED : BST_UNCHECKED);
+
+    FillPrinterCombos();
+    return TRUE;
+}
+
+void CPageSetupDlg::OnOK()
+{
+    m_setup.orientation = (IsDlgButtonChecked(IDC_PS_LANDSCAPE) == BST_CHECKED)
+        ? DMORIENT_LANDSCAPE : DMORIENT_PORTRAIT;
+
+    CString text;
+    GetDlgItemText(IDC_PS_LEFT, text);
+    m_setup.marginLeft = max(0, _ttoi(text));
+    GetDlgItemText(IDC_PS_TOP, text);
+    m_setup.marginTop = max(0, _ttoi(text));
+    GetDlgItemText(IDC_PS_RIGHT, text);
+    m_setup.marginRight = max(0, _ttoi(text));
+    GetDlgItemText(IDC_PS_BOTTOM, text);
+    m_setup.marginBottom = max(0, _ttoi(text));
+
+    m_setup.centerHorizontally =
+        (IsDlgButtonChecked(IDC_PS_CENTER_H) == BST_CHECKED) ? TRUE : FALSE;
+    m_setup.centerVertically =
+        (IsDlgButtonChecked(IDC_PS_CENTER_V) == BST_CHECKED) ? TRUE : FALSE;
+
+    CComboBox* paper = static_cast<CComboBox*>(GetDlgItem(IDC_PS_PAPER));
+    if (paper != NULL && paper->GetCurSel() >= 0)
+        m_setup.paperSize = static_cast<int>(paper->GetItemData(paper->GetCurSel()));
+
+    CComboBox* source = static_cast<CComboBox*>(GetDlgItem(IDC_PS_SOURCE));
+    if (source != NULL && source->GetCurSel() >= 0)
+        m_setup.paperSource = static_cast<int>(source->GetItemData(source->GetCurSel()));
+
+    CDialog::OnOK();
 }

@@ -97,6 +97,12 @@ public:
     BOOL   TextOnChar(UINT ch);
     void   DrawTextOverlay(CDC* pDC);
 
+    // ---- печать (20014) и предпросмотр (20017) ----
+    // Параметры страницы приходят из диалога 133; DEVMODE собирается из них
+    // перед показом окна печати, а сам рисунок печатается CView::OnFilePrint.
+    void   SetPageSetup(const HOST_PAGE_SETUP& setup) { m_pageSetup = setup; }
+    HOST_PAGE_SETUP PageSetup() const { return m_pageSetup; }
+
     void   UpdateScrollBars();
     void   NotifyStatus();         // отправить в окно значения всех панелей
 
@@ -149,6 +155,7 @@ protected:
     BOOL     m_shapeDrag;
     BOOL     m_dirty;
     BOOL     m_monochrome;         // «черно-белое» из диалога 105
+    HOST_PAGE_SETUP m_pageSetup;   // диалог 133 «Параметры страницы»
 
     // текст (21303)
     BOOL     m_textEditing;
@@ -258,6 +265,10 @@ protected:
     afx_msg void OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
     afx_msg BOOL OnMouseWheel(UINT nFlags, short zDelta, CPoint pt);
     afx_msg BOOL OnSetCursor(CWnd* pWnd, UINT nHitTest, UINT message);
+    afx_msg BOOL OnPreparePrinting(CPrintInfo* pInfo);
+    afx_msg void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
+    afx_msg void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
+    afx_msg void OnPrint(CDC* pDC, CPrintInfo* pInfo);
 
     DECLARE_MESSAGE_MAP()
 };

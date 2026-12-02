@@ -54,6 +54,7 @@ protected:
     void ShowContextMenu(CPoint point);
     void ShowImageProperties();          // диалог 105 «Свойства изображения»
     void ShowResizeSkew();               // диалог 113 «Изменение размеров и наклона»
+    void ShowPageSetup();                // диалог 133 «Параметры страницы»
     void LaunchPaint3DOrComplain();      // 59500/59501 → Paint 3D, иначе строка 59502
     void ShowStatusBar(BOOL show);
 

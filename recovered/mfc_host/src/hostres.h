@@ -29,6 +29,28 @@
 #define IDM_HOST_ZOOM100     40022               // вид: «100%»
 #define IDM_HOST_STATUS      40023               // вид: «Строка состояния»
 
+// Параметры страницы (диалог 133) и печать. Значения в миллиметрах, как в
+// шаблоне диалога; DEVMODE собирается из них при печати.
+struct HOST_PAGE_SETUP
+{
+    int  orientation;        // DMORIENT_PORTRAIT / DMORIENT_LANDSCAPE
+    int  marginLeft;         // мм
+    int  marginTop;
+    int  marginRight;
+    int  marginBottom;
+    BOOL centerHorizontally;
+    BOOL centerVertically;
+    int  paperSize;          // DMPAPER_*, 0 — как в принтере по умолчанию
+    int  paperSource;
+
+    HOST_PAGE_SETUP()
+        : orientation(DMORIENT_PORTRAIT), marginLeft(19), marginTop(19),
+          marginRight(19), marginBottom(19), centerHorizontally(FALSE),
+          centerVertically(FALSE), paperSize(0), paperSource(0)
+    {
+    }
+};
+
 // Панели строки состояния живут в src/AppletStatusBar.h (шесть панелей со
 // своими id, как CStatBar). Здесь их быть не должно: ID_SEPARATOR-панель MFC
 // затирает на каждом простое (AFX_IDS_IDLEMESSAGE), а id из этого файла уже
@@ -37,7 +59,7 @@
 // Версия сборки хоста. Пишется в host.log первой строкой и показывается в
 // «О программе»: по одному host.log видно, какой именно код запущен (при
 // сборке старой ветки строка другая, и это сразу заметно).
-#define HOST_BUILD_TAG  L"2026-12-01 build6: поворот/наклон, текст со своим редактором"
+#define HOST_BUILD_TAG  L"2026-12-01 build7: поворот/наклон, текст, печать с параметрами страницы"
 
 // Иконка хоста: mspaint.ico в res/host.rc. В MUI её нет, поэтому id живёт здесь,
 // а не в сгенерированном resource.h (его перезаписывает tools/gui_emit.py).

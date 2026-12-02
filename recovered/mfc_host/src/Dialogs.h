@@ -117,13 +117,42 @@ protected:
     DECLARE_MESSAGE_MAP()
 };
 
+// 133 «Параметры страницы». Контролы шаблона: 1056 «Книжная» / 1057
+// «Альбомная», поля 1155-1158 (слева/сверху/справа/снизу, в миллиметрах),
+// флажки 1211/1212 «Центрирование», списки 1137 «Размер» и 1138 «Подача».
+// Список бумаги наполняется тем же способом, что в Paint — через
+// DeviceCapabilities выбранного принтера, поэтому там настоящие названия.
 class CPageSetupDlg : public CDialog
 {
     DECLARE_DYNAMIC(CPageSetupDlg)
 public:
-    explicit CPageSetupDlg(CWnd* pParent = NULL);
+    explicit CPageSetupDlg(const HOST_PAGE_SETUP& setup, CWnd* pParent = NULL);
     enum { IDD = IDD_PAGESETUP };       // 133 «Параметры страницы»
+
+    HOST_PAGE_SETUP Result() const { return m_setup; }
+
     virtual INT_PTR DoModal();
 protected:
+    HOST_PAGE_SETUP m_setup;
+
+    enum
+    {
+        IDC_PS_PORTRAIT = 1056,
+        IDC_PS_LANDSCAPE = 1057,
+        IDC_PS_LEFT = 1155,
+        IDC_PS_TOP = 1156,
+        IDC_PS_RIGHT = 1157,
+        IDC_PS_BOTTOM = 1158,
+        IDC_PS_CENTER_H = 1211,
+        IDC_PS_CENTER_V = 1212,
+        IDC_PS_PAPER = 1137,
+        IDC_PS_SOURCE = 1138
+    };
+
+    void FillPrinterCombos();
+
+    virtual BOOL OnInitDialog();
+    virtual void OnOK();
+
     DECLARE_MESSAGE_MAP()
 };

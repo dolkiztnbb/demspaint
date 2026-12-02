@@ -114,6 +114,7 @@
     <ClCompile Include="src\LegacyRuntime.cpp" />
     <ClCompile Include="src\Paint3D.cpp" />
     <ClCompile Include="src\TextTool.cpp" />
+    <ClCompile Include="src\Print.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\pch.h" />

@@ -469,6 +469,15 @@ LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
     case 20026:                 // «Свойства» в меню приложения
         ShowImageProperties();
         break;
+    case 20013:                 // «Параметры страницы» — диалог 133
+        ShowPageSetup();
+        break;
+    case 20014:                 // «Печать» — окно печати с DEVMODE
+        m_view.PostMessage(WM_COMMAND, ID_FILE_PRINT);
+        break;
+    case 20017:                 // «Предварительный просмотр»
+        m_view.PostMessage(WM_COMMAND, ID_FILE_PRINT_PREVIEW);
+        break;
     case 59500:                 // «Изменить с помощью Paint 3D»
     case 59501:                 // «Открыть Paint 3D»
         LaunchPaint3DOrComplain();
@@ -629,11 +638,8 @@ void CMainFrame::OnHostDialog(UINT nID)
         ShowResizeSkew();
         break;
     case IDM_HOST_PAGESETUP:
-    {
-        CPageSetupDlg dlg(this);
-        dlg.DoModal();
+        ShowPageSetup();
         break;
-    }
     case IDM_HOST_ABOUT:
         OnHostAbout();
         break;
@@ -775,6 +781,22 @@ void CMainFrame::LaunchPaint3DOrComplain()
     if (!store.LoadString(59502, text) || text.IsEmpty())
         text = _T("Не удалось запустить Paint 3D. Убедитесь, что он установлен.");
     AfxMessageBox(text, MB_OK | MB_ICONINFORMATION);
+}
+
+// Диалог 133 «Параметры страницы»: ориентация, поля, центрирование, бумага.
+// Значения хранит холст — из них собирается DEVMODE перед печатью.
+void CMainFrame::ShowPageSetup()
+{
+    CPageSetupDlg dialog(m_view.PageSetup(), this);
+    if (dialog.DoModal() != IDOK)
+        return;
+
+    m_view.SetPageSetup(dialog.Result());
+    const HOST_PAGE_SETUP setup = dialog.Result();
+    HostLogf(L"host: параметры страницы — %s, поля %d/%d/%d/%d мм, центр %d/%d, бумага %d",
+             setup.orientation == DMORIENT_LANDSCAPE ? L"альбомная" : L"книжная",
+             setup.marginLeft, setup.marginTop, setup.marginRight, setup.marginBottom,
+             setup.centerHorizontally, setup.centerVertically, setup.paperSize);
 }
 
 // Диалог 113 «Изменение размеров и наклона»: процент или точки, «Сохранить
