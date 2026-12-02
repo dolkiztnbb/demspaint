@@ -17,6 +17,7 @@
 #include "HostLog.h"
 
 #include <cmath>
+#include <vector>
 
 namespace {
 
@@ -72,6 +73,69 @@ void CaretLineAndColumn(const CString& text, int caret, int& line, int& column)
     }
 }
 
+// Строки надписи без \r: по строке на элемент.
+void SplitTextLines(const CString& text, std::vector<CString>& lines)
+{
+    CString t(text);
+    t.Replace(_T("\r\n"), _T("\n"));
+    int start = 0;
+    for (;;)
+    {
+        const int nl = t.Find(_T('\n'), start);
+        if (nl < 0)
+        {
+            lines.push_back(t.Mid(start));
+            break;
+        }
+        lines.push_back(t.Mid(start, nl - start));
+        start = nl + 1;
+    }
+}
+
+// Непрозрачный фон надписи — CTedit::SetTransparentMode (0x14005d894).
+//
+// В оригинале непрозрачный режим не заливает весь прямоугольник надписи: он
+// создаёт сплошную кисть цвета фона (`CreateSolidBrush(*(this + 0x15c))`,
+// +0x15c — это цвет 2) и подставляет её в WM_CTLCOLOREDIT, то есть поле ввода
+// красит фон под каждой строкой своей полосой. У нас поле — сам холст,
+// поэтому полосы рисуем руками: по строке, высотой с шрифт, шириной с текст.
+void DrawOpaqueLines(HDC dc, const CString& text, const RECT& area, int lineHeight,
+                     COLORREF colour)
+{
+    if (lineHeight <= 0)
+        return;
+
+    std::vector<CString> lines;
+    SplitTextLines(text, lines);
+
+    HBRUSH brush = ::CreateSolidBrush(colour);
+    int y = area.top;
+    for (size_t i = 0; i < lines.size(); ++i)
+    {
+        SIZE extent = { 0, 0 };
+        if (!lines[i].IsEmpty())
+            ::GetTextExtentPoint32W(dc, lines[i], lines[i].GetLength(), &extent);
+
+        LONG bandRight = area.left + extent.cx;
+        if (bandRight <= area.left)
+            bandRight = area.left + 1;              // пустая строка — 1 пиксель
+
+        RECT band;
+        band.left   = area.left;
+        band.top    = y;
+        band.right  = min(bandRight, area.right);
+        band.bottom = min(static_cast<LONG>(y + lineHeight), area.bottom);
+        if (brush != NULL && band.right > band.left && band.bottom > band.top)
+            ::FillRect(dc, &band, brush);
+
+        y += lineHeight;
+        if (y >= area.bottom)
+            break;
+    }
+    if (brush != NULL)
+        ::DeleteObject(brush);
+}
+
 } // namespace
 
 void CPaintView::SetTextFont(int pointSize, bool bold, bool italic, bool underline, bool strike)
@@ -100,6 +164,21 @@ void CPaintView::SetTextFamily(const CString& family)
     if (m_textEditing)
         Invalidate(FALSE);
     HostLogf(L"текст: гарнитура «%s»", static_cast<LPCWSTR>(family));
+}
+
+// Переключатель «Прозрачный фон» контекстной вкладки «Текст».
+//
+// CTedit::SetTransparentMode (0x14005d894) запоминает режим в двух полях
+// (+0x100 и +0x13c), при непрозрачном фоне создаёт сплошную кисть цвета
+// `*(this + 0x15c)` (это цвет 2) и перерисовывает поле. У нас кисть не нужна:
+// полосы под строками рисует DrawOpaqueLines.
+void CPaintView::SetTextTransparent(bool transparent)
+{
+    if (m_textTransparent == (transparent ? TRUE : FALSE))
+        return;
+    m_textTransparent = transparent ? TRUE : FALSE;
+    HostLogf(L"текст: фон %s", m_textTransparent ? L"прозрачный" : L"непрозрачный");
+    Invalidate(FALSE);
 }
 
 void CPaintView::StartText(CPoint imagePoint)
@@ -197,6 +276,15 @@ void CPaintView::CommitText()
             HGDIOBJ old = ::SelectObject(m_mem, font);
             const int oldBk = ::SetBkMode(m_mem, TRANSPARENT);
             const COLORREF oldColor = ::SetTextColor(m_mem, m_color);
+
+            // Непрозрачный фон — полоса под каждой строкой (см. DrawOpaqueLines).
+            if (!m_textTransparent)
+            {
+                TEXTMETRICW tm;
+                ::GetTextMetricsW(m_mem, &tm);
+                ::SetBkColor(m_mem, Color2());
+                DrawOpaqueLines(m_mem, m_text, m_textRect, tm.tmHeight, Color2());
+            }
 
             CRect rc = m_textRect;
             const CString text = ForDrawText(m_text);
@@ -607,6 +695,16 @@ void CPaintView::DrawTextOverlay(CDC* pDC)
     CRect rcText(screen);
     if (!m_text.IsEmpty())
     {
+        // Непрозрачный фон: полосы под строками, как в поле ввода Paint.
+        if (!m_textTransparent)
+        {
+            TEXTMETRICW tm;
+            ::GetTextMetricsW(pDC->GetSafeHdc(), &tm);
+            DrawOpaqueLines(pDC->GetSafeHdc(), m_text, screen, tm.tmHeight, Color2());
+            pDC->SetTextColor(m_color);
+            pDC->SetBkMode(TRANSPARENT);
+        }
+
         const CString text = ForDrawText(m_text);
         pDC->DrawText(text, &rcText, DT_LEFT | DT_TOP | DT_WORDBREAK | DT_NOPREFIX);
         rcText = CRect(screen);     // DrawText сдвигает прямоугольник

@@ -166,6 +166,7 @@ CPaintView::CPaintView()
     , m_textItalic(FALSE)
     , m_textUnderline(FALSE)
     , m_textStrike(FALSE)
+    , m_textTransparent(FALSE)      // как в оригинале: по умолчанию фон непрозрачный
     , m_printCols(1)
     , m_printRows(1)
     , m_rng(0x2545F491u)
@@ -1922,6 +1923,26 @@ HGLOBAL CPaintView::CreateDibFromRect(const CRect& rcIn) const
 
     ::GlobalUnlock(hMem);
     return hMem;
+}
+
+// CImgWnd::CommitCurrentTool (0x14002b398).
+//
+// Оригинал смотрит на id текущего инструмента: если это инструмент выделения
+// (0x259..0x25b — прямоугольная и произвольная область и ластик-выделение),
+// он снимает признак «это то же выделение» (`DAT_1400dd930 = 0`), дважды
+// дёргает инструмент (CommitSelection) и объявляет NarratorBridge::Announce.
+// В хосте выделение — просто маска поверх растра, поэтому фиксация сводится к
+// снятию рамки: пиксели уже лежат на своих местах.
+void CPaintView::CommitCurrentTool()
+{
+    const int tool = Tool();
+    if (tool != TOOL_SELECT && tool != TOOL_SELECT_FREE)
+        return;
+
+    if (m_selMove)
+        EndSelectionDrag();
+    if (m_selActive)
+        SelectNone();
 }
 
 void CPaintView::CmdCopy()

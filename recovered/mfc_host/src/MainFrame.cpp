@@ -420,7 +420,15 @@ LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
                            m_pRibbon->TextItalic(), m_pRibbon->TextUnderline(),
                            m_pRibbon->TextStrike());
         m_view.SetTextFamily(m_pRibbon->TextFamily());
+        m_view.SetTextTransparent(m_pRibbon->TextTransparent());
     }
+
+    // Смена инструмента: недоделанное выделение фиксируется — CImgWnd::
+    // CommitCurrentTool (0x14002b398) делает это до переключения.
+    if (commandId >= 21301 && commandId <= 21306)
+        m_view.CommitCurrentTool();
+    if (commandId == 21203 || commandId == 21204)   // «Выделение» / «Произвольная»
+        m_view.CommitCurrentTool();
 
     // «Изменение цветов» из палитры: диалог показывает сама рамка, потому что
     // лента не должна открывать модальные окна внутри своего вызова.

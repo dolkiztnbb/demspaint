@@ -66,6 +66,9 @@ public:
     void   SelectAll();
     // Буфер обмена. В оригинале это CImgWnd::CmdCopy/CmdCut/CmdPaste
     // (0x14001c994 / 0x14001ce2c / 0x14001cfac) и CmdClear (0x14002ce14).
+    // CImgWnd::CommitCurrentTool (0x14002b398): при смене инструмента
+    // незавершённое выделение фиксируется, а не висит на экране.
+    void   CommitCurrentTool();
     void   CmdCopy();
     void   CmdCut();
     void   CmdPaste();
@@ -103,6 +106,9 @@ public:
     void   CancelText();                    // выбросить, не рисуя
     void   SetTextFont(int pointSize, bool bold, bool italic, bool underline, bool strike);
     void   SetTextFamily(const CString& family);
+    // Фон надписи: true — прозрачный. CTedit::SetTransparentMode (0x14005d894),
+    // кнопки контекстной вкладки «Текст» 50011/50012.
+    void   SetTextTransparent(bool transparent);
     void   TextOnLButtonDown(CPoint point);
     void   TextOnMouseMove(CPoint point);
     void   TextOnLButtonUp();
@@ -225,6 +231,7 @@ protected:
     BOOL     m_textItalic;
     BOOL     m_textUnderline;
     BOOL     m_textStrike;
+    BOOL     m_textTransparent;    // TRUE — фон надписи прозрачный
     CPoint   m_start;
     CPoint   m_last;
     CRect    m_dirtyRect;

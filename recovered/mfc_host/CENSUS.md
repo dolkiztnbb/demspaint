@@ -18,7 +18,7 @@
 * **нет** — в хосте отсутствует, хотя в оригинале есть.
 
 Всего в дампе **3417** функций в 55 единицах трансляции; перепись покрывает
-106 записей вручную и 38 классов в приложении.
+108 записей вручную и 38 классов в приложении.
 
 ## 1. Соответствие классов
 
@@ -84,6 +84,7 @@
 |---|---|---|---|
 | `CPaintView::BeginDraw` | `CImgTool::OnStartDrag` | виртуальный старт: инструмент сам решает, что делать с точкой | приближено |
 | `CPaintView::BuildShape` | `CShapeToolModifyingState::UpdateOperation` | 102 строки: геометрия фигуры по двум точкам и типу | приближено |
+| `CPaintView::CommitCurrentTool` | `CImgWnd::CommitCurrentTool` | 24 строки: смена инструмента фиксирует незавершённое выделение | портировано |
 | `CPaintView::ContinueDraw` | `CImgTool::OnMove` | штрих от прошлой точки к новой | приближено |
 | `CPaintView::EraserWidth` | `CImgWnd::MakeBrush` | 210 строк: сборка кисти по толщине/форме/цвету | приближено |
 | `CPaintView::FillPolygon` | `CDrawShapeOperation::Render` | GDI+ Graphics::FillPolygon/DrawPolygon с матрицей | приближено |
@@ -138,6 +139,7 @@
 | `CPaintView::SetTextFamily` | `CTedit::SetFontName` | гарнитура надписи | портировано |
 | `CPaintView::SetTextFont` | `CTedit::SetBold` | CHARFORMAT2W: начертание, кегль, гарнитура | приближено |
 | `CPaintView::SetTextFont` | `CTedit::SetFontSize` | кегль в твипах (пункты × 20) | портировано |
+| `CPaintView::SetTextTransparent` | `CTedit::SetTransparentMode` | 35 строк: режим в двух полях, кисть цвета 2 для непрозрачного фона, перерисовка | портировано |
 | `CPaintView::StartText` | `CTextTool::CreateTextEditObject` | Create() RichEdit поверх полотна, рамка и каретка | приближено |
 | `CPaintView::TextOnKey` | `CTedit::PreTranslateMessage` | клавиши внутри надписи: стрелки, Home/End, Ctrl+Z | приближено |
 
@@ -174,9 +176,7 @@
 | `CImgWnd::CmdFlipBshH` (0x14002d0f0) | 147 | отражение (у нас FlipImage по растру, в оригинале CImgBrush) |
 | `CImgWnd::PrepareForBrushChange` (0x1400291ec) | 38 | подготовка кисти при смене толщины/цвета |
 | `CImgWnd::ShowBrush` (0x14002e030) | 67 | показ кисти-курсора (в т.ч. для ластика) |
-| `CImgWnd::CommitCurrentTool` (0x14002b398) | 24 | фиксация незавершённого инструмента при смене |
 | `CPaintPreviewView::OnPreviewTwoPage` (0x140032a30) | 14 | две страницы в предпросмотре |
-| `CTedit::SetTransparentMode` (0x14005d894) | 35 | прозрачный фон надписи (кнопки «Прозрачный/Непрозрачный») |
 | `CPBFrame::SetLastSelectTool` (0x14003bcf8) | 23 | какой инструмент выделения использовался последним |
 | `CUndoBmObj::DoUndo` (0x1400636f0) | 43 | отмена через образы CImgBrush, а не снимки всего растра |
 
@@ -187,7 +187,7 @@
 
 ### CImgWnd — 120 функций (холст: рисование, масштаб, прокрутка, выделение, буфер обмена)
 
-Перенесено по переписи: **44**. Остальное — ниже; столбец «зовёт» показывает, на что опирается функция.
+Перенесено по переписи: **45**. Остальное — ниже; столбец «зовёт» показывает, на что опирается функция.
 
 | адрес | функция | строк | зовёт | в хосте |
 |---|---|---:|---|---|
@@ -276,7 +276,7 @@
 | `0x14002b150` | SelectionDragHandler | 24 |  | `CPaintView::ContinueDraw` |
 | `0x14002b1b0` | EndSelectionDrag | 27 |  | `CPaintView::EndSelectionDrag` |
 | `0x14002b25c` | MoveSelectionDrag | 33 |  | `CPaintView::MoveSelectionDrag` |
-| `0x14002b398` | CommitCurrentTool | 24 | Announce, GetCursorPos | — |
+| `0x14002b398` | CommitCurrentTool | 24 | Announce, GetCursorPos | `CPaintView::CommitCurrentTool` |
 | `0x14002b468` | ShowContextMenu | 35 | GetParentFrame, Announce | `CPaintView::ShowContextMenu` |
 | `0x14002b5a4` | ZoomedInDP | 296 | CanShowPanel, CDragger, SetPaneText | `CPaintView::OnLButtonDown` |
 | `0x14002bea8` | FinishUndo | 12 | FinishUndo | — |
@@ -919,7 +919,7 @@
 
 ### CTedit — 52 функций (окно надписи (RichEdit))
 
-Перенесено по переписи: **6**. Остальное — ниже; столбец «зовёт» показывает, на что опирается функция.
+Перенесено по переписи: **7**. Остальное — ниже; столбец «зовёт» показывает, на что опирается функция.
 
 | адрес | функция | строк | зовёт | в хосте |
 |---|---|---:|---|---|
@@ -934,7 +934,7 @@
 | `0x14005d7d0` | PreCreateWindow | 9 | PreCreateWindow | — |
 | `0x14005d7e8` | SetTextColor | 9 |  | — |
 | `0x14005d83c` | SetBackColor | 10 |  | — |
-| `0x14005d894` | SetTransparentMode | 35 | Attach, DeleteObject | — |
+| `0x14005d894` | SetTransparentMode | 35 | Attach, DeleteObject | `CPaintView::SetTextTransparent` |
 | `0x14005d9a4` | PrintTheContents | 56 | ModifyStyleEx | — |
 | `0x14005dbbc` | GetBitmap | 31 | SelectClipRgn, Attach, DeleteObject | `CPaintView::CommitText` |
 | `0x14005dcf4` | GetDefaultMinSize | 75 | FromHandle, CreatePointFont | — |
