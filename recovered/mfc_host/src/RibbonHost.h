@@ -144,6 +144,8 @@ public:
     bool    TextItalic() const { return m_textItalic; }
     bool    TextUnderline() const { return m_textUnderline; }
     bool    TextStrike() const { return m_textStrike; }
+    bool    TextTransparent() const { return m_textTransparent; }
+    CString TextFamily() const { return m_fontFamily; }
 
 private:
     const RIBBON_COMMAND* Find(UINT commandId) const;
@@ -164,6 +166,8 @@ private:
     void    UpdateWidthForTool();
     const std::vector<UINT>& WidthValues() const;
     void    EnsureFontFamilies();
+    IUIImage* SwatchImage(COLORREF color);   // образец палитры, нарисованный GDI
+    IUIImage* WidthImage(int pixels);        // образец толщины (линия нужной толщины)
     void    InvalidateValue(UINT commandId, const PROPERTYKEY& key);
     void    InvalidateItems(UINT commandId);
     void    NotifyFrame(UINT commandId);
@@ -186,6 +190,8 @@ private:
     IWICImagingFactory* m_pWic;
     std::map<UINT, IUIImage*> m_images;    // id IMAGE -> картинка для ленты
     std::map<UINT, HBITMAP>   m_bitmaps;   // чтобы было что удалять в Destroy()
+    std::map<COLORREF, IUIImage*> m_swatches; // образцы палитры (по цвету)
+    std::map<int, IUIImage*>  m_widthImages;  // образцы толщины (по пикселям)
     std::map<UINT, IUICollection*> m_collections;  // ItemsSource по id галереи
     CString                   m_galleryLog;        // какие галереи попросили
 
@@ -203,6 +209,7 @@ private:
     bool     m_textItalic;
     bool     m_textUnderline;
     bool     m_textStrike;
+    bool     m_textTransparent;  // 23202 «Прозрачный» против 23201 «Непрозрачный»
     CString  m_fontFamily;
     int      m_fontSize;
     std::vector<CString> m_fontFamilies;

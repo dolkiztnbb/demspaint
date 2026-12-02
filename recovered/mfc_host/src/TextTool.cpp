@@ -87,6 +87,21 @@ void CPaintView::SetTextFont(int pointSize, bool bold, bool italic, bool underli
         Invalidate(FALSE);          // надпись сразу перерисовывается новым шрифтом
 }
 
+// Гарнитура из поля «Шрифт» контекстной вкладки «Текст» (команда 62000).
+// В оригинале это RICHEDIT50W с CHARFORMAT, у нас — LOGFONT для DrawText,
+// но смысл тот же: имя семейства + стили + кегль.
+void CPaintView::SetTextFamily(const CString& family)
+{
+    if (family.IsEmpty())
+        return;
+    lstrcpynW(m_textFont.lfFaceName, family, LF_FACESIZE);
+    m_textFont.lfCharSet = DEFAULT_CHARSET;
+
+    if (m_textEditing)
+        Invalidate(FALSE);
+    HostLogf(L"текст: гарнитура «%s»", static_cast<LPCWSTR>(family));
+}
+
 void CPaintView::StartText(CPoint imagePoint)
 {
     if (m_bits == NULL)

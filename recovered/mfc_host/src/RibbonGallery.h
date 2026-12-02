@@ -37,10 +37,11 @@ struct GALLERY_ENTRY
     COLORREF color;         // UI_PKEY_Color
     UINT    colorType;      // UI_PKEY_ColorType (0 = нет, 2 = RGB)
     UINT    value;          // смысл элемента: толщина, индекс и т.п.
+    UINT    lineWidth;      // >0 — элемент «Толщина»: линию рисуем сами
 
     GALLERY_ENTRY()
         : labelId(0), imageId(0), commandId(0), commandType(0), categoryId(0),
-          color(RGB(0, 0, 0)), colorType(0), value(0)
+          color(RGB(0, 0, 0)), colorType(0), value(0), lineWidth(0)
     {
     }
 };

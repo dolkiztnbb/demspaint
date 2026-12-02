@@ -91,6 +91,7 @@ public:
     void   CommitText();                    // нарисовать надпись в растр
     void   CancelText();                    // выбросить, не рисуя
     void   SetTextFont(int pointSize, bool bold, bool italic, bool underline, bool strike);
+    void   SetTextFamily(const CString& family);
     void   TextOnLButtonDown(CPoint point);
     void   TextOnMouseMove(CPoint point);
     void   TextOnLButtonUp();

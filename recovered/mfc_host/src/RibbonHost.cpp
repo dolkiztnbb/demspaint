@@ -16,6 +16,7 @@
 #include "RibbonHost.h"
 #include "HostLog.h"
 #include "gallery_items.h"   // состав галерей из декомпиляции
+#include <stdlib.h>          // _wtoi для поля «Кегль»
 
 // INITGUID и <uiribbon.h> — в RibbonHost.h (GUID/PKEY определяются на месте).
 #include <wincodec.h>
@@ -135,6 +136,29 @@ const UINT kFillCount    = _countof(kFillIds);
 // Команды «Изменение цветов» рядом с палитрой.
 const UINT kCmdEditColors = 21704;
 
+// Id-ы контекстной вкладки «Текст» — как они есть в разметке MSPAINT_RIBBON:
+// не 5000x (это была моя же ошибка), а сгенерированные лентой имена
+// __MSRIBBONCMD_GENNAME_cmdFontControl<id>. Пара «гарнитура + кегль» — это
+// галереи с Control.Kind = 3 (ComboBox), остальное — тумблеры в том порядке,
+// в каком они стоят в группе «Шрифт»: Ж, К, Ч, abc.
+const UINT kCmdFontName      = 62000;
+const UINT kCmdFontSize      = 62300;
+const UINT kCmdTextBold      = 62400;
+const UINT kCmdTextItalic    = 62100;
+const UINT kCmdTextUnderline = 62200;
+const UINT kCmdTextStrike    = 62600;
+// 63900 — кнопка внутри выпадающего списка шрифтов; отдельных свойств
+// у неё нет, поэтому она просто попадает в общий NotifyFrame (строка
+// состояния), как и прочие команды без обработчика.
+const UINT kCmdColorsStroke  = 21702;   // «Цвет 1» — тумблер активного образца
+const UINT kCmdColorsFill    = 21703;   // «Цвет 2»
+const UINT kCmdTextBgSolid   = 23201;   // «Непрозрачный»
+const UINT kCmdTextBgClear   = 23202;   // «Прозрачный»
+
+// Кегли в списке «Кегль»: те же, что Paint даёт по умолчанию.
+const int kFontSizes[] = { 8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72 };
+const UINT kFontSizeCount = _countof(kFontSizes);
+
 // Какой инструмент включает кнопка. -1 — это не кнопка инструмента.
 // Кроме шести кнопок группы «Инструменты» инструмент включает и «Выделить»
 // из группы «Изображение» (21201/21202/21203/21204) — в Paint это тоже режим.
@@ -205,13 +229,17 @@ CRibbonHost::CRibbonHost()
       m_strokeColor(RGB(0, 0, 0)), m_fillColor(RGB(255, 255, 255)),
       m_fillActive(false),
       m_textBold(false), m_textItalic(false), m_textUnderline(false),
-      m_textStrike(false), m_fontSize(12),
+      m_textStrike(false), m_textTransparent(false), m_fontSize(12),
       m_canUndo(false), m_canRedo(false),
       m_hrCreate(E_FAIL), m_hrInitialize(E_FAIL), m_hrLoadUI(E_FAIL),
       m_hrGetView(E_FAIL),
       m_hModUsed(NULL), m_uifileFound(false), m_uifileSize(0),
       m_labelLogLeft(40)
 {
+    // Такой же шрифт по умолчанию выбирает и инструмент «Текст»
+    // (TextTool.cpp берёт lfMessageFont, у Windows 10 это Segoe UI).
+    if (m_fontFamily.IsEmpty())
+        m_fontFamily = L"Segoe UI";
 }
 
 CRibbonHost::~CRibbonHost()
@@ -322,6 +350,21 @@ void CRibbonHost::Destroy()
             it->second->Release();
     }
     m_collections.clear();
+
+    for (std::map<COLORREF, IUIImage*>::iterator it = m_swatches.begin();
+         it != m_swatches.end(); ++it)
+    {
+        if (it->second)
+            it->second->Release();
+    }
+    m_swatches.clear();
+    for (std::map<int, IUIImage*>::iterator it = m_widthImages.begin();
+         it != m_widthImages.end(); ++it)
+    {
+        if (it->second)
+            it->second->Release();
+    }
+    m_widthImages.clear();
 
     for (std::map<UINT, HBITMAP>::iterator it = m_bitmaps.begin(); it != m_bitmaps.end(); ++it)
     {
@@ -482,6 +525,81 @@ IFACEMETHODIMP CRibbonHost::Execute(UINT commandId, UI_EXECUTIONVERB verb,
             }
             ::PropVariantClear(&value);
         }
+    }
+
+    // Поле «Шрифт»/«Кегль»: пользователь выбрал пункт списка или ввёл строку.
+    if (key != NULL && IsKey(*key, UI_PKEY_StringValue) && pPropvarValue != NULL &&
+        pPropvarValue->vt == VT_LPWSTR && pPropvarValue->pwszVal != NULL)
+    {
+        const CString typed(pPropvarValue->pwszVal);
+        if (commandId == kCmdFontName)
+        {
+            CString family(typed);
+            family.Trim();
+            if (!family.IsEmpty())
+            {
+                m_fontFamily = family;
+                InvalidateValue(kCmdFontName, UI_PKEY_StringValue);
+                NotifyFrame(commandId);
+                HostLogf(L"ribbon: гарнитура «%s» (введена)", static_cast<LPCWSTR>(m_fontFamily));
+            }
+            return S_OK;
+        }
+        if (commandId == kCmdFontSize)
+        {
+            const int size = _wtoi(typed);
+            if (size > 0 && size <= 9999)
+            {
+                m_fontSize = size;
+                InvalidateValue(kCmdFontSize, UI_PKEY_StringValue);
+                NotifyFrame(commandId);
+                HostLogf(L"ribbon: кегль %d (введён)", m_fontSize);
+            }
+            return S_OK;
+        }
+    }
+
+    // «Цвет 1» / «Цвет 2» — это тумблеры активного образца, а не команды
+    // рисования: палитра 21701 меняет именно тот, который нажат.
+    if (commandId == kCmdColorsStroke || commandId == kCmdColorsFill)
+    {
+        m_fillActive = (commandId == kCmdColorsFill);
+        InvalidateValue(kCmdColorsStroke, UI_PKEY_BooleanValue);
+        InvalidateValue(kCmdColorsFill, UI_PKEY_BooleanValue);
+        InvalidateSelection(21701);
+        NotifyFrame(commandId);
+        HostLogf(L"ribbon: активен цвет %s", m_fillActive ? L"2" : L"1");
+        return S_OK;
+    }
+
+    // «Непрозрачный» / «Прозрачный» фон надписи (группа «Фон»).
+    if (commandId == kCmdTextBgSolid || commandId == kCmdTextBgClear)
+    {
+        m_textTransparent = (commandId == kCmdTextBgClear);
+        InvalidateValue(kCmdTextBgSolid, UI_PKEY_BooleanValue);
+        InvalidateValue(kCmdTextBgClear, UI_PKEY_BooleanValue);
+        NotifyFrame(commandId);
+        HostLogf(L"ribbon: фон надписи %s", m_textTransparent ? L"прозрачный" : L"непрозрачный");
+        return S_OK;
+    }
+
+    // Начертание: Ж, К, Ч, abc — четыре независимых тумблера.
+    if (commandId == kCmdTextBold || commandId == kCmdTextItalic ||
+        commandId == kCmdTextUnderline || commandId == kCmdTextStrike)
+    {
+        if (commandId == kCmdTextBold)
+            m_textBold = !m_textBold;
+        else if (commandId == kCmdTextItalic)
+            m_textItalic = !m_textItalic;
+        else if (commandId == kCmdTextUnderline)
+            m_textUnderline = !m_textUnderline;
+        else
+            m_textStrike = !m_textStrike;
+        InvalidateValue(commandId, UI_PKEY_BooleanValue);
+        NotifyFrame(commandId);
+        HostLogf(L"ribbon: начертание — Ж %d, К %d, Ч %d, abc %d",
+                 m_textBold, m_textItalic, m_textUnderline, m_textStrike);
+        return S_OK;
     }
 
     if (key != NULL && IsKey(*key, UI_PKEY_SelectedItem))
@@ -711,6 +829,35 @@ HRESULT CRibbonHost::UpdatePropertyImpl(UINT commandId, REFPROPERTYKEY key,
         }
     }
 
+    // Тумблеры контекстной вкладки «Текст» и выбор активного образца.
+    if (IsKey(key, UI_PKEY_BooleanValue))
+    {
+        switch (commandId)
+        {
+        case kCmdTextBold:          return InitBoolProp(m_textBold ? TRUE : FALSE, ppropvarNewValue);
+        case kCmdTextItalic:        return InitBoolProp(m_textItalic ? TRUE : FALSE, ppropvarNewValue);
+        case kCmdTextUnderline:     return InitBoolProp(m_textUnderline ? TRUE : FALSE, ppropvarNewValue);
+        case kCmdTextStrike:        return InitBoolProp(m_textStrike ? TRUE : FALSE, ppropvarNewValue);
+        case kCmdColorsStroke:      return InitBoolProp(m_fillActive ? FALSE : TRUE, ppropvarNewValue);
+        case kCmdColorsFill:        return InitBoolProp(m_fillActive ? TRUE : FALSE, ppropvarNewValue);
+        case kCmdTextBgSolid:       return InitBoolProp(m_textTransparent ? FALSE : TRUE, ppropvarNewValue);
+        case kCmdTextBgClear:       return InitBoolProp(m_textTransparent ? TRUE : FALSE, ppropvarNewValue);
+        default: break;
+        }
+    }
+
+    // Комбобоксы «Шрифт» и «Кегль» показывают строку, а не индекс элемента.
+    if (commandId == kCmdFontName || commandId == kCmdFontSize)
+    {
+        if (IsKey(key, UI_PKEY_StringValue))
+        {
+            CString value = m_fontFamily;
+            if (commandId == kCmdFontSize)
+                value.Format(L"%d", m_fontSize);
+            return InitStringProp(value, ppropvarNewValue);
+        }
+    }
+
     const RIBBON_COMMAND* cmd = Find(commandId);
     if (!cmd)
     {
@@ -725,11 +872,11 @@ HRESULT CRibbonHost::UpdatePropertyImpl(UINT commandId, REFPROPERTYKEY key,
         if (IsKey(key, UI_PKEY_BooleanValue))
         {
             if (commandId == 50002)
-                return InitBoolProp(m_textBold, pPropvarNewValue);
+                return InitBoolProp(m_textBold ? TRUE : FALSE, pPropvarNewValue);
             if (commandId == 50003)
-                return InitBoolProp(m_textItalic, pPropvarNewValue);
+                return InitBoolProp(m_textItalic ? TRUE : FALSE, pPropvarNewValue);
             if (commandId == 50006)
-                return InitBoolProp(m_textUnderline, pPropvarNewValue);
+                return InitBoolProp(m_textUnderline ? TRUE : FALSE, pPropvarNewValue);
         }
         return E_NOTIMPL;
     }
@@ -825,6 +972,128 @@ IUIImage* CRibbonHost::GetImage(UINT imageId)
         }
     }
     m_images[imageId] = image;
+    return image;
+}
+
+// Образец палитры. Paint рисует клетки палитры сам (в разметке 19041 это
+// обычная галерея Items 16x16, а не ColorPicker), и без картинки framework
+// показывает пустые рамки — ровно то, что было видно на экране. Поэтому
+// заливаем 16x16 нужным цветом и обводим рамкой, чтобы был виден белый.
+// Кэш по цвету: framework переспрашивает элементы при каждой перерисовке.
+IUIImage* CRibbonHost::SwatchImage(COLORREF color)
+{
+    std::map<COLORREF, IUIImage*>::iterator it = m_swatches.find(color);
+    if (it != m_swatches.end())
+        return it->second;
+
+    if (!m_pImageFactory)
+    {
+        ::CoCreateInstance(CLSID_UIRibbonImageFromBitmapFactory, NULL, CLSCTX_INPROC_SERVER,
+                           IID_PPV_ARGS(&m_pImageFactory));
+    }
+
+    IUIImage* image = NULL;
+    const int size = 16;
+    BITMAPINFO bmi;
+    ZeroMemory(&bmi, sizeof(bmi));
+    bmi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+    bmi.bmiHeader.biWidth = size;
+    bmi.bmiHeader.biHeight = -size;          // сверху вниз, как у DIB для GDI
+    bmi.bmiHeader.biPlanes = 1;
+    bmi.bmiHeader.biBitCount = 32;
+    bmi.bmiHeader.biCompression = BI_RGB;
+
+    void* bits = NULL;
+    HBITMAP hbm = ::CreateDIBSection(NULL, &bmi, DIB_RGB_COLORS, &bits, NULL, 0);
+    if (hbm != NULL && bits != NULL)
+    {
+        HDC hdc = ::CreateCompatibleDC(NULL);
+        if (hdc != NULL)
+        {
+            HGDIOBJ old = ::SelectObject(hdc, hbm);
+
+            RECT rc;
+            ::SetRect(&rc, 0, 0, size, size);
+            HBRUSH fill = ::CreateSolidBrush(color);
+            ::FillRect(hdc, &rc, fill);
+            ::DeleteObject(fill);
+
+            HBRUSH frame = ::CreateSolidBrush(RGB(0xB4, 0xB4, 0xB4));
+            ::SetRect(&rc, 0, 0, size, 1);            ::FillRect(hdc, &rc, frame);
+            ::SetRect(&rc, 0, size - 1, size, size);  ::FillRect(hdc, &rc, frame);
+            ::SetRect(&rc, 0, 0, 1, size);            ::FillRect(hdc, &rc, frame);
+            ::SetRect(&rc, size - 1, 0, size, size);  ::FillRect(hdc, &rc, frame);
+            ::DeleteObject(frame);
+
+            ::SelectObject(hdc, old);
+            ::DeleteDC(hdc);
+        }
+        if (m_pImageFactory)
+            m_pImageFactory->CreateImage(hbm, UI_OWNERSHIP_COPY, &image);
+        ::DeleteObject(hbm);
+    }
+
+    m_swatches[color] = image;
+    return image;
+}
+
+// Образец толщины: 32x16, белый фон и чёрная линия высотой в нужное число
+// пикселей. Paint не берёт эти картинки из ресурсов — список толщин
+// (CToolSizeGallerySite) своих изображений не имеет вовсе.
+IUIImage* CRibbonHost::WidthImage(int pixels)
+{
+    std::map<int, IUIImage*>::iterator it = m_widthImages.find(pixels);
+    if (it != m_widthImages.end())
+        return it->second;
+
+    if (!m_pImageFactory)
+    {
+        ::CoCreateInstance(CLSID_UIRibbonImageFromBitmapFactory, NULL, CLSCTX_INPROC_SERVER,
+                           IID_PPV_ARGS(&m_pImageFactory));
+    }
+
+    const int width = 32;
+    const int height = 16;
+    IUIImage* image = NULL;
+
+    BITMAPINFO bmi;
+    ZeroMemory(&bmi, sizeof(bmi));
+    bmi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+    bmi.bmiHeader.biWidth = width;
+    bmi.bmiHeader.biHeight = -height;
+    bmi.bmiHeader.biPlanes = 1;
+    bmi.bmiHeader.biBitCount = 32;
+    bmi.bmiHeader.biCompression = BI_RGB;
+
+    void* bits = NULL;
+    HBITMAP hbm = ::CreateDIBSection(NULL, &bmi, DIB_RGB_COLORS, &bits, NULL, 0);
+    if (hbm != NULL && bits != NULL)
+    {
+        HDC hdc = ::CreateCompatibleDC(NULL);
+        if (hdc != NULL)
+        {
+            HGDIOBJ old = ::SelectObject(hdc, hbm);
+            RECT rc;
+            ::SetRect(&rc, 0, 0, width, height);
+            HBRUSH back = ::CreateSolidBrush(RGB(0xFF, 0xFF, 0xFF));
+            ::FillRect(hdc, &rc, back);
+            ::DeleteObject(back);
+
+            const int thickness = (pixels < 1) ? 1 : ((pixels > height - 2) ? height - 2 : pixels);
+            ::SetRect(&rc, 2, (height - thickness) / 2, width - 2, (height - thickness) / 2 + thickness);
+            HBRUSH ink = ::CreateSolidBrush(RGB(0x1A, 0x1A, 0x1A));
+            ::FillRect(hdc, &rc, ink);
+            ::DeleteObject(ink);
+
+            ::SelectObject(hdc, old);
+            ::DeleteDC(hdc);
+        }
+        if (m_pImageFactory)
+            m_pImageFactory->CreateImage(hbm, UI_OWNERSHIP_COPY, &image);
+        ::DeleteObject(hbm);
+    }
+
+    m_widthImages[pixels] = image;
     return image;
 }
 
@@ -945,7 +1214,23 @@ void CRibbonHost::SetHistoryState(bool canUndo, bool canRedo)
 CGalleryItem* CRibbonHost::MakeItem(const GALLERY_ENTRY& entry)
 {
     CGalleryItem* item = new CGalleryItem(entry);
-    if (entry.imageId)
+    if (entry.lineWidth)
+    {
+        IUIImage* line = WidthImage(static_cast<int>(entry.lineWidth));
+        if (line)
+            item->SetImage(line);
+    }
+    else if (entry.colorType)
+    {
+        // Клетка палитры: разметка 19041 описывает её обычной галереей Items
+        // (Control.Kind = 0, элемент 16x16), а не ColorPicker. В таком виде
+        // framework рисует то, что придёт в UI_PKEY_ItemImage, поэтому цвет
+        // образца надо ещё и нарисовать — иначе клетки пустые.
+        IUIImage* swatch = SwatchImage(entry.color);
+        if (swatch)
+            item->SetImage(swatch);
+    }
+    else if (entry.imageId)
     {
         // Картинка одна на все элементы (кэш в m_images), SetImage берёт AddRef.
         IUIImage* image = GetImage(entry.imageId);
@@ -1054,12 +1339,15 @@ bool CRibbonHost::BuildGallery(UINT commandId, std::vector<GALLERY_ENTRY>& items
 
     if (commandId == 21601)                     // Толщина
     {
+        // У элементов этой галереи в ресурсах картинок нет: Paint рисует
+        // линию нужной толщины сам, как и мы (WidthImage ниже).
         for (UINT i = 0; i < kWidthCount; ++i)
         {
             GALLERY_ENTRY entry;
             entry.labelId = kWidths[i].id;
             entry.label = LabelOf(kWidths[i].id);
             entry.value = static_cast<UINT>(kWidths[i].pixels);
+            entry.lineWidth = static_cast<UINT>(kWidths[i].pixels);
             items.push_back(entry);
         }
         return true;
@@ -1078,15 +1366,33 @@ bool CRibbonHost::BuildGallery(UINT commandId, std::vector<GALLERY_ENTRY>& items
                                GetBValue(kPalette[i]));
             items.push_back(entry);
         }
-        // Последний пункт — «Изменение цветов»: это уже команда, не цвет.
-        GALLERY_ENTRY edit;
-        edit.commandId = kCmdEditColors;
-        edit.commandType = UI_COMMANDTYPE_ACTION;
-        edit.labelId = kCmdEditColors;
-        edit.label = LabelOf(kCmdEditColors);
-        if (edit.label.IsEmpty())
-            edit.label = L"Изменение цветов";
-        items.push_back(edit);
+        // «Изменение цветов» в разметке — отдельная кнопка 21704 рядом
+        // с галереей, поэтому внутри палитры её нет (двадцать образцов).
+        return true;
+    }
+
+    if (commandId == kCmdFontName)               // Гарнитура (ComboBox 62000)
+    {
+        EnsureFontFamilies();
+        for (size_t i = 0; i < m_fontFamilies.size(); ++i)
+        {
+            GALLERY_ENTRY entry;
+            entry.label = m_fontFamilies[i];
+            entry.value = static_cast<UINT>(i);
+            items.push_back(entry);
+        }
+        return !items.empty();
+    }
+
+    if (commandId == kCmdFontSize)               // Кегль (ComboBox 62300)
+    {
+        for (UINT i = 0; i < kFontSizeCount; ++i)
+        {
+            GALLERY_ENTRY entry;
+            entry.label.Format(L"%d", kFontSizes[i]);
+            entry.value = static_cast<UINT>(kFontSizes[i]);
+            items.push_back(entry);
+        }
         return true;
     }
 
@@ -1137,7 +1443,7 @@ UINT CRibbonHost::SelectedIndex(UINT commandId) const
 {
     if (commandId == 21401)
         return m_brushIndex;
-    if (commandId == 21500)
+    if (commandId == 21500 || commandId == 21501)
         return m_shapeIndex;
     if (commandId == 21502)
         return m_outlineIndex;
@@ -1148,7 +1454,27 @@ UINT CRibbonHost::SelectedIndex(UINT commandId) const
     if (commandId == 21701)
     {
         const int index = IndexOfPalette(m_fillActive ? m_fillColor : m_strokeColor);
-        return (index < 0) ? kPaletteCount : static_cast<UINT>(index);
+        // Цвета может не быть в палитре (пипетка, диалог цветов) — тогда
+        // ни один образец не подсвечивается.
+        return (index < 0) ? static_cast<UINT>(-1) : static_cast<UINT>(index);
+    }
+    if (commandId == kCmdFontName)
+    {
+        for (size_t i = 0; i < m_fontFamilies.size(); ++i)
+        {
+            if (m_fontFamilies[i].CompareNoCase(m_fontFamily) == 0)
+                return static_cast<UINT>(i);
+        }
+        return static_cast<UINT>(-1);
+    }
+    if (commandId == kCmdFontSize)
+    {
+        for (UINT i = 0; i < kFontSizeCount; ++i)
+        {
+            if (kFontSizes[i] == m_fontSize)
+                return i;
+        }
+        return static_cast<UINT>(-1);
     }
     return 0;
 }
@@ -1161,11 +1487,13 @@ void CRibbonHost::SelectGalleryItem(UINT commandId, UINT index)
         InvalidateSelection(21401);
         return;
     }
-    if (commandId == 21500 && index < _countof(kShapeIds))
+    if ((commandId == 21500 || commandId == 21501) && index < _countof(kShapeIds))
     {
         m_shapeIndex = index;
         SetTool(TOOL_SHAPE);
-        InvalidateSelection(21500);
+        InvalidateSelection(21501);
+        HostLogf(L"ribbon: фигура %u («%s»)", index,
+                 static_cast<LPCWSTR>(LabelOf(kShapeIds[index])));
         return;
     }
     if (commandId == 21502 && index < _countof(kOutlineIds))
@@ -1191,6 +1519,23 @@ void CRibbonHost::SelectGalleryItem(UINT commandId, UINT index)
         SelectColorIndex(index);
         return;
     }
+    if (commandId == kCmdFontName && index < m_fontFamilies.size())
+    {
+        m_fontFamily = m_fontFamilies[index];
+        InvalidateValue(kCmdFontName, UI_PKEY_StringValue);
+        NotifyFrame(commandId);
+        HostLogf(L"ribbon: гарнитура «%s»", static_cast<LPCWSTR>(m_fontFamily));
+        return;
+    }
+    if (commandId == kCmdFontSize && index < kFontSizeCount)
+    {
+        m_fontSize = kFontSizes[index];
+        InvalidateValue(kCmdFontSize, UI_PKEY_StringValue);
+        NotifyFrame(commandId);
+        HostLogf(L"ribbon: кегль %d", m_fontSize);
+        return;
+    }
+
     HostLogf(L"ribbon: выбор в галерее %u, индекс %u — не обработан", commandId, index);
 }
 
@@ -1271,6 +1616,11 @@ void CRibbonHost::EnsureFontFamilies()
     ::EnumFontFamiliesExW(hdc, &logfont, CollectFontProc,
                           reinterpret_cast<LPARAM>(&m_fontFamilies), 0);
     ::ReleaseDC(NULL, hdc);
+
+    // В Paint список шрифтов идёт по алфавиту, а EnumFontFamiliesExW отдаёт
+    // их в порядке установки — сортируем без учёта регистра.
+    std::sort(m_fontFamilies.begin(), m_fontFamilies.end(),
+              [](const CString& a, const CString& b) { return a.CompareNoCase(b) < 0; });
 
     HostLogf(L"ribbon: шрифтов в системе %u", static_cast<unsigned>(m_fontFamilies.size()));
 }

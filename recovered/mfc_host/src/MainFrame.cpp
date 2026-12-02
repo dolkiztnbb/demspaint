@@ -397,9 +397,12 @@ LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
         commandId != 21303)
         m_view.CommitText();
     if (m_pRibbon != NULL)
+    {
         m_view.SetTextFont(m_pRibbon->TextPointSize(), m_pRibbon->TextBold(),
                            m_pRibbon->TextItalic(), m_pRibbon->TextUnderline(),
                            m_pRibbon->TextStrike());
+        m_view.SetTextFamily(m_pRibbon->TextFamily());
+    }
 
     // «Изменение цветов» из палитры: диалог показывает сама рамка, потому что
     // лента не должна открывать модальные окна внутри своего вызова.
