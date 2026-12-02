@@ -81,6 +81,10 @@ BOOL CPaintHostApp::InitInstance()
     pFrame->ShowWindow(SW_SHOW);
     pFrame->UpdateWindow();
 
+    // Лента — после меню и после ShowWindow: uiribbon ставит своё окно по
+    // клиентской области на момент Initialize, а меню сдвигает её вниз.
+    pFrame->StartRibbon();
+
     // Разбор неудачи с лентой показываем только теперь: внутри WM_CREATE
     // модальное окно открывать нельзя, а окна ещё нет.
     pFrame->ShowStartupDiagnostics();

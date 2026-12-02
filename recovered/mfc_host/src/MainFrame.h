@@ -15,6 +15,13 @@ public:
     // из mspaint.exe.mui) показывается по правой кнопке.
     BOOL CreateHost();
 
+    // Создать ленту. Вызывается ОТДЕЛЬНО от CreateHost и уже после того, как
+    // окно получило меню и окончательный размер: uiribbon ставит своё окно по
+    // клиентской области на момент инициализации, а меню сдвигает её вниз —
+    // лента, созданная в WM_CREATE, оказывается на высоту меню выше и
+    // накладывается на заголовок окна.
+    void StartRibbon();
+
     // Показать разбор неудачи с лентой. Вызывает приложение уже после
     // ShowWindow: внутри WM_CREATE модальное окно открывать нельзя.
     void ShowStartupDiagnostics();
@@ -34,6 +41,8 @@ protected:
     CString m_ribbonText;    // панель 1: состояние ленты
     CString m_cmdText;       // панель 2: последняя команда
     BOOL    m_ribbonOk;      // лента загрузилась (для иконки в диалоге)
+    CRect   m_lastLayout;    // последний прямоугольник холста (чтобы не
+                             // писать в лог на каждый WM_SIZE при перетаскивании)
 
     virtual BOOL OnCreateClient(LPCREATESTRUCT lpcs, CCreateContext* pContext);
     virtual BOOL PreTranslateMessage(MSG* pMsg);
