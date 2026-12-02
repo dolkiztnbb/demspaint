@@ -1,6 +1,6 @@
 # GUI Paint, восстановленный из `mspaint.exe.mui`
 
-Источник: **`symbols/mspaint.exe.19041.4597.mui`** (61 696 байт, **113 ресурсов**, язык 1049 = ru-RU,
+Источник: **`symbols/mspaint.exe.19041.4597.mui`** (61 952 байта, **113 ресурсов**, язык 1049 = ru-RU,
 `VERSION` = 10.0.19041.4597) — таблица строк и диалоги этой сборки.
 
 Второй файл, `symbols/mspaint.exe.mui` (77 312 байт, 111 ресурсов) — **из Windows 7**
@@ -59,6 +59,16 @@ python3 tools/gui_emit.py recovered/gui recovered/mfc_host/res
 Третий аргумент `gui_emit.py` — каталог ресурсов MFC-хоста: туда пишется тот же `.rc`,
 но с `#include <windows.h>` и в UTF-16LE (иначе `rc.exe` не знает `WS_*`/`DS_*`,
 а кириллица едет). `raw/` — 113 сырых ресурсов, выгруженных `pe_resources.py dump`.
+
+## Как пересобрать файл из дампа
+
+Дампы приходят в виде `od -Ax -tx2` (слова по 16 бит с переставленными байтами и `*` на
+повторах). Декодер — `tools/od_decode.py`; проверка результата — PE-контрольная сумма
+(у всех файлов в `symbols/` она сходится):
+
+```bash
+python3 tools/od_decode.py dump.txt symbols/mspaint.exe.19041.4597.mui
+```
 
 ## Как посмотреть
 
