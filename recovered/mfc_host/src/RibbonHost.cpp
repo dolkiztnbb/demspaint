@@ -999,14 +999,18 @@ bool CRibbonHost::BuildGallery(UINT commandId, std::vector<GALLERY_ENTRY>& items
         const UINT* ids = (commandId == 21502) ? kOutlineIds : kFillIds;
         const GALLERY_ITEM_DEF* defs = (commandId == 21502) ? g_outlineGalleryItems
                                                            : g_fillGalleryItems;
-        const UINT count = _countof(kOutlineIds);
+        // Своя длина у каждой таблицы: у «Контура» и «Заливки» они совпадают,
+        // но опираться на чужой размер не надо.
+        const UINT defCount = (commandId == 21502) ? static_cast<UINT>(_countof(g_outlineGalleryItems))
+                                                   : static_cast<UINT>(_countof(g_fillGalleryItems));
+        const UINT count = min(static_cast<UINT>(_countof(kOutlineIds)), defCount);
         for (UINT i = 0; i < count; ++i)
         {
             GALLERY_ENTRY entry;
             entry.labelId = ids[i];
             entry.label = LabelOf(ids[i]);
             // Контур и заливка: картинки из таблицы CShapeModesGallery (96 dpi).
-            if (i < _countof(g_outlineGalleryItems))
+            if (i < defCount)
                 entry.imageId = defs[i].images[0];
             entry.value = i;
             items.push_back(entry);

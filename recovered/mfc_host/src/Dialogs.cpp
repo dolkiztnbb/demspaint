@@ -7,7 +7,10 @@
 #include <cmath>
 #include <vector>
 
-// DeviceCapabilities/GetDefaultPrinter — список бумаги принтера (диалог 133).
+// DeviceCapabilities/GetDefaultPrinter — бумага и подача принтера (диалог 133).
+// Обе функции объявлены в winspool.h, а не в afxwin.h, поэтому include нужен
+// явно: в Paint эти же данные приходят от DC драйвера по умолчанию.
+#include <winspool.h>
 #pragma comment(lib, "winspool.lib")
 
 #ifdef _DEBUG
