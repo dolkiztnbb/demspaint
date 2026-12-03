@@ -109,11 +109,16 @@
 | `CRibbonHost::BuildGallery` | `CShapeModesGallery::GetToolMediaOnIndex` | какое «медиа» (толщина линии/тип заливки) соответствует индексу | приближено |
 | `CRibbonHost::BuildGallery` | `CToolSizeGallerySite::GetDynamicItemInfo` | галерея «Толщина» 21601: строка ширины рисуется, а не берётся из ресурсов | портировано |
 | `CRibbonHost::Execute` | `CColorGallerySite::Execute` | UI_PKEY_Color → атрибут 0x1f (цвет 1) или 0x20 (цвет 2) | портировано |
+| `CRibbonHost::RequestGalleryItems` | — (BUILD24: пустые галереи) | повторный `ItemsSource` для 21401/21501/21502/21503/21601/21701/31000 после показа окна: запрос из `Init` уходит до `ShowWindow` и framework его откладывает | портировано |
+| `CRibbonHost::EnsureImageFactory` | — (BUILD24: COM из колбэка) | `CoCreateInstance(CLSID_UIRibbonImageFromBitmapFactory)` в `Init`, а не лениво из `UpdateProperty` | портировано |
+| `CRibbonHost::QueueInvalidation` | — (ограничение Ribbon Framework, не оригинала) | инвалидации из колбэков `Execute`/`UpdateProperty` копятся и применяются после возврата: MSDN по `IUICommandHandler::UpdateProperty` требует, чтобы метод вернулся до следующих вызовов framework; нарушение роняло процесс в `UIRibbon.dll+0x8F2CB` | портировано |
 | `CRibbonHost::Execute` | `CColorGallerySite::StartPreview` | наведение на образец — предпросмотр цвета (PREVIEW) | нет |
 | `CRibbonHost::Execute` | `CColorGallerySite::UpdatePreview` | обновление предпросмотра при движении по палитре | нет |
 | `CRibbonHost::Execute` | `XGenericCommandSiteCommandHandler::Execute` | общий обработчик команд | приближено |
 | `CRibbonHost::Execute` | `CShapeModesGallery::Execute` | выбор контура/заливки → атрибут фигуры | приближено |
 | `CRibbonHost::Execute` | `CToolSizeGallerySite::Execute` | смена толщины инструмента по индексу | приближено |
+| `CRibbonHost::GetBitmapForColorSwatch` | `GetBitmapForColorSwatch` (0x140036074) | 32×32 GDI+ образец цвета: `Bitmap`/`Graphics`, `Pen` 0xFF808080, `SolidBrush` цвета (или `TextureBrush` в ч/б), рамка+заливка, `GetHBITMAP` с белым матом | портировано |
+| `CRibbonHost::GetBitmapForColorSwatch` | `CreateMonoBitmap` (0x140036380) | 1-битный растр (`CreateBitmap` 1bpp + `CreateSolidBrush` + `Rectangle`) → `Bitmap::FromHBITMAP`; текстурная кисть для ч/б образца | портировано |
 | `CRibbonHost::Height` | `CPBFrame::SetRibbonHeight` | высота ленты из GetView → раскладка окна | портировано |
 | `CRibbonHost::Init` | `CApplication::Initialize` | IUIFramework::Initialize + LoadUI, OnCreateUICommand на все id | портировано |
 | `CRibbonHost::OnCreateUICommand` | `CPBFrame::GetGalleryInfo` | карта id → объект-сайт: ровно шесть галерей 21401, 21501, 21502, 21503, 21601, 21701 и никаких других | портировано |
@@ -123,7 +128,9 @@
 | `CRibbonHost::SelectColorValue` | `CColorGallerySite::SetNewColor` | запись выбранного цвета в атрибут и инвалидация образцов | портировано |
 | `CRibbonHost::SelectGalleryItem` | `XGenericGallerySiteCommandHandler::Execute` | выбор элемента галереи | приближено |
 | `CRibbonHost::SelectedIndex` | `CPaintToolGallerySite::GetSelectedItemIndex` | текущий элемент галереи по индексу из состояния инструмента | портировано |
+| `CRibbonHost::SetMonochrome` | смена `g_pColors+0x1c` | ч/б из диалога 105 → образцы кнопок «Цвет 1/2» рисуются текстурой; инвалидация `UI_PKEY_*Image` | портировано |
 | `CRibbonHost::SetRibbonMode` | `CPBApp::SetRibbonMode` | m_modes |= 1<<mode, пары 1↔2 и 3↔4, затем IUIFramework::SetModes | портировано |
+| `CRibbonHost::SwatchButtonImage` | `CPBView::OnUpdateColorsStroke`/`OnUpdateColorsFill` (0x14004dd50/0x14004de90) | образец кнопки «Цвет 1/2» → `UI_PKEY_LargeImage`/`SmallImage` (в оригинале — HBITMAP в CCmdUI по атрибуту 0x1f/0x20) | портировано |
 | `CRibbonHost::UpdateFontProperties` | `CFontSite::UpdateProperty` | UI_PKEY_FontProperties: заполнить IPropertyStore (Bold/Italic/Underline/Strike/Family/Size) | портировано |
 | `CRibbonHost::UpdatePropertyImpl` | `XGenericCommandSiteCommandHandler::UpdateProperty` | 385 строк: общий поставщик свойств для команд (Enabled/Label/BooleanValue/ItemsSource) | приближено |
 | `CRibbonHost::UpdatePropertyImpl` | `XGenericGallerySiteCommandHandler::UpdateProperty` | 606 строк: свойства элементов галерей и коллекция ItemsSource | приближено |
@@ -134,14 +141,25 @@
 | функция хоста | оригинал | что делает оригинал | статус |
 |---|---|---|---|
 | `CPaintView::CommitText` | `CTextTool::PlaceTextOnBitmap` | перенос надписи в растр при уходе с инструмента | приближено |
-| `CPaintView::CommitText` | `CTedit::GetBitmap` | растр надписи для вставки в изображение | приближено |
-| `CPaintView::DrawTextOverlay` | `CTedit::OnNcPaint` | рамка надписи с восемью ручками и каретка | приближено |
+| `CPaintView::CommitText` | `CTedit::GetBitmap` | растр надписи для вставки в изображение | портировано (EM_FORMATRANGE) |
+| `CPaintView::DrawTextOverlay` | `CTedit::OnNcPaint` | рамка надписи с восемью ручками и каретка | портировано (рамка) |
 | `CPaintView::SetTextFamily` | `CTedit::SetFontName` | гарнитура надписи | портировано |
-| `CPaintView::SetTextFont` | `CTedit::SetBold` | CHARFORMAT2W: начертание, кегль, гарнитура | приближено |
+| `CPaintView::UpdateRichEditFont` | `CTedit::SetBold`/`SetFontSize`/`SetFontName` | CHARFORMAT2W: начертание, кегль (твипы), гарнитура, цвет | портировано |
 | `CPaintView::SetTextFont` | `CTedit::SetFontSize` | кегль в твипах (пункты × 20) | портировано |
-| `CPaintView::SetTextTransparent` | `CTedit::SetTransparentMode` | 35 строк: режим в двух полях, кисть цвета 2 для непрозрачного фона, перерисовка | портировано |
+| `CPaintView::SetTextTransparent` / `OnCtlColor` | `CTedit::SetTransparentMode` / `OnCtlColor` | WM_CTLCOLOREDIT: HOLLOW_BRUSH (прозрачный) или кисть цвета 2 (непрозрачный) | портировано |
 | `CPaintView::StartText` | `CTextTool::CreateTextEditObject` | Create() RichEdit поверх полотна, рамка и каретка | приближено |
-| `CPaintView::TextOnKey` | `CTedit::PreTranslateMessage` | клавиши внутри надписи: стрелки, Home/End, Ctrl+Z | приближено |
+| `CPaintView::TextOnKey` / `PreTranslateMessage` | `CTedit::PreTranslateMessage` | клавиши внутри надписи (RichEdit обрабатывает сам, Esc — отмена) | портировано |
+| `CPaintView::EnsureRichEdit` / `CommitRichEditToCanvas` | `CTedit::Create` (0x14005c…) / `GetBitmap` + `PrintTheContents` | RICHEDIT50W окно + EM_FORMATRANGE в DC холста | портировано |
+| `CPaintView::StretchImage` | `StretchCopy` (0x140022204) + `SetStretchBltMode` | растяжение содержимого до нового размера (HALFTONE) | портировано |
+| `CPaintView::SetTransparentSelection` | toggle `DAT_1400dd94c` + `BltColor` (0x14001c5e0) | пиксели цвета 1 прозрачны при переносе/вставке выделения | портировано |
+| `LoadImageFile` (FileIO.cpp) | `LoadDIBGdiplus` (0x1400314dc) | Bitmap::FromFile + EXIF RotateFlip + композит альфы на белый + LockBits → BGRA-буфер | портировано |
+| `SaveImageFile` (FileIO.cpp) | `SaveDIBGdiplus` (saveimag.cpp.c:93) | Bitmap из пикселей + ConvertFormat для BMP-подтипов + Save с CLSID кодера | портировано |
+| `GetEncoderClsid` (FileIO.cpp) | `GetClsidOfEncoder` (0x140031...) | GetImageEncoders → поиск по FormatID | портировано |
+| `BuildSaveFilter`/`BuildOpenFilter` (FileIO.cpp) | `DoPromptFileName` (0x1400406ec) | фильтры диалогов из GetImageEncoders/Decoders + BMP-подтипы | портировано |
+| `CPaintView::LoadFromFile` | `CPBDoc::OnOpenDocument` (0x140036e30) | загрузка в холст, сброс истории, путь | портировано |
+| `CPaintView::SaveToFile` | `CPBDoc::OnSaveDocument` (0x140036f60) | сохранение холста, сброс modified | портировано |
+| `CPaintView::NewDocument` | `CPBDoc::OnNewDocument` | белый холст, путь пуст, история сброшена | портировано |
+| `CMainFrame::OnFileOpen`/`OnFileSaveAs` | `DoPromptFileName` + `InvokeSaveDialog` | CFileDialog с фильтрами GDI+ | портировано |
 
 ## 7. Печать и предпросмотр
 

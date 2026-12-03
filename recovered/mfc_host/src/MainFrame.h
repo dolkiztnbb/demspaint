@@ -11,10 +11,17 @@ bool HostGuardOffFlag();
 bool HostWindowGuardEnabled();
 
 // Взять под защиту ровно то окно, которому уйдёт сообщение. Вызывается из
-// цикла сообщений (CPaintHostApp::PreTranslateMessage) перед DispatchMessage:
-// uiribbon пересоздаёт свои окна, и обход по таймеру опаздывает к первому
-// WM_TIMER новой панели.
+// HostGuardMessage (тот — из CPaintHostApp::PreTranslateMessage) перед
+// DispatchMessage: uiribbon пересоздаёт свои окна, и обход по таймеру
+// опаздывает к первому WM_TIMER новой панели.
 void HostGuardWindow(HWND hwnd);
+
+// То же, но для целого сообщения: кроме оконной процедуры защищает ещё и
+// процедуру таймера. WM_TIMER с непустым lParam DispatchMessage отдаёт прямо
+// функции из lParam, вообще не заходя в оконную процедуру, — падение в ней
+// (NUIPane, UIRibbon.dll+0x8F2CB) убивает процесс мимо HostGuardedProc.
+// Вызывается из CPaintHostApp::PreTranslateMessage вместо HostGuardWindow.
+void HostGuardMessage(MSG* pMsg);
 
 class CMainFrame : public CFrameWnd
 {
@@ -69,6 +76,12 @@ protected:
     virtual BOOL PreCreateWindow(CREATESTRUCT& cs);
     virtual BOOL OnCreateClient(LPCREATESTRUCT lpcs, CCreateContext* pContext);
     virtual BOOL PreTranslateMessage(MSG* pMsg);
+    // SEH-обёртка: модальные циклы перемещения/изменения размера окна живут
+    // внутри ::DefWindowProc(WM_NCLBUTTONDOWN/WM_SYSCOMMAND) и диспетчеризуют
+    // сообщения сами — минуя PumpMessage (там __try) и HostGuardMessage. Без
+    // этой обёртки падение UIRibbon при NC-отрисовке во время перетаскивания
+    // окна уходит в VEH и убивает процесс (UIRibbon.dll+0x8F2CB, чтение по нулю).
+    virtual LRESULT DefWindowProc(UINT message, WPARAM wParam, LPARAM lParam);
     void BuildMenuBar();
     void LayoutView();               // холст между лентой и строкой состояния
     void ShowRibbonDiagnostics();    // «Справка -> Диагностика ленты…»
@@ -77,16 +90,29 @@ protected:
     void ShowImageProperties();          // диалог 105 «Свойства изображения»
     void ShowResizeSkew();               // диалог 113 «Изменение размеров и наклона»
     void ShowPageSetup();                // диалог 133 «Параметры страницы»
+    // Файловые команды (порт CPBDoc::OnOpenDocument/OnSaveDocument + диалоги).
+    void OnFileNew();                    // 20002 «Создать»
+    void OnFileOpen();                   // 20003 «Открыть»
+    void OnFileSave();                   // 20004 «Сохранить»
+    void OnFileSaveAs();                 // 20005/20006 «Сохранить как»
+    void OnFileSaveCopyAs();             // 20030/20031 «Сохранить копию как»
+    void OnPasteFrom();                  // 21103 «Вставить из»
+    // Запрос «сохранить изменения?» перед New/Open/выходом. Возвращает IDYES/
+    // IDNO/IDCANCEL. saveAs = предложить «Сохранить как», если нет пути.
+    int  PromptSaveChanges();
+    void UpdateWindowTitle();            // «Имя — Paint» + модификатор «*»
     void LaunchPaint3DOrComplain();      // 59500/59501 → Paint 3D, иначе строка 59502
     void ShowStatusBar(BOOL show);
 
     afx_msg int  OnCreate(LPCREATESTRUCT lpCreateStruct);
     afx_msg void OnSize(UINT nType, int cx, int cy);
     afx_msg void OnTimer(UINT_PTR nIDEvent);
+    afx_msg void OnClose();
     afx_msg void OnDestroy();
     afx_msg void OnContextMenu(CWnd* pWnd, CPoint point);
     afx_msg LRESULT OnRibbonCommand(WPARAM wParam, LPARAM lParam);
     afx_msg LRESULT OnRibbonResize(WPARAM wParam, LPARAM lParam);
+    afx_msg LRESULT OnRibbonFlushInvalidations(WPARAM wParam, LPARAM lParam);
     afx_msg LRESULT OnPaintViewStatus(WPARAM wParam, LPARAM lParam);
     afx_msg LRESULT OnPaintViewSetZoom(WPARAM wParam, LPARAM lParam);
     afx_msg LRESULT OnPaintViewZoomStep(WPARAM wParam, LPARAM lParam);

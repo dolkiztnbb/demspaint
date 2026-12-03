@@ -16,6 +16,7 @@
 #include "PaintView.h"
 #include "HostLog.h"
 
+#include <richedit.h>
 #include <cmath>
 #include <vector>
 
@@ -148,7 +149,12 @@ void CPaintView::SetTextFont(int pointSize, bool bold, bool italic, bool underli
     m_textStrike = strike ? TRUE : FALSE;
 
     if (m_textEditing)
-        Invalidate(FALSE);          // надпись сразу перерисовывается новым шрифтом
+    {
+        if (RichEditActive())
+            UpdateRichEditFont();
+        else
+            Invalidate(FALSE);          // надпись сразу перерисовывается новым шрифтом
+    }
 }
 
 // Гарнитура из поля «Шрифт» контекстной вкладки «Текст» (команда 62000).
@@ -162,7 +168,12 @@ void CPaintView::SetTextFamily(const CString& family)
     m_textFont.lfCharSet = DEFAULT_CHARSET;
 
     if (m_textEditing)
-        Invalidate(FALSE);
+    {
+        if (RichEditActive())
+            UpdateRichEditFont();
+        else
+            Invalidate(FALSE);
+    }
     HostLogf(L"текст: гарнитура «%s»", static_cast<LPCWSTR>(family));
 }
 
@@ -178,7 +189,211 @@ void CPaintView::SetTextTransparent(bool transparent)
         return;
     m_textTransparent = transparent ? TRUE : FALSE;
     HostLogf(L"текст: фон %s", m_textTransparent ? L"прозрачный" : L"непрозрачный");
-    Invalidate(FALSE);
+    if (RichEditActive())
+    {
+        UpdateRichEditPos();       // пересоздаёт фоновую кисть
+        m_richEdit.Invalidate();
+    }
+    else
+        Invalidate(FALSE);
+}
+
+// ---- RichEdit (RICHEDIT50W) ----
+//
+// Порт CTedit (0x14005c…): оригинал создаёт дочернее окно CTedit со стилем
+// WS_CHILD|WS_CLIPSIBLINGS, внутри — RICHEDIT50W (0x40001104) на весь клиент.
+// Шрифт — через CHARFORMAT2W, фиксация в растр — EM_FORMATRANGE (PrintTheContents,
+// 0x14005d9a4). Прозрачность фона — WM_CTLCOLOREDIT + кисть (SetTransparentMode,
+// 0x14005d894).
+//
+// Здесь — гибрид: рамку и восемь ручек рисует по-прежнему холст (DrawTextOverlay),
+// а ввод/выделение/IME/undo берёт на себя настоящий RichEdit. Msftedit.dll
+// (RICHEDIT50W) грузим явно; класс задаём строкой, а не через CRichEditCtrl::Create
+// (который в MFC 140 может выбрать RICHEDIT20W). Окно создаём через CWnd::CreateEx
+// на объекте CRichEditCtrl — его методы (SetDefaultCharFormat, FormatRange и т.д.)
+// это просто SendMessage-обёртки и работают на любом RichEdit-окне.
+
+static HMODULE s_msfteditDll = NULL;
+
+bool CPaintView::EnsureRichEdit()
+{
+    if (m_richEdit.GetSafeHwnd() != NULL)
+        return true;
+
+    if (s_msfteditDll == NULL)
+        s_msfteditDll = ::LoadLibraryW(L"Msftedit.dll");
+    if (s_msfteditDll == NULL)
+    {
+        HostLogf(L"текст: Msftedit.dll не загрузилась (ошибка %lu) — откат к DrawText", ::GetLastError());
+        return false;
+    }
+
+    // Стиль 0x40001104 как в CTedit::Create: WS_CHILD|WS_VISIBLE|WS_CLIPSIBLINGS
+    // |ES_MULTILINE|ES_AUTOVSCROLL|ES_WANTRETURN|ES_NOHIDESEL.
+    const DWORD style = WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS |
+                        ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | ES_NOHIDESEL;
+    // Создаём окно RICHEDIT50W напрямую (Msftedit.dll регистрирует класс),
+    // затем привязываем к CRichEditCtrl через SubclassWindow — так доступны
+    // все MFC-обёртки (SetDefaultCharFormat, FormatRange и т.д.).
+    HWND hWnd = ::CreateWindowExW(0, L"RICHEDIT50W", L"", style,
+                                  0, 0, 10, 10, m_hWnd,
+                                  reinterpret_cast<HMENU>(0x5200),
+                                  AfxGetInstanceHandle(), NULL);
+    if (hWnd == NULL)
+    {
+        HostLogf(L"текст: RICHEDIT50W не создано (ошибка %lu) — откат к DrawText",
+                 ::GetLastError());
+        return false;
+    }
+    m_richEdit.SubclassWindow(hWnd);
+
+    m_richEditInited = true;
+
+    // События: нам нужно знать, когда текст меняется, чтобы перерисовать рамку.
+    m_richEdit.SetEventMask(m_richEdit.GetEventMask() | ENM_CHANGE);
+
+    UpdateRichEditFont();
+    UpdateRichEditPos();
+    m_richEdit.SetFocus();
+    HostLogf(L"текст: RICHEDIT50W создано, hwnd=0x%p",
+             reinterpret_cast<void*>(m_richEdit.GetSafeHwnd()));
+    return true;
+}
+
+void CPaintView::DestroyRichEdit()
+{
+    if (m_richEdit.GetSafeHwnd() != NULL)
+        m_richEdit.DestroyWindow();
+    m_richEditInited = false;
+    if (m_textBgBrush != NULL)
+    {
+        ::DeleteObject(m_textBgBrush);
+        m_textBgBrush = NULL;
+    }
+}
+
+// CHARFORMAT2W из состояния ленты — как CharFormat2FromIPropStore (0x140069730).
+// yHeight — в твипах (points × 20), как в оригинале (SetFontSize).
+void CPaintView::UpdateRichEditFont()
+{
+    if (m_richEdit.GetSafeHwnd() == NULL)
+        return;
+
+    CHARFORMAT2W cf;
+    ZeroMemory(&cf, sizeof(cf));
+    cf.cbSize = sizeof(cf);
+    cf.dwMask = CFM_SIZE | CFM_FACE | CFM_BOLD | CFM_ITALIC |
+                CFM_UNDERLINE | CFM_STRIKEOUT | CFM_COLOR | CFM_CHARSET;
+    cf.yHeight = MulDiv(m_textPointSize, 20, 1);       // точки → твипы
+    cf.dwEffects = (m_textBold ? CFE_BOLD : 0) |
+                   (m_textItalic ? CFE_ITALIC : 0) |
+                   (m_textUnderline ? CFE_UNDERLINE : 0) |
+                   (m_textStrike ? CFE_STRIKEOUT : 0);
+    cf.crTextColor = Color1();
+    cf.bCharSet = DEFAULT_CHARSET;
+    cf.bPitchAndFamily = DEFAULT_PITCH | FF_DONTCARE;
+    lstrcpynW(cf.szFaceName, m_textFont.lfFaceName, LF_FACESIZE);
+
+    m_richEdit.SetDefaultCharFormat(reinterpret_cast<CHARFORMAT2&>(cf));
+    // Применить ко всему введённому тексту.
+    m_richEdit.SetSel(0, -1);
+    m_richEdit.SetSelectionCharFormat(reinterpret_cast<CHARFORMAT2&>(cf));
+    m_richEdit.SetSel(-1, -1);     // каретка в конец
+}
+
+// Позиция RichEdit-окна: рамка в координатах изображения → клиентские координаты
+// (с учётом масштаба и прокрутки). Рамка рисуется вокруг окна (DrawTextOverlay),
+// поэтому окно чуть меньше — оставляем поле для пунктира и ручек.
+void CPaintView::UpdateRichEditPos()
+{
+    if (m_richEdit.GetSafeHwnd() == NULL)
+        return;
+
+    const CPoint tl = ImageToClient(CPoint(m_textRect.left, m_textRect.top));
+    const CPoint br = ImageToClient(CPoint(m_textRect.right, m_textRect.bottom));
+    // Сдвиг внутрь на 1 пиксель — рамка рисуется по внешнему контуру.
+    CRect rc(tl.x + 1, tl.y + 1, br.x - 1, br.y - 1);
+    if (rc.Width() < 4) rc.right = rc.left + 4;
+    if (rc.Height() < 4) rc.bottom = rc.top + 4;
+    m_richEdit.MoveWindow(&rc, FALSE);
+
+    // Фон: пересоздаём кисть цвета 2 для непрозрачного режима.
+    if (m_textBgBrush != NULL)
+        ::DeleteObject(m_textBgBrush);
+    m_textBgBrush = m_textTransparent ? NULL : ::CreateSolidBrush(Color2());
+}
+
+// Фиксация надписи в растр: EM_FORMATRANGE в DC холста — как PrintTheContents
+// (0x14005d9a4) + GetBitmap (0x14005dbbc). Оригинал считает прямоугольник в
+// твипах (MulDiv(px, 1440, dpi) с делением на масштаб); здесь растр — 96 dpi,
+// поэтому твипы = пиксели × 15 (1440/96).
+void CPaintView::CommitRichEditToCanvas()
+{
+    if (m_richEdit.GetSafeHwnd() == NULL || m_bits == NULL || m_mem == NULL)
+        return;
+
+    RememberState();
+
+    // Clip по прямоугольнику надписи — как CreateRectRgnIndirect в GetBitmap.
+    HRGN rgn = ::CreateRectRgnIndirect(&m_textRect);
+    ::SelectClipRgn(m_mem, rgn);
+
+    // Непрозрачный фон: заливаем цветом 2 (GetBitmap: FillRect brush из +0x1e8).
+    if (!m_textTransparent)
+    {
+        HBRUSH bg = ::CreateSolidBrush(Color2());
+        ::FillRect(m_mem, &m_textRect, bg);
+        ::DeleteObject(bg);
+    }
+
+    // Текст цветом 1 — ставим перед форматированием.
+    const COLORREF oldColor = ::SetTextColor(m_mem, Color1());
+    const int oldBk = ::SetBkMode(m_mem, TRANSPARENT);
+
+    // FORMATRANGE: rc и rcPage — в твипах относительно hdc.
+    const int twipsPerPx = 1440 / 96;   // 15
+    FORMATRANGE fr;
+    ZeroMemory(&fr, sizeof(fr));
+    fr.hdc = m_mem;
+    fr.hdcTarget = m_mem;
+    fr.rc.left = m_textRect.left * twipsPerPx;
+    fr.rc.top = m_textRect.top * twipsPerPx;
+    fr.rc.right = m_textRect.right * twipsPerPx;
+    fr.rc.bottom = m_textRect.bottom * twipsPerPx;
+    fr.rcPage = fr.rc;
+    fr.chrg.cpMin = 0;
+    fr.chrg.cpMax = -1;               // весь текст
+
+    m_richEdit.FormatRange(&fr, TRUE);
+    m_richEdit.FormatRange(NULL, FALSE);   // сброс кэша (EM_FORMATRANGE NULL)
+
+    ::SetBkMode(m_mem, oldBk);
+    ::SetTextColor(m_mem, oldColor);
+    ::SelectClipRgn(m_mem, NULL);
+    ::DeleteObject(rgn);
+
+    RememberState();
+    HostLogf(L"текст: надпись зафиксирована через EM_FORMATRANGE");
+}
+
+// WM_CTLCOLOREDIT: RichEdit спрашивает кисть фона. Прозрачный — возвращаем
+// NULL (RichEdit не заливает фон), непрозрачный — кисть цвета 2. Текст всегда
+// цветом 1. Это SetTransparentMode + OnCtlColor из оригинала.
+HBRUSH CPaintView::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor)
+{
+    if (pWnd != NULL && pWnd->GetSafeHwnd() == m_richEdit.GetSafeHwnd() &&
+        nCtlColor == CTLCOLOR_EDIT)
+    {
+        pDC->SetTextColor(Color1());
+        if (m_textTransparent)
+        {
+            pDC->SetBkMode(TRANSPARENT);
+            return (HBRUSH)::GetStockObject(HOLLOW_BRUSH);
+        }
+        pDC->SetBkColor(Color2());
+        return m_textBgBrush;
+    }
+    return CView::OnCtlColor(pDC, pWnd, nCtlColor);
 }
 
 void CPaintView::StartText(CPoint imagePoint)
@@ -241,15 +456,22 @@ void CPaintView::StartText(CPoint imagePoint)
     m_textEditing = TRUE;
     m_textDrag = 0;
 
-    SetFocus();
-    if (m_caretTimer != 0)
-        KillTimer(kCaretTimerId);
-    m_caretTimer = SetTimer(kCaretTimerId, ::GetCaretBlinkTime(), NULL);
+    // Пытаемся поднять настоящий RichEdit (RICHEDIT50W). Если не вышло —
+    // работаем старым DrawText-редактором (каретка по таймеру, ввод через WM_CHAR).
+    const bool rich = EnsureRichEdit();
+
+    if (!rich)
+    {
+        SetFocus();
+        if (m_caretTimer != 0)
+            KillTimer(kCaretTimerId);
+        m_caretTimer = SetTimer(kCaretTimerId, ::GetCaretBlinkTime(), NULL);
+    }
 
     Invalidate(FALSE);
-    HostLogf(L"текст: рамка %d,%d %d x %d, кегль %d",
+    HostLogf(L"текст: рамка %d,%d %d x %d, кегль %d, движок %s",
              m_textRect.left, m_textRect.top, m_textRect.Width(), m_textRect.Height(),
-             m_textPointSize);
+             m_textPointSize, rich ? L"RichEdit" : L"DrawText");
 }
 
 void CPaintView::CommitText()
@@ -262,6 +484,22 @@ void CPaintView::CommitText()
     {
         KillTimer(kCaretTimerId);
         m_caretTimer = 0;
+    }
+
+    // RichEdit-путь: фиксируем содержимое контрола через EM_FORMATRANGE.
+    if (RichEditActive())
+    {
+        // Есть ли текст — спрашиваем у самого контрола.
+        const long len = m_richEdit.GetTextLength();
+        if (len > 0 && m_bits != NULL && m_mem != NULL)
+            CommitRichEditToCanvas();
+        DestroyRichEdit();
+        m_text.Empty();
+        m_caret = 0;
+        m_caretOn = FALSE;
+        Invalidate(FALSE);
+        NotifyStatus();
+        return;
     }
 
     if (!m_text.IsEmpty() && m_bits != NULL && m_mem != NULL)
@@ -319,6 +557,8 @@ void CPaintView::CancelText()
         KillTimer(kCaretTimerId);
         m_caretTimer = 0;
     }
+    if (RichEditActive())
+        DestroyRichEdit();
     m_text.Empty();
     m_caret = 0;
     m_caretOn = FALSE;
@@ -445,6 +685,8 @@ BOOL CPaintView::TextOnChar(UINT ch)
 {
     if (!m_textEditing)
         return FALSE;
+    if (RichEditActive())
+        return FALSE;
 
     // Enter приходит и как VK_RETURN (OnKeyDown), и как WM_CHAR '\r'.
     if (ch == _T('\r') || ch == _T('\n') || ch == _T('\b') || ch == 27)
@@ -474,6 +716,13 @@ void CPaintView::TextClipboardCopy(bool cut)
 {
     if (!m_textEditing)
         return;
+    // RichEdit сам делает копирование/вырезание выделенного текста.
+    if (RichEditActive())
+    {
+        m_richEdit.SetFocus();
+        m_richEdit.SendMessage(cut ? WM_CUT : WM_COPY, 0, 0);
+        return;
+    }
 
     if (!::OpenClipboard(m_hWnd))
     {
@@ -516,6 +765,12 @@ void CPaintView::TextClipboardPaste()
 {
     if (!m_textEditing)
         return;
+    if (RichEditActive())
+    {
+        m_richEdit.SetFocus();
+        m_richEdit.SendMessage(WM_PASTE, 0, 0);
+        return;
+    }
 
     CString add;
     if (::OpenClipboard(m_hWnd))
@@ -567,6 +822,9 @@ void CPaintView::TextClipboardPaste()
 BOOL CPaintView::TextOnKey(UINT nChar, UINT /*nFlags*/)
 {
     if (!m_textEditing)
+        return FALSE;
+    // RichEdit сам обрабатывает клавиши (Esc ловим в PreTranslateMessage).
+    if (RichEditActive())
         return FALSE;
 
     switch (nChar)
@@ -668,6 +926,8 @@ void CPaintView::OnChar(UINT nChar, UINT nRepCnt, UINT nFlags)
 
 void CPaintView::OnDestroy()
 {
+    if (RichEditActive())
+        DestroyRichEdit();
     CancelText();
     CView::OnDestroy();
 }
@@ -677,6 +937,17 @@ void CPaintView::DrawTextOverlay(CDC* pDC)
 {
     if (!m_textEditing || pDC == NULL)
         return;
+
+    // RichEdit сам рисует текст и каретку — здесь только рамка с ручками.
+    // Держим окно на нужной позиции (масштаб/прокрутка могли измениться).
+    if (RichEditActive())
+    {
+        UpdateRichEditPos();
+        const CPoint tl = ImageToClient(CPoint(m_textRect.left, m_textRect.top));
+        const CPoint br = ImageToClient(CPoint(m_textRect.right, m_textRect.bottom));
+        DrawTextFrameAndHandles(pDC, CRect(tl, br));
+        return;
+    }
 
     const CPoint tl = ImageToClient(CPoint(m_textRect.left, m_textRect.top));
     const CPoint br = ImageToClient(CPoint(m_textRect.right, m_textRect.bottom));
@@ -760,7 +1031,12 @@ void CPaintView::DrawTextOverlay(CDC* pDC)
     if (font != NULL)
         ::DeleteObject(font);
 
-    // Пунктирная рамка: Paint показывает именно такую, а не сплошную.
+    DrawTextFrameAndHandles(pDC, screen);
+}
+
+// Пунктирная рамка и восемь ручек — общий кусок для DrawText- и RichEdit-путей.
+void CPaintView::DrawTextFrameAndHandles(CDC* pDC, const CRect& screen)
+{
     CPen pen(PS_DOT, 1, RGB(0, 0, 0));
     CPen* oldPen = pDC->SelectObject(&pen);
     CBrush* oldBrush = static_cast<CBrush*>(pDC->SelectStockObject(NULL_BRUSH));
@@ -768,7 +1044,6 @@ void CPaintView::DrawTextOverlay(CDC* pDC)
     pDC->SelectObject(oldBrush);
     pDC->SelectObject(oldPen);
 
-    // Ручки — маленькие белые квадратики с чёрной обводкой.
     CBrush handleBrush(RGB(255, 255, 255));
     CBrush* prevBrush = pDC->SelectObject(&handleBrush);
     CPen handlePen(PS_SOLID, 1, RGB(0, 0, 0));
@@ -781,7 +1056,7 @@ void CPaintView::DrawTextOverlay(CDC* pDC)
         for (int col = 0; col < 3; ++col)
         {
             if (row == 1 && col == 1)
-                continue;           // в центре ручки нет
+                continue;
             pDC->Rectangle(xs[col] - kHandleSize / 2, ys[row] - kHandleSize / 2,
                            xs[col] + kHandleSize / 2 + 1, ys[row] + kHandleSize / 2 + 1);
         }

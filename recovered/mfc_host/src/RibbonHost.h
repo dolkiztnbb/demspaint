@@ -29,10 +29,22 @@
 
 #include <map>
 #include <vector>
+#include <string.h>     // memcmp — сравнение PROPERTYKEY в очереди инвалидаций
 
 // Интерфейс набора свойств (propsys.h). Нужен только как указатель в
 // объявлениях: Paint отдаёт/принимает состояние шрифта именно им.
 struct IPropertyStore;
+
+// Фабрика WIC (wincodec.h) — тоже только указатель (m_pWic). Включаем заголовок
+// явно: в SDK он подтягивался транзитивно, но полагаться на это нельзя —
+// без него тип неизвестен и класс считается некорректным.
+#include <wincodec.h>
+
+// GDI+ нужен для образцов кнопок «Цвет 1/2» (GetBitmapForColorSwatch,
+// 0x140036074): Paint рисует их 32×32 через Gdiplus::Bitmap/Graphics/Pen/Brush,
+// а не через GDI DIB, как образцы палитры. Заголовок сам подключает нужные
+// определения; линковка — через #pragma comment(lib, "gdiplus.lib") в .cpp.
+#include <gdiplus.h>
 
 #include "ribbon_cmds.h"      // таблица id команд (сгенерирована из разметки)
 #include "ResourceStore.h"    // откуда брать UIFILE/IMAGE/строки
@@ -58,6 +70,24 @@ enum RIBBON_TOOL
 // Уведомления окну от ленты.
 #define WM_RIBBON_COMMAND  (WM_APP + 21)   // WPARAM = id команды
 #define WM_RIBBON_RESIZE   (WM_APP + 22)   // высота ленты изменилась
+#define WM_RIBBON_FLUSH_INVALIDATIONS (WM_APP + 23)
+// ^ колбэк framework накопил инвалидации; применить их можно только после
+//   возврата — вне вызова Ribbon framework (см. QueueInvalidation).
+
+// Id команд ленты, которые нужны не только CRibbonHost, но и рамке
+// (CMainFrame::OnRibbonCommand решает по ним, передавать ли шрифт холсту).
+// Значения — из разметки MSPAINT_RIBBON, не выдуманы.
+const UINT kCmdFontName      = 62000;   // поле «Шрифт»
+const UINT kCmdFontSize      = 62300;   // поле «Кегль»
+const UINT kCmdTextBold      = 62400;   // «Ж»
+const UINT kCmdTextItalic    = 62100;   // «К»
+const UINT kCmdTextUnderline = 62200;   // «Ч»
+const UINT kCmdTextStrike    = 62600;   // «З»
+const UINT kCmdColorsStroke  = 21702;   // «Цвет 1» — тумблер активного образца
+const UINT kCmdColorsFill    = 21703;   // «Цвет 2»
+const UINT kCmdTextBgSolid   = 23201;   // «Непрозрачный»
+const UINT kCmdTextBgClear   = 23202;   // «Прозрачный»
+const UINT kCmdTransparentSelection = 21208;   // «Прозрачное выделение»
 
 class CRibbonHost : public IUIApplication, public IUICommandHandler
 {
@@ -95,6 +125,10 @@ public:
     // кладёт его в цвет 1 (левая кнопка) — активный образец тут не при чём.
     void     SetStrokeColor(COLORREF color);
     void     SetFillColor(COLORREF color);
+    // Признак «черно-белое» из диалога 105 — от него зависит, рисуются ли
+    // образцы кнопок «Цвет 1/2» как сплошная заливка (нет) или как
+    // монохромная текстура (да). См. GetBitmapForColorSwatch(…, mono).
+    void     SetMonochrome(bool on);
 
     // «Кисть, 4 пкс, цвет 1 #000000» — одна строка для строки состояния,
     // чтобы было видно, что выбор в ленте дошёл до хоста.
@@ -156,6 +190,7 @@ public:
     bool    TextUnderline() const { return m_textUnderline; }
     bool    TextStrike() const { return m_textStrike; }
     bool    TextTransparent() const { return m_textTransparent; }
+    bool    TransparentSelection() const { return m_transparentSelection; }
     CString TextFamily() const { return m_fontFamily; }
 
     // Выбрать инструмент из кода, а не из ленты. Нужно холсту: после вставки
@@ -168,6 +203,18 @@ public:
     // панели, которая ещё ничего не рисовала, — пустой снимок framework потом
     // разыменовывает в WM_TIMER панели NUIPane (UIRibbon.dll+0x8F2CB).
     void    ApplyPendingModes();
+
+    // Применить инвалидации, накопленные внутри колбэков framework. Зовётся
+    // главным окном по WM_RIBBON_FLUSH_INVALIDATIONS, то есть уже из цикла
+    // сообщений — вне вызова Ribbon framework, как требует MSDN.
+    void    FlushDeferredInvalidations();
+    UINT    DeferredCount() const { return static_cast<UINT>(m_deferred.size()); }
+
+    // Попросить framework перечитать содержимое всех галерей. Зовётся рамкой
+    // по таймеру ПОСЛЕ первого показа: запрос из Init уходит до ShowWindow,
+    // и framework его откладывает — галереи Кисти/Фигуры/Контур/Заливка/
+    // Толщина остаются пустыми (в host.log их ItemsSource не появляется).
+    void    RequestGalleryItems();
 
 private:
     const RIBBON_COMMAND* Find(UINT commandId) const;
@@ -188,6 +235,9 @@ private:
     void    UpdateWidthForTool();
     const std::vector<UINT>& WidthValues() const;
     void    EnsureFontFamilies();
+    // Фабрика IUIImage. Создаётся в Init (до первого колбэка framework):
+    // CoCreateInstance изнутри UpdateProperty рвёт состояние ленты.
+    void    EnsureImageFactory();
 
     // Режимы ленты (IUIFramework::SetModes). В оригинале это
     // CPBApp::SetRibbonMode (0x140043bd4): маска `1 << режим`, нумерация с нуля
@@ -199,6 +249,14 @@ private:
     void    ApplyModes();
     IUIImage* SwatchImage(COLORREF color);   // образец палитры, нарисованный GDI
     IUIImage* WidthImage(int pixels);        // образец толщины (линия нужной толщины)
+
+    // Образец кнопки «Цвет 1» (which=0) или «Цвет 2» (which=1). Рисуется как в
+    // оригинале — GetBitmapForColorSwatch (0x140036074): 32×32 GDI+ с серой
+    // рамкой 0xFF808080 и прямоугольником заливки. В монохромном режиме
+    // (mono=true) вместо сплошной заливки кладётся текстура из 1-битного
+    // растра (CreateMonoBitmap, 0x140036380). Кэшируется по (which,color,mono).
+    IUIImage* SwatchButtonImage(int which, COLORREF color, bool mono);
+    static HBITMAP GetBitmapForColorSwatch(int which, COLORREF color, bool mono);
 
     // «FontControl». В разметке оба поля («Шрифт» и «Кегль») и все тумблеры
     // начертания привязаны к одному контролу 23101 (свойство FontControl).
@@ -216,6 +274,31 @@ private:
     void    InvalidateSelection(UINT commandId);
     void    InvalidateToolButtons();
 
+    // Отложенные инвалидации.
+    //
+    // IUICommandHandler::UpdateProperty/Execute документированы так: «This
+    // method should be allowed to return before any subsequent calls to the
+    // Ribbon framework are made». Звать InvalidateUICommand ИЗНУТРИ колбэка
+    // нельзя: framework в этот момент ещё держит свои структуры, вложенная
+    // инвалидация попадает в его кэш в несогласованном состоянии, и при
+    // обработке собственного сообщения (COfficeSpaceUser::OnUpdate,
+    // UIRibbon.dll+0x8F2CB) он читает по нулю.
+    //
+    // Поэтому из колбэков инвалидации только КОПЯТСЯ (QueueInvalidation), а
+    // применяются после возврата, уже из цикла сообщений — по
+    // WM_RIBBON_FLUSH_INVALIDATIONS (см. RibbonHost.cpp/MainFrame.cpp).
+    struct DEFERRED_INVALIDATION
+    {
+        UINT        commandId;
+        UI_INVALIDATIONS flags;
+        bool        hasKey;
+        PROPERTYKEY key;
+    };
+    void BeginCallback()   { ++m_callbackDepth; }
+    void EndCallback();               // просит окно применить накопленное
+    void QueueInvalidation(UINT commandId, UI_INVALIDATIONS flags, const PROPERTYKEY* key);
+    void FlushDeferredOnce();         // один проход; снаружи — FlushDeferredInvalidations
+
     // Строка из STRINGTABLE без первой строки подсказки: в MUI одна запись
     // хранит «подсказка\nподпись», а ленте нужна вторая половина.
     CString LabelOf(UINT stringId) const;
@@ -223,6 +306,15 @@ private:
 
     bool                m_canUndo;
     bool                m_canRedo;
+
+    // Очередь отложенных инвалидаций: объявлена здесь, рядом с прочими
+    // полями состояния, чтобы порядок инициализации в конструкторе совпадал
+    // с порядком объявления (MSVC C5038).
+    std::vector<DEFERRED_INVALIDATION> m_deferred;
+    int  m_callbackDepth;             // >0 — мы внутри колбэка framework
+    bool m_inFlush;                   // защита от рекурсии при самом flush
+    bool m_flushPosted;               // WM_RIBBON_FLUSH_INVALIDATIONS уже в очереди
+
     LONG                m_refs;
     HWND                m_hwnd;
     CResourceStore*     m_store;
@@ -234,6 +326,11 @@ private:
     std::map<UINT, HBITMAP>   m_bitmaps;   // чтобы было что удалять в Destroy()
     std::map<COLORREF, IUIImage*> m_swatches; // образцы палитры (по цвету)
     std::map<int, IUIImage*>  m_widthImages;  // образцы толщины (по пикселям)
+    std::map<UINT64, IUIImage*> m_swatchButtons; // образцы кнопок «Цвет 1/2» (ключ см. SwatchButtonImage)
+    std::map<UINT64, HBITMAP>   m_swatchButtonBmps; // их HBITMAP-источники (удаляем в Destroy)
+    ULONG_PTR m_gdiplusToken;                 // GdiplusStartup — для GetBitmapForColorSwatch
+    bool      m_gdiplusStarted;
+    bool      m_monochrome;                   // «черно-белое» — влияет на образцы кнопок
     std::map<UINT, IUICollection*> m_collections;  // ItemsSource по id галереи
     CString                   m_galleryLog;        // какие галереи попросили
 
@@ -252,6 +349,7 @@ private:
     bool     m_textUnderline;
     bool     m_textStrike;
     bool     m_textTransparent;  // 23202 «Прозрачный» против 23201 «Непрозрачный»
+    bool     m_transparentSelection; // 21208 «Прозрачное выделение»
     CString  m_fontFamily;
     int      m_fontSize;
     std::vector<CString> m_fontFamilies;

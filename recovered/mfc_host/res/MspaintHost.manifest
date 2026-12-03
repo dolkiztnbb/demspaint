@@ -15,4 +15,26 @@
                         publicKeyToken="6595b64144ccf1df" language="*"/>
     </dependentAssembly>
   </dependency>
+
+  <!--
+    DPI: ровно как в манифесте настоящего Paint (ресурс MANIFEST mspaint_x64.exe):
+
+      <application xmlns="urn:schemas-microsoft-com:asm.v3">
+        <windowsSettings>
+          <dpiAware xmlns=".../2005/WindowsSettings">true</dpiAware>
+        </windowsSettings>
+      </application>
+
+    Без этой строки процесс считается DPI-unaware. UIRibbon рисует себя в
+    НЕКЛИЕНТСКОЙ области (полоса вкладок, панель быстрого доступа) и считает
+    геометрию из DPI окна; при DPI-unaware процессе он получает масштаб,
+    которого не ждёт, и падает на чтении по нулю
+    (UIRibbon.dll+0x8F2CB) — именно при клике по вкладкам
+    («Файл»/«Главная»/«Вид») и при NC-перерисовке во время перемещения окна.
+  -->
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true</dpiAware>
+    </windowsSettings>
+  </application>
 </assembly>

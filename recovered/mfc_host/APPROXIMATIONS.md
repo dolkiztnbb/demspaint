@@ -56,15 +56,29 @@
 
 | | Paint | хост |
 |---|---|---|
-| движок текста | RichEdit 50W + ITextServices | свои обработчики клавиш |
-| перенос в растр | `EM_FORMATRANGE` в twips | `DrawTextW` в точках |
-| рамка и ручки | NC-область окна | рисуются и хит-тестятся вручную |
-| undo текста | отдельный (RichEdit) | общий с холстом |
-| «прозрачный фон» | переключатель 50004/50005 | всегда прозрачно |
-| шрифт | помнится между запусками | из ленты, по умолчанию системный |
-| IME/сложный ввод | полностью | только `WM_CHAR` |
+| движок текста | RichEdit 50W + ITextServices | **RichEdit 50W** (RICHEDIT50W) |
+| перенос в растр | `EM_FORMATRANGE` в twips | **`EM_FORMATRANGE`** в twips (px×15) |
+| рамка и ручки | NC-область окна | рисуются вручную (DrawTextFrameAndHandles) |
+| undo текста | отдельный (RichEdit) | **отдельный (RichEdit)** |
+| «прозрачный фон» | переключатель 50004/50005 | **переключатель** (WM_CTLCOLOREDIT) |
+| шрифт | помнится между запусками | из ленты (CHARFORMAT2W), по умолчанию системный |
+| IME/сложный ввод | полностью | **полностью (RichEdit)** |
 
-Чтобы догнать оригинал, нужен `CTedit`-подобный ребёнок: `RICHEDIT50W` +
+Build16: текст переведён на настоящий `RICHEDIT50W` (Msftedit.dll). Окно
+создаётся `::CreateWindowExW(L"RICHEDIT50W")` + `SubclassWindow` в объект
+`CRichEditCtrl`; рамка и восемь ручек рисует холст (`DrawTextOverlay` →
+`DrawTextFrameAndHandles`), ввод/выделение/IME/undo берёт RichEdit. Шрифт —
+через `CHARFORMAT2W` (`UpdateRichEditFont`, аналог `CharFormat2FromIPropStore`
+0x140069730): yHeight в твипах (points×20), crTextColor=цвет 1. Фиксация —
+`CommitRichEditToCanvas`: clip-регион, заливка фоном (непрозрачный), затем
+`EM_FORMATRANGE` в DC холста (как `PrintTheContents` 0x14005d9a4 +
+`GetBitmap` 0x14005dbbc). Прозрачность — `OnCtlColor`/WM_CTLCOLOREDIT:
+прозрачный → `HOLLOW_BRUSH`, непрозрачный → кисть цвета 2. Позиция окна
+учитывает масштаб и прокрутку (`UpdateRichEditPos` из `OnSize`/`OnHScroll`/
+`OnVScroll`/`DrawTextOverlay`). Если Msftedit.dll нет — откат к старому
+DrawText-редактору. Esc отменяет ввод (`PreTranslateMessage`).
+
+Раньше нужен был `CTedit`-подобный ребёнок: `RICHEDIT50W` +
 `EM_FORMATRANGE` для фиксации и NC-рамка для ручек. Это отдельная работа
 (порядка 500 строк), она не делалась.
 
@@ -99,6 +113,10 @@
 1100 — «Сохранить пропорции» (по умолчанию включён), 1021/1022 — углы.
 Прирост размера считается **целочисленно**: `W + W * (проценты - 100) / 100`
 (0x14004cff8). Хост делает так же.
+
+Build16: прежде хост звал `ResizeImage` (1:1 копия, контент не масштабировался) —
+теперь `StretchImage`: `StretchBlt` с `HALFTONE`, содержимое действительно
+растягивается/сжимается до нового размера, как в реальном Paint.
 
 Осталось расхождение в пересчёте при «Сохранить пропорции» в режиме
 процентов. В декомпиляции (`OnChangeStretchHorz`, 19718) стоит
@@ -165,6 +183,18 @@ DIB), а `UI_PKEY_ColorMode`, который нашёлся в `_no_compiland.cp
 Настоящий Paint строит этот список из каталога всех команд — у нас он
 ограничен восемью кнопками самой панели.
 
+## 8b. Прозрачное выделение (21208)
+
+В оригинале toggle `DAT_1400dd94c` + `BltColor` (0x14001c5e0): три `BitBlt` с
+ROP (SRCINVERT 0x660046, 0x220326, SRCINVERT) делают пиксели цвета 1 (crLeft)
+прозрачными при переносе/вставке выделения. Цвет прозрачности — всегда
+`crLeft` (цвет 1), `crTrans == 0x87654321` — режим выкл.
+
+Build16: хост реализует то же на прямом растре — при переносе (`MoveSelectionDrag`)
+и вставке (`PasteDibToCanvas`) пиксели, RGB которых совпадает с `Color1()`,
+пропускаются (не пишутся). Команда 21208 — тумблер в ленте
+(`UI_PKEY_BooleanValue`), состояние синхронизировано `RibbonHost`↔`CPaintView`.
+
 ## 9. Мелочи
 
 * `CTedit` умеет «напечатать себя» (`PrintTheContents`) — используется и при
@@ -217,6 +247,20 @@ DIB), а `UI_PKEY_ColorMode`, который нашёлся в `_no_compiland.cp
 `UI_PKEY_Color` при выборе. Так же сделана галерея «Толщина» (21601): у её
 элементов картинок в ресурсах нет вовсе, `CToolSizeGallerySite` рисует
 линию — хост рисует её в `WidthImage`.
+
+Кнопки «Цвет 1/2» (21702/21703) — ToggleButton без статичных картинок в
+разметке (`ribbon_cmds.h`: `imageSmall=imageLarge=0`), поэтому framework
+спрашивает `UI_PKEY_LargeImage`/`UI_PKEY_SmallImage`, и раньше хост отвечал
+`E_INVALIDARG` — кнопки были пустыми. Теперь хост рисует образец как в
+оригинале: порт `GetBitmapForColorSwatch` (0x140036074) + `CreateMonoBitmap`
+(0x140036380) — 32×32 GDI+ (`Bitmap`/`Graphics`/`Pen` 0xFF808080 /
+`SolidBrush` или `TextureBrush`), рамка+заливка с теми же отступами, что в
+декомпиляции (stroke: draw 0,0,31,31 / fill 2,2,28,28; fill: draw 4,4,23,23 /
+fill 6,6,20,20). В ч/б (`m_monochrome` из диалога 105, аналог `g_pColors+0x1c`)
+кладётся текстура из 1-битного растра вместо сплошной заливки. GDI+
+поднимается в `Init` (`GdiplusStartup`) и гасится в `Destroy`. Кэш образов —
+`SwatchButtonImage` по ключу (which, color, mono); при смене цвета или ч/б
+инвалидируются `UI_PKEY_LargeImage`/`UI_PKEY_SmallImage` обоих кнопок.
 
 Группа «Фон» (`cmdChunkTextBackground`, 23200): 23201 «Непрозрачный»,
 23202 «Прозрачный» — тумблеры, состояние держим в `m_textTransparent`.
@@ -457,8 +501,9 @@ ribbon: начертание Ж=1 К=0 Ч=0 З=0
 1. OLE-сервера у хоста нет, поэтому вместо `COleServerItem::CopyToClipboard`
    публикуются CF_DIB и CF_BITMAP. Следствие: OLE-объект Paint в буфере не
    появляется (в Word вставится картинка, а не редактируемый объект Paint).
-2. CF_METAFILEPICT и «Вставить из» (21103) не поддержаны — для второго нужен
-   диалог открытия файла, которого в хосте пока нет. Кнопка пишет в `host.log`.
+2. CF_METAFILEPICT не публикуется. «Вставить из» (21103) — **поддержано в
+   build17**: открывает файл через GDI+ и вставляет как выделение
+   (`PaintView::PasteDibFromBuffer`).
 3. Собственный формат `MSPaintFreehand` (имя регистрируется в `PasteImageClip`)
    не публикуется: контур произвольного выделения в буфер не переносится.
 4. Прозрачность: альфа при копировании теряется (в Paint её и нет), при
@@ -486,6 +531,36 @@ ribbon: начертание Ж=1 К=0 Ч=0 З=0
 при переключении на любой инструмент (21301…21306) и на сами инструменты
 выделения (21203/21204).
 
+**DPI-осведомлённость.** Манифест настоящего Paint (`MANIFEST` в
+`symbols/mspaint_x64.exe`) объявляет `<dpiAware>true</dpiAware>` в
+`<application xmlns="urn:schemas-microsoft-com:asm.v3">`. Хост объявляет то же
+самое (`res/MspaintHost.manifest`) — без этого процесс считается DPI-unaware,
+а UIRibbon считает геометрию полосы вкладок и панели быстрого доступа из DPI
+окна. Это паритет с оригиналом, а не приближение: PerMonitorV2 в Paint 19041
+нет, там ровно `true` (system DPI aware).
+
+**Отложенные инвалидации ленты.** Требование Ribbon Framework, а не отличие от
+оригинала: `IUICommandHandler::UpdateProperty` документирован как «метод должен
+успеть вернуться, прежде чем framework позовут снова», поэтому
+`InvalidateUICommand` из колбэка — ошибка. Хост копит такие вызовы в
+`CRibbonHost::m_deferred` и применяет по `WM_RIBBON_FLUSH_INVALIDATIONS` из
+цикла сообщений. Оригинал структурно делает так же: его `CApplication` зовёт
+`InvalidateUICommand` из `CPBFrame::UpdateRibbon` (посторонний путь, не из
+колбэка), а не из `XRibbonApplication::Execute`.
+
+**`E_NOTIMPL` против `E_INVALIDARG` в `UpdateProperty`.** `InitText` и
+`InitStringProp` возвращали `E_INVALIDARG`, когда строки нет в STRINGTABLE.
+Для `IUICommandHandler::UpdateProperty` это неверный код: `E_NOTIMPL` значит
+«свойства нет, бери значение из разметки», а `E_INVALIDARG` — «вызов сломан».
+В `host.log` это была строка `ribbon: Label(21800) -> 0x80070057 ""` прямо
+перед падением при открытии вкладки «Файл». Теперь оба отдают `E_NOTIMPL`.
+
+**Запрос содержимого галерей.** `InvalidateItems` из `Init` уходит до
+`ShowWindow`, и framework его откладывает — `ItemsSource` для 21401/21501/
+21502/21503/21601 не приходит вовсе. Повторный запрос делает
+`RequestGalleryItems()` по таймеру рамки. Оригиналу это не нужно: у него
+`InitRibbonUI` вызывается из `CPBFrame::OnCreate`, когда окно уже создано.
+
 ---
 
 Полная перепись «функция хоста ↔ функция оригинала» со статусами и адресами —
@@ -493,3 +568,23 @@ ribbon: начертание Ж=1 К=0 Ч=0 З=0
 Этот файл описывает только **отличия**; там же — приложение со всеми функциями
 классов, которые хост повторяет, включая ещё не перенесённые.
 
+
+## Закрытие окна: IUIFramework::Destroy под SEH (build25)
+
+Оригинальный Paint разбирает ленту в `CMainWindow::OnDestroy` тоже, но у него
+`IUIFramework::Destroy` вызывается ДО того, как начали уничтожаться окна ленты,
+и весь процесс идёт в одной функции без промежуточных подменённых процедур.
+
+У нас лента разбирается из `CMainFrame::OnDestroy` → `CRibbonHost::Release` →
+`~CRibbonHost` → `Destroy()`. К этому моменту `WM_DESTROY` уже в работе, а
+`UnhookWindowsHookEx` до build25 снимал защиту ещё раньше. Падение UIRibbon
+внутри разбора уносило процесс без записи в лог (нет ни `ExitInstance`, ни
+`КРАХ`) — это видно по всем логам: host-8, host-9, host-11 имеют по одному
+пойманному исключению и ноль `ExitInstance`.
+
+Отличие от оригинала: вызов обёрнут в SEH, а хук снимается после разбора.
+Это не воспроизводит оригинальную последовательность один-в-один, зато не
+даёт процессу умереть молча. Причина, по которой uiribbon падает именно при
+разборе (а не при создании), не установлена — вероятно, тот же дефект
+`GetKnownResourceType`/`operator==` из timer-driven `OnUpdate`, что описан
+для `UIRibbon.dll+0x8F2CB`, только вызванный из деструктора.

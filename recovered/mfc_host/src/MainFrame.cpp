@@ -4,6 +4,7 @@
 #include "Paint3D.h"
 #include "PaintHostApp.h"
 #include "HostLog.h"
+#include "FileIO.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -15,10 +16,12 @@ BEGIN_MESSAGE_MAP(CMainFrame, CFrameWnd)
     ON_WM_CREATE()
     ON_WM_SIZE()
     ON_WM_TIMER()
+    ON_WM_CLOSE()
     ON_WM_DESTROY()
     ON_WM_CONTEXTMENU()
     ON_MESSAGE(WM_RIBBON_COMMAND, &CMainFrame::OnRibbonCommand)
     ON_MESSAGE(WM_RIBBON_RESIZE, &CMainFrame::OnRibbonResize)
+    ON_MESSAGE(WM_RIBBON_FLUSH_INVALIDATIONS, &CMainFrame::OnRibbonFlushInvalidations)
     ON_MESSAGE(WM_PAINTVIEW_STATUS, &CMainFrame::OnPaintViewStatus)
     ON_MESSAGE(WM_PAINTVIEW_SETZOOM, &CMainFrame::OnPaintViewSetZoom)
     ON_MESSAGE(WM_PAINTVIEW_ZOOMSTEP, &CMainFrame::OnPaintViewZoomStep)
@@ -374,14 +377,20 @@ static HWND g_ownWindows[4] = { NULL, NULL, NULL, NULL };
 
 static bool IsOwnWindow(HWND hwnd)
 {
-    for (int i = 0; i < static_cast<int>(_countof(g_ownWindows)); ++i)
+    // g_ownWindows[0] — рамка — НЕ исключаем: UIRibbon сабклассит её WNDPROC
+    // (atlthunk) и рисует QAT в неклиентской области. При перемещении окна
+    // NC-перерисовка рамки зовёт UIRibbon, который падает (UIRibbon.dll+0x8F2CB,
+    // чтение по нулю) — и без HostGuardedProc на рамке это падение не ловится
+    // ни PumpMessage, ни DefWindowProc, ни WH_CALLWNDPROC (IsOwnWindow→skip).
+    // Поэтому рамку берём под защиту, как окна ленты.
+    for (int i = 1; i < static_cast<int>(_countof(g_ownWindows)); ++i)
     {
         if (g_ownWindows[i] != NULL && g_ownWindows[i] == hwnd)
             return true;
     }
 
     // Наши же дети: ползунок и подпись масштаба в строке состояния, служебные
-    // окна холста. Их код под нашим контролем, и глотать там исключения
+    // окна холста. Их код под нашим контроллем, и глотать там исключения
     // незачем — а подменённая процедура мешала бы отлаживать свои ошибки.
     // Окна ленты детьми холста и строки состояния не являются.
     if (g_ownWindows[1] != NULL && ::IsChild(g_ownWindows[1], hwnd))
@@ -563,6 +572,28 @@ bool HostWindowGuardEnabled()
 // говорит, что лента уже создана и сторож вообще имеет смысл.
 static bool g_guardActive = false;
 
+// ---------------------------------------------------------------------------
+// WH_CALLWNDPROC-хук: переподстановка защиты при КАЖДОМ SendMessage.
+//
+// Главная брешь, которую закрывает этот хук: модальный цикл перемещения окна
+// (WM_NCLBUTTONDOWN/HTCAPTION внутри ::DefWindowProc) диспетчеризует сообщения
+// сам — минуя PreTranslateMessage/HostGuardMessage. Во время перетаскивания
+// UxTheme рисует неклиентскую область рамки и зовёт SendMessage в дочерние
+// окна ленты. UIRibbon к этому моменту пересабклассивает панель (процедура
+// снова atlthunk), и SendMessage уходит в atlthunk без нашего __try —
+// UIRibbon.dll+0x8F2CB падает на callback-стеке, KiUserCallbackDispatcher
+// превращает это в 0xC000041D, процесс гибнет.
+//
+// WH_CALLWNDPROC вызывается системой ПЕРЕД оконной процедурой при каждом
+// SendMessage (включая вложенные в модальный цикл и NC-отрисовку). Здесь мы
+// переподставляем защиту целевому окну — если uiribbon сбросил процедуру,
+// снова ставим HostGuardedProc. Тогда оконная процедура зовётся под __try.
+//
+// PreTranslateMessage/HostGuardMessage (главный цикл) и GuardRibbonWindows
+// (таймер, DefWindowProc) остаются — хук покрывает именно брешь модального
+// цикла и SendMessage.
+static HHOOK g_callWndProcHook = NULL;
+
 // Взять одно окно под защиту — ровно то окно, которому сейчас уйдёт сообщение.
 //
 // Это главный путь защиты, а не обход по таймеру. uiribbon пересоздаёт свои
@@ -591,6 +622,210 @@ void HostGuardWindow(HWND hwnd)
         ::GetClassNameW(hwnd, cls, static_cast<int>(_countof(cls)));
         HostLogf(L"host: под защиту (перед сообщением) — \"%s\", hwnd 0x%p", cls,
                  reinterpret_cast<void*>(hwnd));
+    }
+}
+
+// WH_CALLWNDPROC-хук: переподстановка защиты при КАЖДОМ SendMessage. Ставится
+// в StartRibbon, снимается в OnDestroy. Подробное описание — выше
+// (g_callWndProcHook). Здесь — после HostGuardWindow, которую зовёт.
+static LRESULT CALLBACK HostCallWndProcHook(int nCode, WPARAM wParam, LPARAM lParam)
+{
+    if (nCode == HC_ACTION && g_guardActive)
+    {
+        const CWPSTRUCT* cwp = reinterpret_cast<const CWPSTRUCT*>(lParam);
+        if (cwp != NULL && cwp->hwnd != NULL)
+            HostGuardWindow(cwp->hwnd);
+    }
+    return ::CallNextHookEx(g_callWndProcHook, nCode, wParam, lParam);
+}
+
+// ---------------------------------------------------------------------------
+// Таймеры чужих окон: процедура таймера обходит защиту оконной процедуры.
+//
+// SetTimer можно позвать с адресом функции (TIMERPROC). Тогда WM_TIMER приходит
+// в очередь с непустым lParam, и DispatchMessage зовёт ЭТУ функцию напрямую —
+// оконная процедура не участвует вовсе. Подмена GWLP_WNDPROC (HostGuardOne) и
+// проверка перед DispatchMessage (HostGuardWindow) такой вызов не видят:
+// GetWindowLongPtr по-прежнему отдаёт нашу процедуру, а падает чужой колбэк.
+// Именно так падает NUIPane (UIRibbon.dll+0x8F2CB, чтение по нулю): в стеке
+// USER32 → atlthunk.dll → UIRibbon.dll, без единого нашего кадра, хотя окно
+// числится под защитой.
+//
+// Поэтому в цикле сообщений WM_TIMER чужого окна с непустым lParam
+// подменяется на нашу процедуру таймера: она находит настоящую и зовёт её под
+// SEH. После первого падения пара «окно + id таймера» больше не отдаётся
+// оригиналу — теряется только анимация таймера, как и для оконной процедуры.
+struct HOST_TIMER_GUARD_ENTRY
+{
+    HWND      hwnd;
+    UINT_PTR  id;
+    TIMERPROC original;
+};
+static HOST_TIMER_GUARD_ENTRY g_timerGuard[32];
+static int g_timerGuardCount = 0;
+
+struct HOST_TIMER_GUARD_SKIP
+{
+    HWND     hwnd;
+    UINT_PTR id;
+};
+static HOST_TIMER_GUARD_SKIP g_timerSkip[16];
+static int g_timerSkipCount = 0;
+
+static TIMERPROC HostTimerGuardOriginal(HWND hwnd, UINT_PTR id)
+{
+    for (int i = 0; i < g_timerGuardCount; ++i)
+    {
+        if (g_timerGuard[i].hwnd == hwnd && g_timerGuard[i].id == id)
+            return g_timerGuard[i].original;
+    }
+    return NULL;
+}
+
+static bool HostTimerShouldSkip(HWND hwnd, UINT_PTR id)
+{
+    for (int i = 0; i < g_timerSkipCount; ++i)
+    {
+        if (g_timerSkip[i].hwnd == hwnd && g_timerSkip[i].id == id)
+            return true;
+    }
+    return false;
+}
+
+// Сюда попадаем, когда процедура таймера чужого окна действительно рухнула.
+static void HostGuardedTimerFault(HWND hwnd, UINT_PTR id)
+{
+    ++g_guardFaults;
+
+    WCHAR cls[80] = { 0 };
+    if (hwnd != NULL)
+        ::GetClassNameW(hwnd, cls, static_cast<int>(_countof(cls)));
+
+    if (g_guardFaults <= 6)
+    {
+        HostLogf(L"чужое окно упало: таймер %u, класс \"%s\", hwnd 0x%p",
+                 static_cast<unsigned>(id), cls, reinterpret_cast<void*>(hwnd));
+        HostLogf(L"  код 0x%08X, адрес 0x%p",
+                 static_cast<unsigned>(g_hostSehCode), g_hostSehAddr);
+        HostLogStep();
+        HostLogAddress(L"чужое окно: падение в ", g_hostSehAddr);
+    }
+
+    if (g_timerSkipCount < static_cast<int>(_countof(g_timerSkip)))
+    {
+        g_timerSkip[g_timerSkipCount].hwnd = hwnd;
+        g_timerSkip[g_timerSkipCount].id = id;
+        ++g_timerSkipCount;
+        HostLogf(L"чужое окно \"%s\": таймер %u больше не отдаём "
+                 L"(окно оставляем на экране)", cls, static_cast<unsigned>(id));
+    }
+
+    g_hostSehCode = 0;
+    g_hostSehAddr = NULL;
+}
+
+// Процедура таймера, которой DispatchMessage отдаёт WM_TIMER вместо чужой.
+// Настоящую ищем по паре «окно + id»: в lParam её уже нет, а адрес мог
+// смениться (uiribbon пересоздаёт таймеры вместе с панелями).
+//
+// Нарочно без объектов с деструкторами: при /EHsc компилятор запрещает __try в
+// функции, которой нужна раскрутка стека (C2712).
+static VOID CALLBACK HostGuardedTimerProc(HWND hwnd, UINT msg, UINT_PTR id, DWORD dwTime)
+{
+    const TIMERPROC original = HostTimerGuardOriginal(hwnd, id);
+    if (original == NULL || original == &HostGuardedTimerProc)
+        return;
+    if (HostTimerShouldSkip(hwnd, id))
+        return;                      // этот таймер уже валил процесс
+
+    __try
+    {
+        original(hwnd, msg, id, dwTime);
+    }
+    __except (HostSehFilter(GetExceptionInformation()))
+    {
+    }
+    HostGuardedTimerFault(hwnd, id);
+}
+
+// Полная защита сообщения: оконная процедура (HostGuardWindow) плюс процедура
+// таймера, если она есть. Вызывается из цикла сообщений перед DispatchMessage.
+void HostGuardMessage(MSG* pMsg)
+{
+    if (pMsg == NULL)
+        return;
+
+    HostGuardWindow(pMsg->hwnd);
+
+    if (pMsg->message != WM_TIMER || pMsg->lParam == 0)
+        return;
+    if (!g_guardActive || IsOwnWindow(pMsg->hwnd))
+        return;
+
+    const TIMERPROC original = reinterpret_cast<TIMERPROC>(pMsg->lParam);
+    if (original == &HostGuardedTimerProc)
+        return;                      // уже наша (быть не должно)
+
+    int slot = -1;
+    for (int i = 0; i < g_timerGuardCount; ++i)
+    {
+        if (g_timerGuard[i].hwnd == pMsg->hwnd && g_timerGuard[i].id == pMsg->wParam)
+        {
+            slot = i;
+            break;
+        }
+    }
+    if (slot < 0)
+    {
+        if (g_timerGuardCount >= static_cast<int>(_countof(g_timerGuard)))
+        {
+            // uiribbon пересоздаёт окна и таймеры: сначала выбрасываем записи
+            // об уже уничтоженных окнах.
+            int kept = 0;
+            for (int i = 0; i < g_timerGuardCount; ++i)
+            {
+                if (g_timerGuard[i].hwnd == NULL || ::IsWindow(g_timerGuard[i].hwnd))
+                    g_timerGuard[kept++] = g_timerGuard[i];
+            }
+            g_timerGuardCount = kept;
+
+            if (g_timerGuardCount >= static_cast<int>(_countof(g_timerGuard)))
+            {
+                // Таблица заполнена живыми окнами. Отдаём сообщение оконной
+                // процедуре (она под защитой) вместо колбэка таймера: анимации
+                // не будет, зато и упасть в чужом колбэке нечему.
+                pMsg->lParam = 0;
+                static bool warned = false;
+                if (!warned)
+                {
+                    warned = true;
+                    HostLogf(L"host: таблица таймеров заполнена — WM_TIMER окна "
+                             L"0x%p отдаю оконной процедуре",
+                             reinterpret_cast<void*>(pMsg->hwnd));
+                }
+                return;
+            }
+        }
+        slot = g_timerGuardCount++;
+    }
+    g_timerGuard[slot].hwnd = pMsg->hwnd;
+    g_timerGuard[slot].id = pMsg->wParam;
+    g_timerGuard[slot].original = original;
+
+    pMsg->lParam = reinterpret_cast<LPARAM>(&HostGuardedTimerProc);
+
+    static int logged = 0;
+    if (logged < 8)
+    {
+        ++logged;
+        WCHAR cls[80] = { 0 };
+        if (pMsg->hwnd != NULL)
+            ::GetClassNameW(pMsg->hwnd, cls, static_cast<int>(_countof(cls)));
+        HostLogf(L"host: таймер чужого окна под защиту — \"%s\", hwnd 0x%p, "
+                 L"id %u, процедура 0x%p",
+                 cls, reinterpret_cast<void*>(pMsg->hwnd),
+                 static_cast<unsigned>(pMsg->wParam),
+                 reinterpret_cast<void*>(original));
     }
 }
 
@@ -699,8 +934,22 @@ void CMainFrame::StartRibbon()
     {
         g_guardActive = true;
         GuardRibbonWindows();
+        // Хук WH_CALLWNDPROC: переподстановка защиты при каждом SendMessage.
+        // Покрывает модальный цикл перемещения окна — там UIRibbon падает на
+        // callback-стеке, и ни PreTranslateMessage, ни DefWindowProc его не
+        // ловят (см. комментарий выше HostCallWndProcHook).
+        g_callWndProcHook = ::SetWindowsHookExW(WH_CALLWNDPROC,
+                                                &HostCallWndProcHook,
+                                                NULL, ::GetCurrentThreadId());
+        if (g_callWndProcHook != NULL)
+            HostLogf(L"host: WH_CALLWNDPROC хук установлен (защита при SendMessage)");
     }
     ::SetTimer(m_hWnd, kRibbonGuardTimerId, 60, NULL);
+
+    // Стартовый заголовок «Безымянный — Paint». NotifyStatus больше не шлёт
+    // PVSTATUS_FILE (это вызывало SetWindowText на каждой правке и роняло
+    // ленту), поэтому заголовок ставим сами — один раз, до ShowWindow.
+    UpdateWindowTitle();
 }
 
 void CMainFrame::ShowStartupDiagnostics()
@@ -713,14 +962,37 @@ void CMainFrame::ShowStartupDiagnostics()
         ShowRibbonDiagnostics();
 }
 
+// Нажатие крестика: пишем в лог, чтобы отличить «закрыли окно» от «процесс
+// сняли снаружи». Дальше идёт обычная цепочка DestroyWindow → OnDestroy.
+void CMainFrame::OnClose()
+{
+    HostLogf(L"host: OnClose — закрывают окно");
+    CFrameWnd::OnClose();
+}
+
 void CMainFrame::OnDestroy()
 {
+    HostLogf(L"host: OnDestroy — начало");
+
+    // Порядок важен: снимаем ленту ДО хука. Раньше было наоборот —
+    // UnhookWindowsHookEx, потом m_pRibbon->Release(), — и Release, разбирая
+    // окна uiribbon, оставался без защиты WH_CALLWNDPROC. Плюс сам
+    // IUIFramework::Destroy зовётся из WM_DESTROY, то есть в самом неудачном
+    // месте: framework разбирает окна, которые уже начали уничтожаться.
     if (m_pRibbon)
     {
         m_pRibbon->Release();          // в Release — Destroy() ленты и delete
         m_pRibbon = NULL;
     }
+    HostLogf(L"host: OnDestroy — лента снята");
+
+    if (g_callWndProcHook != NULL)
+    {
+        ::UnhookWindowsHookEx(g_callWndProcHook);
+        g_callWndProcHook = NULL;
+    }
     CFrameWnd::OnDestroy();
+    HostLogf(L"host: OnDestroy — конец");
 }
 
 // SetModes заходит в uiribbon; если он там на чём-то споткнётся, исключение
@@ -783,6 +1055,16 @@ void CMainFrame::OnTimer(UINT_PTR nIDEvent)
         if (m_pRibbon != NULL && ticks >= 10)
             RibbonModesSeh(m_pRibbon);
 
+        // Повторный запрос содержимого галерей: 4-й тик, окно уже показано и
+        // лента построила вкладки. В Init тот же запрос уходит до ShowWindow,
+        // и framework его откладывает: в host.log видно, что после LoadUI
+        // спрашиваются только QAT (31000) и палитра (21701), а Кисти (21401),
+        // Фигуры (21501), Контур (21502), Заливка (21503) и Толщина (21601)
+        // остаются пустыми. Здесь framework уже нарисовал вкладку и обязан
+        // ответить на инвалидацию.
+        if (m_pRibbon != NULL && ticks == 4)
+            m_pRibbon->RequestGalleryItems();
+
         // Опись окон: сразу после показа (2-й тик, ~120 мс) и через секунду
         // (16-й). Первая показывает, что успело появиться до таймера панели,
         // вторая — что осталось после него. Плюс счётчик кадров: если лента
@@ -807,6 +1089,48 @@ void CMainFrame::OnSize(UINT nType, int cx, int cy)
     CFrameWnd::OnSize(nType, cx, cy);
     if (nType != SIZE_MINIMIZED)
         LayoutView();
+}
+
+// SEH-обёртка для DefWindowProc.
+//
+// Модальный цикл перемещения/изменения размера окна (WM_NCLBUTTONDOWN/
+// HTCAPTION, WM_SYSCOMMAND/SC_MOVE) живёт ВНУТРИ ::DefWindowProc и
+// диспетчеризует сообщения сам — минуя PumpMessage (с __try) и
+// PreTranslateMessage (с HostGuardMessage). Падение UIRibbon при NC-отрисовке
+// во время перетаскивания уходит на callback-стек, где __try не достаёт
+// (0xC000041D).
+//
+// Переподстановку защиты окон ленты делает WH_CALLWNDPROC-хук
+// (HostCallWndProcHook) — он срабатывает при каждом SendMessage, включая
+// вложенные в модальный цикл и NC-отрисовку. __try ниже — страховка для
+// исключений, что всё же дойдут до обычного стека.
+//
+// Нарочно без объектов с деструкторами: при /EHsc __try в такой функции
+// компилятор запрещает (C2712).
+LRESULT CMainFrame::DefWindowProc(UINT message, WPARAM wParam, LPARAM lParam)
+{
+    __try
+    {
+        return CFrameWnd::DefWindowProc(message, wParam, lParam);
+    }
+    __except (HostSehFilter(GetExceptionInformation()))
+    {
+    }
+
+    static int s_defFaults = 0;
+    ++s_defFaults;
+    if (s_defFaults <= 6)
+    {
+        HostLogf(L"рамка: DefWindowProc поймал падение в сообщении 0x%04X — "
+                 L"код 0x%08X, адрес 0x%p; модальный цикл прерван",
+                 static_cast<unsigned>(message),
+                 static_cast<unsigned>(g_hostSehCode), g_hostSehAddr);
+        HostLogAddress(L"рамка: DefWindowProc падение в ", g_hostSehAddr);
+        HostLogStep();
+    }
+    g_hostSehCode = 0;
+    g_hostSehAddr = NULL;
+    return 0;
 }
 
 // Холст — всё, что осталось между лентой и строкой состояния.
@@ -884,7 +1208,22 @@ LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
     if (m_view.IsTextEditing() && commandId >= 21300 && commandId < 21400 &&
         commandId != 21303)
         m_view.CommitText();
-    if (m_pRibbon != NULL)
+    // Начертание и гарнитуру передаём холсту только для команд, которые их
+    // действительно меняют. Раньше этот блок стоял без условия и работал на
+    // КАЖДУЮ команду ленты: клик по цвету, толщине или фигуре прогонял
+    // SetTextFont + SetTextFamily, а SetTextFamily при активном тексте ещё и
+    // перерисовывал холст (и писал «текст: гарнитура» в лог). Отсюда была
+    // лишняя перерисовка на каждый клик и потеря фокуса в поле ввода.
+    //
+    // В оригинале шрифт живёт в CTedit и меняется только через CFontSite —
+    // то есть по командам контрола шрифта (23101) и переключателям 2300x.
+    const bool fontCommand =
+        commandId == 23101 ||                     // FontControl
+        (commandId >= 23001 && commandId < 23100) ||   // начертание на вкладке «Текст»
+        commandId == kCmdFontName || commandId == kCmdFontSize ||
+        commandId == kCmdTextBgSolid || commandId == kCmdTextBgClear ||
+        commandId == kCmdColorsStroke || commandId == kCmdColorsFill;
+    if (m_pRibbon != NULL && fontCommand)
     {
         m_view.SetTextFont(m_pRibbon->TextPointSize(), m_pRibbon->TextBold(),
                            m_pRibbon->TextItalic(), m_pRibbon->TextUnderline(),
@@ -911,9 +1250,30 @@ LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
             m_pRibbon->SetActiveColor(dialog.GetColor());
     }
 
+    // «Прозрачное выделение» (21208): лента уже переключила флаг, сообщаем холсту.
+    if (commandId == 21208 && m_pRibbon != NULL)
+        m_view.SetTransparentSelection(m_pRibbon->TransparentSelection());
+
     // Команды, которые делает сам холст.
     switch (commandId)
     {
+    case 20002:                 // «Создать»
+        OnFileNew();
+        break;
+    case 20003:                 // «Открыть»
+        OnFileOpen();
+        break;
+    case 20004:                 // «Сохранить»
+        OnFileSave();
+        break;
+    case 20005:                 // «Сохранить как» (меню)
+    case 20006:                 // «Сохранить как» (команда)
+        OnFileSaveAs();
+        break;
+    case 20030:                 // «Сохранить копию как» (меню)
+    case 20031:                 // «Сохранить копию как» (команда)
+        OnFileSaveCopyAs();
+        break;
     case 31001:                 // «Отменить» на панели быстрого доступа
         m_view.Undo();
         break;
@@ -928,8 +1288,8 @@ LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
     case 21102:                 // «Вставить»
         m_view.CmdPaste();
         break;
-    case 21103:                 // «Вставить из» — нужен диалог открытия файла
-        HostLogf(L"host: «Вставить из» пока не поддержано (нет загрузки файлов)");
+    case 21103:                 // «Вставить из» — открыть файл и вставить
+        OnPasteFrom();
         break;
     case 21104:                 // «Вырезать»
         m_view.CmdCut();
@@ -1028,6 +1388,17 @@ LRESULT CMainFrame::OnRibbonResize(WPARAM /*wParam*/, LPARAM /*lParam*/)
     return 0;
 }
 
+// Колбэк ленты накопил инвалидации, а применять их внутри вызова Ribbon
+// framework нельзя (MSDN по IUICommandHandler::UpdateProperty: метод должен
+// успеть вернуться, прежде чем framework снова позовут). Приходим сюда уже
+// из главного цикла сообщений — можно звать InvalidateUICommand.
+LRESULT CMainFrame::OnRibbonFlushInvalidations(WPARAM /*wParam*/, LPARAM /*lParam*/)
+{
+    if (m_pRibbon != NULL)
+        m_pRibbon->FlushDeferredInvalidations();
+    return 0;
+}
+
 // Команды из настоящего меню Paint (0xE120…0xE12C). Логики Paint у нас нет,
 // поэтому показываем, что команда распознана, и передаём в холст то, что он умеет.
 void CMainFrame::OnPaintCommand(UINT nID)
@@ -1115,6 +1486,8 @@ void CMainFrame::OnHostRedo()
 
 void CMainFrame::OnHostExit()
 {
+    if (PromptSaveChanges() == IDCANCEL)
+        return;
     PostMessage(WM_CLOSE);
 }
 
@@ -1230,6 +1603,28 @@ LRESULT CMainFrame::OnPaintViewStatus(WPARAM wParam, LPARAM lParam)
     case PVSTATUS_ZOOM:
         m_status.SetZoom(value / 1000.0);
         break;
+    case PVSTATUS_FILE:
+        {
+            // Размер файла на диске (RefreshFileSize). Пустой путь — нет файла.
+            LPCWSTR path = reinterpret_cast<LPCWSTR>(lParam);
+            CString sizeText;
+            if (path != NULL && *path != 0)
+            {
+                const LONGLONG sz = FileSizeOnDisk(path);
+                if (sz >= 0)
+                {
+                    if (sz < 1024)
+                        sizeText.Format(L"%lld байт", sz);
+                    else if (sz < 1024 * 1024)
+                        sizeText.Format(L"%.1f КБ", sz / 1024.0);
+                    else
+                        sizeText.Format(L"%.1f МБ", sz / (1024.0 * 1024.0));
+                }
+            }
+            m_status.SetFileSizeText(sizeText);
+        }
+        UpdateWindowTitle();   // модификатор «*» при несохранённых изменениях
+        break;
     default:
         break;
     }
@@ -1310,6 +1705,195 @@ void CMainFrame::LaunchPaint3DOrComplain()
 
 // Диалог 133 «Параметры страницы»: ориентация, поля, центрирование, бумага.
 // Значения хранит холст — из них собирается DEVMODE перед печатью.
+// -------------------------------------------------------------------- файлы
+
+// «Сохранить изменения?» — как MFC CDocument::SaveModified. Возвращает IDYES,
+// IDNO или IDCANCEL. При IDYES и отсутствии пути открывает «Сохранить как».
+int CMainFrame::PromptSaveChanges()
+{
+    if (!m_view.IsModified())
+        return IDNO;
+
+    const CString name = m_view.FileName();
+    CString prompt;
+    prompt.Format(L"Сохранить изменения в «%s»?", static_cast<LPCWSTR>(name));
+    const int rc = ::MessageBoxW(m_hWnd, prompt, L"Paint",
+                                 MB_YESNOCANCEL | MB_ICONQUESTION);
+    if (rc == IDYES && m_view.FilePath()[0] == 0)
+    {
+        // Нет пути — «Сохранить как».
+        OnFileSaveAs();
+        return m_view.IsModified() ? IDCANCEL : IDYES;
+    }
+    return rc;
+}
+
+// Заголовок окна: «Имя — Paint» с «*» при несохранённых изменениях,
+// как CPBFrame (TITLE_FMT «%s - Paint», модификатор «*» перед именем).
+void CMainFrame::UpdateWindowTitle()
+{
+    CString title;
+    if (m_view.IsModified())
+        title = L"*";
+    title += m_view.FileName();
+    title += L" - Paint";
+    SetWindowText(title);
+}
+
+// 20002 «Создать» — CPBDoc::OnNewDocument.
+void CMainFrame::OnFileNew()
+{
+    if (PromptSaveChanges() == IDCANCEL)
+        return;
+    m_view.NewDocument();
+    UpdateWindowTitle();
+}
+
+// 20003 «Открыть» — DoPromptFileName (0x1400406ec) + OnOpenDocument.
+void CMainFrame::OnFileOpen()
+{
+    if (PromptSaveChanges() == IDCANCEL)
+        return;
+
+    CString filter = BuildOpenFilter();
+    CString path;
+    // GetOpenFileNameW через MFC CFileDialog.
+    CFileDialog dlg(TRUE, NULL, NULL, OFN_HIDEREADONLY | OFN_EXPLORER |
+                    OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST, filter, this);
+    dlg.m_ofn.lpstrTitle = L"Открыть";
+    if (dlg.DoModal() != IDOK)
+        return;
+
+    path = dlg.GetPathName();
+    if (!m_view.LoadFromFile(path))
+    {
+        CString msg;
+        msg.Format(L"Не удалось открыть «%s».", static_cast<LPCWSTR>(path));
+        ::MessageBoxW(m_hWnd, msg, L"Paint", MB_OK | MB_ICONWARNING);
+        return;
+    }
+    UpdateWindowTitle();
+}
+
+// 20004 «Сохранить» — OnSaveDocument: если есть путь — сохраняем, иначе «как».
+void CMainFrame::OnFileSave()
+{
+    if (m_view.FilePath()[0] != 0)
+    {
+        const HOST_FILE_FORMAT fmt = FormatFromExtension(m_view.FilePath());
+        if (!m_view.SaveToFile(m_view.FilePath(),
+                               (fmt != FMT_UNKNOWN) ? fmt : FMT_BMP_24))
+        {
+            CString msg;
+            msg.Format(L"Не удалось сохранить «%s».",
+                       m_view.FilePath());
+            ::MessageBoxW(m_hWnd, msg, L"Paint", MB_OK | MB_ICONWARNING);
+        }
+        UpdateWindowTitle();
+        return;
+    }
+    OnFileSaveAs();
+}
+
+// 20005/20006 «Сохранить как» — InvokeSaveDialog (0x140040...).
+void CMainFrame::OnFileSaveAs()
+{
+    CString filter = BuildSaveFilter();
+    CString defExt = L"bmp";
+    CString defName = m_view.FileName();
+    // Если имя «Безымянный» — предлагаем пустое, чтобы пользователь ввёл.
+    if (defName == L"Безымянный")
+        defName = L"";
+
+    CFileDialog dlg(FALSE, defExt, defName, OFN_OVERWRITEPROMPT | OFN_EXPLORER |
+                    OFN_PATHMUSTEXIST, filter, this);
+    dlg.m_ofn.lpstrTitle = L"Сохранить как";
+    // Индекс фильтра: 1=моно BMP, 2=16-color, 3=256, 4=24-bit (по умолчанию),
+    // 5+=JPEG/PNG/GIF/TIFF. nFilterIndex — 1-based.
+    dlg.m_ofn.nFilterIndex = 4;
+    if (dlg.DoModal() != IDOK)
+        return;
+
+    const CString path = dlg.GetPathName();
+    // Формат по индексу фильтра: 1..4 = BMP-подтипы, 5+ = кодеры GDI+.
+    // Для надёжности определяем формат по расширению.
+    HOST_FILE_FORMAT fmt = FormatFromExtension(path);
+    if (fmt == FMT_UNKNOWN)
+    {
+        // По индексу фильтра.
+        const DWORD idx = dlg.m_ofn.nFilterIndex;
+        if (idx == 1) fmt = FMT_BMP_MONO;
+        else if (idx == 2) fmt = FMT_BMP_16;
+        else if (idx == 3) fmt = FMT_BMP_256;
+        else if (idx == 4) fmt = FMT_BMP_24;
+        else fmt = FMT_BMP_24;
+    }
+
+    if (!m_view.SaveToFile(path, fmt))
+    {
+        CString msg;
+        msg.Format(L"Не удалось сохранить «%s».", static_cast<LPCWSTR>(path));
+        ::MessageBoxW(m_hWnd, msg, L"Paint", MB_OK | MB_ICONWARNING);
+        return;
+    }
+    UpdateWindowTitle();
+}
+
+// 20030/20031 «Сохранить копию как» — SaveToFile с copy=true.
+void CMainFrame::OnFileSaveCopyAs()
+{
+    CString filter = BuildSaveFilter();
+    CString defName = m_view.FileName();
+    if (defName == L"Безымянный")
+        defName = L"";
+
+    CFileDialog dlg(FALSE, L"bmp", defName, OFN_OVERWRITEPROMPT | OFN_EXPLORER |
+                    OFN_PATHMUSTEXIST, filter, this);
+    dlg.m_ofn.lpstrTitle = L"Сохранить копию как";
+    dlg.m_ofn.nFilterIndex = 4;
+    if (dlg.DoModal() != IDOK)
+        return;
+
+    const CString path = dlg.GetPathName();
+    HOST_FILE_FORMAT fmt = FormatFromExtension(path);
+    if (fmt == FMT_UNKNOWN) fmt = FMT_BMP_24;
+
+    if (!m_view.SaveToFile(path, fmt, true))
+    {
+        CString msg;
+        msg.Format(L"Не удалось сохранить «%s».", static_cast<LPCWSTR>(path));
+        ::MessageBoxW(m_hWnd, msg, L"Paint", MB_OK | MB_ICONWARNING);
+    }
+}
+
+// 21103 «Вставить из» — открыть файл и вставить как выделение.
+// В оригинале PasteImageClipOperation: DoPromptFileName → LoadDIBFromFile →
+// CmdPaste с новым растром.
+void CMainFrame::OnPasteFrom()
+{
+    CString filter = BuildOpenFilter();
+    CFileDialog dlg(TRUE, NULL, NULL, OFN_HIDEREADONLY | OFN_EXPLORER |
+                    OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST, filter, this);
+    dlg.m_ofn.lpstrTitle = L"Вставить из";
+    if (dlg.DoModal() != IDOK)
+        return;
+
+    const CString path = dlg.GetPathName();
+    int w = 0, h = 0;
+    std::vector<BYTE> bits;
+    if (!LoadImageFile(path, w, h, bits))
+    {
+        ::MessageBoxW(m_hWnd, L"Не удалось загрузить изображение.",
+                      L"Paint", MB_OK | MB_ICONWARNING);
+        return;
+    }
+
+    // Вставляем через буфер обмена как CF_DIB, чтобы переиспользовать CmdPaste.
+    if (!m_view.PasteDibFromBuffer(w, h, bits))
+        ::MessageBoxW(m_hWnd, L"Не удалось вставить изображение.",
+                      L"Paint", MB_OK | MB_ICONWARNING);
+}
+
 void CMainFrame::ShowPageSetup()
 {
     CPageSetupDlg dialog(m_view.PageSetup(), this);
@@ -1340,7 +1924,7 @@ void CMainFrame::ShowResizeSkew()
 
     const CSize before = m_view.ImageSize();
     if (size != before)
-        m_view.ResizeImage(size.cx, size.cy, true);
+        m_view.StretchImage(size.cx, size.cy);
     if (skewH != 0.0 || skewV != 0.0)
         m_view.SkewImage(skewH, skewV);
 
@@ -1359,7 +1943,13 @@ void CMainFrame::ShowImageProperties()
     // «Цветность» — отдельная кнопка в том же диалоге. Порядок как в Paint:
     // сначала размер, потом перевод в ч/б (он сам кладёт шаг в историю).
     if (dialog.ResultMonochrome() != m_view.IsMonochrome())
-        m_view.SetMonochrome(dialog.ResultMonochrome());
+    {
+        const BOOL mono = dialog.ResultMonochrome();
+        m_view.SetMonochrome(mono);
+        // Образцы кнопок «Цвет 1/2» в ч/б рисуются текстурой — сообщить ленте.
+        if (m_pRibbon != NULL)
+            m_pRibbon->SetMonochrome(mono != FALSE);
+    }
 
     const CSize size = dialog.Result();
     const CSize before = m_view.ImageSize();

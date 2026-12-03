@@ -121,6 +121,7 @@
     <ClCompile Include="src\Paint3D.cpp" />
     <ClCompile Include="src\TextTool.cpp" />
     <ClCompile Include="src\Print.cpp" />
+    <ClCompile Include="src\FileIO.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\pch.h" />
@@ -137,6 +138,7 @@
     <ClInclude Include="src\LegacyRuntime.h" />
     <ClInclude Include="src\LegacyInitTable.h" />
     <ClInclude Include="src\ribbon_cmds.h" />
+    <ClInclude Include="src\FileIO.h" />
     <ClInclude Include="res\resource.h" />
   </ItemGroup>
   <ItemGroup>

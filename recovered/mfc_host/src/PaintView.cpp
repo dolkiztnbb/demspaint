@@ -2,6 +2,7 @@
 #include "PaintView.h"
 #include "RibbonHost.h"
 #include "HostLog.h"
+#include "FileIO.h"
 
 #include <algorithm>
 #include <cmath>
@@ -113,6 +114,7 @@ BEGIN_MESSAGE_MAP(CPaintView, CView)
     ON_WM_VSCROLL()
     ON_WM_MOUSEWHEEL()
     ON_WM_SETCURSOR()
+    ON_WM_CTLCOLOR()
     // Id-ы стандартные MFC: в дампе CmdCopy/CmdCut/CmdPaste вызываются через
     // TextToolProcessed(0xe122/0xe123/0xe125) — это и есть ID_EDIT_COPY,
     // ID_EDIT_CUT, ID_EDIT_PASTE.
@@ -157,6 +159,7 @@ CPaintView::CPaintView()
     , m_shapeDrag(FALSE)
     , m_dirty(FALSE)
     , m_monochrome(FALSE)
+    , m_transparentSelection(false)
     , m_textEditing(FALSE)
     , m_caret(0)
     , m_caretOn(FALSE)
@@ -168,6 +171,9 @@ CPaintView::CPaintView()
     , m_textUnderline(FALSE)
     , m_textStrike(FALSE)
     , m_textTransparent(FALSE)      // как в оригинале: по умолчанию фон непрозрачный
+    , m_richEditInited(false)
+    , m_textBgBrush(NULL)
+    , m_modified(FALSE)
     , m_printCols(1)
     , m_printRows(1)
     , m_rng(0x2545F491u)
@@ -275,7 +281,12 @@ void CPaintView::EnsureDoc(HDC hdc)
 
     m_history.clear();
     m_historyPos = 0;
+    // Стартовый документ — «чистый» (без «*» в заголовке). RememberState ниже
+    // зовёт SetModified(TRUE), поэтому поднимаем флаг заранее: перехода
+    // FALSE→TRUE не будет, уведомления (и SetWindowText) на старте не уйдёт.
+    m_modified = TRUE;
     RememberState();
+    m_modified = FALSE;            // новый несохранённый документ — не «грязный»
 }
 
 void CPaintView::FillWith(COLORREF c)
@@ -351,6 +362,192 @@ void CPaintView::ResizeImage(int cx, int cy, bool keepContent)
     RememberState();
     Invalidate(FALSE);
     NotifyStatus();
+}
+
+// Растяжение содержимого до нового размера — диалог «Изменить размер» (21212).
+// В отличие от ResizeImage, не обрезает и не добавляет поле цветом 2, а
+// масштабирует весь рисунок. Оригинал делает StretchCopy (StretchBlt) с
+// SetStretchBltMode(3)=COLORONCOLOR; для качества здесь HALFTONE — результат
+// ближе к Win10 Paint, который при изменении размера сглаживает.
+void CPaintView::StretchImage(int cx, int cy)
+{
+    if (cx < kMinDocSide) cx = kMinDocSide;
+    if (cy < kMinDocSide) cy = kMinDocSide;
+    if (cx > kMaxDocSide) cx = kMaxDocSide;
+    if (cy > kMaxDocSide) cy = kMaxDocSide;
+    if (m_bits == NULL || (cx == m_size.cx && cy == m_size.cy))
+        return;
+
+    RememberState();
+
+    const CSize oldSize = m_size;
+    const size_t oldBytes = static_cast<size_t>(oldSize.cx) * oldSize.cy * 4;
+    std::vector<BYTE> oldBits(m_bits, m_bits + oldBytes);
+
+    // Временный DIB + DC со старым растром — источник для StretchBlt.
+    BITMAPINFO bmi;
+    ZeroMemory(&bmi, sizeof(bmi));
+    bmi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+    bmi.bmiHeader.biWidth = oldSize.cx;
+    bmi.bmiHeader.biHeight = -oldSize.cy;
+    bmi.bmiHeader.biPlanes = 1;
+    bmi.bmiHeader.biBitCount = 32;
+    bmi.bmiHeader.biCompression = BI_RGB;
+    HDC screen = ::GetDC(NULL);
+    void* srcBits = NULL;
+    HBITMAP srcDib = ::CreateDIBSection(screen, &bmi, DIB_RGB_COLORS, &srcBits, NULL, 0);
+    if (srcDib != NULL && srcBits != NULL)
+        memcpy(srcBits, &oldBits[0], oldBytes);
+
+    // Новое полотно.
+    if (m_mem != NULL) ::DeleteDC(m_mem);
+    if (m_dib != NULL) ::DeleteObject(m_dib);
+    m_mem = NULL; m_dib = NULL; m_bits = NULL;
+    m_size = CSize(cx, cy);
+    AllocCanvas(screen);
+    FillWith(Color2());
+
+    if (srcDib != NULL && m_mem != NULL)
+    {
+        HDC srcDC = ::CreateCompatibleDC(screen);
+        HGDIOBJ oldSrc = ::SelectObject(srcDC, srcDib);
+        ::SetStretchBltMode(m_mem, HALFTONE);
+        ::StretchBlt(m_mem, 0, 0, cx, cy, srcDC, 0, 0, oldSize.cx, oldSize.cy, SRCCOPY);
+        ::SelectObject(srcDC, oldSrc);
+        ::DeleteDC(srcDC);
+    }
+    if (srcDib != NULL)
+        ::DeleteObject(srcDib);
+    ::ReleaseDC(NULL, screen);
+
+    SelectNone();
+    m_scroll = CPoint(0, 0);
+    UpdateScrollBars();
+    RememberState();
+    Invalidate(FALSE);
+    NotifyStatus();
+    HostLogf(L"холст: растяжение %d x %d -> %d x %d", oldSize.cx, oldSize.cy, cx, cy);
+}
+
+// -------------------------------------------------------------------- файлы
+
+// Путь к файлу и отображаемое имя. При смене пути холст «чистый» (modified=0).
+void CPaintView::SetFilePath(LPCWSTR path)
+{
+    m_filePath = (path != NULL) ? path : L"";
+    SetModified(FALSE);
+    NotifyFileStatus();             // путь сменился — размер файла и заголовок
+}
+
+CString CPaintView::FileName() const
+{
+    if (m_filePath.IsEmpty())
+        return L"Безымянный";      // строка 2 из mspaint.exe.mui
+    // Только имя файла, без каталога — для заголовка окна.
+    const int len = m_filePath.GetLength();
+    int slash = -1;
+    for (int i = len - 1; i >= 0; --i)
+    {
+        const WCHAR c = m_filePath[i];
+        if (c == L'\\' || c == L'/')
+        {
+            slash = i;
+            break;
+        }
+    }
+    return m_filePath.Mid(slash + 1);
+}
+
+// Новый документ — как CPBDoc::OnNewDocument: белый холст, путь пуст, история
+// и undo сброшены. Размер по умолчанию 640×480 (как в оригинале при пустом
+// запуске — CreateNewDocument ставит ImageFormatBMP и дефолтный размер).
+void CPaintView::NewDocument(int cx, int cy)
+{
+    if (m_textEditing)
+        CancelText();
+    SelectNone();
+    m_filePath.Empty();
+    SetModified(FALSE);
+
+    CClientDC dc(this);
+    m_size = CSize(cx, cy);
+    if (m_mem != NULL) ::DeleteDC(m_mem);
+    if (m_dib != NULL) ::DeleteObject(m_dib);
+    m_mem = NULL; m_dib = NULL; m_bits = NULL;
+    AllocCanvas(dc.GetSafeHdc());
+    FillWith(RGB(255, 255, 255));
+
+    m_history.clear();
+    m_historyPos = 0;
+    RememberState();
+    SetModified(FALSE);            // RememberState ставит TRUE — сбрасываем
+    m_scroll = CPoint(0, 0);
+    UpdateScrollBars();
+    Invalidate(FALSE);
+    NotifyStatus();
+    HostLogf(L"файл: новый документ %d x %d", cx, cy);
+}
+
+// Загрузка изображения любого формата — порт LoadDIBGdiplus (0x1400314dc)
+// + CPBDoc::OnOpenDocument (0x140036e30).
+bool CPaintView::LoadFromFile(LPCWSTR path)
+{
+    if (path == NULL || *path == 0)
+        return false;
+
+    int w = 0, h = 0;
+    std::vector<BYTE> bits;
+    if (!LoadImageFile(path, w, h, bits))
+        return false;
+
+    if (m_textEditing)
+        CancelText();
+    SelectNone();
+
+    CClientDC dc(this);
+    if (m_mem != NULL) ::DeleteDC(m_mem);
+    if (m_dib != NULL) ::DeleteObject(m_dib);
+    m_mem = NULL; m_dib = NULL; m_bits = NULL;
+    m_size = CSize(w, h);
+    AllocCanvas(dc.GetSafeHdc());
+
+    // Копируем загруженные пиксели в холст (BGRA top-down → BGRA top-down).
+    const size_t bytes = static_cast<size_t>(w) * h * 4;
+    memcpy(m_bits, bits.data(), min(bytes, CanvasBytes()));
+
+    m_filePath = path;
+    SetModified(FALSE);
+    m_history.clear();
+    m_historyPos = 0;
+    RememberState();
+    SetModified(FALSE);
+    m_scroll = CPoint(0, 0);
+    UpdateScrollBars();
+    Invalidate(FALSE);
+    NotifyStatus();
+    HostLogf(L"файл: загружен «%s», %d x %d", path, w, h);
+    return true;
+}
+
+// Сохранение холста в файл — порт SaveDIBGdiplus (saveimag.cpp.c:93) +
+// CPBDoc::OnSaveDocument (0x140036f60).
+bool CPaintView::SaveToFile(LPCWSTR path, int formatType, bool copy)
+{
+    if (m_bits == NULL || path == NULL || *path == 0)
+        return false;
+
+    if (!SaveImageFile(path, static_cast<HOST_FILE_FORMAT>(formatType),
+                       m_size.cx, m_size.cy, m_bits))
+        return false;
+
+    if (!copy)
+    {
+        m_filePath = path;
+        SetModified(FALSE);
+    }
+    NotifyFileStatus();            // путь/размер файла могли измениться
+    HostLogf(L"файл: сохранён «%s»%s", path, copy ? L" (копия)" : L"");
+    return true;
 }
 
 CSize CPaintView::SelectionSize() const
@@ -539,6 +736,8 @@ void CPaintView::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
     {
         m_scroll.x = pos;
         SetScrollPos(SB_HORZ, pos, TRUE);
+        if (m_textEditing && RichEditActive())
+            UpdateRichEditPos();
         Invalidate(FALSE);
     }
     CView::OnHScroll(nSBCode, nPos, pScrollBar);
@@ -573,6 +772,8 @@ void CPaintView::OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
     {
         m_scroll.y = pos;
         SetScrollPos(SB_VERT, pos, TRUE);
+        if (m_textEditing && RichEditActive())
+            UpdateRichEditPos();
         Invalidate(FALSE);
     }
     CView::OnVScroll(nSBCode, nPos, pScrollBar);
@@ -624,6 +825,32 @@ void CPaintView::NotifyStatus()
         parent->SendMessage(WM_PAINTVIEW_STATUS, PVSTATUS_SELECTION,
                             MAKELONG(PV_EMPTY, PV_EMPTY));
     }
+
+    // Размер файла и заголовок («*имя — Paint») меняются только при операциях
+    // с файлом (открыть/сохранить/создать) и при переходе «грязный»↔«чистый».
+    // Поэтому PVSTATUS_FILE НЕ входит в NotifyStatus: иначе SetWindowText
+    // срабатывал бы на каждой правке холста (RememberState → NotifyStatus) и
+    // ронял UIRibbon при NC-отрисовке окна — UIRibbon.dll+0x8F2CB, чтение по
+    // нулю. Обновляет NotifyFileStatus, её зовут SetFilePath/NewDocument/
+    // LoadFromFile/SaveToFile/SetModified.
+}
+
+void CPaintView::NotifyFileStatus()
+{
+    CWnd* parent = GetParent();
+    if (parent == NULL)
+        return;
+    parent->SendMessage(WM_PAINTVIEW_STATUS, PVSTATUS_FILE,
+                        reinterpret_cast<LPARAM>(static_cast<LPCWSTR>(m_filePath)));
+}
+
+void CPaintView::SetModified(bool on)
+{
+    const BOOL newVal = on ? TRUE : FALSE;
+    if (newVal == m_modified)
+        return;                     // состояние не сменилось — заголовок тот же
+    m_modified = newVal;
+    NotifyFileStatus();             // «*» перед именем + размер файла
 }
 
 // «Цветность» из диалога 105. При включении ч/б пиксели переводятся по
@@ -651,6 +878,18 @@ void CPaintView::SetMonochrome(BOOL on)
     Invalidate(FALSE);
     NotifyStatus();
     HostLogf(L"холст: изображение переведено в чёрно-белое");
+}
+
+// Прозрачное выделение (21208). В оригинале — toggle DAT_1400dd94c; когда он
+// включён, BltColor при переносе/вставке treats пиксели цвета 1 (crLeft) как
+// прозрачные (ROP-трюк с тремя BitBlt). Здесь растр прямой, поэтому проще:
+// при переносе поднятого выделения пиксели, совпадающие с Color1(), не пишутся.
+void CPaintView::SetTransparentSelection(bool on)
+{
+    if (m_transparentSelection == on)
+        return;
+    m_transparentSelection = on;
+    HostLogf(L"выделение: прозрачный режим %s", on ? L"вкл" : L"выкл");
 }
 
 void CPaintView::Blend(int x, int y, COLORREF c, int alpha)
@@ -1641,6 +1880,11 @@ void CPaintView::MoveSelectionDrag(CPoint imagePoint)
     memcpy(m_bits, &m_selMoveBase[0], CanvasBytes());
     memset(&m_sel[0], 0, m_sel.size());
 
+    // Прозрачное выделение (BltColor): пиксели цвета 1 не пишутся. Цвет
+    // прозрачности — Color1() (crLeft), как в оригинале. Сравниваем по RGB
+    // (альфа в растре всегда 0xFF, её не трогаем).
+    const COLORREF transColor = m_transparentSelection ? Color1() : 0xFFFFFFFF;
+
     for (int y = m_selMoveBox.top; y < m_selMoveBox.bottom; ++y)
     {
         for (int x = m_selMoveBox.left; x < m_selMoveBox.right; ++x)
@@ -1651,8 +1895,11 @@ void CPaintView::MoveSelectionDrag(CPoint imagePoint)
             const int ny = y + dy;
             if (nx < 0 || ny < 0 || nx >= m_size.cx || ny >= m_size.cy)
                 continue;
-            memcpy(Row(ny) + nx * 4,
-                   &m_selMoveLift[(static_cast<size_t>(y) * m_size.cx + x) * 4], 4);
+            const BYTE* src = &m_selMoveLift[(static_cast<size_t>(y) * m_size.cx + x) * 4];
+            const COLORREF srcRgb = RGB(src[2], src[1], src[0]);
+            if (srcRgb == transColor)
+                continue;                       // прозрачный — пропускаем
+            memcpy(Row(ny) + nx * 4, src, 4);
             m_sel[static_cast<size_t>(ny) * m_size.cx + nx] = 1;
         }
     }
@@ -2172,6 +2419,45 @@ bool CPaintView::PasteImageFromClipboard()
     return ok;
 }
 
+// Вставка 32-битного BGRA-буфера (из LoadImageFile) — как PasteDibToCanvas,
+// но без конвертации из чужого DIB-формата: пиксели уже 32-бит BGRA top-down.
+// «Вставить из» (21103): грузим файл любым форматом и кладём как выделение.
+bool CPaintView::PasteDibFromBuffer(int w, int h, const std::vector<BYTE>& bits)
+{
+    if (m_bits == NULL || w <= 0 || h <= 0 || bits.empty())
+        return false;
+
+    if (m_selMove) EndSelectionDrag();
+    if (m_selActive) SelectNone();
+
+    const int docW = m_size.cx;
+    const int docH = m_size.cy;
+    const int cx = min(w, docW);
+    const int cy = min(h, docH);
+
+    // Позиция — левый верхний угол видимой части, как PasteImageClip.
+    const CPoint view = ClientToImage(CPoint(0, 0));
+    const int left = max(0, min(view.x, docW - cx));
+    const int top  = max(0, min(view.y, docH - cy));
+
+    RememberState();
+    for (int y = 0; y < cy; ++y)
+    {
+        const BYTE* src = bits.data() + static_cast<size_t>(y) * w * 4;
+        BYTE* dst = Row(top + y) + static_cast<size_t>(left) * 4;
+        memcpy(dst, src, static_cast<size_t>(cx) * 4);
+    }
+
+    if (m_ribbon != NULL)
+        m_ribbon->ActivateTool(TOOL_SELECT);
+    SelectionFromRect(CRect(left, top, left + cx, top + cy));
+
+    RememberState();
+    Invalidate(FALSE);
+    HostLogf(L"вставка из файла: %d x %d в %d,%d", cx, cy, left, top);
+    return true;
+}
+
 bool CPaintView::PasteDibToCanvas(const BITMAPINFO* bmi, const void* bits, size_t bytes)
 {
     (void)bytes;
@@ -2239,6 +2525,9 @@ bool CPaintView::PasteDibToCanvas(const BITMAPINFO* bmi, const void* bits, size_
     const int left = max(0, min(view.x, docW - cx));
     const int top  = max(0, min(view.y, docH - cy));
 
+    // Прозрачное выделение: при вставке пиксели цвета 1 не пишутся (BltColor).
+    const COLORREF transColor = m_transparentSelection ? Color1() : 0xFFFFFFFF;
+
     for (int y = 0; y < cy; ++y)
     {
         const BYTE* src = static_cast<const BYTE*>(dstBits) +
@@ -2246,6 +2535,9 @@ bool CPaintView::PasteDibToCanvas(const BITMAPINFO* bmi, const void* bits, size_
         BYTE* dst = Row(top + y) + static_cast<size_t>(left) * 4;
         for (int x = 0; x < cx; ++x)
         {
+            if (m_transparentSelection &&
+                RGB(src[x * 4 + 2], src[x * 4 + 1], src[x * 4 + 0]) == transColor)
+                continue;                       // прозрачный — не пишем
             dst[x * 4 + 0] = src[x * 4 + 0];
             dst[x * 4 + 1] = src[x * 4 + 1];
             dst[x * 4 + 2] = src[x * 4 + 2];
@@ -2580,7 +2872,7 @@ void CPaintView::PaintAt(CPoint point, BOOL right)
     {
     case TOOL_FILL:
         FloodFill(point, right ? Color2() : Color1());
-        m_dirty = TRUE;
+        m_dirty = TRUE; SetModified(TRUE);
         break;
 
     case TOOL_PICKER:
@@ -2614,17 +2906,17 @@ void CPaintView::PaintAt(CPoint point, BOOL right)
 
     case TOOL_ERASER:
         StrokeLine(point, point, Color2(), EraserWidth(), STYLE_SOLID);
-        m_dirty = TRUE;
+        m_dirty = TRUE; SetModified(TRUE);
         break;
 
     case TOOL_BRUSH:
         StrokeLine(point, point, right ? Color2() : Color1(), StrokeWidth(), BrushStyle());
-        m_dirty = TRUE;
+        m_dirty = TRUE; SetModified(TRUE);
         break;
 
     case TOOL_PENCIL:
         StrokeLine(point, point, right ? Color2() : Color1(), 1, STYLE_SOLID);
-        m_dirty = TRUE;
+        m_dirty = TRUE; SetModified(TRUE);
         break;
 
     case TOOL_SHAPE:
@@ -2847,7 +3139,7 @@ void CPaintView::ContinueDraw(CPoint point)
         const CPoint b = ClientToImage(point);
         if (a != b)
             RenderShape(a, b);
-        m_dirty = TRUE;
+        m_dirty = TRUE; SetModified(TRUE);
 
         // Стираем только там, где фигура была, и там, где она теперь: два
         // прямоугольника, а не весь холст.
@@ -2886,7 +3178,7 @@ void CPaintView::ContinueDraw(CPoint point)
     }
 
     StrokeLine(from, to, c, w, style);
-    m_dirty = TRUE;
+    m_dirty = TRUE; SetModified(TRUE);
     m_last = point;
 
     // Как CImgTool рисует прямо в растр и просит перерисовать лишь свою
@@ -3363,6 +3655,9 @@ void CPaintView::RememberState()
     state.size = m_size;
     state.bits.assign(m_bits, m_bits + bytes);
     m_history.push_back(state);
+    SetModified(TRUE);             // правка холста — документ «грязный».
+    // Создание полотна (EnsureDoc/NewDocument/LoadFromFile) сбрасывает флаг
+    // ПОСЛЕ RememberState — см. SetModified(FALSE) там.
     while (m_history.size() > static_cast<size_t>(kHistoryLimit))
         m_history.erase(m_history.begin());
     m_historyPos = m_history.size() - 1;
@@ -3747,10 +4042,25 @@ BOOL CPaintView::OnEraseBkgnd(CDC* /*pDC*/)
     return TRUE;        // фон целиком рисует OnDraw
 }
 
+// Esc в активном RichEdit отменяет ввод (как CTedit::PreTranslateMessage).
+// Прочие клавиши идут в RichEdit — он сам разбирает ввод, выделение и undo.
+BOOL CPaintView::PreTranslateMessage(MSG* pMsg)
+{
+    if (RichEditActive() && pMsg->message == WM_KEYDOWN &&
+        pMsg->wParam == VK_ESCAPE)
+    {
+        CancelText();
+        return TRUE;
+    }
+    return CView::PreTranslateMessage(pMsg);
+}
+
 void CPaintView::OnSize(UINT nType, int cx, int cy)
 {
     CView::OnSize(nType, cx, cy);
     UpdateScrollBars();
+    if (m_textEditing && RichEditActive())
+        UpdateRichEditPos();
     Invalidate(FALSE);
 }
 

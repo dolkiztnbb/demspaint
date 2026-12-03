@@ -26,6 +26,10 @@
                             //  поэтому разбор VT_DECIMAL в DecimalToDouble)
 #include <wincodec.h>
 
+// GDI+ — для образцов кнопок «Цвет 1/2» (GetBitmapForColorSwatch). Заголовок
+// <gdiplus.h> уже включён в RibbonHost.h, здесь только линковка.
+#pragma comment(lib, "gdiplus.lib")
+
 #pragma comment(lib, "propsys.lib")
 #pragma comment(lib, "oleaut32.lib")
 #include <algorithm>
@@ -174,8 +178,10 @@ HRESULT InitBoolProp(BOOL value, PROPVARIANT* ppropvar)
 // framework через PropVariantClear.
 HRESULT InitStringProp(LPCWSTR text, PROPVARIANT* ppropvar)
 {
+    // Пустая строка — это «свойства нет», а не «вызов сломан»: для
+    // UpdateProperty E_NOTIMPL значит «возьми значение из разметки».
     if (!text || !*text)
-        return E_INVALIDARG;
+        return E_NOTIMPL;
     const size_t len = wcslen(text);
     ppropvar->vt = VT_LPWSTR;
     ppropvar->pwszVal = static_cast<LPWSTR>(::CoTaskMemAlloc((len + 1) * sizeof(WCHAR)));
@@ -269,19 +275,9 @@ const UINT kCmdEditColors = 21704;
 // __MSRIBBONCMD_GENNAME_cmdFontControl<id>. Framework их не спрашивает —
 // списки гарнитур и кеглей он строит сам, а состояние отдаёт 23101 одним
 // свойством UI_PKEY_FontProperties. Ветки ниже оставлены как страховка.
-const UINT kCmdFontName      = 62000;
-const UINT kCmdFontSize      = 62300;
-const UINT kCmdTextBold      = 62400;
-const UINT kCmdTextItalic    = 62100;
-const UINT kCmdTextUnderline = 62200;
-const UINT kCmdTextStrike    = 62600;
-// 63900 — кнопка внутри выпадающего списка шрифтов; отдельных свойств
-// у неё нет, поэтому она просто попадает в общий NotifyFrame (строка
-// состояния), как и прочие команды без обработчика.
-const UINT kCmdColorsStroke  = 21702;   // «Цвет 1» — тумблер активного образца
-const UINT kCmdColorsFill    = 21703;   // «Цвет 2»
-const UINT kCmdTextBgSolid   = 23201;   // «Непрозрачный»
-const UINT kCmdTextBgClear   = 23202;   // «Прозрачный»
+// Id команд, нужные и рамке (MainFrame.cpp), поэтому объявлены в заголовке:
+// kCmdColorsStroke/kCmdColorsFill/kCmdTextBgSolid/kCmdTextBgClear/
+// kCmdTransparentSelection/kCmdFontName/kCmdFontSize — см. RibbonHost.h.
 
 // Кегли в списке «Кегль»: те же, что Paint даёт по умолчанию.
 const int kFontSizes[] = { 8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72 };
@@ -350,15 +346,18 @@ int CALLBACK CollectFontProc(const LOGFONTW* logfont, const TEXTMETRICW*,
 } // namespace
 
 CRibbonHost::CRibbonHost()
-    : m_refs(1), m_hwnd(NULL), m_store(NULL), m_pFramework(NULL), m_pRibbon(NULL),
+    : m_hwnd(NULL), m_store(NULL), m_pFramework(NULL), m_pRibbon(NULL),
       m_pImageFactory(NULL), m_pWic(NULL),
       m_toolKind(TOOL_PENCIL), m_brushIndex(0), m_shapeIndex(0),
       m_outlineIndex(1), m_fillIndex(0), m_widthValue(1),
       m_strokeColor(RGB(0, 0, 0)), m_fillColor(RGB(255, 255, 255)),
       m_fillActive(false),
       m_textBold(false), m_textItalic(false), m_textUnderline(false),
-      m_textStrike(false), m_textTransparent(false), m_fontSize(12),
+      m_textStrike(false), m_textTransparent(false), m_transparentSelection(false), m_fontSize(12),
+      m_gdiplusToken(0), m_gdiplusStarted(false), m_monochrome(false),
       m_canUndo(false), m_canRedo(false),
+      m_callbackDepth(0), m_inFlush(false), m_flushPosted(false),
+      m_refs(1),
       m_hrCreate(E_FAIL), m_hrInitialize(E_FAIL), m_hrLoadUI(E_FAIL),
       m_hrGetView(E_FAIL),
       m_hModUsed(NULL), m_uifileFound(false), m_uifileSize(0), m_modes(0),
@@ -380,6 +379,18 @@ HRESULT CRibbonHost::Init(HWND hwnd, CResourceStore* store)
 {
     m_hwnd = hwnd;
     m_store = store;
+
+    // GDI+ поднимаем до первого запроса образца кнопки «Цвет 1/2»
+    // (GetBitmapForColorSwatch). Оригинал держит GDI+ с самого старта
+    // (CMainWindow::CMainWindow вызывает GdiplusStartup), здесь — так же.
+    // using namespace — канонический способ вызова GDI+ (как в примерах MSDN):
+    // GdiplusStartupInput и Ok лежат в namespace Gdiplus и в MSVC, и в mingw.
+    {
+        using namespace Gdiplus;
+        GdiplusStartupInput input;
+        m_gdiplusStarted = (GdiplusStartup(&m_gdiplusToken, &input, NULL) == Ok);
+        HostLogf(L"ribbon: GdiplusStartup -> %s", m_gdiplusStarted ? L"ok" : L"fail");
+    }
 
     HostLogf(L"ribbon: Init, hwnd=0x%p, store=%s",
              reinterpret_cast<void*>(hwnd),
@@ -504,18 +515,66 @@ HRESULT CRibbonHost::Init(HWND hwnd, CResourceStore* store)
     // Список шрифтов нужен панели «Шрифт» (контекстная вкладка «Текст»).
     EnsureFontFamilies();
 
-    // Оригинал сразу после LoadUI просит ленту переспросить содержимое палитры:
-    //   InvalidateUICommand(0x54c5 /* 21701 */, UI_INVALIDATIONS_PROPERTY,
-    //                       &UI_PKEY_ItemsSource)
-    InvalidateItems(21701);
+    // Фабрика картинок — здесь, а не в UpdateProperty: см. EnsureImageFactory.
+    EnsureImageFactory();
+
+    // Пустые места в галереях (Кисти 21401, Толщина 21601, Контур 21502,
+    // Заливка 21503) framework сам не переспрашивает — он спрашивает
+    // ItemsSource один раз, когда достраивает вкладку. До build23 инвалидация
+    // 21701 уходила в обход очереди и заодно тянула за собой остальные; с
+    // очередью часть галерей осталась без содержимого. Просим их явно.
+    // Оригинал после LoadUI просит переспросить содержимое палитры 21701
+    // (CPBFrame::InitRibbonUI: InvalidateUICommand(0x54c5, PROPERTY,
+    // &UI_PKEY_ItemsSource)) — остальные галереи добавлены нами, см. выше.
+    static const UINT kEmptyGalleries[] = { 21401, 21501, 21502, 21503, 21601, 21701 };
+    for (UINT i = 0; i < _countof(kEmptyGalleries); ++i)
+        InvalidateItems(kEmptyGalleries[i]);
     return hr;
+}
+
+// Тело разбора ленты — отдельной функцией, без единого объекта с
+// деструктором: при /EHsc компилятор запрещает __try в функции, которой нужна
+// раскрутка стека (C2712). Сам Destroy() полон std::map-итераторов, поэтому
+// SEH живёт здесь.
+static void RibbonDestroySeh(IUIFramework* framework, DWORD* code, void** addr)
+{
+    __try
+    {
+        framework->Destroy();
+    }
+    __except (HostSehFilter(GetExceptionInformation()))
+    {
+        *code = g_hostSehCode;
+        *addr = g_hostSehAddr;
+    }
 }
 
 void CRibbonHost::Destroy()
 {
+    // IUIFramework::Destroy разбирает окна ленты (NUIPane, NetUIHWND,
+    // UIRibbonWorkPane) и в этом процессе заходит обратно в нашу оконную
+    // процедуру. Вызывается он из WM_DESTROY рамки, то есть в момент, когда
+    // цикл сообщений уже сворачивается. Падение здесь раньше не попадало ни
+    // в лог, ни в VEH: процесс исчезал молча, без ExitInstance (host-11.log,
+    // запуск 2 — 23 секунды работы и обрыв на закрытии окна).
+    //
+    // Поэтому вызов под SEH и с записью в лог: даже если uiribbon рухнет на
+    // разборе, мы это увидим, а процесс доработает до ExitInstance.
     if (m_pFramework)
     {
-        m_pFramework->Destroy();
+        HostLogf(L"ribbon: Destroy — разбор ленты начат");
+        DWORD code = 0;
+        void* addr = NULL;
+        RibbonDestroySeh(m_pFramework, &code, &addr);
+        if (code != 0)
+        {
+            HostLogf(L"ribbon: Destroy упал — код 0x%08X, адрес 0x%p",
+                     static_cast<unsigned>(code), addr);
+            HostLogAddress(L"ribbon: падение в ", addr);
+            g_hostSehCode = 0;
+            g_hostSehAddr = NULL;
+        }
+        HostLogf(L"ribbon: Destroy — разбор ленты завершён");
     }
     for (std::map<UINT, IUIImage*>::iterator it = m_images.begin(); it != m_images.end(); ++it)
     {
@@ -546,6 +605,22 @@ void CRibbonHost::Destroy()
     }
     m_widthImages.clear();
 
+    // Образцы кнопок «Цвет 1/2» и их HBITMAP-источники.
+    for (std::map<UINT64, IUIImage*>::iterator it = m_swatchButtons.begin();
+         it != m_swatchButtons.end(); ++it)
+    {
+        if (it->second)
+            it->second->Release();
+    }
+    m_swatchButtons.clear();
+    for (std::map<UINT64, HBITMAP>::iterator it = m_swatchButtonBmps.begin();
+         it != m_swatchButtonBmps.end(); ++it)
+    {
+        if (it->second)
+            ::DeleteObject(it->second);
+    }
+    m_swatchButtonBmps.clear();
+
     for (std::map<UINT, HBITMAP>::iterator it = m_bitmaps.begin(); it != m_bitmaps.end(); ++it)
     {
         if (it->second)
@@ -557,6 +632,15 @@ void CRibbonHost::Destroy()
     if (m_pFramework)    { m_pFramework->Release();    m_pFramework = NULL; }
     if (m_pImageFactory) { m_pImageFactory->Release(); m_pImageFactory = NULL; }
     if (m_pWic)          { m_pWic->Release();          m_pWic = NULL; }
+
+    // GDI+ гасим последним — после того, как все созданные им растры
+    // (HBITMAP из GdipCreateHBITMAPFromBitmap) уже удалены выше.
+    if (m_gdiplusStarted)
+    {
+        Gdiplus::GdiplusShutdown(m_gdiplusToken);
+        m_gdiplusStarted = false;
+        m_gdiplusToken = 0;
+    }
 }
 
 // Короткий разбор для диалога «Диагностика ленты»: по нему видно, на каком шаге
@@ -790,6 +874,16 @@ HRESULT CRibbonHost::ExecuteImpl(UINT commandId, UI_EXECUTIONVERB verb,
         InvalidateValue(kCmdTextBgClear, UI_PKEY_BooleanValue);
         NotifyFrame(commandId);
         HostLogf(L"ribbon: фон надписи %s", m_textTransparent ? L"прозрачный" : L"непрозрачный");
+        return S_OK;
+    }
+
+    // «Прозрачное выделение» (21208) — toggle DAT_1400dd94c в оригинале.
+    if (commandId == kCmdTransparentSelection)
+    {
+        m_transparentSelection = !m_transparentSelection;
+        InvalidateValue(kCmdTransparentSelection, UI_PKEY_BooleanValue);
+        NotifyFrame(commandId);
+        HostLogf(L"ribbon: прозрачное выделение %s", m_transparentSelection ? L"вкл" : L"выкл");
         return S_OK;
     }
 
@@ -1029,8 +1123,12 @@ IFACEMETHODIMP CRibbonHost::Execute(UINT commandId, UI_EXECUTIONVERB verb,
                                     const PROPVARIANT* pPropvarValue,
                                     IUISimplePropertySet* pCommandExecutionProperties)
 {
+    // Инвалидации, накопленные внутри колбэка, применяются только после
+    // возврата из него — см. QueueInvalidation.
+    BeginCallback();
     const HRESULT hr = ExecuteSeh(this, commandId, verb, key, pPropvarValue,
                                   pCommandExecutionProperties);
+    EndCallback();
     if (g_hostSehCode != 0)
     {
         HostLogf(L"лента: наш Execute упал (%u) — код 0x%08X, адрес 0x%p",
@@ -1057,8 +1155,10 @@ IFACEMETHODIMP CRibbonHost::UpdateProperty(UINT commandId, REFPROPERTYKEY key,
                  static_cast<unsigned>(key.fmtid.Data4[1]),
                  static_cast<unsigned>(key.pid));
 
+    BeginCallback();
     const HRESULT hr = UpdatePropertySeh(this, commandId, key, pPropvarCurrentValue,
-                                         pPropvarNewValue);
+                                        pPropvarNewValue);
+    EndCallback();
 
     if (g_hostSehCode != 0)
     {
@@ -1184,9 +1284,7 @@ bool CRibbonHost::ApplyFontStore(IPropertyStore* store)
         HostLogf(L"ribbon: начертание Ж=%d К=%d Ч=%d З=%d",
                  m_textBold ? 1 : 0, m_textItalic ? 1 : 0,
                  m_textUnderline ? 1 : 0, m_textStrike ? 1 : 0);
-        if (m_pFramework != NULL)
-            m_pFramework->InvalidateUICommand(23101, UI_INVALIDATIONS_PROPERTY,
-                                              &UI_PKEY_FontProperties);
+        QueueInvalidation(23101, UI_INVALIDATIONS_PROPERTY, &UI_PKEY_FontProperties);
         NotifyFrame(23101);
     }
     return changed;
@@ -1293,6 +1391,7 @@ HRESULT CRibbonHost::UpdatePropertyImpl(UINT commandId, REFPROPERTYKEY key,
         case kCmdColorsFill:        return InitBoolProp(m_fillActive ? TRUE : FALSE, pPropvarNewValue);
         case kCmdTextBgSolid:       return InitBoolProp(m_textTransparent ? FALSE : TRUE, pPropvarNewValue);
         case kCmdTextBgClear:       return InitBoolProp(m_textTransparent ? TRUE : FALSE, pPropvarNewValue);
+        case kCmdTransparentSelection: return InitBoolProp(m_transparentSelection ? TRUE : FALSE, pPropvarNewValue);
         default: break;
         }
     }
@@ -1340,6 +1439,32 @@ HRESULT CRibbonHost::UpdatePropertyImpl(UINT commandId, REFPROPERTYKEY key,
         return InitText(cmd->tipTitle, pPropvarNewValue);
     if (IsKey(key, UI_PKEY_TooltipDescription))
         return InitText(cmd->tipDescription, pPropvarNewValue);
+
+    // Кнопки «Цвет 1» (21702) и «Цвет 2» (21703) — ToggleButton без статичных
+    // картинок в разметке (ribbon_cmds.h: imageSmall=imageLarge=0). Оригинал
+    // рисует их образец сам: CPBView::OnUpdateColorsStroke/OnUpdateColorsFill
+    // (0x14004dd50/0x14004de90) читают цвет из атрибута 0x1f/0x20 и зовут
+    // GetBitmapForColorSwatch(0/1, color, mono), а HBITMAP отдают в CCmdUI.
+    // Здесь — тот же растровый образец, обёрнутый в IUIImage. Лента спрашивает
+    // UI_PKEY_LargeImage (кнопки крупные, шаблон GroupItems 0x2600) и
+    // UI_PKEY_SmallImage; отдаём один и тот же 32×32 растр — как и оригинал,
+    // который всегда делает 32×32 независимо от размера в разметке.
+    if ((commandId == kCmdColorsStroke || commandId == kCmdColorsFill) &&
+        (IsKey(key, UI_PKEY_LargeImage) || IsKey(key, UI_PKEY_SmallImage)))
+    {
+        const int which = (commandId == kCmdColorsFill) ? 1 : 0;
+        const COLORREF color = (which == 1) ? m_fillColor : m_strokeColor;
+        IUIImage* image = SwatchButtonImage(which, color, m_monochrome);
+        if (image)
+        {
+            pPropvarNewValue->vt = VT_UNKNOWN;
+            pPropvarNewValue->punkVal = image;
+            image->AddRef();
+            return S_OK;
+        }
+        return E_NOTIMPL;
+    }
+
     if (IsKey(key, UI_PKEY_LargeImage))
         return InitImageProp(cmd->imageLarge, pPropvarNewValue);
     if (IsKey(key, UI_PKEY_SmallImage))
@@ -1365,21 +1490,31 @@ const RIBBON_COMMAND* CRibbonHost::Find(UINT commandId) const
 
 HRESULT CRibbonHost::InitText(UINT stringId, PROPVARIANT* ppropvar)
 {
+    // E_NOTIMPL, а НЕ E_INVALIDARG: для IUICommandHandler::UpdateProperty
+    // «нет такого свойства» и «ты передал мусор» — разные вещи. E_NOTIMPL
+    // framework понимает как «бери своё значение из разметки», а на
+    // E_INVALIDARG считает вызов сломанным. В host.log это была строка
+    //   ribbon: Label(21800) -> 0x80070057 ""
+    // (21800 — группа cmdChunkPaint3D, у неё нет ни подписи, ни строки в
+    // STRINGTABLE), и она появлялась прямо перед падением при открытии
+    // вкладки «Файл».
     if (!stringId)
-        return E_INVALIDARG;
+        return E_NOTIMPL;
     CString text;
     if (m_store)
     {
         if (!m_store->LoadString(stringId, text))
-            return E_INVALIDARG;
+            return E_NOTIMPL;
     }
     else
     {
         WCHAR buf[512] = { 0 };
         if (::LoadStringW(AfxGetInstanceHandle(), stringId, buf, _countof(buf)) <= 0)
-            return E_INVALIDARG;
+            return E_NOTIMPL;
         text = buf;
     }
+    if (text.IsEmpty())
+        return E_NOTIMPL;          // пустая строка ленте не нужна
     return InitStringProp(text, ppropvar);
 }
 
@@ -1397,6 +1532,21 @@ HRESULT CRibbonHost::InitImageProp(UINT imageId, PROPVARIANT* ppropvar)
     return S_OK;
 }
 
+// Фабрика IUIImage нужна UpdateProperty (картинки кнопок, галерей, образцы
+// «Цвет 1/2»). Создавать её ЛЕНИВО, из самого колбэка, нельзя: CoCreateInstance
+// внутри колбэка Ribbon framework — это вызов COM, перестраивающий состояние
+// ленты, в момент, когда framework ещё держит свой стек (то же ограничение
+// MSDN, что и у InvalidateUICommand: «метод должен вернуться до следующих
+// вызовов framework»). Поэтому её делает Init, а здесь только проверка.
+void CRibbonHost::EnsureImageFactory()
+{
+    if (m_pImageFactory != NULL)
+        return;
+    if (FAILED(::CoCreateInstance(CLSID_UIRibbonImageFromBitmapFactory, NULL,
+                                  CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&m_pImageFactory))))
+        m_pImageFactory = NULL;
+}
+
 IUIImage* CRibbonHost::GetImage(UINT imageId)
 {
     HostSetStepf(L"лента: картинка %u", imageId);
@@ -1406,11 +1556,7 @@ IUIImage* CRibbonHost::GetImage(UINT imageId)
     if (it != m_images.end())
         return it->second;                      // в том числе NULL: второй раз не грузим
 
-    if (!m_pImageFactory)
-    {
-        ::CoCreateInstance(CLSID_UIRibbonImageFromBitmapFactory, NULL, CLSCTX_INPROC_SERVER,
-                           IID_PPV_ARGS(&m_pImageFactory));
-    }
+    EnsureImageFactory();
 
     IUIImage* image = NULL;
     HBITMAP hbm = LoadImageFromResource(imageId);
@@ -1442,11 +1588,7 @@ IUIImage* CRibbonHost::SwatchImage(COLORREF color)
     if (it != m_swatches.end())
         return it->second;
 
-    if (!m_pImageFactory)
-    {
-        ::CoCreateInstance(CLSID_UIRibbonImageFromBitmapFactory, NULL, CLSCTX_INPROC_SERVER,
-                           IID_PPV_ARGS(&m_pImageFactory));
-    }
+    EnsureImageFactory();
 
     IUIImage* image = NULL;
     const int size = 16;
@@ -1510,11 +1652,7 @@ IUIImage* CRibbonHost::WidthImage(int pixels)
     if (it != m_widthImages.end())
         return it->second;
 
-    if (!m_pImageFactory)
-    {
-        ::CoCreateInstance(CLSID_UIRibbonImageFromBitmapFactory, NULL, CLSCTX_INPROC_SERVER,
-                           IID_PPV_ARGS(&m_pImageFactory));
-    }
+    EnsureImageFactory();
 
     const int width = 32;
     const int height = 16;
@@ -1563,6 +1701,169 @@ IUIImage* CRibbonHost::WidthImage(int pixels)
     }
 
     m_widthImages[pixels] = image;
+    return image;
+}
+
+// ---------------------------------------------------------------------
+// Образцы кнопок «Цвет 1»/«Цвет 2» — порт GetBitmapForColorSwatch
+// (0x140036074) и CreateMonoBitmap (0x140036380) из декомпиляции.
+//
+// which:  0 = «Цвет 1» (stroke, атрибут 0x1f), 1 = «Цвет 2» (fill, 0x20).
+// color:  COLORREF активного цвета.
+// mono:   *(int*)(g_pColors+0x1c) — признак черно-белого изображения.
+//
+// Алгоритм (псевдокод по _no_compiland.cpp.c:42464):
+//   GdipCreateBitmapFromScan0(32,32,0, PixelFormat32bppARGB, 0, &bmp)
+//   GdipGetImageGraphicsContext(bmp, &g)
+//   GdipGraphicsClear(g, 0x00FFFFFF)                       // фон: белый (матируется позже)
+//   GdipCreatePen1(0xFF808080, 1.0f, UnitWorld, &pen)      // серая рамка
+//   mono == 0:
+//       GdipCreateSolidFill(COLORREF->ARGB 0xFFRRGGBB, &brush)
+//   mono != 0:
+//       CreateMonoBitmap(&monoBmp, color, {32,32})         // 1-битный растр, залитый color
+//       GdipCreateTexture(monoBmp, &brush)                 // текстурная кисть
+//   which == 0: DrawRectangle(pen, 0,0,31,31); FillRect(brush, 2,2,28,28)
+//   which == 1: DrawRectangle(pen, 4,4,23,23); FillRect(brush, 6,6,20,20)
+//   GdipCreateHBITMAPFromBitmap(bmp, &hbm, 0xFFFFFF)       // матирование прозрачного — белым
+//   delete pen/graphics/image; return hbm
+//
+// COLORREF в Paint — 0x00BBGGRR; ARGB собирается как 0xFFRRGGBB (байты R/G/B
+// переставляются в нормальный порядок). У GDI+ Color(r,g,b) даёт ровно это.
+HBITMAP CRibbonHost::GetBitmapForColorSwatch(int which, COLORREF color, bool mono)
+{
+    using namespace Gdiplus;
+
+    Bitmap bmp(32, 32, PixelFormat32bppARGB);
+    Status st;
+    Graphics* g = Graphics::FromImage(&bmp);
+    if (g == NULL)
+        return NULL;
+
+    // 0x00FFFFFF в декомпиляции — прозрачный белый; матирование при
+    // GdipCreateHBITMAPFromBitmap(..., 0xFFFFFF) всё равно даст белый фон.
+    // Ставим непрозрачный белый, результат идентичен.
+    g->Clear(Color(255, 255, 255, 255));
+
+    Pen pen(Color(255, 128, 128, 128), 1.0f);   // 0xFF808080; 2-арг конструктор
+                                                 // зовёт GdipCreatePen1(…, UnitWorld, &pen) — unit=0 как в декомпиляции
+
+    // Кисть: в цвете — сплошная заливка цветом; в ч/б — текстура из
+    // 1-битного растра, нарисованного GDI (CreateMonoBitmap). У владельца
+    // собственного растра — Bitmap::FromHBITMAP, оборачивающий тот же HBITMAP.
+    // SolidBrush не имеет конструктора по умолчанию, поэтому держим кисти
+    // через указатели и создаём нужную в ветке (как GdipAlloc в декомпиляции).
+    SolidBrush*   pSolid   = NULL;
+    TextureBrush* pTexture = NULL;
+    Bitmap*       pMonoBmp = NULL;
+    Brush*        pBrush   = NULL;
+
+    const Color brushColor(255, GetRValue(color), GetGValue(color), GetBValue(color));
+    if (!mono)
+    {
+        pSolid = new SolidBrush(brushColor);
+        pBrush = pSolid;
+    }
+    else
+    {
+        // CreateMonoBitmap: CreateCompatibleDC, CreateBitmap(w,h,1,1,NULL),
+        // CreateSolidBrush(color), Rectangle(0,0,w,h), затем GdipCreateBitmapFromHBITMAP.
+        const int w = 32, h = 32;
+        HDC hdc = ::CreateCompatibleDC(NULL);
+        HBITMAP hbmMono = ::CreateBitmap(w, h, 1, 1, NULL);
+        HBRUSH hbr = ::CreateSolidBrush(color);
+        if (hdc != NULL && hbmMono != NULL && hbr != NULL)
+        {
+            HGDIOBJ oldBmp = ::SelectObject(hdc, hbmMono);
+            HGDIOBJ oldBr  = ::SelectObject(hdc, hbr);
+            ::Rectangle(hdc, 0, 0, w, h);          // рамка+заливка в монохромный растр
+            ::SelectObject(hdc, oldBr);
+            ::SelectObject(hdc, oldBmp);
+        }
+        if (hbr)  ::DeleteObject(hbr);
+        if (hbmMono != NULL)
+        {
+            // GdipCreateBitmapFromHBITMAP(hbm, 0 /*hpal*/, &bmp): второй аргумент
+            // в декомпиляции — HPALETTE=NULL. static_cast выбирает перегрузку с
+            // HPALETTE (а не Color), где 0 однозначно означает «без палитры».
+            pMonoBmp = Bitmap::FromHBITMAP(hbmMono, static_cast<HPALETTE>(NULL));
+            ::DeleteObject(hbmMono);
+        }
+        if (hdc)  ::DeleteDC(hdc);
+
+        if (pMonoBmp != NULL)
+        {
+            pTexture = new TextureBrush(pMonoBmp);   // WrapModeTile по умолчанию
+            pBrush   = pTexture;
+        }
+        else
+        {
+            // GDI+ не смог обернуть моно-растр — откат к сплошной заливке,
+            // чтобы кнопка не осталась пустой.
+            pSolid = new SolidBrush(brushColor);
+            pBrush = pSolid;
+        }
+    }
+
+    if (which == 0)
+    {
+        // «Цвет 1»: рамка по внешнему контуру, заливка с отступом 2.
+        g->DrawRectangle(&pen, 0, 0, 31, 31);
+        g->FillRectangle(pBrush, 2, 2, 28, 28);
+    }
+    else
+    {
+        // «Цвет 2»: рамка и заливка сдвинуты внутрь — визуально «меньше».
+        g->DrawRectangle(&pen, 4, 4, 23, 23);
+        g->FillRectangle(pBrush, 6, 6, 20, 20);
+    }
+
+    HBITMAP hbm = NULL;
+    // 0xFFFFFF — фоновый цвет матирования (как в декомпиляции).
+    st = bmp.GetHBITMAP(Color(255, 255, 255, 255), &hbm);
+
+    // delete NULL безопасен; установлена ровно одна из (pSolid, pTexture).
+    delete pTexture;
+    delete pSolid;
+    delete pMonoBmp;
+    delete g;
+
+    if (st != Ok || hbm == NULL)
+    {
+        if (hbm) ::DeleteObject(hbm);
+        return NULL;
+    }
+    return hbm;
+}
+
+// Обёртка: HBITMAP -> IUIImage с кэшем по (which,color,mono). Каркас тот же,
+// что у SwatchImage/WidthImage: UI_OWNERSHIP_COPY — framework берёт свою копию,
+// наш HBITMAP оставляем себе (храним в m_swatchButtonBmps и удаляем в Destroy).
+IUIImage* CRibbonHost::SwatchButtonImage(int which, COLORREF color, bool mono)
+{
+    HostSetStepf(L"лента: образец кнопки %s #%02X%02X%02X%s",
+                 which == 1 ? L"Цвет 2" : L"Цвет 1",
+                 GetRValue(color), GetGValue(color), GetBValue(color),
+                 mono ? L" (ч/б)" : L"");
+    const UINT64 key =
+        (UINT64(which) << 40) | (UINT64(mono ? 1 : 0) << 32) | UINT64(color & 0xFFFFFFFFu);
+    std::map<UINT64, IUIImage*>::iterator it = m_swatchButtons.find(key);
+    if (it != m_swatchButtons.end())
+        return it->second;
+
+    EnsureImageFactory();
+
+    IUIImage* image = NULL;
+    if (m_gdiplusStarted)
+    {
+        HBITMAP hbm = GetBitmapForColorSwatch(which, color, mono);
+        if (hbm != NULL)
+        {
+            m_swatchButtonBmps[key] = hbm;          // DeleteObject — в Destroy()
+            if (m_pImageFactory)
+                m_pImageFactory->CreateImage(hbm, UI_OWNERSHIP_COPY, &image);
+        }
+    }
+    m_swatchButtons[key] = image;
     return image;
 }
 
@@ -1674,8 +1975,8 @@ void CRibbonHost::SetHistoryState(bool canUndo, bool canRedo)
     m_canRedo = canRedo;
     if (!m_pFramework)
         return;
-    m_pFramework->InvalidateUICommand(31001, UI_INVALIDATIONS_STATE, NULL);
-    m_pFramework->InvalidateUICommand(31002, UI_INVALIDATIONS_STATE, NULL);
+    QueueInvalidation(31001, UI_INVALIDATIONS_STATE, NULL);
+    QueueInvalidation(31002, UI_INVALIDATIONS_STATE, NULL);
     HostLogf(L"ribbon: история — отмена %s, возврат %s",
              canUndo ? L"есть" : L"нет", canRedo ? L"есть" : L"нет");
 }
@@ -2032,6 +2333,10 @@ void CRibbonHost::SelectColorValue(COLORREF color)
         m_strokeColor = color;
     InvalidateValue(21701, UI_PKEY_Color);
     InvalidateSelection(21701);
+    // Перерисовать образец той кнопки, чей цвет только что сменился.
+    const UINT cmd = m_fillActive ? kCmdColorsFill : kCmdColorsStroke;
+    InvalidateValue(cmd, UI_PKEY_LargeImage);
+    InvalidateValue(cmd, UI_PKEY_SmallImage);
     HostLogf(L"ribbon: цвет %s = #%02X%02X%02X",
              m_fillActive ? L"2" : L"1",
              GetRValue(color), GetGValue(color), GetBValue(color));
@@ -2050,11 +2355,7 @@ void CRibbonHost::SetTool(int tool, UINT brushIndex)
     InvalidateToolButtons();
 
     // Контекстная вкладка «Текст» появляется и исчезает вместе с инструментом.
-    if (m_pFramework != NULL)
-    {
-        m_pFramework->InvalidateUICommand(23000, UI_INVALIDATIONS_PROPERTY,
-                                          &UI_PKEY_ContextAvailable);
-    }
+    QueueInvalidation(23000, UI_INVALIDATIONS_PROPERTY, &UI_PKEY_ContextAvailable);
 
     HostLogf(L"ribbon: инструмент %d, кисть %u, толщина %d",
              m_toolKind, m_brushIndex, m_widthValue);
@@ -2159,22 +2460,152 @@ void CRibbonHost::ApplyModes()
 
 void CRibbonHost::InvalidateValue(UINT commandId, const PROPERTYKEY& key)
 {
-    if (m_pFramework != NULL)
-        m_pFramework->InvalidateUICommand(commandId, UI_INVALIDATIONS_VALUE, &key);
+    QueueInvalidation(commandId, UI_INVALIDATIONS_VALUE, &key);
 }
 
 void CRibbonHost::InvalidateItems(UINT commandId)
 {
-    if (m_pFramework != NULL)
-        m_pFramework->InvalidateUICommand(commandId, UI_INVALIDATIONS_PROPERTY,
-                                         &UI_PKEY_ItemsSource);
+    QueueInvalidation(commandId, UI_INVALIDATIONS_PROPERTY, &UI_PKEY_ItemsSource);
+}
+
+// См. объявление: запрос из Init уходит до ShowWindow и теряется. Этот —
+// по таймеру рамки, когда лента уже нарисована.
+void CRibbonHost::RequestGalleryItems()
+{
+    static const UINT kGalleries[] =
+    {
+        21401,      // Кисти
+        21501,      // Фигуры
+        21502,      // Контур
+        21503,      // Заливка
+        21601,      // Толщина
+        21701,      // Палитра
+        31000       // Панель быстрого доступа
+    };
+    for (UINT i = 0; i < _countof(kGalleries); ++i)
+        QueueInvalidation(kGalleries[i], UI_INVALIDATIONS_PROPERTY, &UI_PKEY_ItemsSource);
+    FlushDeferredInvalidations();
+    HostLogf(L"ribbon: повторный запрос содержимого галерей (%u шт.)",
+             static_cast<unsigned>(_countof(kGalleries)));
 }
 
 void CRibbonHost::InvalidateSelection(UINT commandId)
 {
-    if (m_pFramework != NULL)
-        m_pFramework->InvalidateUICommand(commandId, UI_INVALIDATIONS_VALUE,
-                                         &UI_PKEY_SelectedItem);
+    QueueInvalidation(commandId, UI_INVALIDATIONS_VALUE, &UI_PKEY_SelectedItem);
+}
+
+// Отложенная инвалидация: внутри колбэка framework (m_callbackDepth > 0)
+// звать InvalidateUICommand нельзя — MSDN по IUICommandHandler::UpdateProperty:
+// «This method should be allowed to return before any subsequent calls to the
+// Ribbon framework are made». Нарушение даёт падение на UIRibbon.dll+0x8F2CB
+// (обработка собственного сообщения COfficeSpaceUser::OnUpdate, чтение по нулю)
+// при первом клике по вкладке: framework обходит кэш инвалидаций, в который мы
+// успели записать запись, пока он ещё держал его недособранным.
+void CRibbonHost::QueueInvalidation(UINT commandId, UI_INVALIDATIONS flags,
+                                    const PROPERTYKEY* key)
+{
+    if (m_pFramework == NULL)
+        return;
+
+    if (m_callbackDepth == 0)
+    {
+        // Обычный путь: не внутри колбэка — применяем сразу.
+        m_pFramework->InvalidateUICommand(commandId, flags, key);
+        return;
+    }
+
+    DEFERRED_INVALIDATION entry;
+    entry.commandId = commandId;
+    entry.flags = flags;
+    entry.hasKey = (key != NULL);
+    if (key != NULL)
+        entry.key = *key;
+    else
+        ::ZeroMemory(&entry.key, sizeof(entry.key));
+
+    // Одинаковые записи не копим: клик по тумблеру зовёт InvalidateValue
+    // дважды (кнопка + связанная), а также NotifyFrame успевает сходить
+    // в главное окно и обратно.
+    for (size_t i = 0; i < m_deferred.size(); ++i)
+    {
+        const DEFERRED_INVALIDATION& have = m_deferred[i];
+        if (have.commandId != entry.commandId || have.flags != entry.flags ||
+            have.hasKey != entry.hasKey)
+            continue;
+        if (!entry.hasKey || ::memcmp(&have.key, &entry.key, sizeof(entry.key)) == 0)
+            return;
+    }
+
+    m_deferred.push_back(entry);
+}
+
+void CRibbonHost::EndCallback()
+{
+    if (m_callbackDepth > 0)
+        --m_callbackDepth;
+
+    // Применять накопленное ПРЯМО ЗДЕСЬ нельзя: EndCallback вызывается из
+    // нашего же колбэка, то есть мы всё ещё внутри вызова Ribbon framework.
+    // MSDN требует дать методу вернуться. Поэтому только просим главное окно
+    // применить очередь после возврата в цикл сообщений
+    // (WM_RIBBON_FLUSH_INVALIDATIONS).
+    if (m_callbackDepth == 0 && !m_deferred.empty() && m_hwnd != NULL &&
+        !m_flushPosted)
+    {
+        m_flushPosted = true;
+        ::PostMessageW(m_hwnd, WM_RIBBON_FLUSH_INVALIDATIONS, 0, 0);
+    }
+}
+
+void CRibbonHost::FlushDeferredOnce()
+{
+    m_flushPosted = false;
+    if (m_inFlush || m_pFramework == NULL || m_deferred.empty())
+        return;
+
+    m_inFlush = true;
+    // framework может синхронно ответить UpdateProperty прямо здесь, поэтому
+    // очередь забираем себе: новая, накопленная во время flush, применится
+    // следующим заходом.
+    std::vector<DEFERRED_INVALIDATION> pending;
+    pending.swap(m_deferred);
+
+    for (size_t i = 0; i < pending.size(); ++i)
+    {
+        const DEFERRED_INVALIDATION& entry = pending[i];
+        m_pFramework->InvalidateUICommand(entry.commandId, entry.flags,
+                                          entry.hasKey ? &entry.key : NULL);
+    }
+
+    // В лог — только первые несколько применений: клик по тумблеру даёт
+    // пачку инвалидаций, и лог бы утонул.
+    static int loggedFlushes = 0;
+    if (loggedFlushes < 20)
+    {
+        ++loggedFlushes;
+        HostLogf(L"ribbon: применено отложенных инвалидаций — %u",
+                 static_cast<unsigned>(pending.size()));
+    }
+
+    m_inFlush = false;
+}
+
+// Применить очередь и, если framework во время применения успел накопить
+// новую порцию, применить и её — но не глубже нескольких проходов.
+//
+// Почему это нужно: до этого мы полагались на WM_RIBBON_FLUSH_INVALIDATIONS,
+// а его присылает только EndCallback. Если framework спросит ItemsSource уже
+// после возврата (что и происходит при построении галерей), накопленное
+// копится без применения — галереи Кисти/Толщина/Контур/Заливка остаются
+// пустыми, а тумблеры не перерисовываются.
+//
+// Почему нужен предел: UpdateProperty может инвалидировать снова и снова
+// (просим ItemsSource → framework спрашивает Label элемента → инвалидация
+// Label → и так далее). Без предела это бесконечная рекурсия.
+void CRibbonHost::FlushDeferredInvalidations()
+{
+    for (int pass = 0; pass < 4 && !m_deferred.empty(); ++pass)
+        FlushDeferredOnce();
 }
 
 // Тумблеры инструментов: перерисовать все шесть, чтобы подсветка уехала
@@ -2194,6 +2625,9 @@ void CRibbonHost::SetStrokeColor(COLORREF color)
     m_strokeColor = color;
     InvalidateValue(21701, UI_PKEY_Color);
     NotifyFrame(21701);
+    // Образец «Цвет 1» зависит от этого цвета — перерисовать кнопку.
+    InvalidateValue(kCmdColorsStroke, UI_PKEY_LargeImage);
+    InvalidateValue(kCmdColorsStroke, UI_PKEY_SmallImage);
 }
 
 void CRibbonHost::SetFillColor(COLORREF color)
@@ -2203,6 +2637,25 @@ void CRibbonHost::SetFillColor(COLORREF color)
     m_fillColor = color;
     InvalidateValue(21701, UI_PKEY_Color);
     NotifyFrame(21701);
+    // Образец «Цвет 2» зависит от этого цвета — перерисовать кнопку.
+    InvalidateValue(kCmdColorsFill, UI_PKEY_LargeImage);
+    InvalidateValue(kCmdColorsFill, UI_PKEY_SmallImage);
+}
+
+// «Черно-белое» из диалога 105. Меняет вид образцов обеих кнопок: в ч/б
+// GetBitmapForColorSwatch кладёт текстуру вместо сплошной заливки, поэтому
+// переспрашиваем картинки у обеих. Аналог в оригинале — после смены
+// g_pColors+0x1c CCmdUI OnUpdateColorsStroke/Fill перерисовывают кнопки.
+void CRibbonHost::SetMonochrome(bool on)
+{
+    if (m_monochrome == on)
+        return;
+    m_monochrome = on;
+    InvalidateValue(kCmdColorsStroke, UI_PKEY_LargeImage);
+    InvalidateValue(kCmdColorsStroke, UI_PKEY_SmallImage);
+    InvalidateValue(kCmdColorsFill, UI_PKEY_LargeImage);
+    InvalidateValue(kCmdColorsFill, UI_PKEY_SmallImage);
+    HostLogf(L"ribbon: черно-белые образцы кнопок: %s", on ? L"да" : L"нет");
 }
 
 void CRibbonHost::NotifyFrame(UINT commandId)

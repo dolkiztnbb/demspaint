@@ -279,8 +279,11 @@ BOOL CPaintHostApp::PreTranslateMessage(MSG* pMsg)
         // Главное здесь: окно под защитой ДО того, как ему уйдёт сообщение.
         // Обход по таймеру (см. GuardRibbonWindows) опаздывает — uiribbon
         // пересоздаёт панели, и первый WM_TIMER новой NUIPane приходит раньше
-        // очередного тика.
-        HostGuardWindow(pMsg->hwnd);
+        // очередного тика. Кроме оконной процедуры здесь же подменяется
+        // процедура таймера: WM_TIMER с непустым lParam DispatchMessage отдаёт
+        // функции из lParam, минуя оконную процедуру, и подмена GWLP_WNDPROC
+        // её не спасает (см. HostGuardMessage).
+        HostGuardMessage(pMsg);
 
         static int logged = 0;
         if (logged < 40)
@@ -321,7 +324,10 @@ BOOL CPaintHostApp::PumpMessage()
 int CPaintHostApp::ExitInstance()
 {
     HostLogf(L"app: ExitInstance (нормальное завершение)");
+    HostLogf(L"app: ExitInstance — гашу legacy");
     legacy::Shutdown();
+    HostLogf(L"app: ExitInstance — гашу хранилище");
     m_store.Shutdown();
+    HostLogf(L"app: ExitInstance — конец");
     return CWinApp::ExitInstance();
 }

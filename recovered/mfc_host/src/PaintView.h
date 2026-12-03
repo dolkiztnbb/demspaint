@@ -12,6 +12,7 @@ class CRibbonHost;
 #define PVSTATUS_IMAGE       2   // MAKELONG(cx, cy)
 #define PVSTATUS_ZOOM        3   // (int)(масштаб * 1000)
 #define PVSTATUS_HISTORY     4   // MAKELONG(canUndo, canRedo) — состояние 31001/31002
+#define PVSTATUS_FILE        5   // lParam = (LPCWSTR)путь (NULL — «Безымянный»)
 
 // Строка состояния двигает ползунок — холсту надо поставить масштаб.
 #define WM_PAINTVIEW_SETZOOM (WM_APP + 42)
@@ -42,6 +43,29 @@ public:
     // Документ: размер изображения в пикселях, а не окна.
     CSize  ImageSize() const { return m_size; }
     void   ResizeImage(int cx, int cy, bool keepContent);
+    // Растяжение содержимого до нового размера (диалог «Изменить размер»):
+    // в отличие от ResizeImage, не обрезает/добавляет поле, а масштабирует
+    // весь рисунок. Как StretchCopy в оригинале — StretchBlt, режим HALFTONE.
+    void   StretchImage(int cx, int cy);
+
+    // ---- файловый ввод-вывод (порт LoadDIBGdiplus/SaveDIBGdiplus) ----
+    // Создать новый документ: белый холст, путь сброшен, история очищена.
+    void   NewDocument(int cx = 640, int cy = 480);
+    // Загрузить изображение из файла любого формата (GDI+). Возвращает false
+    // при ошибке. При успехе: путь запомнен, история сброшена, холст новый.
+    bool   LoadFromFile(LPCWSTR path);
+    // Сохранить холст в файл заданного формата. copy=true — «Сохранить копию
+    // как»: путь и modified не меняются.
+    bool   SaveToFile(LPCWSTR path, int formatType, bool copy = false);
+    // Состояние документа для строки заголовка и запроса «сохранить?».
+    bool   IsModified() const { return m_modified != FALSE; }
+    // Только при смене состояния уведомляет родителя (заголовок «*», размер файла).
+    // НЕ зовёт NotifyStatus — иначе SetWindowText срабатывал бы на каждой правке
+    // и ронял UIRibbon при NC-отрисовке (UIRibbon.dll+0x8F2CB, чтение по нулю).
+    void   SetModified(bool on);
+    LPCWSTR FilePath() const { return m_filePath; }
+    void   SetFilePath(LPCWSTR path);
+    CString FileName() const;        // «Безымянный», если пути нет
 
     // Преобразования изображения (группа «Изображение» ленты, 21213-21218).
     // Поворот меняет и размер полотна, наклон — нет: как в Paint, открывшаяся
@@ -72,6 +96,8 @@ public:
     void   CmdCopy();
     void   CmdCut();
     void   CmdPaste();
+    // «Вставить из» (21103): вставить 32-битный BGRA-буфер как выделение.
+    bool   PasteDibFromBuffer(int w, int h, const std::vector<BYTE>& bits);
     void   CmdClear();
 
     afx_msg void OnEditCopy();
@@ -82,6 +108,12 @@ public:
     void   InvertSelection();
     void   DeleteSelection();      // залить выделение цветом 2
     void   CropToSelection();      // оставить только выделение
+
+    // Прозрачное выделение (21208). В оригинале это флаг DAT_1400dd94c +
+    // BltColor: при переносе/вставке пиксели цвета 1 (crLeft) не пишутся —
+    // они «прозрачные». crTrans == 0x87654321 — режим выкл.
+    bool   IsTransparentSelection() const { return m_transparentSelection; }
+    void   SetTransparentSelection(bool on);
 
     void   Clear();                // «Очистить»: залить всё цветом 2
     void   InvertColors();         // «Обратить цвета»
@@ -109,12 +141,21 @@ public:
     // Фон надписи: true — прозрачный. CTedit::SetTransparentMode (0x14005d894),
     // кнопки контекстной вкладки «Текст» 50011/50012.
     void   SetTextTransparent(bool transparent);
+    // RichEdit (RICHEDIT50W): настоящий ввод/выделение/IME, фиксация через
+    // EM_FORMATRANGE. Если Msftedit.dll нет — откат к DrawText-редактору.
+    bool   EnsureRichEdit();
+    void   DestroyRichEdit();
+    void   UpdateRichEditFont();   // CHARFORMAT2W из состояния ленты
+    void   UpdateRichEditPos();    // позиция окна с учётом масштаба/прокрутки
+    void   CommitRichEditToCanvas(); // EM_FORMATRANGE в DC холста
+    bool   RichEditActive() const { return m_richEdit.GetSafeHwnd() != NULL; }
     void   TextOnLButtonDown(CPoint point);
     void   TextOnMouseMove(CPoint point);
     void   TextOnLButtonUp();
     BOOL   TextOnKey(UINT nChar, UINT /*nFlags*/);
     BOOL   TextOnChar(UINT ch);
     void   DrawTextOverlay(CDC* pDC);
+    void   DrawTextFrameAndHandles(CDC* pDC, const CRect& screen);
 
     // ---- печать (20014) и предпросмотр (20017) ----
     // Параметры страницы приходят из диалога 133; DEVMODE собирается из них
@@ -124,6 +165,7 @@ public:
 
     void   UpdateScrollBars();
     void   NotifyStatus();         // отправить в окно значения всех панелей
+    void   NotifyFileStatus();     // только PVSTATUS_FILE: путь/размер/заголовок
 
 protected:
     CRibbonHost* m_ribbon;         // состояние инструмента/цвета/толщины
@@ -211,7 +253,10 @@ protected:
     BOOL     m_shapeDrag;
     BOOL     m_dirty;
     BOOL     m_monochrome;         // «черно-белое» из диалога 105
+    bool     m_transparentSelection; // 21208: пиксели цвета 1 прозрачны при переносе
     HOST_PAGE_SETUP m_pageSetup;   // диалог 133 «Параметры страницы»
+    CString  m_filePath;            // путь к текущему файлу (пусто — «Безымянный»)
+    BOOL     m_modified;            // есть несохранённые изменения
     int      m_printCols;          // раскладка страниц при печати: как PrintPage
     int      m_printRows;
 
@@ -232,6 +277,9 @@ protected:
     BOOL     m_textUnderline;
     BOOL     m_textStrike;
     BOOL     m_textTransparent;    // TRUE — фон надписи прозрачный
+    CRichEditCtrl m_richEdit;     // RICHEDIT50W — настоящий ввод/выделение/IME
+    bool     m_richEditInited;    // Msftedit.dll загружена и окно создано
+    HBRUSH   m_textBgBrush;       // кисть фона надписи (непрозрачный режим)
     CPoint   m_start;
     CPoint   m_last;
     CRect    m_dirtyRect;
@@ -362,6 +410,8 @@ protected:
     afx_msg void OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
     afx_msg BOOL OnMouseWheel(UINT nFlags, short zDelta, CPoint pt);
     afx_msg BOOL OnSetCursor(CWnd* pWnd, UINT nHitTest, UINT message);
+    afx_msg HBRUSH OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor);
+    virtual BOOL PreTranslateMessage(MSG* pMsg);
     afx_msg BOOL OnPreparePrinting(CPrintInfo* pInfo);
     afx_msg void OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo);
     afx_msg void OnEndPrinting(CDC* pDC, CPrintInfo* pInfo);
