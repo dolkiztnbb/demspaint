@@ -532,11 +532,49 @@ HRESULT CRibbonHost::Init(HWND hwnd, CResourceStore* store)
     return hr;
 }
 
+// Тело разбора ленты — отдельной функцией, без единого объекта с
+// деструктором: при /EHsc компилятор запрещает __try в функции, которой нужна
+// раскрутка стека (C2712). Сам Destroy() полон std::map-итераторов, поэтому
+// SEH живёт здесь.
+static void RibbonDestroySeh(IUIFramework* framework, DWORD* code, void** addr)
+{
+    __try
+    {
+        framework->Destroy();
+    }
+    __except (HostSehFilter(GetExceptionInformation()))
+    {
+        *code = g_hostSehCode;
+        *addr = g_hostSehAddr;
+    }
+}
+
 void CRibbonHost::Destroy()
 {
+    // IUIFramework::Destroy разбирает окна ленты (NUIPane, NetUIHWND,
+    // UIRibbonWorkPane) и в этом процессе заходит обратно в нашу оконную
+    // процедуру. Вызывается он из WM_DESTROY рамки, то есть в момент, когда
+    // цикл сообщений уже сворачивается. Падение здесь раньше не попадало ни
+    // в лог, ни в VEH: процесс исчезал молча, без ExitInstance (host-11.log,
+    // запуск 2 — 23 секунды работы и обрыв на закрытии окна).
+    //
+    // Поэтому вызов под SEH и с записью в лог: даже если uiribbon рухнет на
+    // разборе, мы это увидим, а процесс доработает до ExitInstance.
     if (m_pFramework)
     {
-        m_pFramework->Destroy();
+        HostLogf(L"ribbon: Destroy — разбор ленты начат");
+        DWORD code = 0;
+        void* addr = NULL;
+        RibbonDestroySeh(m_pFramework, &code, &addr);
+        if (code != 0)
+        {
+            HostLogf(L"ribbon: Destroy упал — код 0x%08X, адрес 0x%p",
+                     static_cast<unsigned>(code), addr);
+            HostLogAddress(L"ribbon: падение в ", addr);
+            g_hostSehCode = 0;
+            g_hostSehAddr = NULL;
+        }
+        HostLogf(L"ribbon: Destroy — разбор ленты завершён");
     }
     for (std::map<UINT, IUIImage*>::iterator it = m_images.begin(); it != m_images.end(); ++it)
     {

@@ -324,7 +324,10 @@ BOOL CPaintHostApp::PumpMessage()
 int CPaintHostApp::ExitInstance()
 {
     HostLogf(L"app: ExitInstance (нормальное завершение)");
+    HostLogf(L"app: ExitInstance — гашу legacy");
     legacy::Shutdown();
+    HostLogf(L"app: ExitInstance — гашу хранилище");
     m_store.Shutdown();
+    HostLogf(L"app: ExitInstance — конец");
     return CWinApp::ExitInstance();
 }

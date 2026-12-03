@@ -16,6 +16,7 @@ BEGIN_MESSAGE_MAP(CMainFrame, CFrameWnd)
     ON_WM_CREATE()
     ON_WM_SIZE()
     ON_WM_TIMER()
+    ON_WM_CLOSE()
     ON_WM_DESTROY()
     ON_WM_CONTEXTMENU()
     ON_MESSAGE(WM_RIBBON_COMMAND, &CMainFrame::OnRibbonCommand)
@@ -961,19 +962,37 @@ void CMainFrame::ShowStartupDiagnostics()
         ShowRibbonDiagnostics();
 }
 
+// Нажатие крестика: пишем в лог, чтобы отличить «закрыли окно» от «процесс
+// сняли снаружи». Дальше идёт обычная цепочка DestroyWindow → OnDestroy.
+void CMainFrame::OnClose()
+{
+    HostLogf(L"host: OnClose — закрывают окно");
+    CFrameWnd::OnClose();
+}
+
 void CMainFrame::OnDestroy()
 {
-    if (g_callWndProcHook != NULL)
-    {
-        ::UnhookWindowsHookEx(g_callWndProcHook);
-        g_callWndProcHook = NULL;
-    }
+    HostLogf(L"host: OnDestroy — начало");
+
+    // Порядок важен: снимаем ленту ДО хука. Раньше было наоборот —
+    // UnhookWindowsHookEx, потом m_pRibbon->Release(), — и Release, разбирая
+    // окна uiribbon, оставался без защиты WH_CALLWNDPROC. Плюс сам
+    // IUIFramework::Destroy зовётся из WM_DESTROY, то есть в самом неудачном
+    // месте: framework разбирает окна, которые уже начали уничтожаться.
     if (m_pRibbon)
     {
         m_pRibbon->Release();          // в Release — Destroy() ленты и delete
         m_pRibbon = NULL;
     }
+    HostLogf(L"host: OnDestroy — лента снята");
+
+    if (g_callWndProcHook != NULL)
+    {
+        ::UnhookWindowsHookEx(g_callWndProcHook);
+        g_callWndProcHook = NULL;
+    }
     CFrameWnd::OnDestroy();
+    HostLogf(L"host: OnDestroy — конец");
 }
 
 // SetModes заходит в uiribbon; если он там на чём-то споткнётся, исключение
