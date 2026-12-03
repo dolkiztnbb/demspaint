@@ -1036,6 +1036,16 @@ void CMainFrame::OnTimer(UINT_PTR nIDEvent)
         if (m_pRibbon != NULL && ticks >= 10)
             RibbonModesSeh(m_pRibbon);
 
+        // Повторный запрос содержимого галерей: 4-й тик, окно уже показано и
+        // лента построила вкладки. В Init тот же запрос уходит до ShowWindow,
+        // и framework его откладывает: в host.log видно, что после LoadUI
+        // спрашиваются только QAT (31000) и палитра (21701), а Кисти (21401),
+        // Фигуры (21501), Контур (21502), Заливка (21503) и Толщина (21601)
+        // остаются пустыми. Здесь framework уже нарисовал вкладку и обязан
+        // ответить на инвалидацию.
+        if (m_pRibbon != NULL && ticks == 4)
+            m_pRibbon->RequestGalleryItems();
+
         // Опись окон: сразу после показа (2-й тик, ~120 мс) и через секунду
         // (16-й). Первая показывает, что успело появиться до таймера панели,
         // вторая — что осталось после него. Плюс счётчик кадров: если лента
@@ -1179,7 +1189,22 @@ LRESULT CMainFrame::OnRibbonCommand(WPARAM wParam, LPARAM /*lParam*/)
     if (m_view.IsTextEditing() && commandId >= 21300 && commandId < 21400 &&
         commandId != 21303)
         m_view.CommitText();
-    if (m_pRibbon != NULL)
+    // Начертание и гарнитуру передаём холсту только для команд, которые их
+    // действительно меняют. Раньше этот блок стоял без условия и работал на
+    // КАЖДУЮ команду ленты: клик по цвету, толщине или фигуре прогонял
+    // SetTextFont + SetTextFamily, а SetTextFamily при активном тексте ещё и
+    // перерисовывал холст (и писал «текст: гарнитура» в лог). Отсюда была
+    // лишняя перерисовка на каждый клик и потеря фокуса в поле ввода.
+    //
+    // В оригинале шрифт живёт в CTedit и меняется только через CFontSite —
+    // то есть по командам контрола шрифта (23101) и переключателям 2300x.
+    const bool fontCommand =
+        commandId == 23101 ||                     // FontControl
+        (commandId >= 23001 && commandId < 23100) ||   // начертание на вкладке «Текст»
+        commandId == kCmdFontName || commandId == kCmdFontSize ||
+        commandId == kCmdTextBgSolid || commandId == kCmdTextBgClear ||
+        commandId == kCmdColorsStroke || commandId == kCmdColorsFill;
+    if (m_pRibbon != NULL && fontCommand)
     {
         m_view.SetTextFont(m_pRibbon->TextPointSize(), m_pRibbon->TextBold(),
                            m_pRibbon->TextItalic(), m_pRibbon->TextUnderline(),

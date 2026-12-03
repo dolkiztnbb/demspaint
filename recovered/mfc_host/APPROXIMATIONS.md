@@ -548,6 +548,19 @@ ribbon: начертание Ж=1 К=0 Ч=0 З=0
 `InvalidateUICommand` из `CPBFrame::UpdateRibbon` (посторонний путь, не из
 колбэка), а не из `XRibbonApplication::Execute`.
 
+**`E_NOTIMPL` против `E_INVALIDARG` в `UpdateProperty`.** `InitText` и
+`InitStringProp` возвращали `E_INVALIDARG`, когда строки нет в STRINGTABLE.
+Для `IUICommandHandler::UpdateProperty` это неверный код: `E_NOTIMPL` значит
+«свойства нет, бери значение из разметки», а `E_INVALIDARG` — «вызов сломан».
+В `host.log` это была строка `ribbon: Label(21800) -> 0x80070057 ""` прямо
+перед падением при открытии вкладки «Файл». Теперь оба отдают `E_NOTIMPL`.
+
+**Запрос содержимого галерей.** `InvalidateItems` из `Init` уходит до
+`ShowWindow`, и framework его откладывает — `ItemsSource` для 21401/21501/
+21502/21503/21601 не приходит вовсе. Повторный запрос делает
+`RequestGalleryItems()` по таймеру рамки. Оригиналу это не нужно: у него
+`InitRibbonUI` вызывается из `CPBFrame::OnCreate`, когда окно уже создано.
+
 ---
 
 Полная перепись «функция хоста ↔ функция оригинала» со статусами и адресами —

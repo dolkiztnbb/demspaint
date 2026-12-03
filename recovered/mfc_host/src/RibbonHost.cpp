@@ -178,8 +178,10 @@ HRESULT InitBoolProp(BOOL value, PROPVARIANT* ppropvar)
 // framework через PropVariantClear.
 HRESULT InitStringProp(LPCWSTR text, PROPVARIANT* ppropvar)
 {
+    // Пустая строка — это «свойства нет», а не «вызов сломан»: для
+    // UpdateProperty E_NOTIMPL значит «возьми значение из разметки».
     if (!text || !*text)
-        return E_INVALIDARG;
+        return E_NOTIMPL;
     const size_t len = wcslen(text);
     ppropvar->vt = VT_LPWSTR;
     ppropvar->pwszVal = static_cast<LPWSTR>(::CoTaskMemAlloc((len + 1) * sizeof(WCHAR)));
@@ -273,20 +275,9 @@ const UINT kCmdEditColors = 21704;
 // __MSRIBBONCMD_GENNAME_cmdFontControl<id>. Framework их не спрашивает —
 // списки гарнитур и кеглей он строит сам, а состояние отдаёт 23101 одним
 // свойством UI_PKEY_FontProperties. Ветки ниже оставлены как страховка.
-const UINT kCmdFontName      = 62000;
-const UINT kCmdFontSize      = 62300;
-const UINT kCmdTextBold      = 62400;
-const UINT kCmdTextItalic    = 62100;
-const UINT kCmdTextUnderline = 62200;
-const UINT kCmdTextStrike    = 62600;
-// 63900 — кнопка внутри выпадающего списка шрифтов; отдельных свойств
-// у неё нет, поэтому она просто попадает в общий NotifyFrame (строка
-// состояния), как и прочие команды без обработчика.
-const UINT kCmdColorsStroke  = 21702;   // «Цвет 1» — тумблер активного образца
-const UINT kCmdColorsFill    = 21703;   // «Цвет 2»
-const UINT kCmdTextBgSolid   = 23201;   // «Непрозрачный»
-const UINT kCmdTextBgClear   = 23202;   // «Прозрачный»
-const UINT kCmdTransparentSelection = 21208;   // «Прозрачное выделение»
+// Id команд, нужные и рамке (MainFrame.cpp), поэтому объявлены в заголовке:
+// kCmdColorsStroke/kCmdColorsFill/kCmdTextBgSolid/kCmdTextBgClear/
+// kCmdTransparentSelection/kCmdFontName/kCmdFontSize — см. RibbonHost.h.
 
 // Кегли в списке «Кегль»: те же, что Paint даёт по умолчанию.
 const int kFontSizes[] = { 8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72 };
@@ -365,7 +356,7 @@ CRibbonHost::CRibbonHost()
       m_textStrike(false), m_textTransparent(false), m_transparentSelection(false), m_fontSize(12),
       m_gdiplusToken(0), m_gdiplusStarted(false), m_monochrome(false),
       m_canUndo(false), m_canRedo(false),
-      m_callbackDepth(0), m_inFlush(false),
+      m_callbackDepth(0), m_inFlush(false), m_flushPosted(false),
       m_refs(1),
       m_hrCreate(E_FAIL), m_hrInitialize(E_FAIL), m_hrLoadUI(E_FAIL),
       m_hrGetView(E_FAIL),
@@ -524,10 +515,20 @@ HRESULT CRibbonHost::Init(HWND hwnd, CResourceStore* store)
     // Список шрифтов нужен панели «Шрифт» (контекстная вкладка «Текст»).
     EnsureFontFamilies();
 
-    // Оригинал сразу после LoadUI просит ленту переспросить содержимое палитры:
-    //   InvalidateUICommand(0x54c5 /* 21701 */, UI_INVALIDATIONS_PROPERTY,
-    //                       &UI_PKEY_ItemsSource)
-    InvalidateItems(21701);
+    // Фабрика картинок — здесь, а не в UpdateProperty: см. EnsureImageFactory.
+    EnsureImageFactory();
+
+    // Пустые места в галереях (Кисти 21401, Толщина 21601, Контур 21502,
+    // Заливка 21503) framework сам не переспрашивает — он спрашивает
+    // ItemsSource один раз, когда достраивает вкладку. До build23 инвалидация
+    // 21701 уходила в обход очереди и заодно тянула за собой остальные; с
+    // очередью часть галерей осталась без содержимого. Просим их явно.
+    // Оригинал после LoadUI просит переспросить содержимое палитры 21701
+    // (CPBFrame::InitRibbonUI: InvalidateUICommand(0x54c5, PROPERTY,
+    // &UI_PKEY_ItemsSource)) — остальные галереи добавлены нами, см. выше.
+    static const UINT kEmptyGalleries[] = { 21401, 21501, 21502, 21503, 21601, 21701 };
+    for (UINT i = 0; i < _countof(kEmptyGalleries); ++i)
+        InvalidateItems(kEmptyGalleries[i]);
     return hr;
 }
 
@@ -1451,21 +1452,31 @@ const RIBBON_COMMAND* CRibbonHost::Find(UINT commandId) const
 
 HRESULT CRibbonHost::InitText(UINT stringId, PROPVARIANT* ppropvar)
 {
+    // E_NOTIMPL, а НЕ E_INVALIDARG: для IUICommandHandler::UpdateProperty
+    // «нет такого свойства» и «ты передал мусор» — разные вещи. E_NOTIMPL
+    // framework понимает как «бери своё значение из разметки», а на
+    // E_INVALIDARG считает вызов сломанным. В host.log это была строка
+    //   ribbon: Label(21800) -> 0x80070057 ""
+    // (21800 — группа cmdChunkPaint3D, у неё нет ни подписи, ни строки в
+    // STRINGTABLE), и она появлялась прямо перед падением при открытии
+    // вкладки «Файл».
     if (!stringId)
-        return E_INVALIDARG;
+        return E_NOTIMPL;
     CString text;
     if (m_store)
     {
         if (!m_store->LoadString(stringId, text))
-            return E_INVALIDARG;
+            return E_NOTIMPL;
     }
     else
     {
         WCHAR buf[512] = { 0 };
         if (::LoadStringW(AfxGetInstanceHandle(), stringId, buf, _countof(buf)) <= 0)
-            return E_INVALIDARG;
+            return E_NOTIMPL;
         text = buf;
     }
+    if (text.IsEmpty())
+        return E_NOTIMPL;          // пустая строка ленте не нужна
     return InitStringProp(text, ppropvar);
 }
 
@@ -1483,6 +1494,21 @@ HRESULT CRibbonHost::InitImageProp(UINT imageId, PROPVARIANT* ppropvar)
     return S_OK;
 }
 
+// Фабрика IUIImage нужна UpdateProperty (картинки кнопок, галерей, образцы
+// «Цвет 1/2»). Создавать её ЛЕНИВО, из самого колбэка, нельзя: CoCreateInstance
+// внутри колбэка Ribbon framework — это вызов COM, перестраивающий состояние
+// ленты, в момент, когда framework ещё держит свой стек (то же ограничение
+// MSDN, что и у InvalidateUICommand: «метод должен вернуться до следующих
+// вызовов framework»). Поэтому её делает Init, а здесь только проверка.
+void CRibbonHost::EnsureImageFactory()
+{
+    if (m_pImageFactory != NULL)
+        return;
+    if (FAILED(::CoCreateInstance(CLSID_UIRibbonImageFromBitmapFactory, NULL,
+                                  CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&m_pImageFactory))))
+        m_pImageFactory = NULL;
+}
+
 IUIImage* CRibbonHost::GetImage(UINT imageId)
 {
     HostSetStepf(L"лента: картинка %u", imageId);
@@ -1492,11 +1518,7 @@ IUIImage* CRibbonHost::GetImage(UINT imageId)
     if (it != m_images.end())
         return it->second;                      // в том числе NULL: второй раз не грузим
 
-    if (!m_pImageFactory)
-    {
-        ::CoCreateInstance(CLSID_UIRibbonImageFromBitmapFactory, NULL, CLSCTX_INPROC_SERVER,
-                           IID_PPV_ARGS(&m_pImageFactory));
-    }
+    EnsureImageFactory();
 
     IUIImage* image = NULL;
     HBITMAP hbm = LoadImageFromResource(imageId);
@@ -1528,11 +1550,7 @@ IUIImage* CRibbonHost::SwatchImage(COLORREF color)
     if (it != m_swatches.end())
         return it->second;
 
-    if (!m_pImageFactory)
-    {
-        ::CoCreateInstance(CLSID_UIRibbonImageFromBitmapFactory, NULL, CLSCTX_INPROC_SERVER,
-                           IID_PPV_ARGS(&m_pImageFactory));
-    }
+    EnsureImageFactory();
 
     IUIImage* image = NULL;
     const int size = 16;
@@ -1596,11 +1614,7 @@ IUIImage* CRibbonHost::WidthImage(int pixels)
     if (it != m_widthImages.end())
         return it->second;
 
-    if (!m_pImageFactory)
-    {
-        ::CoCreateInstance(CLSID_UIRibbonImageFromBitmapFactory, NULL, CLSCTX_INPROC_SERVER,
-                           IID_PPV_ARGS(&m_pImageFactory));
-    }
+    EnsureImageFactory();
 
     const int width = 32;
     const int height = 16;
@@ -1798,11 +1812,7 @@ IUIImage* CRibbonHost::SwatchButtonImage(int which, COLORREF color, bool mono)
     if (it != m_swatchButtons.end())
         return it->second;
 
-    if (!m_pImageFactory)
-    {
-        ::CoCreateInstance(CLSID_UIRibbonImageFromBitmapFactory, NULL, CLSCTX_INPROC_SERVER,
-                           IID_PPV_ARGS(&m_pImageFactory));
-    }
+    EnsureImageFactory();
 
     IUIImage* image = NULL;
     if (m_gdiplusStarted)
@@ -2420,6 +2430,27 @@ void CRibbonHost::InvalidateItems(UINT commandId)
     QueueInvalidation(commandId, UI_INVALIDATIONS_PROPERTY, &UI_PKEY_ItemsSource);
 }
 
+// См. объявление: запрос из Init уходит до ShowWindow и теряется. Этот —
+// по таймеру рамки, когда лента уже нарисована.
+void CRibbonHost::RequestGalleryItems()
+{
+    static const UINT kGalleries[] =
+    {
+        21401,      // Кисти
+        21501,      // Фигуры
+        21502,      // Контур
+        21503,      // Заливка
+        21601,      // Толщина
+        21701,      // Палитра
+        31000       // Панель быстрого доступа
+    };
+    for (UINT i = 0; i < _countof(kGalleries); ++i)
+        QueueInvalidation(kGalleries[i], UI_INVALIDATIONS_PROPERTY, &UI_PKEY_ItemsSource);
+    FlushDeferredInvalidations();
+    HostLogf(L"ribbon: повторный запрос содержимого галерей (%u шт.)",
+             static_cast<unsigned>(_countof(kGalleries)));
+}
+
 void CRibbonHost::InvalidateSelection(UINT commandId)
 {
     QueueInvalidation(commandId, UI_INVALIDATIONS_VALUE, &UI_PKEY_SelectedItem);
@@ -2480,12 +2511,17 @@ void CRibbonHost::EndCallback()
     // MSDN требует дать методу вернуться. Поэтому только просим главное окно
     // применить очередь после возврата в цикл сообщений
     // (WM_RIBBON_FLUSH_INVALIDATIONS).
-    if (m_callbackDepth == 0 && !m_deferred.empty() && m_hwnd != NULL)
+    if (m_callbackDepth == 0 && !m_deferred.empty() && m_hwnd != NULL &&
+        !m_flushPosted)
+    {
+        m_flushPosted = true;
         ::PostMessageW(m_hwnd, WM_RIBBON_FLUSH_INVALIDATIONS, 0, 0);
+    }
 }
 
-void CRibbonHost::FlushDeferredInvalidations()
+void CRibbonHost::FlushDeferredOnce()
 {
+    m_flushPosted = false;
     if (m_inFlush || m_pFramework == NULL || m_deferred.empty())
         return;
 
@@ -2514,6 +2550,24 @@ void CRibbonHost::FlushDeferredInvalidations()
     }
 
     m_inFlush = false;
+}
+
+// Применить очередь и, если framework во время применения успел накопить
+// новую порцию, применить и её — но не глубже нескольких проходов.
+//
+// Почему это нужно: до этого мы полагались на WM_RIBBON_FLUSH_INVALIDATIONS,
+// а его присылает только EndCallback. Если framework спросит ItemsSource уже
+// после возврата (что и происходит при построении галерей), накопленное
+// копится без применения — галереи Кисти/Толщина/Контур/Заливка остаются
+// пустыми, а тумблеры не перерисовываются.
+//
+// Почему нужен предел: UpdateProperty может инвалидировать снова и снова
+// (просим ItemsSource → framework спрашивает Label элемента → инвалидация
+// Label → и так далее). Без предела это бесконечная рекурсия.
+void CRibbonHost::FlushDeferredInvalidations()
+{
+    for (int pass = 0; pass < 4 && !m_deferred.empty(); ++pass)
+        FlushDeferredOnce();
 }
 
 // Тумблеры инструментов: перерисовать все шесть, чтобы подсветка уехала

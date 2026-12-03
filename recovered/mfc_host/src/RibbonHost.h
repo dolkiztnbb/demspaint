@@ -74,6 +74,21 @@ enum RIBBON_TOOL
 // ^ колбэк framework накопил инвалидации; применить их можно только после
 //   возврата — вне вызова Ribbon framework (см. QueueInvalidation).
 
+// Id команд ленты, которые нужны не только CRibbonHost, но и рамке
+// (CMainFrame::OnRibbonCommand решает по ним, передавать ли шрифт холсту).
+// Значения — из разметки MSPAINT_RIBBON, не выдуманы.
+const UINT kCmdFontName      = 62000;   // поле «Шрифт»
+const UINT kCmdFontSize      = 62300;   // поле «Кегль»
+const UINT kCmdTextBold      = 62400;   // «Ж»
+const UINT kCmdTextItalic    = 62100;   // «К»
+const UINT kCmdTextUnderline = 62200;   // «Ч»
+const UINT kCmdTextStrike    = 62600;   // «З»
+const UINT kCmdColorsStroke  = 21702;   // «Цвет 1» — тумблер активного образца
+const UINT kCmdColorsFill    = 21703;   // «Цвет 2»
+const UINT kCmdTextBgSolid   = 23201;   // «Непрозрачный»
+const UINT kCmdTextBgClear   = 23202;   // «Прозрачный»
+const UINT kCmdTransparentSelection = 21208;   // «Прозрачное выделение»
+
 class CRibbonHost : public IUIApplication, public IUICommandHandler
 {
 public:
@@ -195,6 +210,12 @@ public:
     void    FlushDeferredInvalidations();
     UINT    DeferredCount() const { return static_cast<UINT>(m_deferred.size()); }
 
+    // Попросить framework перечитать содержимое всех галерей. Зовётся рамкой
+    // по таймеру ПОСЛЕ первого показа: запрос из Init уходит до ShowWindow,
+    // и framework его откладывает — галереи Кисти/Фигуры/Контур/Заливка/
+    // Толщина остаются пустыми (в host.log их ItemsSource не появляется).
+    void    RequestGalleryItems();
+
 private:
     const RIBBON_COMMAND* Find(UINT commandId) const;
     HBITMAP LoadImageFromResource(UINT imageId);
@@ -214,6 +235,9 @@ private:
     void    UpdateWidthForTool();
     const std::vector<UINT>& WidthValues() const;
     void    EnsureFontFamilies();
+    // Фабрика IUIImage. Создаётся в Init (до первого колбэка framework):
+    // CoCreateInstance изнутри UpdateProperty рвёт состояние ленты.
+    void    EnsureImageFactory();
 
     // Режимы ленты (IUIFramework::SetModes). В оригинале это
     // CPBApp::SetRibbonMode (0x140043bd4): маска `1 << режим`, нумерация с нуля
@@ -273,6 +297,7 @@ private:
     void BeginCallback()   { ++m_callbackDepth; }
     void EndCallback();               // просит окно применить накопленное
     void QueueInvalidation(UINT commandId, UI_INVALIDATIONS flags, const PROPERTYKEY* key);
+    void FlushDeferredOnce();         // один проход; снаружи — FlushDeferredInvalidations
 
     // Строка из STRINGTABLE без первой строки подсказки: в MUI одна запись
     // хранит «подсказка\nподпись», а ленте нужна вторая половина.
@@ -288,6 +313,7 @@ private:
     std::vector<DEFERRED_INVALIDATION> m_deferred;
     int  m_callbackDepth;             // >0 — мы внутри колбэка framework
     bool m_inFlush;                   // защита от рекурсии при самом flush
+    bool m_flushPosted;               // WM_RIBBON_FLUSH_INVALIDATIONS уже в очереди
 
     LONG                m_refs;
     HWND                m_hwnd;

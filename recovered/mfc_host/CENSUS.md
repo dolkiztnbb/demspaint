@@ -109,6 +109,8 @@
 | `CRibbonHost::BuildGallery` | `CShapeModesGallery::GetToolMediaOnIndex` | какое «медиа» (толщина линии/тип заливки) соответствует индексу | приближено |
 | `CRibbonHost::BuildGallery` | `CToolSizeGallerySite::GetDynamicItemInfo` | галерея «Толщина» 21601: строка ширины рисуется, а не берётся из ресурсов | портировано |
 | `CRibbonHost::Execute` | `CColorGallerySite::Execute` | UI_PKEY_Color → атрибут 0x1f (цвет 1) или 0x20 (цвет 2) | портировано |
+| `CRibbonHost::RequestGalleryItems` | — (BUILD24: пустые галереи) | повторный `ItemsSource` для 21401/21501/21502/21503/21601/21701/31000 после показа окна: запрос из `Init` уходит до `ShowWindow` и framework его откладывает | портировано |
+| `CRibbonHost::EnsureImageFactory` | — (BUILD24: COM из колбэка) | `CoCreateInstance(CLSID_UIRibbonImageFromBitmapFactory)` в `Init`, а не лениво из `UpdateProperty` | портировано |
 | `CRibbonHost::QueueInvalidation` | — (ограничение Ribbon Framework, не оригинала) | инвалидации из колбэков `Execute`/`UpdateProperty` копятся и применяются после возврата: MSDN по `IUICommandHandler::UpdateProperty` требует, чтобы метод вернулся до следующих вызовов framework; нарушение роняло процесс в `UIRibbon.dll+0x8F2CB` | портировано |
 | `CRibbonHost::Execute` | `CColorGallerySite::StartPreview` | наведение на образец — предпросмотр цвета (PREVIEW) | нет |
 | `CRibbonHost::Execute` | `CColorGallerySite::UpdatePreview` | обновление предпросмотра при движении по палитре | нет |
